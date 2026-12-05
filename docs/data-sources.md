@@ -1,6 +1,6 @@
 # 数据来源、许可与复现
 
-本仓库只携带**小型、确定性的真实数据子集夹具**（`tests/fixtures/`），完整公开来源文件一律不入库。每个夹具目录内的 `snapshot.json` 记录来源 URL、许可证、版本、来源文件字节数与 SHA-256；代码只信任这些声明并逐项校验。
+本仓库只包含**小型、确定性的真实数据子集夹具**（`tests/fixtures/`），完整的公开来源文件一律不入库。各夹具目录内的 `snapshot.json` 记录了来源 URL、许可证、版本、来源文件字节数与 SHA-256；代码只信任这些声明并逐项校验。
 
 ## 1. 夹具清单
 
@@ -26,9 +26,9 @@
 
 第三方材料的完整归属声明见仓库根目录 [NOTICE](../NOTICE)。
 
-## 2. 复现完整来源
+## 2. 从完整来源重建夹具
 
-仓库中的夹具足以离线重现全部契约测试与 Notebook。若要从完整来源重新下载并逐字节重建夹具：
+仓库内置夹具足以离线复现全部契约测试与 Notebook。如需重新下载完整来源文件并逐字节重建夹具：
 
 ```bash
 python3 -m venv "$HOME/aivc_data/pipeline-venv"
@@ -37,7 +37,7 @@ python3 -m venv "$HOME/aivc_data/pipeline-venv"
   --data-root "$HOME/aivc_data" --fixtures tests/fixtures --force
 ```
 
-也可只做目录/摘要核对而不重建：
+也可仅核对目录与摘要，跳过重建：
 
 ```bash
 python tools/data/real_data_pipeline.py catalog --fixtures tests/fixtures
@@ -46,12 +46,12 @@ PYTHONPATH=src python tools/verify/verify_real_data_snapshots.py
 
 管线行为：
 
-- 只解包声明允许的 10x 成员，其他成员不会写出。
-- 在临时目录重建后与版本化夹具逐字节比较；任何差异、来源漂移或 HTTP 错误都会阻断。
-- 连接错误允许一次 curl 回退。
-- 不会覆盖或"修复"仓库中的夹具，也不改写 `tests/fixtures/`。
+- 只解包 10x 压缩包中声明允许的文件，其余文件不写入磁盘。
+- 在临时目录重建夹具后，与版本化夹具逐字节比对；一旦出现差异、来源漂移或 HTTP 错误即阻断执行。
+- 连接失败时，可改用 `curl` 重试一次。
+- 不会覆盖或“修复”仓库既有夹具，也不改写 `tests/fixtures/`。
 
-最近一次端到端结果保留在 [reports/real-data-pipeline-report.json](reports/real-data-pipeline-report.json)。
+最近一次端到端运行结果保存在 [reports/real-data-pipeline-report.json](reports/real-data-pipeline-report.json)。
 
 ## 3. 数据使用边界
 
@@ -59,21 +59,21 @@ PYTHONPATH=src python tools/verify/verify_real_data_snapshots.py
 
 - 真实细胞拟合、绝对分子数、绝对浓度或绝对速率；
 - 唯一动力学识别、反应通量或个体轨迹；
-- 用于同一上下文之外数据的联合观测。
+- 跨生物学上下文的联合观测。
 
 跨生物学上下文（人 PBMC、人 HeLa、果蝇胚胎）的联合会被 `E-CONTEXT-001` 拒绝。具体断言见 [数据语义边界](design/data-boundaries.md) 与 [Stage E 真实组学演示](design/stage-e-real-omics-demo.md)。
 
-## 4. 新增数据夹具的政策
+## 4. 新增数据夹具规范
 
 提交新夹具前必须满足：
 
-1. 来源是公开、可再次获取的固定版本（release / DOI / 固定文件），并记录 URL 与检索日期。
-2. `snapshot.json` 记录每个来源文件的字节数与 SHA-256，以及适用许可证。
-3. 许可证允许再分发；不允许的（例如禁止再分发的数据）只能保留构造脚本，不得提交派生数据。
-4. 只提交确定性、最小必要的子集；完整来源文件属于 `local-data/`，不得入库。
-5. 构造脚本放在 `tools/data/`，并在 `tools/verify/` 中可通过真实适配器复核。
+1. 来源为公开、可重复获取的固定版本（release / DOI / 固定文件），并记录 URL 与检索日期。
+2. 在 `snapshot.json` 中记录每个来源文件的字节数、SHA-256 及适用许可证。
+3. 只有许可证允许再分发时，才可提交派生数据；否则只能保留构造脚本，不得提交派生数据。
+4. 只提交确定性的最小必要子集；完整来源文件存放在 `local-data/`，不得入库。
+5. 构造脚本置于 `tools/data/`，且能通过 `tools/verify/` 中的真实适配器复核。
 6. 若数据涉及个人可识别信息或受控访问（如 dbGaP、EGA），不得提交任何记录级数据。
 
 ## 5. 参考教材与版权材料
 
-设计文档引用雷锦志《系统生物学：建模、分析、模拟》（上海科学技术出版社，2010）的数学对象与公式。仓库**只包含派生的数学骨架整理**（[reference/](reference/)），不包含逐页转录原文或疑点登记表；相关材料保存在维护者本地工作区（`private/`），不随仓库分发，也不通过 Issue/PR 接收。若你希望复核某条 `TR-NNN` 疑点，请引用设计文档中的编号与页码，而不是要求仓库提供原书内容。
+设计文档引用了雷锦志《系统生物学：建模、分析、模拟》（上海科学技术出版社，2010）中的数学对象与公式。本仓库**只包含提炼整理的数学骨架**（[reference/](reference/)），不含逐页原文转录或疑点登记表；相关材料保存在维护者本地工作区（`private/`），不随仓库分发，也不通过 Issue/PR 接收。如需核对某条 `TR-NNN` 疑点，请引用设计文档标注的编号与页码，不要要求仓库提供原书内容。

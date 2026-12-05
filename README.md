@@ -7,7 +7,7 @@
 
 **Cytoweave 是面向 AI 虚拟细胞（AIVC）的可组装、可审计数学约束与反应系统。**
 
-它把基因、蛋白、代谢物、反应、调控、观测与干预组织成**可编译、可检查、可复现**的模型模块，而不是预置一个覆盖所有细胞过程的巨型方程组。目标是给所有沿着"用已知动力学结构约束 AIVC"这一思路做研究的人，提供一套可直接复用的"轮子"：可组合的规格、可验证的后端、明确的数学门禁和可追溯的证据边界。
+它将基因、蛋白、代谢物、反应、调控、观测与干预组织为**可编译、可检查、可复现**的模型模块，而非预置一套覆盖所有细胞过程的巨型方程组。项目面向“用已知动力学结构约束 AIVC”的研究路线，提供一套可直接复用的“轮子”：可组合的规格、可验证的后端、明确的数学门禁与可追溯的证据边界。
 
 > 能组装不等于能模拟，能模拟不等于能拟合，能拟合不等于能唯一识别。
 >
@@ -15,13 +15,13 @@
 
 ## 特性概览
 
-- **规格与生命周期**：深不可变的 `ModelSpec` / `ProblemSpec`、类型检查、确定性摘要、干预与观测绑定。
-- **反应为核心的数学后端**：同一反应核心派生 ODE / DDE / DAE / CLE / SSA / CME / FPE / PDE 等后端；速率表达式带显式离散/连续语义。
-- **约束系统**：`HARD` / `SOFT` / `TEST` 三类约束、结构化残差、证据报告；硬约束不允许被静默降权。
+- **规格与生命周期**：深层不可变的 `ModelSpec` / `ProblemSpec`、类型检查、确定性摘要、干预与观测绑定。
+- **以反应为核心的数学后端**：从同一反应核心派生 ODE / DDE / DAE / CLE / SSA / CME / FPE / PDE 等后端；速率表达式具备显式的离散/连续语义。
+- **约束系统**：`HARD` / `SOFT` / `TEST` 三类约束、结构化残差、证据报告；硬约束不允许静默降权。
 - **观测与真实组学**：原始计数（10x UMI）、连续强度（LFQ / LC-MS）、检测限左删失、版本化实体映射与适配器级门禁。
 - **通路组装**：Stage E0–E3 模块声明、组装与解耦、Reactome 固定快照适配、多模态联合观测。
-- **可审计**：数学来源回链、审计回归、固定字节摘要、确定性夹具、带执行输出的 Notebook 实例链。
-- **明确拒绝**：`simulate / fit / identify` 不会因为数据接入而自动开启；缺失时间、校准或机制证据时返回拒绝或 `NOT_TESTABLE`。
+- **可审计**：数学来源回链、审计回归、固定字节摘要、确定性夹具、含执行输出的 Notebook 实例链。
+- **明确拒绝**：`simulate / fit / identify` 不会因接入数据而自动开启；缺失时间、校准或机制证据时返回拒绝或 `NOT_TESTABLE`。
 
 ## 安装
 
@@ -33,7 +33,7 @@ cd Cytoweave
 python -m pip install -e ".[notebooks]"
 ```
 
-只使用库本身（不需要运行 Notebook）时，安装 `python -m pip install -e .` 即可；运行时依赖只有 NumPy 与 SciPy。
+仅使用库本身（不运行 Notebook）时，执行 `python -m pip install -e .` 即可；运行时仅依赖 NumPy 与 SciPy。
 
 ## 快速开始
 
@@ -51,7 +51,7 @@ result = cw.simulate(compiled, rng=20261204)
 print(result.states[-1])  # 趋近平稳值 k_birth / k_death = 4.0
 ```
 
-更多用法（约束注入、后验推断、DDE/DAE、空间与群体模型、真实组学观测核、通路组装）见 [`notebooks/`](notebooks/) 中可直接打开的执行实例。
+更多用法（约束注入、后验推断、DDE/DAE、空间与群体模型、真实组学观测核、通路组装）见 [`notebooks/`](notebooks/) 中的可执行实例。
 
 ## 文档
 
@@ -77,14 +77,14 @@ print(result.states[-1])  # 趋近平稳值 k_birth / k_death = 4.0
 | 路径 | 职责 |
 |---|---|
 | `src/cytoweave/` | 唯一实现：规格、反应数学、后端、约束、观测、推断、Stage E/F 与真实组学适配 |
-| `src/aivc/` | `cytoweave` 的向后兼容导入别名，不是第二套实现 |
+| `src/aivc/` | `cytoweave` 的向后兼容导入别名，并非第二套实现 |
 | `tests/` | 465 个单元/性质/回归测试与固定真实数据夹具 |
-| `notebooks/` | 16 个带执行输出的可执行实例（教材定位与数值结果） |
+| `notebooks/` | 16 个含执行输出的可执行实例（教材定位与数值结果） |
 | `docs/` | 设计规范、教材数学骨架、审计记录、发布与数据文档 |
 | `tools/` | 数据管线、Notebook 构建、文档与安装验证脚本 |
 | `LICENSES/` | 文档与第三方材料的许可证文本 |
 
-新代码统一使用 `import cytoweave as cw`。完整的模块职责表见 [架构文档](docs/architecture.md)。
+新代码请统一使用 `import cytoweave as cw`。完整模块职责表见 [架构文档](docs/architecture.md)。
 
 ## 可执行实例
 
@@ -97,7 +97,7 @@ print(result.states[-1])  # 趋近平稳值 k_birth / k_death = 4.0
 | C | [DAE 与分岔](notebooks/stage_c_dae_bifurcation.ipynb) | 代数约束、平衡点与定性分析 |
 | D | [空间、群体与降维](notebooks/stage_d_spatial_population_reduction.ipynb) | 边界通量、群体密度与约化接口 |
 | 组学 | [组学数据接入](notebooks/omics_data_ingestion.ipynb) | 数据语义、观测设计与门禁 |
-| 组学 | [组学约束注入](notebooks/omics_constraint_injection.ipynb) | 观测约束、软残差和不可识别项 |
+| 组学 | [组学约束注入](notebooks/omics_constraint_injection.ipynb) | 观测约束、软残差与不可识别项 |
 | E0 | [模块声明与校验](notebooks/stage_e0_module_contracts.ipynb) | 端口拓扑、确定性摘要、情境与诊断门禁 |
 | E1 | [通路组装与解耦](notebooks/stage_e1_pathway_assembly.ipynb) | 完整模型、边界派生、漂移、证书重验与多实例组装 |
 | E2 | [Reactome 受控来源适配](notebooks/stage_e2_reactome_adapter.ipynb) | 固定快照、结构/动力学证据分离与冲突阻断 |
@@ -109,17 +109,17 @@ print(result.states[-1])  # 趋近平稳值 k_birth / k_death = 4.0
 
 ## 工具链
 
-`tools/` 中的脚本是可复现工具链，不是运行时依赖：
+`tools/` 下为可复现构建与核验脚本，不属于运行时依赖：
 
 | 脚本 | 用途 |
 |---|---|
-| [`tools/data/real_data_pipeline.py`](tools/data/real_data_pipeline.py) | 下载完整公开来源、校验固定字节与 SHA-256、安全解包、重建并逐字节比较全部真实数据夹具 |
-| [`tools/data/make_*.py`](tools/data/) | 从完整来源构造单个固定夹具（支持独立数据根与输出根） |
-| [`tools/verify/verify_real_data_snapshots.py`](tools/verify/verify_real_data_snapshots.py) | 通过真实适配器核验全部计数、强度、Reactome 与 Rhea 夹具 |
-| [`tools/verify/verify_audit_fixes.py`](tools/verify/verify_audit_fixes.py) | 复核数学基础与软件契约审计修正仍然生效 |
-| [`tools/verify/check_docs_links.py`](tools/verify/check_docs_links.py) | 校验文档相对链接、锚点与陈旧路径引用 |
+| [`tools/data/real_data_pipeline.py`](tools/data/real_data_pipeline.py) | 下载完整公开数据源、校验固定字节与 SHA-256、安全解包、重建并逐字节比对全部真实数据夹具 |
+| [`tools/data/make_*.py`](tools/data/) | 从完整数据源构造单个固定夹具（支持独立数据根与输出根） |
+| [`tools/verify/verify_real_data_snapshots.py`](tools/verify/verify_real_data_snapshots.py) | 用真实适配器核验全部计数、强度、Reactome 与 Rhea 夹具 |
+| [`tools/verify/verify_audit_fixes.py`](tools/verify/verify_audit_fixes.py) | 复核数学基础与软件契约的审计修复是否持续生效 |
+| [`tools/verify/check_docs_links.py`](tools/verify/check_docs_links.py) | 校验文档相对链接、锚点与过期路径引用 |
 | [`tools/build_notebooks.py`](tools/build_notebooks.py) | 重建或校验可执行 Notebook（`--check` 只校验，不清除既有输出） |
-| [`tools/verify/verify_install.py`](tools/verify/verify_install.py) | 从隔离安装目录导入并运行 ODE 模拟的安装冒烟 |
+| [`tools/verify/verify_install.py`](tools/verify/verify_install.py) | 从隔离安装目录导入包并运行 ODE 模拟（安装冒烟测试） |
 
 ## 开发与验收
 
@@ -147,13 +147,13 @@ python -m pip install --no-deps --target .install-smoke/site .
 (cd .install-smoke && python -I ../tools/verify/verify_install.py --site site)
 ```
 
-GitHub Actions 在 Python 3.11 / 3.12 / 3.13 上执行同一组检查，并构建 wheel 校验元数据、从仓库外对独立安装产物运行导入与 ODE 解析解模拟。审计参考环境为 **Python 3.12.2、NumPy 1.26.4、SciPy 1.15.3**；它只用于复现审计结论，不代替跨版本 CI。
+GitHub Actions 在 Python 3.11 / 3.12 / 3.13 下执行同一套检查，同时构建 wheel 并校验元数据，在仓库目录外导入独立安装产物并运行 ODE 解析解模拟。审计参考环境为 **Python 3.12.2、NumPy 1.26.4、SciPy 1.15.3**，仅用于复现审计结论，不替代跨版本 CI。
 
-`tools/build_notebooks.py` 无参数运行会**重建全部 Notebook 并清除既有执行输出**，只在需要重新生成实例时使用；日常查看或验收请只运行 `--check`。
+不带参数运行 `tools/build_notebooks.py` 会**重建全部 Notebook 并清除既有执行输出**，仅在需要重新生成实例时使用；日常查看或验收请只运行 `--check`。
 
 ## 完整真实数据来源
 
-仓库只携带确定性真实子集夹具，完整来源文件不入库。要重新下载并重建全部夹具，请在数据环境（或任意有网络的机器）中：
+仓库仅携带确定性的真实数据子集夹具，完整原始文件不入库。如需重新下载并重建全部夹具，请在数据环境（或任意联网机器）中执行：
 
 ```bash
 python3 -m venv "$HOME/aivc_data/pipeline-venv"
@@ -162,17 +162,17 @@ python3 -m venv "$HOME/aivc_data/pipeline-venv"
   --data-root "$HOME/aivc_data" --fixtures tests/fixtures --force
 ```
 
-管线只安全解包声明的 10x 成员，在临时目录构造后逐字节比较，不会覆盖版本化夹具；连接错误允许一次 curl 回退，HTTP 错误、来源漂移和任何文件差异都会阻断。夹具的来源、许可证和处理脚本见 [数据来源与许可](docs/data-sources.md)。
+管线仅安全解包已声明的 10x 成员，在临时目录构造后逐字节比对，不会覆盖受版本控制的夹具；连接失败时允许一次 curl 回退，HTTP 错误、来源漂移或任何文件差异均会阻断执行。夹具的来源、许可证与处理脚本见 [数据来源与许可](docs/data-sources.md)。
 
 ## 科学边界
 
-- 真实组学只接入到**观测层**：F0 使用固定的 10x Genomics PBMC 1k（v3，CC BY 4.0）原始 UMI 计数子集；F1 使用 PRIDE PXD006847 的 MaxQuant LFQ 蛋白强度（EBI Terms of Use）与 PLOS Biology 2024 的 LC-MS 代谢物峰面积（CC BY 4.0）。完整来源文件在本地数据环境，仓库只保留确定性真实子集。这些数据不构成真实细胞拟合、绝对分子数、绝对浓度、绝对速率或唯一动力学结论。
-- E2 的真实部分仅限**固定 release、固定字节摘要的 Reactome 最小快照结构**；动力学覆盖是独立登记的合成假设，数据库记录不自动提供速率或参数。Rhea 适配同样只提供固定反应结构、ChEBI 映射和 UniProt 酶证据；当前三条精确到底物的果蝇酶注释均为 unreviewed (TrEMBL)，不得称为实验测得的动力学。
-- 通路组装和约束注入只生成或评价规格，不会自动开启 `simulate / fit / identify`；缺失时间、校准、边界或机制证据时，相应断言保持拒绝或 `NOT_TESTABLE`。新增代谢组物理时间轴只标记独立横截面样本的采样时刻，不把它们连成个体轨迹。
-- 原始计数似然与 `SOFT` 统计残差分别评价，同一条件似然不得重复进入目标；观测或数据绑定不得改写反应结构。
-- 捕获效率、仪器响应因子、对数尺度噪声与检测限、动力学覆盖与初值都是声明值，不由同一数据识别；单切片面板不提供物理时间导数、速率或个体轨迹；相对强度不声称绝对浓度，蛋白丰度不等于蛋白活性，静态代谢物浓度不给出通量。
-- Stage E 真实组学演示的三份真实数据来自**分离的生物学上下文**（人 PBMC、人 HeLa、果蝇胚胎）：只有同细胞、同上下文的 PBMC 转录组与表面蛋白计数可以联合；跨上下文联合被 `E-CONTEXT-001` 拒绝。
-- 参考教材（雷锦志《系统生物学：建模、分析、模拟》，上海科学技术出版社，2010）只作为数学对象与公式的来源被引用；受版权限制，逐页转录与疑点登记表不随本仓库分发。
+- 真实组学数据仅接入**观测层**：F0 采用固定的 10x Genomics PBMC 1k（v3，CC BY 4.0）原始 UMI 计数子集；F1 采用 PRIDE PXD006847 的 MaxQuant LFQ 蛋白强度（EBI Terms of Use）与 PLOS Biology 2024 的 LC-MS 代谢物峰面积（CC BY 4.0）。完整原始文件存放于本地数据环境，仓库仅保留确定性的真实数据子集。上述数据不构成真实细胞拟合，也不给出绝对分子数、绝对浓度、绝对速率或唯一动力学结论。
+- E2 的真实数据部分仅限**固定 release、固定字节摘要的 Reactome 最小快照结构**；动力学覆盖属于独立登记的合成假设，数据库记录不会自动提供速率或参数。Rhea 适配同样仅提供固定反应结构、ChEBI 映射与 UniProt 酶证据；当前三条精确到底物的果蝇酶注释均为 unreviewed (TrEMBL)，不得称为实验测得的动力学。
+- 通路组装与约束注入仅生成或评估规格，不会自动开启 `simulate / fit / identify`；缺失时间、校准、边界或机制证据时，相应断言保持拒绝或 `NOT_TESTABLE`。新增的代谢组物理时间轴仅标记独立横截面样本的采样时刻，不将其连成个体轨迹。
+- 原始计数似然与 `SOFT` 统计残差分别计算，同一条件似然不得重复计入目标函数；观测或数据绑定不得改写反应结构。
+- 捕获效率、仪器响应因子、对数尺度噪声与检测限、动力学覆盖与初值均为声明值，不由同一份数据识别；单切片面板不提供物理时间导数、速率或个体轨迹；相对强度不声称绝对浓度，蛋白丰度不等于蛋白活性，静态代谢物浓度不给出通量。
+- Stage E 真实组学演示中的三份真实数据来自**互不重叠的生物学上下文**（人 PBMC、人 HeLa、果蝇胚胎）：仅同细胞、同上下文的 PBMC 转录组与表面蛋白计数允许联合；跨上下文联合会被 `E-CONTEXT-001` 拒绝。
+- 参考教材（雷锦志《系统生物学：建模、分析、模拟》，上海科学技术出版社，2010）仅作为数学对象与公式的参考来源；受版权限制，逐页转录稿与疑点登记表不随本仓库分发。
 
 ## 引用与许可
 

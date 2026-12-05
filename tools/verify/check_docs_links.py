@@ -117,7 +117,7 @@ def is_relative_link(target: str) -> bool:
 def check_docs() -> list[str]:
     errors: list[str] = []
     anchor_cache: dict[Path, set[str]] = {}
-    docs = [ROOT / "README.md", ROOT / "README.en.md"]
+    docs = [ROOT / "README.md", ROOT / "README.en.md", ROOT / "CONTRIBUTING.md"]
     docs += sorted((ROOT / "docs").rglob("*.md"))
     for doc in docs:
         if not doc.is_file():
