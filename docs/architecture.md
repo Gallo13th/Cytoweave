@@ -7,7 +7,7 @@
 ```text
 实体 / 变量 / 反应 / 调控 / 空间 / 群体模块
                 ↓ compose + 类型检查
-           ModelSpec（声明层，深不可变）
+           ModelSpec（声明层，不可变）
                 ↓ bind + apply intervention
            ProblemSpec（具体问题）
                 ↓ compile + 近似记录

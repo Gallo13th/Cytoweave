@@ -28,7 +28,7 @@ python tools/verify/verify_audit_fixes.py
 ## 3. 代码约定
 
 - 新代码统一使用 `import cytoweave as cw`；`src/aivc` 仅为兼容别名，不新增实现。
-- 声明对象保持深不可变；新增字段必须提供默认值或显式迁移，不得破坏确定性摘要。
+- 声明对象（含嵌套字段）保持不可变；新增字段必须提供默认值或显式迁移，不得破坏确定性摘要。
 - 单位、定义域或后端能力不匹配时直接**抛错**，不要静默降级或隐式换算。
 - 使用任何近似都必须登记 `ApproximationRecord`；硬约束不得降级为软残差。
 - 新增公开 API 必须在 `src/cytoweave/__init__.py` 中显式导出，并补充测试。
