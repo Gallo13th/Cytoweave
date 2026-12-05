@@ -38,7 +38,7 @@ def default_arrays(state_refs=("X",), observed_axes=("cell", "gene")):
 
 class CountDataTests(unittest.TestCase):
     def setUp(self):
-        self.temporary = tempfile.TemporaryDirectory(prefix="count-data-", dir=ROOT / "working")
+        self.temporary = tempfile.TemporaryDirectory(prefix="count-data-")
         self.directory = Path(self.temporary.name)
 
     def tearDown(self):

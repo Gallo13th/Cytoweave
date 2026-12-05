@@ -69,7 +69,7 @@ def independent_dense_panel(directory: Path, genes: tuple[str, ...], n_cells: in
 
 class FixtureCase(unittest.TestCase):
     def setUp(self):
-        self.temporary = tempfile.TemporaryDirectory(prefix="transcriptome-", dir=ROOT / "working")
+        self.temporary = tempfile.TemporaryDirectory(prefix="transcriptome-")
         self.workdir = Path(self.temporary.name)
 
     def tearDown(self):

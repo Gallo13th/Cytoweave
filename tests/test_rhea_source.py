@@ -63,7 +63,7 @@ class SnapshotTests(RheaCase):
             "E-SOURCE-001", cw.load_rhea_snapshot, SNAPSHOT,
             expected_release="2026_04", expected_digest="0" * 64,
         )
-        with tempfile.TemporaryDirectory(prefix="rhea-source-", dir=ROOT / "working") as temporary:
+        with tempfile.TemporaryDirectory(prefix="rhea-source-") as temporary:
             target = Path(temporary) / FIXTURE.name
             shutil.copytree(FIXTURE, target)
             source = target / "source" / "rhea_participants.json"
@@ -76,7 +76,7 @@ class SnapshotTests(RheaCase):
     def test_loader_rejects_duplicate_reaction_ids(self):
         payload = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
         payload["records"].append(payload["records"][0])
-        with tempfile.TemporaryDirectory(prefix="rhea-duplicate-", dir=ROOT / "working") as temporary:
+        with tempfile.TemporaryDirectory(prefix="rhea-duplicate-") as temporary:
             fixture = Path(temporary) / FIXTURE.name
             shutil.copytree(FIXTURE, fixture)
             target = fixture / "snapshot.json"

@@ -15,13 +15,13 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location(
-    "cytoweave_real_data_pipeline", ROOT / "working" / "real_data_pipeline.py",
+    "cytoweave_real_data_pipeline", ROOT / "tools" / "data" / "real_data_pipeline.py",
 )
 pipeline = importlib.util.module_from_spec(SPEC)
 assert SPEC.loader is not None
 SPEC.loader.exec_module(pipeline)
 RHEA_SPEC = importlib.util.spec_from_file_location(
-    "cytoweave_make_rhea_snapshot", ROOT / "working" / "make_rhea_snapshot.py",
+    "cytoweave_make_rhea_snapshot", ROOT / "tools" / "data" / "make_rhea_snapshot.py",
 )
 rhea_generator = importlib.util.module_from_spec(RHEA_SPEC)
 assert RHEA_SPEC.loader is not None

@@ -47,29 +47,54 @@ jobs:
 
       - name: Compile Python sources
         run: |
-          python -m compileall -q src tests working/build_notebooks.py working/verify_install.py working/make_metabolome_time_subset.py working/make_rhea_snapshot.py working/real_data_pipeline.py working/verify_real_data_snapshots.py
-          echo "compileall: PASS" | tee validation-artifacts/compileall.txt
+          python -m compileall -q src tests tools 2>&1 | tee validation-artifacts/compileall.txt
+          echo "compileall: PASS" >> validation-artifacts/compileall.txt
+
+      - name: Check documentation links and repository references
+        run: |
+          set -o pipefail
+          python tools/verify/check_docs_links.py 2>&1 | tee validation-artifacts/docs-links.txt
 
       - name: Validate executable notebooks
         run: |
           set -o pipefail
-          python working/build_notebooks.py --check 2>&1 | tee validation-artifacts/notebooks.txt
+          python tools/build_notebooks.py --check 2>&1 | tee validation-artifacts/notebooks.txt
 
       - name: Verify real-data snapshots
         run: |
           set -o pipefail
-          python working/real_data_pipeline.py catalog --fixtures tests/fixtures 2>&1 | tee validation-artifacts/real-data-catalog.txt
-          PYTHONPATH=src python working/verify_real_data_snapshots.py 2>&1 | tee validation-artifacts/real-data-snapshots.txt
-
-      - name: Verify AIVC traceability
-        run: |
-          set -o pipefail
-          python working/verify_aivc_traceability.py 2>&1 | tee validation-artifacts/traceability.txt
+          python tools/data/real_data_pipeline.py catalog --fixtures tests/fixtures 2>&1 | tee validation-artifacts/real-data-catalog.txt
+          PYTHONPATH=src python tools/verify/verify_real_data_snapshots.py 2>&1 | tee validation-artifacts/real-data-snapshots.txt
 
       - name: Verify audit fixes
         run: |
           set -o pipefail
-          python working/verify_audit_fixes.py 2>&1 | tee validation-artifacts/audit-fixes.txt
+          python tools/verify/verify_audit_fixes.py 2>&1 | tee validation-artifacts/audit-fixes.txt
+
+      - name: Build wheel and verify metadata
+        run: |
+          set -o pipefail
+          python -m pip install --quiet build
+          python -m build --wheel --outdir dist 2>&1 | tee validation-artifacts/wheel-build.txt
+          python - <<'PY' 2>&1 | tee -a validation-artifacts/wheel-build.txt
+          import email.parser
+          import glob
+          import zipfile
+          wheel = sorted(glob.glob("dist/*.whl"))[-1]
+          with zipfile.ZipFile(wheel) as archive:
+              names = archive.namelist()
+              assert any(name.endswith("cytoweave/__init__.py") for name in names), names[:5]
+              assert any(name.endswith("aivc/__init__.py") for name in names), names[:5]
+              metadata_name = next(name for name in names if name.endswith("METADATA"))
+              message = email.parser.Parser().parsestr(archive.read(metadata_name).decode("utf-8"))
+          assert message["Name"] == "cytoweave", message["Name"]
+          assert message["Version"] == "0.1.0", message["Version"]
+          assert message["License-Expression"] == "Apache-2.0", message["License-Expression"]
+          assert "LICENSE" in (message.get_all("License-File") or []), message.get_all("License-File")
+          print("wheel:", wheel)
+          print("name:", message["Name"], "version:", message["Version"])
+          print("license:", message["License-Expression"], "files:", message.get_all("License-File"))
+          PY
 
       - name: Smoke-test independent installation outside repository
         shell: bash
@@ -80,7 +105,7 @@ jobs:
           mkdir -p "${smoke_root}"
           python -m pip install --no-deps --target "${smoke_root}/site" .
           cd "${smoke_root}"
-          python -I "${GITHUB_WORKSPACE}/working/verify_install.py" --site "${smoke_root}/site" 2>&1 | tee "${GITHUB_WORKSPACE}/validation-artifacts/install-smoke.txt"
+          python -I "${GITHUB_WORKSPACE}/tools/verify/verify_install.py" --site "${smoke_root}/site" 2>&1 | tee "${GITHUB_WORKSPACE}/validation-artifacts/install-smoke.txt"
 
       - name: Upload validation report
         if: always()

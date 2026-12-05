@@ -1,0 +1,184 @@
+# Cytoweave
+
+[![CI](https://github.com/Gallo13th/Cytoweave/actions/workflows/ci.yml/badge.svg)](https://github.com/Gallo13th/Cytoweave/actions/workflows/ci.yml)
+[![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)](pyproject.toml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![Docs](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey)](LICENSES/CC-BY-4.0.txt)
+
+**Cytoweave is a composable, auditable mathematical-constraint and reaction system for AI virtual cell (AIVC) research.**
+
+It turns genes, proteins, metabolites, reactions, regulation, observations and interventions into **compilable, checkable and reproducible** model modules instead of shipping one giant equation system that pretends to cover every cellular process. The goal is to give everyone who builds AIVC models on top of known dynamical structure a reusable set of wheels: composable specifications, verifiable backends, explicit mathematical gates and traceable evidence boundaries.
+
+> Being assemblable is not being simulatable; being simulatable is not being fittable; being fittable is not being uniquely identifiable.
+>
+> Model structure, initial conditions, observations, interventions, approximations and evidence are recorded separately, and every scientific claim must pass its corresponding gate.
+
+## Highlights
+
+- **Specifications and lifecycle** — deeply immutable `ModelSpec` / `ProblemSpec`, type checking, deterministic digests, intervention and observation binding.
+- **Reaction-centred mathematics** — one reaction core derives ODE / DDE / DAE / CLE / SSA / CME / FPE / PDE backends; rate expressions carry explicit discrete/continuous semantics.
+- **Constraint system** — `HARD` / `SOFT` / `TEST` constraints, structured residuals and evidence reports; hard constraints cannot be silently softened.
+- **Observations and real omics** — raw counts (10x UMI), continuous intensities (LFQ / LC-MS), left-censoring at detection limits, versioned entity maps and adapter-level gates.
+- **Pathway assembly** — Stage E0–E3 module declarations, assembly and decoupling, fixed Reactome snapshot adaptation, multi-modal joint observation.
+- **Auditable** — source backlinks, audit regressions, fixed byte digests, deterministic fixtures and executable notebooks with saved outputs.
+- **Explicit refusal** — `simulate / fit / identify` are never opened merely because data was attached; missing time, calibration or mechanism evidence yields a rejection or `NOT_TESTABLE`.
+
+## Installation
+
+Python 3.11–3.13 is required.
+
+```bash
+git clone https://github.com/Gallo13th/Cytoweave.git
+cd Cytoweave
+python -m pip install -e ".[notebooks]"
+```
+
+For the library alone (no notebook execution), `python -m pip install -e .` is enough; runtime dependencies are only NumPy and SciPy.
+
+## Quick start
+
+```python
+import cytoweave as cw
+
+# 1. Declare the problem: birth–death process, initial value 1, units and bounds checked at declaration
+problem = cw.birth_death_problem(k_birth=2.0, k_death=0.5, x0=1)
+
+# 2. Compile to an explicit backend; unsupported combinations raise ContractError instead of degrading silently
+compiled = cw.compile(problem, "ODE")
+
+# 3. Simulate; the same ProblemSpec can be evaluated on every supported backend
+result = cw.simulate(compiled, rng=20261204)
+print(result.states[-1])  # approaches the equilibrium k_birth / k_death = 4.0
+```
+
+For constraint injection, inference, DDE/DAE, spatial and population models, real-omics observation kernels and pathway assembly, open the executable notebooks under [`notebooks/`](notebooks/).
+
+## Documentation
+
+Start at [`docs/index.md`](docs/index.md). The authoritative design documents are written in Chinese (with English summaries in this file), and each links back to the code contracts it governs:
+
+| Document | Content |
+|---|---|
+| [Architecture and module map](docs/architecture.md) | Compilation chain, package layout, module responsibilities, gates and error contract |
+| [AIVC research overview](docs/design/aivc-overview.md) | Research goals, system boundary and route |
+| [Composable constraint system: mathematics and function design](docs/design/constraint-system.md) | Core mathematical objects, function contracts, acceptance gates, issue crosswalk |
+| [Data semantic boundaries](docs/design/data-boundaries.md) | Omics modalities, observation/intervention semantics, identifiability and rejection rules |
+| [Stage E pathway integration](docs/design/stage-e-pathway-integration.md) | Modules, contexts, ports, source adaptation and joint observation |
+| [Stage F0 transcriptome](docs/design/stage-f0-transcriptome-integration.md) | Fixed 10x snapshots, raw-count semantics, capture thinning, scale non-identifiability |
+| [Stage F1 intensity kernels](docs/design/stage-f1-intensity-observation.md) | Lognormal instrument response, left-censoring, relative-intensity boundaries |
+| [Stage E real-omics demo](docs/design/stage-e-real-omics-demo.md) | Real Reactome modules, real observation binding, cross-context rejection |
+| [Textbook mathematics (Ch. 1–3)](docs/reference/textbook-math-ch01-03.md), [(Ch. 4–6 and appendices)](docs/reference/textbook-math-ch04-06-appendix.md) | Derived mathematical skeleton of the reference textbook (not a verbatim transcription) |
+| [Data sources and licenses](docs/data-sources.md) | Fixture provenance, licenses, reproduction and copyright policy |
+| [Release checklist](docs/release.md) / [Roadmap](docs/roadmap.md) | Engineering release gates, scientific boundaries and historical plan |
+| [Audit records](docs/audit/) | Mathematical foundation, software contract, transcription and five-stage review records |
+
+## Package layout
+
+| Path | Responsibility |
+|---|---|
+| `src/cytoweave/` | The only implementation: specifications, reaction mathematics, backends, constraints, observations, inference, Stage E/F and real-omics adapters |
+| `src/aivc/` | Backward-compatible import alias for `cytoweave`, not a second implementation |
+| `tests/` | 465 unit/property/regression tests and deterministic real-data fixtures |
+| `notebooks/` | 16 executable examples with saved outputs |
+| `docs/` | Design documents, textbook mathematics, audit records, release and data documentation |
+| `tools/` | Data pipeline, notebook builder and verification scripts |
+| `LICENSES/` | License texts for documentation and third-party material |
+
+New code should use `import cytoweave as cw`. The full module map is in the [architecture document](docs/architecture.md).
+
+## Executable examples
+
+| Stage | Notebook | Content |
+|---|---|---|
+| A | [Birth–death process](notebooks/birth_death.ipynb) | CME, SSA and exact steady-state comparison |
+| A | [Self-repressing gene](notebooks/self_repressing_gene.ipynb) | Gene-expression reaction core across backends |
+| B | [Constraints and inference](notebooks/stage_b_inference.ipynb) | Synthetic refitting, posterior predictive checks and constraint diagnostics |
+| C | [DDE and stability](notebooks/stage_c_dde_stability.ipynb) | History semantics, delay characteristic equation, stability boundary |
+| C | [DAE and bifurcation](notebooks/stage_c_dae_bifurcation.ipynb) | Algebraic constraints, equilibria and qualitative analysis |
+| D | [Space, population and reduction](notebooks/stage_d_spatial_population_reduction.ipynb) | Boundary flux, population density and reduction interfaces |
+| Omics | [Omics data ingestion](notebooks/omics_data_ingestion.ipynb) | Data semantics, observation design and gates |
+| Omics | [Omics constraint injection](notebooks/omics_constraint_injection.ipynb) | Observation constraints, soft residuals and non-identifiable terms |
+| E0 | [Module contracts](notebooks/stage_e0_module_contracts.ipynb) | Port topology, deterministic digests, contexts and diagnostics |
+| E1 | [Pathway assembly](notebooks/stage_e1_pathway_assembly.ipynb) | Complete model, boundary derivation, drift, certificate re-validation, multi-instance assembly |
+| E2 | [Reactome source adaptation](notebooks/stage_e2_reactome_adapter.ipynb) | Fixed snapshots, structure/kinetics evidence separation and conflict blocking |
+| E3 | [Joint three-modality observation](notebooks/stage_e3_joint_omics.ipynb) | Unit calibration, statistical residuals, conditional-likelihood decomposition and time gates |
+| F0 | [Real transcriptome ingestion](notebooks/stage_f0_real_transcriptome.ipynb) | Fixed 10x snapshot, raw UMI panel, observation binding and closed gates |
+| F1 | [Real intensity kernels](notebooks/stage_f1_real_intensity.ipynb) | Real proteome/metabolome intensity panels, instrument response, detection-limit censoring |
+| E demo | [Real omics in Stage E](notebooks/stage_e_real_omics_demo.ipynb) | Real Reactome modules, same-cell joint observation, cross-context rejection |
+| Stage 3 | [Real metabolome time series and Rhea pathways](notebooks/real_metabolome_time_series.ipynb) | Rhea reactions, Drosophila enzyme evidence, automatic stoichiometry and observation equations |
+
+## Toolchain
+
+Scripts in `tools/` are reproducible tooling, not runtime dependencies:
+
+| Script | Purpose |
+|---|---|
+| [`tools/data/real_data_pipeline.py`](tools/data/real_data_pipeline.py) | Download full public sources, verify pinned bytes and SHA-256, safely unpack, rebuild and byte-compare every real-data fixture |
+| [`tools/data/make_*.py`](tools/data/) | Build one deterministic fixture from full sources (independent data/output roots supported) |
+| [`tools/verify/verify_real_data_snapshots.py`](tools/verify/verify_real_data_snapshots.py) | Verify every count, intensity, Reactome and Rhea fixture through the real adapters |
+| [`tools/verify/verify_audit_fixes.py`](tools/verify/verify_audit_fixes.py) | Re-check that mathematical-foundation and software-contract audit fixes still hold |
+| [`tools/verify/check_docs_links.py`](tools/verify/check_docs_links.py) | Validate relative documentation links, anchors and stale path references |
+| [`tools/build_notebooks.py`](tools/build_notebooks.py) | Rebuild or validate executable notebooks (`--check` validates without clearing outputs) |
+| [`tools/verify/verify_install.py`](tools/verify/verify_install.py) | Import from an isolated install target and run an ODE simulation smoke test |
+
+## Development and verification
+
+From the repository root:
+
+```bash
+python -m pip install -e ".[notebooks]"
+
+# Unit and regression tests
+PYTHONPATH=src python -m unittest discover -s tests -v
+
+# Syntax and documentation consistency
+python -m compileall -q src tests tools
+python tools/verify/check_docs_links.py
+
+# Notebook outputs and figures (does not rewrite notebooks)
+python tools/build_notebooks.py --check
+
+# Real-data fixtures, audit regressions and install smoke test
+python tools/data/real_data_pipeline.py catalog --fixtures tests/fixtures
+PYTHONPATH=src python tools/verify/verify_real_data_snapshots.py
+python tools/verify/verify_audit_fixes.py
+rm -rf .install-smoke
+python -m pip install --no-deps --target .install-smoke/site .
+(cd .install-smoke && python -I ../tools/verify/verify_install.py --site site)
+```
+
+GitHub Actions runs the same checks on Python 3.11 / 3.12 / 3.13, builds a wheel to validate metadata, and runs the install smoke test from outside the repository. The audit reference environment is **Python 3.12.2, NumPy 1.26.4, SciPy 1.15.3**; it reproduces audit conclusions and does not replace the cross-version CI matrix.
+
+Running `tools/build_notebooks.py` without arguments **rebuilds every notebook and clears saved outputs**; use it only when regenerating examples. Day-to-day validation should use `--check`.
+
+## Full real-data sources
+
+The repository contains only small deterministic fixtures; full source files are never committed. To re-download and rebuild all fixtures on a machine with network access:
+
+```bash
+python3 -m venv "$HOME/aivc_data/pipeline-venv"
+"$HOME/aivc_data/pipeline-venv/bin/pip" install 'openpyxl>=3.1,<4'
+"$HOME/aivc_data/pipeline-venv/bin/python" tools/data/real_data_pipeline.py all \
+  --data-root "$HOME/aivc_data" --fixtures tests/fixtures --force
+```
+
+The pipeline safely unpacks only declared 10x members, rebuilds in a temporary directory and compares byte-for-byte; it never overwrites versioned fixtures. Source drift, HTTP errors and any file difference block the run. Provenance and licenses are documented in [data sources](docs/data-sources.md).
+
+## Scientific boundaries
+
+- Real omics enters the **observation layer only**: F0 uses a fixed 10x Genomics PBMC 1k (v3, CC BY 4.0) raw-UMI subset; F1 uses PRIDE PXD006847 MaxQuant LFQ intensities (EBI Terms of Use) and PLOS Biology 2024 LC-MS metabolite peak areas (CC BY 4.0). These data do not constitute real-cell fitting, absolute molecule numbers, absolute concentrations, absolute rates or unique kinetic conclusions.
+- The real part of E2 is limited to **fixed-release, fixed-digest Reactome minimal snapshot structure**; kinetic overlays are separately registered synthetic assumptions, and database records never provide rates or parameters. Rhea adaptation likewise provides only fixed reaction structure, ChEBI mapping and UniProt enzyme evidence; the three exact Drosophila enzyme annotations are unreviewed (TrEMBL) and must not be called measured kinetics.
+- Pathway assembly and constraint injection only build or evaluate specifications and never open `simulate / fit / identify`; missing time, calibration, boundary or mechanism evidence keeps the corresponding assertions rejected or `NOT_TESTABLE`.
+- Raw-count likelihood and `SOFT` statistical residuals are evaluated separately; the same conditional likelihood must not enter an objective twice, and observation binding must not rewrite reaction structure.
+- Capture efficiency, instrument response factors, log-scale noise and detection limits, kinetic overlays and initial values are declared values, not identified from the same data. Single-slice panels provide no physical time derivative, rate or individual trajectory; relative intensity is not absolute concentration, protein abundance is not activity, and static metabolite concentration is not flux.
+- The three real datasets in the Stage E demo come from **separate biological contexts** (human PBMC, human HeLa, Drosophila embryo): only same-cell, same-context PBMC transcriptome and surface-protein counts may be joined; cross-context joins are rejected with `E-CONTEXT-001`.
+- The reference textbook (雷锦志, *Systems Biology: Modeling, Analysis, and Simulation*, Shanghai Scientific & Technical Publishers, 2010) is cited as the source of mathematical objects and formulas; verbatim page transcription and the issue registry are not redistributed for copyright reasons.
+
+## Citation and license
+
+- Code: Apache License 2.0 (see [LICENSE](LICENSE)).
+- Documentation and notebook prose: CC BY 4.0 (see [LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt)).
+- Third-party data and reference material: see [NOTICE](NOTICE) and [data sources](docs/data-sources.md).
+- Citation metadata: [CITATION.cff](CITATION.cff).
+
+Reuse, recombination and extension are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before contributing.

@@ -1,12 +1,43 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "cytoweave"
 version = "0.1.0"
-description = "Cytoweave: composable, auditable mathematical constraints for AI virtual cell models"
+description = "Composable, auditable mathematical constraints and reaction systems for AI virtual cell (AIVC) models"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 requires-python = ">=3.11,<3.14"
+authors = [
+  { name = "Cytoweave Maintainers", email = "cytoweave@users.noreply.github.com" },
+]
+keywords = [
+  "aivc",
+  "ai-virtual-cell",
+  "systems-biology",
+  "mathematical-modeling",
+  "constraint-systems",
+  "reaction-networks",
+  "single-cell",
+  "omics",
+  "identifiability",
+  "reproducibility",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Bio-Informatics",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+  "Typing :: Typed",
+]
 dependencies = [
   "numpy>=1.26,<3",
   "scipy>=1.11,<2",
@@ -19,12 +50,20 @@ notebooks = [
   "nbconvert>=7.0,<8",
   "nbformat>=5.0,<6",
 ]
+dev = [
+  "build>=1.0,<2",
+  "packaging>=23.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Gallo13th/Cytoweave"
+Repository = "https://github.com/Gallo13th/Cytoweave"
+Documentation = "https://github.com/Gallo13th/Cytoweave/blob/main/docs/index.md"
+Issues = "https://github.com/Gallo13th/Cytoweave/issues"
+Changelog = "https://github.com/Gallo13th/Cytoweave/blob/main/docs/release.md"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[tool.unittest]
-start-directory = "tests"

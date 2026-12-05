@@ -23,7 +23,7 @@ EXPECTED_REFS = {
 
 class E3ContractCase(unittest.TestCase):
     def setUp(self):
-        self.temporary = tempfile.TemporaryDirectory(prefix="pathway-e3-", dir=ROOT / "working")
+        self.temporary = tempfile.TemporaryDirectory(prefix="pathway-e3-")
         self.directory = Path(self.temporary.name)
         self.case = cw.synthetic_joint_omics_case(self.directory / "default")
 

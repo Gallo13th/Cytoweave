@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class OmicsConstraintTests(unittest.TestCase):
     def setUp(self):
-        self.temporary = tempfile.TemporaryDirectory(prefix="omics-constraints-", dir=ROOT / "working")
+        self.temporary = tempfile.TemporaryDirectory(prefix="omics-constraints-")
         self.directory = Path(self.temporary.name)
         self.factory = data_tests.CountDataTests()
         arrays = data_tests.default_arrays()

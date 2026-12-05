@@ -1,0 +1,17 @@
+# Normalize line endings for source and documentation.
+* text=auto eol=lf
+
+# Byte-exact fixtures and binary assets must never be converted.
+*.gz binary
+*.npz binary
+*.png binary
+*.jpg binary
+*.pdf binary
+*.xlsx binary
+
+# Notebooks are JSON text; keep them as text but do not attempt language stats.
+*.ipynb text
+
+# Markdown uses two trailing spaces as a hard line break; do not flag them as
+# whitespace errors in `git diff --check`.
+*.md whitespace=-blank-at-eol

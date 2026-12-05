@@ -1,12 +1,12 @@
 """Regression tests for the eight blocking findings of the five-stage review.
 
 Each test reproduces the *exact* counterexample written in
-``audit/five_stage_project_review.md`` and asserts the reviewed behaviour.  The
+``docs/audit/five-stage-project-review.md`` and asserts the reviewed behaviour.  The
 test names carry the review numbering (A1, A2, B1, C1, D1, E1, E2, E3F) so the
 audit response can cite them.
 
 All eight tests failed on ``11886ac`` (the reviewed baseline) and pass after the
-fix commit; ``audit/five_stage_review_response.md`` records the verification.
+fix commit; ``docs/audit/five-stage-review-response.md`` records the verification.
 """
 
 from dataclasses import replace
@@ -28,7 +28,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class ReviewRegressionTests(unittest.TestCase):
     def setUp(self):
-        self.temporary = tempfile.TemporaryDirectory(prefix="review-regression-", dir=ROOT / "working")
+        self.temporary = tempfile.TemporaryDirectory(prefix="review-regression-")
         self.directory = Path(self.temporary.name)
 
     def tearDown(self):

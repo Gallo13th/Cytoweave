@@ -67,7 +67,7 @@ def independent_tsv_values(path: Path) -> tuple[list[str], list[str], np.ndarray
 
 class IntensityCase(unittest.TestCase):
     def setUp(self):
-        self.temporary = tempfile.TemporaryDirectory(prefix="intensity-", dir=ROOT / "working")
+        self.temporary = tempfile.TemporaryDirectory(prefix="intensity-")
         self.workdir = Path(self.temporary.name)
 
     def tearDown(self):

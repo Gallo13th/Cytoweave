@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use Cytoweave in research, please cite this repository."
+title: "Cytoweave: composable, auditable mathematical constraints for AI virtual cell models"
+type: software
+authors:
+  - name: "Cytoweave Maintainers"
+repository-code: "https://github.com/Gallo13th/Cytoweave"
+url: "https://github.com/Gallo13th/Cytoweave"
+license: Apache-2.0
+version: 0.1.0
+date-released: "2026-12-05"
+keywords:
+  - aivc
+  - ai-virtual-cell
+  - systems-biology
+  - constraint-modeling
+  - reproducibility
+abstract: >-
+  Cytoweave assembles genes, proteins, metabolites, reactions, regulation,
+  observations and constraints into compilable, auditable model specifications
+  for AI virtual cell research.  It deliberately separates what can be
+  assembled, simulated, fitted and uniquely identified, and records every
+  approximation, intervention and evidence boundary in machine-checkable form.

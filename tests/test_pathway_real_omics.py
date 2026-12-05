@@ -44,7 +44,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class RealDemoCase(unittest.TestCase):
     def setUp(self):
-        self.temporary = tempfile.TemporaryDirectory(prefix="stage-e-real-", dir=ROOT / "working")
+        self.temporary = tempfile.TemporaryDirectory(prefix="stage-e-real-")
         self.workdir = Path(self.temporary.name)
 
     def tearDown(self):

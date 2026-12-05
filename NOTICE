@@ -1,0 +1,58 @@
+Cytoweave
+Copyright 2025-2026 Cytoweave Maintainers
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+Documentation under the following paths is additionally available under the
+Creative Commons Attribution 4.0 International license (see
+LICENSES/CC-BY-4.0.txt):
+
+    README.md, README.en.md, docs/
+    notebooks/*.ipynb (prose and narrative cells)
+
+---------------------------------------------------------------------------
+Third-party data and reference material
+---------------------------------------------------------------------------
+
+The repository ships small, deterministic test fixtures derived from public
+resources.  The original datasets are not redistributed.  Each fixture keeps a
+``snapshot.json`` recording the source URL, license, and SHA-256 of the bytes it
+was derived from.
+
+* 10x Genomics PBMC 1k v3 chemistry and 1k PBMC surface-protein (CITE-seq)
+  datasets
+  https://www.10xgenomics.com/datasets
+  License: CC BY 4.0
+
+* PRIDE project PXD006847, MaxQuant LFQ protein intensities (Vail et al.)
+  https://www.ebi.ac.uk/pride/archive/projects/PXD006847
+  License: EBI Terms of Use
+  https://www.ebi.ac.uk/about/terms-of-use
+
+* PLOS Biology (2024) Drosophila embryo LC-MS metabolome, supplementary
+  workbook s009
+  https://doi.org/10.1371/journal.pbio.3002960
+  License: CC BY 4.0
+
+* Reactome release 98 pathway snapshots
+  https://reactome.org/
+  License: CC0 1.0 Universal (data content)
+  https://reactome.org/license
+
+* Rhea 2026_04 reaction participants
+  https://www.rhea-db.org/
+  License: CC BY 4.0
+
+* UniProtKB 2026_04 entries (Drosophila melanogaster Cmpk, Ugp, nmdyn-D6)
+  https://www.uniprot.org/
+  License: CC BY 4.0
+
+* ChEBI identifiers referenced by Rhea participants
+  https://www.ebi.ac.uk/chebi/
+  License: CC BY 4.0
+
+Reference textbook (cited, not distributed):
+
+* 雷锦志. 《系统生物学：建模、分析、模拟》. 上海科学技术出版社, 2010.
+  The mathematical design documents cite this textbook.  Verbatim page-by-page
+  transcription and the associated issue registry are kept in the maintainers'
+  local research workspace and are deliberately excluded from this repository.
