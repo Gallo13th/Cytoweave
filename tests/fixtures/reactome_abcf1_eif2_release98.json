@@ -1,0 +1,143 @@
+{
+  "records": [
+    {
+      "category": "binding",
+      "compartment": [
+        {
+          "accession": "0005829",
+          "className": "Compartment",
+          "databaseName": "GO",
+          "dbId": 70101,
+          "definition": "\"The part of the cytoplasm that does not contain organelles but which does contain other particulate matter, such as protein complexes.\" [GOC:hjd, GOC:jl]",
+          "displayName": "cytosol",
+          "name": "cytosol",
+          "schemaClass": "Compartment",
+          "url": "https://www.ebi.ac.uk/QuickGO/term/GO:0005829"
+        }
+      ],
+      "dbId": 5227009,
+      "displayName": "ABCF1 binds EIF2",
+      "input": [
+        {
+          "className": "Protein",
+          "dbId": 5216139,
+          "displayName": "ABCF1 [cytosol]",
+          "endCoordinate": 845,
+          "name": [
+            "ABCF1",
+            "ATP-binding cassette sub-family F member 1",
+            "ABCF1_HUMAN"
+          ],
+          "referenceType": "ReferenceGeneProduct",
+          "schemaClass": "EntityWithAccessionedSequence",
+          "speciesName": "Homo sapiens",
+          "stId": "R-HSA-5216139",
+          "stIdVersion": "R-HSA-5216139.1",
+          "startCoordinate": 1
+        },
+        {
+          "className": "Complex",
+          "dbId": 72515,
+          "displayName": "EIF2S1:EIF2S2:EIF2S3 [cytosol]",
+          "name": [
+            "EIF2S1:EIF2S2:EIF2S3",
+            "eIF2 subunit complex",
+            "MP"
+          ],
+          "schemaClass": "Complex",
+          "speciesName": "Homo sapiens",
+          "stId": "R-HSA-72515",
+          "stIdVersion": "R-HSA-72515.1"
+        }
+      ],
+      "isInDisease": false,
+      "isInferred": false,
+      "literatureReference": [
+        {
+          "className": "LiteratureReference",
+          "dbId": 5227007,
+          "displayName": "The N-terminal region of ABC50 interacts with eukaryotic initiation factor eIF2 and is a target for regulatory phosphorylation by CK2",
+          "journal": "Biochem. J.",
+          "pages": "223-31",
+          "pubMedIdentifier": 17894550,
+          "schemaClass": "LiteratureReference",
+          "title": "The N-terminal region of ABC50 interacts with eukaryotic initiation factor eIF2 and is a target for regulatory phosphorylation by CK2",
+          "url": "http://www.ncbi.nlm.nih.gov/pubmed/17894550",
+          "volume": 409,
+          "year": 2008
+        },
+        {
+          "className": "LiteratureReference",
+          "dbId": 5226924,
+          "displayName": "ABC50 promotes translation initiation in mammalian cells",
+          "journal": "J. Biol. Chem.",
+          "pages": "24061-73",
+          "pubMedIdentifier": 19570978,
+          "schemaClass": "LiteratureReference",
+          "title": "ABC50 promotes translation initiation in mammalian cells",
+          "url": "http://www.ncbi.nlm.nih.gov/pubmed/19570978",
+          "volume": 284,
+          "year": 2009
+        }
+      ],
+      "name": [
+        "ABCF1 binds EIF2"
+      ],
+      "output": [
+        {
+          "className": "Complex",
+          "dbId": 5226905,
+          "displayName": "ABCF1:EIF2S1:EIF2S2:EIF2S3 [cytosol]",
+          "name": [
+            "ABCF1:EIF2S1:EIF2S2:EIF2S3"
+          ],
+          "schemaClass": "Complex",
+          "speciesName": "Homo sapiens",
+          "stId": "R-HSA-5226905",
+          "stIdVersion": "R-HSA-5226905.1"
+        }
+      ],
+      "releaseDate": "2015-03-19",
+      "reviewStatus": {
+        "className": "ReviewStatus",
+        "dbId": 9821382,
+        "definition": "externally reviewed",
+        "displayName": "five stars",
+        "name": [
+          "five stars"
+        ],
+        "schemaClass": "ReviewStatus"
+      },
+      "schemaClass": "Reaction",
+      "species": [
+        {
+          "abbreviation": "HSA",
+          "className": "Species",
+          "dbId": 48887,
+          "displayName": "Homo sapiens",
+          "name": [
+            "Homo sapiens",
+            "H. sapiens",
+            "Hs",
+            "human",
+            "man"
+          ],
+          "schemaClass": "Species",
+          "taxId": "9606"
+        }
+      ],
+      "speciesName": "Homo sapiens",
+      "stId": "R-HSA-5227009",
+      "stIdVersion": "R-HSA-5227009.2"
+    }
+  ],
+  "schema": "cytoweave.reactome.snapshot/v1",
+  "source": {
+    "name": "Reactome",
+    "projection": "Selected Content Service fields for reaction structure and evidence; reference accessions are declared separately in the demo entity maps.",
+    "release": "98",
+    "retrieved_at": "2026-12-04",
+    "url": "https://reactome.org/ContentService/data/query/R-HSA-5227009",
+    "version_url": "https://reactome.org/ContentService/data/database/version"
+  }
+}

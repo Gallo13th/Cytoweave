@@ -1,0 +1,132 @@
+{
+  "downloads": [
+    {
+      "bytes": 9610650,
+      "sha256": "9beae9e7852b2514b4449ecdc5d5a762445289dcfbe5ddb70a44866380b673ce",
+      "source": "pbmc_1k_v3",
+      "status": "cached"
+    },
+    {
+      "bytes": 5537246,
+      "sha256": "4e37acda6a67f905d9eb8fd66b70e6197bb5efe5e4020e1e88633f5419f0d0d5",
+      "source": "pbmc_1k_protein_v3",
+      "status": "cached"
+    },
+    {
+      "bytes": 2145928,
+      "sha256": "6482d92b2815457f8ff7090098d7a16740ce254d058cfc8060c5b213ee1f05ad",
+      "source": "pxd006847_proteome",
+      "status": "cached"
+    },
+    {
+      "bytes": 82303,
+      "sha256": "3b893fac38046c84d16e3c21fb5d86537abfaec7bc6e5d7c0dbad5f624c4e2f5",
+      "source": "plos_biology_metabolome",
+      "status": "cached"
+    }
+  ],
+  "extractions": {
+    "pbmc_1k_protein_v3": [
+      {
+        "bytes": 4221,
+        "member": "filtered_feature_bc_matrix/barcodes.tsv.gz",
+        "sha256": "7e7ac6dda272cb9fc8210a4f1d7eea182dcccac2db07f7ac0a099562c34c9cba"
+      },
+      {
+        "bytes": 304920,
+        "member": "filtered_feature_bc_matrix/features.tsv.gz",
+        "sha256": "90ce02c3887d0f789b60a3a8e3bccf81865f78edce655a8c47d8e5a7ed07046d"
+      },
+      {
+        "bytes": 5226654,
+        "member": "filtered_feature_bc_matrix/matrix.mtx.gz",
+        "sha256": "018d9933672ca39f6af2b0879840affbc0d2eece4e9965c7e38e975094d1cc04"
+      }
+    ],
+    "pbmc_1k_v3": [
+      {
+        "bytes": 7030,
+        "member": "filtered_feature_bc_matrix/barcodes.tsv.gz",
+        "sha256": "6a18898b32c36fafe82e891477ba6fbcb07601600dffa244f105686d77ad792e"
+      },
+      {
+        "bytes": 304728,
+        "member": "filtered_feature_bc_matrix/features.tsv.gz",
+        "sha256": "17b6d8a40256da939179f0c0c8e560b2ca40ca4d32f75993666bc7eb95e20749"
+      },
+      {
+        "bytes": 9296930,
+        "member": "filtered_feature_bc_matrix/matrix.mtx.gz",
+        "sha256": "b80e55b5577ca56faa404f08faffbccd024119066ef194aa883708a9fe9170f6"
+      }
+    ]
+  },
+  "fixture_comparison": {
+    "files": 33,
+    "fixture_groups": 13,
+    "tree_sha256": "572efab9cf7f284790a7eccbd00e2595ba4b2bad2ef97e63b92d5862c86f7204"
+  },
+  "python": "3.14.9",
+  "schema": "cytoweave.real-data-pipeline-report/v1",
+  "scientific_gates": {
+    "fit_ready": false,
+    "identify_ready": false,
+    "simulation_ready": false
+  },
+  "source_manifests_checked": 8,
+  "status": "PASS",
+  "verified_sources": {
+    "pbmc_1k_protein_v3": {
+      "archive_or_file": {
+        "bytes": 5537246,
+        "sha256": "4e37acda6a67f905d9eb8fd66b70e6197bb5efe5e4020e1e88633f5419f0d0d5"
+      },
+      "members": {
+        "filtered_feature_bc_matrix/barcodes.tsv.gz": {
+          "bytes": 4221,
+          "sha256": "7e7ac6dda272cb9fc8210a4f1d7eea182dcccac2db07f7ac0a099562c34c9cba"
+        },
+        "filtered_feature_bc_matrix/features.tsv.gz": {
+          "bytes": 304920,
+          "sha256": "90ce02c3887d0f789b60a3a8e3bccf81865f78edce655a8c47d8e5a7ed07046d"
+        },
+        "filtered_feature_bc_matrix/matrix.mtx.gz": {
+          "bytes": 5226654,
+          "sha256": "018d9933672ca39f6af2b0879840affbc0d2eece4e9965c7e38e975094d1cc04"
+        }
+      }
+    },
+    "pbmc_1k_v3": {
+      "archive_or_file": {
+        "bytes": 9610650,
+        "sha256": "9beae9e7852b2514b4449ecdc5d5a762445289dcfbe5ddb70a44866380b673ce"
+      },
+      "members": {
+        "filtered_feature_bc_matrix/barcodes.tsv.gz": {
+          "bytes": 7030,
+          "sha256": "6a18898b32c36fafe82e891477ba6fbcb07601600dffa244f105686d77ad792e"
+        },
+        "filtered_feature_bc_matrix/features.tsv.gz": {
+          "bytes": 304728,
+          "sha256": "17b6d8a40256da939179f0c0c8e560b2ca40ca4d32f75993666bc7eb95e20749"
+        },
+        "filtered_feature_bc_matrix/matrix.mtx.gz": {
+          "bytes": 9296930,
+          "sha256": "b80e55b5577ca56faa404f08faffbccd024119066ef194aa883708a9fe9170f6"
+        }
+      }
+    },
+    "plos_biology_metabolome": {
+      "archive_or_file": {
+        "bytes": 82303,
+        "sha256": "3b893fac38046c84d16e3c21fb5d86537abfaec7bc6e5d7c0dbad5f624c4e2f5"
+      }
+    },
+    "pxd006847_proteome": {
+      "archive_or_file": {
+        "bytes": 2145928,
+        "sha256": "6482d92b2815457f8ff7090098d7a16740ce254d058cfc8060c5b213ee1f05ad"
+      }
+    }
+  }
+}

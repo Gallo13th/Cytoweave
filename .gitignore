@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# Notebook execution byproducts
+.ipynb_checkpoints/
+working/notebook_previews/
+working/synthetic_omics/
+working/stage_e2_reactome_adapter/
+working/stage_e3_joint_omics/
+working/stage_f0_real_transcriptome/
+working/stage_f1_real_intensity/
+working/stage_f1_sources/
+working/stage_e_real_omics_demo/
+working/real_metabolome_time_series/
+
+# macOS
+.DS_Store
+
+# Original reference materials remain local research inputs
+source/
+
+# Local build outputs
+build/
+dist/
+.install-smoke/
+validation-artifacts/

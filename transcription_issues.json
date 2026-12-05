@@ -1,0 +1,4215 @@
+{
+  "schema_version": "1.0.0",
+  "registry_id": "lei-transcription-issues",
+  "source_document": "雷书全书内容提取与精修.md",
+  "page_semantics": {
+    "printed_page": "原书印刷页码；前置页为 null",
+    "scan_page": "page-NNN.jpg 的序号，同时是 1 基 PDF 页码",
+    "pdf_index_0": "0 基 PDF 页索引；等于 scan_page - 1"
+  },
+  "status_semantics": {
+    "OPEN": "疑点或边界已登记，未完成所需复核",
+    "PARTIAL": "已有数学一致性或回归检查，但独立视觉复核仍未完成",
+    "visual_status.OPEN": "不得解释为第二轮独立视觉验证已经通过",
+    "visual_status.VERIFIED": "仅表示 visual_evidence 所列页图已经第二轮直接视觉复核；不表示原书疑点已解决或数学校正版成为出版社勘误。"
+  },
+  "issue_count": 85,
+  "issues": [
+    {
+      "id": "TR-001",
+      "source_file": "working/lei_full/ch01.md",
+      "printed_page": 2,
+      "scan_page": 10,
+      "pdf_index_0": 9,
+      "image": "page-010.jpg",
+      "location": "书页 2 水合成反应文字",
+      "original": "原书文字写“每次反应消耗一个氧原子、两个氢原子，生成两个水分子”。",
+      "proposed": "**精修注记：** 按反应式，这里应理解为消耗一个氧分子和两个氢分子。相应状态改变向量为",
+      "rationale": "书页 2 水合成反应文字。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-001"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-1-1"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.3 反应主表示",
+            "anchor": "design-reaction-core"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-REACTION-STOICHIOMETRY"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-001",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-002",
+      "source_file": "working/lei_full/ch01.md",
+      "printed_page": 3,
+      "scan_page": 11,
+      "pdf_index_0": 10,
+      "image": "page-011.jpg",
+      "location": "精修注记／独立校验（组合率常数）。",
+      "original": "常数 \\(c_j\\) 只能通过实验确定；对很多复杂生化反应，确定相应化学反应常数仍然十分困难。这里以分子个数表示系统状态；若改用浓度或摩尔数表示，化学反应常数须作相应修正。",
+      "proposed": "**精修注记／独立校验（组合率常数）。** 精确组合形式与大数幂律形式的常数不能直接混同。固定整数 \\(m_{jk}\\ge1\\) 时，",
+      "rationale": "精修注记／独立校验（组合率常数）。。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[1]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-002"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-1-1"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.3 反应主表示",
+            "anchor": "design-reaction-core"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.6 跨层一致性",
+            "anchor": "design-cross-scale"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-MASS-ACTION"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[1]",
+        "visual_review_case": {
+          "id": "VR-TR-002",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-003",
+      "source_file": "working/lei_full/ch01.md",
+      "printed_page": 6,
+      "scan_page": 14,
+      "pdf_index_0": 13,
+      "image": "page-014.jpg",
+      "location": "精修注记／独立校验（CME 矩阵、零增量与平稳性）。",
+      "original": "原书称：当 \\(\\mathcal X\\) 为有限集时，\\(A\\) 为有限阶矩阵，相应平稳分布唯一；能否推广到 \\(\\mathcal X\\) 为无穷集仍需进一步研究。通常状态空间维数很高，例如 \\(N=100\\)、每种分子只有 \\(X_i(t)=0\\) 或 \\(1\\) 两种状态时，总状态数为 \\(2^{100}\\)，相应为 \\(2^{100}\\) 阶线性方程组。因此即使形式上能给出精确解，一般也难以研究，数值求解同样困难，需要简化模型。",
+      "proposed": "**精修注记／独立校验（CME 矩阵、零增量与平稳性）。**",
+      "rationale": "精修注记／独立校验（CME 矩阵、零增量与平稳性）。。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[2]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-003"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-1-2"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.4A CME",
+            "anchor": "design-cme"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-CME-STRUCTURE"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[2]",
+        "visual_review_case": {
+          "id": "VR-TR-003",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-004",
+      "source_file": "working/lei_full/ch01.md",
+      "printed_page": 8,
+      "scan_page": 16,
+      "pdf_index_0": 15,
+      "image": "page-016.jpg",
+      "location": "精修注记／独立校验（SSA 与时变率）。",
+      "original": "吉莱斯皮算法可模拟系统长时间行为，但它逐步模拟每一反应，时间步长 \\(\\tau\\) 通常很小，对大系统效率不高。快速吉莱斯皮算法可用于复杂系统；下面介绍的 \\(\\tau\\) 跳跃算法可在一定条件下加速。",
+      "proposed": "**精修注记／独立校验（SSA 与时变率）。** 式（1.13）对 \\(\\tau\\) 是密度、对 \\(\\mu\\) 是离散权重；通道选择概率为 \\(a_\\mu/a_0\\)。实际抽样应使用开区间内的 \\(r_1\\)（如 \\(0<r_1\\le1\\)）以避免 \\(\\ln(1/r_1)\\) 的奇点。上述指数等待时间公式要求等待期间倾向不变。若 \\(a_j=a_j(x,t)\\) 显式时变，存活概率应改为",
+      "rationale": "精修注记／独立校验（SSA 与时变率）。。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-004"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-1-3"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.4B SSA",
+            "anchor": "design-ssa"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§3.5 模拟前置",
+            "anchor": "design-problem"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-SSA-TIME-VARYING"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-004",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-005",
+      "source_file": "working/lei_full/ch01.md",
+      "printed_page": 9,
+      "scan_page": 17,
+      "pdf_index_0": 16,
+      "image": "page-017.jpg",
+      "location": "精修注记／独立校验（矩闭合）。",
+      "original": "化学速率方程的阶数与分子种类数 \\(N\\) 相同，通常便于数值研究。但对高阶反应，\\(a_j(X)\\) 为非线性函数，式（1.17）并不等价于精确平均方程式（1.16），即化学速率方程和化学主方程并不等价，这称为凯泽悖论（Keizer's paradox）。因此解释高阶反应的常微分方程结果须特别小心；只有当随机性非常小、式（1.18）近似成立时，化学速率方程才能反映平均状态的动力学行为。",
+      "proposed": "**精修注记／独立校验（矩闭合）。** 式（1.16）在相应矩存在时是精确均值方程；式（1.17）只有在线性倾向下精确闭合。非线性系统使用 \\(\\langle a_j(X)\\rangle\\approx a_j(\\langle X\\rangle)\\) 是平均场／矩闭合近似，不应把所得非线性 ODE 称为精确均值方程。闭合后 \\(x_i\\) 是连续化均值，不再保证为整数。若 \\(S=(v_1,\\ldots,v_M)\\)，漂移统一为 \\(Sa\\)；守恒关系 \\(c^TS=0\\) 推出 \\(c^T\\dot x=0\\)。",
+      "rationale": "精修注记／独立校验（矩闭合）。。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[3]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-005"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-1-4"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.4D ODE",
+            "anchor": "design-ode"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.4A CME",
+            "anchor": "design-cme"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-MOMENT-CLOSURE"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[3]",
+        "visual_review_case": {
+          "id": "VR-TR-005",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-006",
+      "source_file": "working/lei_full/ch01.md",
+      "printed_page": 12,
+      "scan_page": 20,
+      "pdf_index_0": 19,
+      "image": "page-020.jpg",
+      "location": "精修注记／独立校验（矩方程与涨落—耗散关系）。",
+      "original": "并且除非 \\(a_j(x)=0\\)（\\(\\forall j\\)），即系统达到细致平衡、所有反应趋向性都为零，否则至少有一个 \\(i\\) 使 \\(B_{ii}(x)>0\\)，故由式（1.26）可见 \\(\\sigma\\) 非零。原书还称，更细致的计算可见 \\(B\\) 越大意味着协方差越大，即随机性越大。",
+      "proposed": "**精修注记／独立校验（矩方程与涨落—耗散关系）。** 式（1.16）、（1.23）在相应矩存在时是精确恒等式，不要求小波动；若漂移和 \\(B\\) 均为仿射，均值与协方差可精确闭合，非线性情形把漂移代入均值才引入闭合近似。式（1.25）是局部线性化、近平衡近似，式（1.26）还需适当稳定性。\\(B\\) 是二次变差率而非噪声振幅，且 \\(B=B^T\\succeq0\\)、\\(\\sigma=\\sigma^T\\succeq0\\)。“协方差永远非零”不适用于吸收态、零扩散或退化情形；有守恒方向时还须在固定守恒类的切空间检查 Hurwitz 性，全空间 Lyapunov 残差为零不保证协方差唯一。“\\(B\\) 越大则协方差越大”也不能脱离 \\(A\\) 而作逐元素或任意参数方向的普适单调结论。",
+      "rationale": "精修注记／独立校验（矩方程与涨落—耗散关系）。。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[3]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-006"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-1-5"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.6 跨层一致性",
+            "anchor": "design-cross-scale"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.3 数学函数契约",
+            "anchor": "design-api-math"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-COVARIANCE-LYAPUNOV"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[3]",
+        "visual_review_case": {
+          "id": "VR-TR-006",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-007",
+      "source_file": "working/lei_full/ch01.md",
+      "printed_page": 17,
+      "scan_page": 25,
+      "pdf_index_0": 24,
+      "image": "page-025.jpg",
+      "location": "精修注记／独立校验（CLE 状态域）。",
+      "original": "\\[\n\\frac{d\\langle X_i\\rangle}{dt}\n=\\sum_{j=1}^{M}v_{ji}\\langle a_j(X)\\rangle,\n\\qquad i=1,\\ldots,N. \\tag{1.40}\n\\]",
+      "proposed": "**精修注记／独立校验（CLE 状态域）。** 化学朗之万方程把离散计数近似为连续实数，内源噪声按伊藤解释；漂移与扩散分别对应 \\(A=Sa\\) 和 \\(B=S\\operatorname{diag}(a)S^T\\)。它不保证整数性、非负性或所有边界条件，越界必须报告，不能暗中截断后仍称原 CLE。即使只研究均值和二阶矩，也须检查近似适用性，而不能把非线性闭合 ODE 当作精确均值方程。",
+      "rationale": "精修注记／独立校验（CLE 状态域）。。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-007"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-1-6"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.4C CLE",
+            "anchor": "design-cle"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§3.5 模拟前置",
+            "anchor": "design-problem"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-CLE-DOMAIN"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-007",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-008",
+      "source_file": "working/lei_full/ch01.md",
+      "printed_page": 19,
+      "scan_page": 27,
+      "pdf_index_0": 26,
+      "image": "page-027.jpg",
+      "location": "精修注记／独立校验（\\(\\tau\\) 跳跃）。",
+      "original": "1. 给定满足跳跃条件的 \\(\\tau\\)，计算 \\([t,t+\\tau)\\) 内状态改变量的期望\n   \\[\n   \\bar\\lambda=\\tau\\sum_j a_j(x)v_j.\n   \\]\n2. 令 \\(x'=x+\\bar\\lambda/2\\)。\n3. 对每个 \\(j=1,\\ldots,M\\)，产生满足泊松分布 \\(\\mathcal P(a_j(x'),\\tau)\\) 的随机数 \\(K_j\\)。\n4. 计算 \\(\\lambda=\\sum_jK_jv_j\\)，令 \\(t+\\tau\\) 为新时间，把状态更新为 \\(x+\\lambda\\)。",
+      "proposed": "**精修注记／独立校验（\\(\\tau\\) 跳跃）。** \\(K_j\\) 必须是非负整数，且该算法依赖步内冻结倾向，是近似算法。式（1.43）—（1.45）只用期望增量诊断倾向变化，不能证明该步安全：冻结倾向误差、近似抽样误差和合法后继状态须分别检查。即使期望位移为零，有限方差跳跃仍可能越界；例如 \\(x=1\\) 的对称游走，两方向强度相同，期望位移为零仍可能跳出非负定义域。产生负分子数或非法状态时应缩小步长或改用 SSA，不能接受该跳跃。分母为零的通道不构成有限上界；\\(a_0=0\\) 时也不能据此选取正步长或判断含时系统的未来激活。严格计量守恒仍须逐通道保持。",
+      "rationale": "精修注记／独立校验（\\(\\tau\\) 跳跃）。。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[4]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-008"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-1-7"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.4B SSA",
+            "anchor": "design-ssa"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§3.4 约束作用域",
+            "anchor": "design-constraints"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-TAU-LEAP"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[4]",
+        "visual_review_case": {
+          "id": "VR-TR-008",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-009",
+      "source_file": "working/lei_full/ch01.md",
+      "printed_page": 20,
+      "scan_page": 28,
+      "pdf_index_0": 27,
+      "image": "page-028.jpg",
+      "location": "精修注记／独立校验（FPE）。",
+      "original": "以上从化学主方程推导了福克尔—普朗克方程；也可由化学朗之万方程推导，详见附录 B。",
+      "proposed": "**精修注记／独立校验（FPE）。** 式（1.47）中 \\(P\\) 已变为连续概率密度，\\(A\\) 为漂移，\\(B\\) 为扩散矩阵；定义域和边界条件须随模型给出。它是离散跳跃模型的截断近似，不是任意小分子系统的精确替换。使用时应检查密度非负、积分归一、无通量等边界条件、FPE 与 CLE 漂移／扩散系数的一致性，以及截断误差和边界泄漏。",
+      "rationale": "精修注记／独立校验（FPE）。。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[16]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-009"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-1-8"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.4E FPE",
+            "anchor": "design-fpe"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-FPE-PROBABILITY"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[16]",
+        "visual_review_case": {
+          "id": "VR-TR-009",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-010",
+      "source_file": "working/lei_full/ch01.md",
+      "printed_page": 22,
+      "scan_page": 30,
+      "pdf_index_0": 29,
+      "image": "page-030.jpg",
+      "location": "精修注记／独立校验（白噪声相关）。",
+      "original": "\\[\nc(t)=\\bar c+\\sigma\\eta(t). \\tag{1.52}\n\\]",
+      "proposed": "**精修注记／独立校验（白噪声相关）。** 原书的离散 \\(1/0\\) 写法按扫描件保留；在连续时间白噪声相关式中，\\(\\delta(t-t')\\) 应按狄拉克分布而不是普通离散函数理解，其积分归一且在零点不具有有限函数值。式（1.51）实质是弱噪声近似，等号应按近似关系使用。白噪声也不能当作逐点有限方差的普通高斯随机变量。",
+      "rationale": "精修注记／独立校验（白噪声相关）。。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[5]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-010"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-1-9"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.3 数学函数契约",
+            "anchor": "design-api-math"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-NOISE-SEMANTICS"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[5]",
+        "visual_review_case": {
+          "id": "VR-TR-010",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-011",
+      "source_file": "working/lei_full/ch01.md",
+      "printed_page": 23,
+      "scan_page": 31,
+      "pdf_index_0": 30,
+      "image": "page-031.jpg",
+      "location": "精修注记／独立校验（外源噪声与随机积分）。",
+      "original": "\\[\n\\begin{aligned}\ndX_i={}&\\left(\\sum_{j=1}^{M}v_{ji}a_j(X)\n+\\frac12\\sum_{k=1}^{K}\\sigma_k^2d_{ki}(X)\\right)dt\\\\\n&+\\sum_{j=1}^{M}v_{ji}a_j^{1/2}(X)dW_j\n+\\sum_{k=1}^{K}\\sigma_kb_{ki}(X)dN_k,\n\\qquad i=1,\\ldots,N.\n\\end{aligned} \\tag{1.56}\n\\]",
+      "proposed": "**精修注记／独立校验（外源噪声与随机积分）。** 上述 \\(d_{ki}\\) 定义按扫描件保留；其分子里缺少求导符号，与前一标量转换式不一致。独立推导的多维转换应为",
+      "rationale": "精修注记／独立校验（外源噪声与随机积分）。。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[5]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-011"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-1-9"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.3 数学函数契约",
+            "anchor": "design-api-math"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.5 生成元组合",
+            "anchor": "design-generators"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-NOISE-SEMANTICS",
+          "PT-ITO-FORMULA"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[5]",
+        "visual_review_case": {
+          "id": "VR-TR-011",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-012",
+      "source_file": "working/lei_full/ch01.md",
+      "printed_page": 24,
+      "scan_page": 32,
+      "pdf_index_0": 31,
+      "image": "page-032.jpg",
+      "location": "原书疑点。",
+      "original": "其右端依赖外部噪声强度系数 \\(\\sigma_k\\)，故外部噪声可改变系统平均动力学。描述随机性不能只是往化学速率方程（1.17）右端添加加性随机项，而须根据外部噪声的性质和根源确定模型。",
+      "proposed": "**原书疑点。** 式（1.58）左边按扫描件为 \\(dX_i/dt\\)；由于该式由取平均得到且右端均为系综平均，严格写法应为 \\(d\\langle X_i\\rangle/dt\\)。",
+      "rationale": "原书疑点。。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "source_inconsistency",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-012"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-1-9"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.4D ODE",
+            "anchor": "design-ode"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-MOMENT-CLOSURE"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-012",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-013",
+      "source_file": "working/lei_full/ch01.md",
+      "printed_page": 24,
+      "scan_page": 32,
+      "pdf_index_0": 31,
+      "image": "page-032.jpg",
+      "location": "精修注记／独立校验（OU 初始化）。",
+      "original": "描述自相关时间为 \\(\\tau\\) 的有色噪声。",
+      "proposed": "**精修注记／独立校验（OU 初始化）。** 式（1.59）的零均值、单位方差指数协方差结论要求采用平稳初始化 \\(\\eta(0)\\sim\\mathcal N(0,1)\\)，或已处于平稳状态。若从 \\(\\eta(0)=0\\) 出发，则",
+      "rationale": "精修注记／独立校验（OU 初始化）。。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[5]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-013"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-1-9"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.3 数学函数契约",
+            "anchor": "design-api-math"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§3.5 模拟前置",
+            "anchor": "design-problem"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-NOISE-SEMANTICS"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[5]",
+        "visual_review_case": {
+          "id": "VR-TR-013",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-014",
+      "source_file": "working/lei_full/ch01.md",
+      "printed_page": 26,
+      "scan_page": 34,
+      "pdf_index_0": 33,
+      "image": "page-034.jpg",
+      "location": "原书疑点（不作解答）。",
+      "original": "(c) \\(A\\) 如果存在零特征值，其重数不超过 1。",
+      "proposed": "**原书疑点（不作解答）。** 习题 1.1(a) 的“非负实部”按扫描件保留，但与书页 6 正文“没有正实部特征值”及生成矩阵稳定方向相反，疑为“非正实部”。(b) 若把零也计入纯虚数，则与“存在零特征值”的情形冲突，应理解为非零纯虚特征值。(c) 也不能仅由所列符号条件普遍成立；可约系统可有多个彼此独立的闭类。上述疑点不改动题干。",
+      "rationale": "原书疑点（不作解答）。。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "source_inconsistency",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-014"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-1-2"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.4A CME",
+            "anchor": "design-cme"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.5 定性分析与验证",
+            "anchor": "design-qualitative"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-CME-STRUCTURE"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-014",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-015",
+      "source_file": "working/lei_full/ch02.md",
+      "printed_page": 30,
+      "scan_page": 38,
+      "pdf_index_0": 37,
+      "image": "page-038.jpg",
+      "location": "精修注记／独立校验：状态域与守恒方向。",
+      "original": ">",
+      "proposed": "**精修注记／独立校验：状态域与守恒方向。** 离散模型要求 \\(X_1\\in\\{0,\\ldots,n\\}\\)、\\(X_2,X_3\\in\\mathbb N_0\\)，越出状态空间的源状态概率取零。若显式加入失活启动子数 \\(X_0=n-X_1\\)，则通道 1、2 在 \\((X_0,X_1)\\) 上的改变量分别为 \\((1,-1)\\)、\\((-1,1)\\)，故 \\(X_0+X_1=n\\) 是严格的计量守恒方向；mRNA 和蛋白质均有产生与降解，不是守恒量。若只保留原书的 \\((X_1,X_2,X_3)\\) 坐标，则 \\(X_1\\) 有界但本身不守恒，六通道计量矩阵也不存在非零的线性左零方向。",
+      "rationale": "精修注记／独立校验：状态域与守恒方向。。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-015"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-2-1"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.3 反应主表示",
+            "anchor": "design-reaction-core"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.4A CME",
+            "anchor": "design-cme"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-GENE-CONSERVATION"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-015",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-016",
+      "source_file": "working/lei_full/ch02.md",
+      "printed_page": 31,
+      "scan_page": 39,
+      "pdf_index_0": 38,
+      "image": "page-039.jpg",
+      "location": "精修注记／独立校验：仿射矩精确闭合。",
+      "original": ">",
+      "proposed": "**精修注记／独立校验：仿射矩精确闭合。** 表 2.1 的六个倾向均为状态的仿射函数，因此 \\(\\langle a_j(X)\\rangle=a_j(\\langle X\\rangle)\\) 在这里是恒等式，不是均值场近似；式（2.2）是离散化学主方程的精确均值方程。后文的漂移与二次变差率也均为仿射函数，故一阶、二阶矩可精确闭合。零均值时，后文以均值作分母的相对方差无定义，不能直接作除法。",
+      "rationale": "精修注记／独立校验：仿射矩精确闭合。。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[3]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-016"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-2-2"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.4D ODE",
+            "anchor": "design-ode"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-MOMENT-CLOSURE"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[3]",
+        "visual_review_case": {
+          "id": "VR-TR-016",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-017",
+      "source_file": "working/lei_full/ch02.md",
+      "printed_page": 32,
+      "scan_page": 40,
+      "pdf_index_0": 39,
+      "image": "page-040.jpg",
+      "location": "精修注记／独立校验：协方差方程的精确性。",
+      "original": ">",
+      "proposed": "**精修注记／独立校验：协方差方程的精确性。** 原书从“近平衡态”形式引入式（2.4），但本模型的漂移和 \\(B\\) 都是仿射函数，所以均值—协方差系统并非仅靠非线性均值代入才闭合。对一般时刻，可写 \\(B=\\operatorname{diag}\\!\\left(\\lambda_1^+(n-\\langle X_1\\rangle)+\\lambda_1^-\\langle X_1\\rangle,\\ \\lambda_2\\langle X_1\\rangle+\\delta_2\\langle X_2\\rangle,\\ \\lambda_3\\langle X_2\\rangle+\\delta_3\\langle X_3\\rangle\\right)\\)；在平衡态利用式（2.2）即化为原书的对角矩阵。所得 \\(\\sigma\\) 应满足对称半正定及式（2.5）的残差条件。",
+      "rationale": "精修注记／独立校验：协方差方程的精确性。。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[3]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-017"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-2-2"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.6 跨层一致性",
+            "anchor": "design-cross-scale"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-COVARIANCE-LYAPUNOV"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[3]",
+        "visual_review_case": {
+          "id": "VR-TR-017",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-018",
+      "source_file": "working/lei_full/ch02.md",
+      "printed_page": 33,
+      "scan_page": 41,
+      "pdf_index_0": 40,
+      "image": "page-041.jpg",
+      "location": "精修注记／独立校验：",
+      "original": ">",
+      "proposed": "**精修注记／独立校验：** 上述“与转录或翻译反应速率无关”指公式整理后的显式变量形式；平均分子数、\\(g_i\\) 和寿命本身仍由速率参数决定，不能据此推断对任一速率的偏导均为零，也不能把“通常随分子数降低”推广为所有参数方向上的严格单调性。",
+      "rationale": "精修注记／独立校验：。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-018"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-2-2"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.6 跨层一致性",
+            "anchor": "design-cross-scale"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.5 定性分析与验证",
+            "anchor": "design-qualitative"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-COVARIANCE-LYAPUNOV"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-018",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-019",
+      "source_file": "working/lei_full/ch02.md",
+      "printed_page": 35,
+      "scan_page": 43,
+      "pdf_index_0": 42,
+      "image": "page-043.jpg",
+      "location": "原书疑点／独立校验：",
+      "original": ">",
+      "proposed": "**原书疑点／独立校验：** 式（2.12）扫描件的漂移项印为 \\(-\\lambda_1X_1\\)，未显示 \\(\\lambda_1\\) 的上标负号；同一式的扩散项、表 2.1、式（2.2）及书第 36—37 页后续方程均为 \\(-\\lambda_1^-X_1\\)。因此独立校验应采用 \\(-\\lambda_1^-X_1\\)，但此处保留原式排印，不将修正冒充原文。另需注意，化学朗之万方程是连续近似，不自动保持整数性、非负计数或启动子上界；原书对 \\(n=1\\) 的警告不能省略。",
+      "rationale": "原书疑点／独立校验：。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "source_inconsistency",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-019"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-2-3"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.4C CLE",
+            "anchor": "design-cle"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-CLE-DOMAIN",
+          "PT-ODE-JACOBIAN"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-019",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-020",
+      "source_file": "working/lei_full/ch02.md",
+      "printed_page": 39,
+      "scan_page": 47,
+      "pdf_index_0": 46,
+      "image": "page-047.jpg",
+      "location": "精修注记／独立校验：弱噪声条件与有限正性。",
+      "original": ">",
+      "proposed": "**精修注记／独立校验：弱噪声条件与有限正性。** 原书的 \\(f_c<\\sqrt{2c}\\) 等价于 \\(f_c^2<2c\\)，只保证 \\(c_{\\mathrm{obs}}=c-f_c^2/2>0\\)。式（2.37）—（2.41）还要求相应 \\(k_i\\) 有限且为正，即 \\(1-\\zeta_{\\delta_i}/2>0\\)，或 \\(\\zeta_{\\delta_i}<2\\)。对 \\(i=2,3\\)，在 \\(\\delta_{i,\\mathrm{obs}}>0\\) 下这进一步等价于 \\(f_{\\delta_i}^2<\\delta_i\\)；当 \\(\\delta_i\\le f_{\\delta_i}^2<2\\delta_i\\) 时，虽仍有 \\(\\delta_{i,\\mathrm{obs}}>0\\)，却不能直接套用有限正值的 \\(k_i\\) 闭式。对启动子总影响因子，在 \\(\\delta_{1,\\mathrm{obs}}>0\\) 下，\\(k_1>0\\) 且有限的条件等价于 \\(f_{\\lambda_1^+}^2+f_{\\lambda_1^-}^2<\\lambda_1^++\\lambda_1^-\\)。此外，式（2.34）的 \\(F_c\\) 是本章对参数噪声定义的“费诺因子”，不是分子计数常用的 \\(\\operatorname{Var}(N)/\\langle N\\rangle\\)。式（2.15）以白噪声写成逐点对数正态形式具有形式化性质，后续结论实际依赖弱噪声线性化，不能外推到强噪声或有色噪声。",
+      "rationale": "精修注记／独立校验：弱噪声条件与有限正性。。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[5]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-020"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-2-3"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.3 数学函数契约",
+            "anchor": "design-api-math"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-NOISE-SEMANTICS"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[5]",
+        "visual_review_case": {
+          "id": "VR-TR-020",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-021",
+      "source_file": "working/lei_full/ch02.md",
+      "printed_page": 41,
+      "scan_page": 49,
+      "pdf_index_0": 48,
+      "image": "page-049.jpg",
+      "location": "原书疑点／独立校验：",
+      "original": ">",
+      "proposed": "**原书疑点／独立校验：** 书第 41 页紧接式（2.45）的文字称“扰动较小时翻译效率应该比较大、扰动较大时应该比较小”。但式（2.45）在 \\(C\\) 与 \\(\\zeta_{\\lambda_3}\\) 独立的前提下给出最优 \\(g_3\\propto\\sqrt{\\zeta_{\\lambda_3}}\\)，图 2.7 中强噪声极小点也位于弱噪声极小点右侧，二者均指向相反的大小关系。此处保留原书文字，不静默改写；具体参数比较应以完整公式和图中曲线重新核算。",
+      "rationale": "原书疑点／独立校验：。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "source_inconsistency",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-021"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-2-3"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.1 调控函数",
+            "anchor": "design-regulation"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.6 跨层一致性",
+            "anchor": "design-cross-scale"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-COVARIANCE-LYAPUNOV"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-021",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-022",
+      "source_file": "working/lei_full/ch03a.md",
+      "printed_page": 47,
+      "scan_page": 55,
+      "pdf_index_0": 54,
+      "image": "page-055.jpg",
+      "location": "精修注记：",
+      "original": "- 横轴为时间（ms），范围 \\(0\\sim100\\)；纵轴为 \\(I_{\\mathrm{Ca}}\\)（nA），由约 \\(-150\\) 到 \\(0\\)。电流先迅速达到接近 \\(-150\\,\\mathrm{nA}\\) 的峰值，再缓慢衰减。\n- 实线来自完整模型（3.1）—（3.2），虚线来自简化模型，两者很接近。\n- 参数：\\(k_1^+=0.7\\,\\mathrm{ms}^{-1}\\)，\\(k_1^-=0.2\\,\\mathrm{ms}^{-1}\\)，\\(k_2^+=0.05\\,\\mathrm{mM}^{-1}\\mathrm{ms}^{-1}\\)，\\(k_2^-=0.005\\,\\mathrm{ms}^{-1}\\)，\\([\\mathrm{Ca}_d^{2+}]=0.3\\,\\mathrm{mM}\\)。\n- 电流公式为 \\(I_{\\mathrm{Ca}}=g x_O(V-V_{\\mathrm{Ca}})\\)，其中 \\(g=5\\,\\mathrm{nS}\\)，\\(V=20\\,\\mathrm{mV}\\)，\\(V_{\\mathrm{Ca}}=60\\,\\mathrm{mV}\\)。",
+      "proposed": "**精修注记：** 拟平衡给出的是快流的代数约束，不是把参与快交换的单个变量导数机械置零。慢方程必须由慢组合 \\(y=x_C+x_O\\) 得到；比例始终满足 \\(x_C+x_O+x_I=1\\)。",
+      "rationale": "精修注记：。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-022"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-3-1"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.5 代数与准稳态",
+            "anchor": "design-algebraic"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-FAST-SLOW"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-022",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-023",
+      "source_file": "working/lei_full/ch03a.md",
+      "printed_page": 52,
+      "scan_page": 60,
+      "pdf_index_0": 59,
+      "image": "page-060.jpg",
+      "location": "原书疑点与独立校验（式 3.23—3.24）：",
+      "original": "\\[\nf(X)=\\frac{CK^n}{K^n+X^n}. \\tag{3.26}\n\\]",
+      "proposed": "**原书疑点与独立校验（式 3.23—3.24）：** 式（3.23）中 \\(d[P]/dt=nk_3[EP_n]\\)，而本页 \\([EP_n]\\) 的分子含 \\(C/(nk_3)\\)，所以二者给出 \\(d[P]/dt=C[S]^nE_{\\mathrm{total}}/(K^n+[S]^n)\\)。式（3.24）左端却印为 \\(k_3[EP_n]\\)，与右端相差因子 \\(n\\)。此外，式（3.23）的 \\(d[S]/dt\\) 解离项未带 \\(n\\)，而结合项带 \\(n\\)。以上均按原式保留，实现时不能不加核对地混用。",
+      "rationale": "原书疑点与独立校验（式 3.23—3.24）：。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "source_inconsistency",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-023"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-3-2"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.1 调控函数",
+            "anchor": "design-regulation"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.3 反应主表示",
+            "anchor": "design-reaction-core"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-HILL-ENDPOINTS"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-023",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-024",
+      "source_file": "working/lei_full/ch03a.md",
+      "printed_page": 53,
+      "scan_page": 61,
+      "pdf_index_0": 60,
+      "image": "page-061.jpg",
+      "location": "精修注记：",
+      "original": "若 \\(\\rho=0\\)，式（3.28）就是前述希尔函数。式（3.28）和式（3.29）是广义希尔函数，描述基因调控下 mRNA 转录率与调控蛋白浓度的关系。最大转录率为 \\(k_{\\max}=\\max\\{k_2,k_3\\}\\)，最小转录率为 \\(\\rho k_{\\max}\\)。\\(X=0\\) 对应本底表达水平；\\(X=K\\) 时一半启动子处于结合态，原书所述合成率为 \\((1+\\rho)k_{\\max}/2\\)。参数 \\(K\\) 也称 \\(\\mathrm{EC}_{50}\\)。",
+      "proposed": "**精修注记：** 这些函数是有效调控形式，不应由“忽略部分结合中间态”的推导反推出真实协同机制只有全有或全无状态。使用时应检查分母为正、激活或抑制方向的单调性、\\(X=0\\) 与 \\(X\\to\\infty\\) 的端点，以及 \\(X=K\\) 处的半饱和性质；带本底项时半饱和值为高低端点的中点。",
+      "rationale": "精修注记：。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-024"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-3-2"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.1 调控函数",
+            "anchor": "design-regulation"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-HILL-ENDPOINTS"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-024",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-025",
+      "source_file": "working/lei_full/ch03a.md",
+      "printed_page": 55,
+      "scan_page": 63,
+      "pdf_index_0": 62,
+      "image": "page-063.jpg",
+      "location": "精修注记／审计边界：",
+      "original": "实际计算时，先计算一系列预估周期值的周期图 \\(\\{P(T_i)\\}\\)；再按给定 \\(p\\) 用式（3.33）求 \\(z\\)。若最大值大于 \\(z\\)，则认为时间序列在显著性水平 \\(p\\) 下具有周期性，并把最大周期图值对应的周期作为 \\(T\\)。通常可取 \\(p=0.05,0.01,0.001\\) 等，显著性水平越小，周期性可能性越大。第 5 章图 5.3 将给出一个白细胞减少症患者的血细胞浓度时间序列及洛姆周期图，相应周期约为 \\(20\\) 天。",
+      "proposed": "**精修注记／审计边界：**",
+      "rationale": "精修注记／审计边界：。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[6]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-025"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-3-3"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.5 定性分析与验证",
+            "anchor": "design-qualitative"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-LOMB-GLOBAL"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[6]",
+        "visual_review_case": {
+          "id": "VR-TR-025",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-026",
+      "source_file": "working/lei_full/ch03a.md",
+      "printed_page": 59,
+      "scan_page": 67,
+      "pdf_index_0": 66,
+      "image": "page-067.jpg",
+      "location": "精修注记／独立校验：",
+      "original": "因此，当 \\(a\\beta<1\\) 时平衡点稳定，当 \\(a\\beta>1\\) 时不稳定。",
+      "proposed": "**精修注记／独立校验：** 原书的 \\(\\lambda_{1,2}=-1\\pm\\sqrt{a\\beta}\\) 对应共同归一化时间尺度，不能直接用于保留任意 \\(\\tau_x,\\tau_y\\) 的式（3.39）。一般 Jacobian 为",
+      "rationale": "精修注记／独立校验：。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[8]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-026"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-3-4"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.5 定性分析与验证",
+            "anchor": "design-qualitative"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-ODE-JACOBIAN"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[8]",
+        "visual_review_case": {
+          "id": "VR-TR-026",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-027",
+      "source_file": "working/lei_full/ch03a.md",
+      "printed_page": 61,
+      "scan_page": 69,
+      "pdf_index_0": 68,
+      "image": "page-069.jpg",
+      "location": "精修注记／白噪声指数化限用：",
+      "original": "- **(a)** 横轴为细胞外 TMG（\\(\\mu\\mathrm{M}\\)），范围 \\(0\\sim40\\)；上、下两部分纵轴均为对数尺度的 LacY。分别以高表达（上）和低表达（下）为初值，对每种 TMG 浓度模拟 \\(100\\) 个细胞，画出 \\(t=10\\) 的状态。高表达初值在很小 TMG 时可落至低态，其余大多维持高态；低表达初值在较大 TMG 时可上升，部分参数处出现高、低离散结局。\n- **(b)** 当 \\(T=25\\,\\mu\\mathrm{M}\\) 时，给出 \\(10\\) 个样本细胞随时间的 LacY 轨迹。横轴时间 \\(0\\sim10\\)，纵轴对数尺度约 \\(10^0\\sim10^2\\) 及以上；不同样本可在不同时刻由低态上升到高态，也有样本留在低态或高态。\n- 数值设置：\\(\\sigma=2\\)，\\(\\tau_x=\\tau_y=50\\)，其余参数同图 3.6；每个细胞均积分到 \\(t=10\\)。这些是该数值实验的设置，不是普适阈值。",
+      "proposed": "**精修注记／白噪声指数化限用：** 点值标准白噪声不是有限方差的普通随机变量，不能把 \\(e^{\\sigma\\xi(t)}/\\langle e^{\\sigma\\xi(t)}\\rangle\\) 当作已严格定义、逐点为正且均值为 \\(1\\) 的对数正态过程。若采用白噪声，应保留有明确解释的弱扰动形式或另行规定随机积分。若明确改用有限方差高斯变量 \\(Z\\sim N(0,v)\\)，才可定义另一个严格模型 \\(\\eta=e^{\\sigma Z-\\sigma^2v/2}\\)，此时 \\(\\mathbb E\\eta=1\\)。该限用同样适用于 §3.3.2 中复用的 \\(\\eta(t)\\)。",
+      "rationale": "精修注记／白噪声指数化限用：。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[5]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-027"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-3-5"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.3 数学函数契约",
+            "anchor": "design-api-math"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-NOISE-SEMANTICS"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[5]",
+        "visual_review_case": {
+          "id": "VR-TR-027",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-028",
+      "source_file": "working/lei_full/ch03a.md",
+      "printed_page": 62,
+      "scan_page": 70,
+      "pdf_index_0": 69,
+      "image": "page-070.jpg",
+      "location": "原书疑点：",
+      "original": "原书据此说明：为诱导切换需要很强的随机干扰，且系统参数须很接近临界值；即便如此也只能实现单向切换。通过同一组参数实现双向状态切换通常需要更强噪声和很特殊的参数选择，在许多实际情况中不太现实。因此很多实际情况中通常有其他机制保证双向切换［81］。",
+      "proposed": "**原书疑点：** 本页正文把上式称为“方差”，但符号 \\(\\langle\\eta^2\\rangle\\) 是二阶矩；若同时采用原书所称均值 \\(1\\)，则方差应为 \\(\\langle\\eta^2\\rangle-\\langle\\eta\\rangle^2\\approx27\\)。此外，上页的逐点白噪声指数化本身仍有前述严格性限制。",
+      "rationale": "原书疑点：。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "source_inconsistency",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[5]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-028"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-3-5"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.3 数学函数契约",
+            "anchor": "design-api-math"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.5 定性分析与验证",
+            "anchor": "design-qualitative"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-NOISE-SEMANTICS",
+          "PT-QUALITATIVE-STATISTICS"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[5]",
+        "visual_review_case": {
+          "id": "VR-TR-028",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-029",
+      "source_file": "working/lei_full/ch03a.md",
+      "printed_page": 64,
+      "scan_page": 72,
+      "pdf_index_0": 71,
+      "image": "page-072.jpg",
+      "location": "原书疑点／独立校验：",
+      "original": "\\[\n\\frac{dX}{dT}\n=\\frac{nk_tK_1K_2D_TX^2}{1+(1+\\sigma_1)K_1K_2X^2+\\sigma_2K_1^2K_2^2X^4}\n-k_dX+r. \\tag{3.47}\n\\]",
+      "proposed": "**原书疑点／独立校验：** 上述以 \\(D\\) 开头的未编号行与式（3.46）的守恒关系不一致，也缺少 \\(D_T\\)，量纲不能对应自由 DNA 浓度。由守恒式应得",
+      "rationale": "原书疑点／独立校验：。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "source_inconsistency",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-029"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-3-6"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.5 代数与准稳态",
+            "anchor": "design-algebraic"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.3 反应主表示",
+            "anchor": "design-reaction-core"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-LAMBDA-REDUCTION"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-029",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-030",
+      "source_file": "working/lei_full/ch03a.md",
+      "printed_page": 65,
+      "scan_page": 73,
+      "pdf_index_0": 72,
+      "image": "page-073.jpg",
+      "location": "原书疑点／独立校验：",
+      "original": "其中 \\(\\alpha\\) 表示 \\(\\lambda\\) 阻抑物基因的自调控能力，即反馈调控所能达到的最大蛋白产生率与基准产生率之比；\\(\\gamma\\) 表示本底表达水平；\\(\\sigma_i\\ (i=1,2)\\) 为复合物之间的相对结合强度，较容易测量。实验表明大约可取 \\(\\sigma_1\\sim1\\)、\\(\\sigma_2\\sim5\\)。因此 \\(\\alpha,\\gamma\\) 是反应通路的主要调控参数。",
+      "proposed": "**原书疑点／独立校验：** 式（3.50）的 \\(\\alpha\\) 根号下标印为 \\(K_1K_1\\)。从式（3.47）和 \\(x=X\\sqrt{K_1K_2}\\)、\\(t=k_dT\\) 直接代入，应为",
+      "rationale": "原书疑点／独立校验：。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "source_inconsistency",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-030"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-3-6"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.5 代数与准稳态",
+            "anchor": "design-algebraic"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.3 反应主表示",
+            "anchor": "design-reaction-core"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-LAMBDA-REDUCTION"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-030",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-031",
+      "source_file": "working/lei_full/ch03a.md",
+      "printed_page": 67,
+      "scan_page": 75,
+      "pdf_index_0": 74,
+      "image": "page-075.jpg",
+      "location": "原书疑点／独立校验：",
+      "original": "- 两幅散点图的横轴均为 \\(\\alpha\\)，约 \\(3\\sim5.5\\)；纵轴均为 \\(\\sigma\\)，范围 \\(0\\sim1\\)。点表示发生状态切换所对应的 \\((\\alpha,\\sigma)\\)。\n- **(a)** 扰动本底表达水平；**(b)** 扰动蛋白合成速率。“×”表示高 CI→低 CI，“○”表示低 CI→高 CI。其他参数同图 3.10。\n- 图形显示两种扰动下切换方向及参数区域并不对称，不能把单次或单方向切换概括为任意参数下的双向连贯切换。",
+      "proposed": "**原书疑点／独立校验：** 式（3.54）只把 \\(k_t\\) 换成 \\(k_t\\eta(t)\\)，本底项 \\(r\\) 并未受扰，故末项应保持 \\(+\\gamma\\)，原式末项 \\(+\\gamma x\\) 与式（3.49）及本页文字均不一致。此外，两式使用的逐点白噪声指数化仍受书页 61 的限用说明约束。",
+      "rationale": "原书疑点／独立校验：。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "source_inconsistency",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[5]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-031"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-3-6"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.1 调控函数",
+            "anchor": "design-regulation"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.3 数学函数契约",
+            "anchor": "design-api-math"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-LAMBDA-REDUCTION",
+          "PT-NOISE-SEMANTICS"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[5]",
+        "visual_review_case": {
+          "id": "VR-TR-031",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-032",
+      "source_file": "working/lei_full/ch03a.md",
+      "printed_page": 69,
+      "scan_page": 77,
+      "pdf_index_0": 76,
+      "image": "page-077.jpg",
+      "location": "表 3.1 与式（3.55）—（3.56）",
+      "original": "原书称 \\(k\\) 是影响 \\(P(N_A,N_B)\\) 定性性质的重要参数：蛋白越容易与 DNA 结合，抑制作用越强，\\(k\\) 越大；反则越小。原书还报告，改变 \\(\\alpha_0,\\alpha_1\\) 而保持 \\(k\\) 不变时，计算所得 \\(P(N_A,N_B)\\) 只与比值 \\(k\\) 有关，与二者绝对数值无关。下面分别考察弱抑制 \\(k=0.005\\) 和强抑制 \\(k=50\\)。",
+      "proposed": "**审计警示／表 3.1 的块可分离性：** 按表中字面公式重排为 \\((N_A,r_A)\\mid(N_B,r_B)\\)，每个通道只改变一个块，且强度也只读取同一个块。生成元因此为",
+      "rationale": "表 3.1 与式（3.55）—（3.56）。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "已按 visual_evidence 所列页图完成第二轮直接视觉复核，原式／原码转录与所见一致；数学一致性或回归检查按 verification_case 执行。原书自身的疑点或适用边界仍未因此关闭。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit; main_agent_second_pass_visual",
+      "issue_type": "source_inconsistency",
+      "visual_status": "VERIFIED",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[7]",
+      "visual_verified_by": "main_agent_second_pass",
+      "visual_verified_at": "2026-12-03",
+      "visual_evidence": [
+        "page-077.jpg"
+      ],
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-032"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-3-7"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.5 生成元组合",
+            "anchor": "design-generators"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.4A CME",
+            "anchor": "design-cme"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-TOGGLE-GENERATOR"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[7]",
+        "visual_review_case": {
+          "id": "VR-TR-032",
+          "status": "VERIFIED"
+        }
+      }
+    },
+    {
+      "id": "TR-033",
+      "source_file": "working/lei_full/ch03a.md",
+      "printed_page": 70,
+      "scan_page": 78,
+      "pdf_index_0": 77,
+      "image": "page-078.jpg",
+      "location": "式（3.56）与随机均值闭合",
+      "original": "通过本例，原书指出，同一系统的常微分方程模型和随机模型有时会给出不一致的定性结果。特别是系统存在高阶反应时，由于非线性项影响，常微分方程模型有时可能给出完全错误的结果。例如，原书称由图 3.15 的系综平均动力学可见，式（3.56）只有在抑制作用较弱时才表示系统平均分子数的动力学过程；当抑制作用比较强时，由式（3.56）的解所得到的平衡态时平均分子数远远低——**本页至此中断，后续内容见书页 71，不在本稿范围内。**",
+      "proposed": "**精修注记：** 式（3.56）含状态与占位率的乘积，不能不加闭合近似就当作离散随机过程的精确均值方程。ODE 与随机模型不一致时，不能用 ODE 均值替代随机稳态；多峰性、切换率和驻留时间须由明确的样本量、状态分类及统计误差支持。上述一般性检查不改变表 3.1 尚需先核清跨块依赖的事实。",
+      "rationale": "式（3.56）与随机均值闭合。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-033"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-3-7"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.4D ODE",
+            "anchor": "design-ode"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.5 定性分析与验证",
+            "anchor": "design-qualitative"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-MOMENT-CLOSURE",
+          "PT-QUALITATIVE-STATISTICS"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-033",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-034",
+      "source_file": "working/lei_full/ch03b.md",
+      "printed_page": 74,
+      "scan_page": 82,
+      "pdf_index_0": 81,
+      "image": "page-082.jpg",
+      "location": "原书疑点",
+      "original": "初值为 \\(x_i(0)=0.0\\)。",
+      "proposed": "【原书疑点：图注列出了 \\(\\alpha_3\\)，但本页前面的无量纲参数定义只列出 \\(\\alpha_1,\\alpha_2\\)，未另定义 \\(\\alpha_3\\)。】",
+      "rationale": "原书疑点。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "source_inconsistency",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-034"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-3-8"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§3.1 模块组合",
+            "anchor": "design-composition"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-PARAMETER-PROVENANCE"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-034",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-035",
+      "source_file": "working/lei_full/ch03b.md",
+      "printed_page": 76,
+      "scan_page": 84,
+      "pdf_index_0": 83,
+      "image": "page-084.jpg",
+      "location": "精修注记／独立校验",
+      "original": "\\[\n\\begin{aligned}\n\\tau\n&=-1-\\beta_4+n_2\\beta_4\\frac{\\lambda_3\\alpha_2}{a}\n\\frac{(x_4^*/a)^{n_2-1}}{1+(x_4^*/a)^{n_2}}\n\\frac{1}{1+(x_2^*)^{n_3}}\\\\\n&=-1-\\beta_4+n_2\\beta_4\\left(1-\n\\frac{\\lambda_3}{x_4^*\\left(1+(x_2^*)^{n_3}\\right)}\\right).\n\\end{aligned}\n\\]",
+      "proposed": "**精修注记／独立校验**：以上两行按扫描件保留。直接对式 (3.65) 求导时，Hill 项导数应含平方分母，即",
+      "rationale": "精修注记／独立校验。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-035"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-3-8"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.5 定性分析与验证",
+            "anchor": "design-qualitative"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-ODE-JACOBIAN"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-035",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-036",
+      "source_file": "working/lei_full/ch03b.md",
+      "printed_page": 76,
+      "scan_page": 84,
+      "pdf_index_0": 83,
+      "image": "page-084.jpg",
+      "location": "精修注记／独立校验",
+      "original": "当 \\(\\tau>0\\) 时，对应平衡点不稳定（参考附录 A）。注意 \\(\\tau\\) 通过平衡解 \\((x_2^*,x_4^*)\\) 依赖于参数 \\(a\\) 和 \\(\\alpha_2\\)。由 \\(\\tau>0\\) 可得到存在不稳定平衡点的参数区域，如图 3.18(b)。当 \\((\\alpha_2,a)=(20,1.0)\\) 时，系统只有一个平衡点且不稳定，因此有稳定周期解。",
+      "proposed": "**精修注记／独立校验**：平面平衡点的渐近稳定须同时满足 \\(\\operatorname{tr}J<0\\) 与 \\(\\det J>0\\)；\\(\\tau>0\\) 可排除渐近稳定，但稳定周期解的存在论证还依赖原书所述唯一平衡点、正解有界等前提，不能外推为任意系统的充分条件。",
+      "rationale": "精修注记／独立校验。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-036"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-3-8"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.5 定性分析与验证",
+            "anchor": "design-qualitative"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-ODE-JACOBIAN",
+          "PT-QUALITATIVE-STATISTICS"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-036",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-037",
+      "source_file": "working/lei_full/ch03b.md",
+      "printed_page": 79,
+      "scan_page": 87,
+      "pdf_index_0": 86,
+      "image": "page-087.jpg",
+      "location": "原书疑点",
+      "original": "并称因为基因是单拷贝的，所以满足 \\(D_A+D'_A=1\\) 和 \\(D_R+D'_R=1\\)［97］。",
+      "proposed": "【原书疑点：上述初值把 \\(D_R\\) 同时列为 1 和 0，且第二个等式链按守恒关系及上下文应很可能含有 \\(D'_R\\)，但扫描件印作 \\(D_R\\)。此处保留原印法，不作静默改写。】",
+      "rationale": "原书疑点。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "source_inconsistency",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-037"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-3-9"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§3.5 模拟前置",
+            "anchor": "design-problem"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.4A CME",
+            "anchor": "design-cme"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-GENE-CONSERVATION",
+          "PT-QUALITATIVE-STATISTICS"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-037",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-038",
+      "source_file": "working/lei_full/ch03b.md",
+      "printed_page": 81,
+      "scan_page": 89,
+      "pdf_index_0": 88,
+      "image": "page-089.jpg",
+      "location": "原书疑点",
+      "original": "**图 3.23　分岔图**。(a) 横轴 \\(\\delta_R\\)（约 0—0.2），纵轴 \\(R^*\\)（0—1000）；虚线标“不稳定”，实线标“稳定”，圆圈标出临界值 \\(\\delta_R=0.12\\)，曲线显示 \\(R^*\\) 随 \\(\\delta_R\\) 增大而下降。(b) 横轴 \\(\\theta_A\\)、纵轴 \\(\\theta_R\\) 均为对数坐标，范围分别约 \\(10^0\\)—\\(10^3\\)、\\(10^0\\)—\\(10^8\\)；两条边界之间标为“周期振荡”，对应 \\(\\tau>0\\)。其他参数如图 3.21。原书 (a) 的图注在临界值说明后另有“\\(\\tau\\) 与 \\(K\\) 的依赖关系”字样。",
+      "proposed": "【原书疑点：该短语与本图横纵轴及正文不完全对应，\\(K\\) 也未在本节此处定义。】",
+      "rationale": "原书疑点。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "source_inconsistency",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-038"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-3-9"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§10.4 来源与使用边界",
+            "anchor": "design-provenance"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-PARAMETER-PROVENANCE"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-038",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-039",
+      "source_file": "working/lei_full/ch03b.md",
+      "printed_page": 82,
+      "scan_page": 90,
+      "pdf_index_0": 89,
+      "image": "page-090.jpg",
+      "location": "原书疑点",
+      "original": "**图 3.24　参数取临界值时解曲线在 \\(C\\)—\\(R\\) 平面的投影**。横轴 \\(R\\) 和纵轴 \\(C\\) 均用对数尺度，\\(R\\) 约 \\(10^{-2}\\)—\\(10^4\\)，\\(C\\) 约 \\(10^2\\)—\\(10^3\\) 以上；图中标出 \\(dR/dt=0\\)、\\(dC/dt=0\\) 零斜线、平衡点及“噪声干扰”路径。原书图注为：“这里的虚线分别表示 \\(R\\) 零斜线和 \\(C\\) 零斜线；虚线表示在随机干扰下系统远离平衡态，导致激励振荡。”",
+      "proposed": "【原书疑点：图注两处均写“虚线”，但图中零斜线与噪声路径的线型用途不同。】",
+      "rationale": "原书疑点。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "source_inconsistency",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-039"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-3-9"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§10.4 来源与使用边界",
+            "anchor": "design-provenance"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-PARAMETER-PROVENANCE"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-039",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-040",
+      "source_file": "working/lei_full/ch03b.md",
+      "printed_page": 82,
+      "scan_page": 90,
+      "pdf_index_0": 89,
+      "image": "page-090.jpg",
+      "location": "精修注记／独立校验",
+      "original": "**图 3.24　参数取临界值时解曲线在 \\(C\\)—\\(R\\) 平面的投影**。横轴 \\(R\\) 和纵轴 \\(C\\) 均用对数尺度，\\(R\\) 约 \\(10^{-2}\\)—\\(10^4\\)，\\(C\\) 约 \\(10^2\\)—\\(10^3\\) 以上；图中标出 \\(dR/dt=0\\)、\\(dC/dt=0\\) 零斜线、平衡点及“噪声干扰”路径。原书图注为：“这里的虚线分别表示 \\(R\\) 零斜线和 \\(C\\) 零斜线；虚线表示在随机干扰下系统远离平衡态，导致激励振荡。”【原书疑点：图注两处均写“虚线”，但图中零斜线与噪声路径的线型用途不同。】",
+      "proposed": "**精修注记／独立校验**：这里的“周期振荡过程”是噪声激发的一次大幅回返轨道；在确定性稳定平衡点附近，它不是确定性模型中自动存在的极限环。随机激励的规则程度应由脉冲间隔、振幅等统计量衡量，不能由单次样本轨道认定严格周期。",
+      "rationale": "精修注记／独立校验。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-040"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-3-9"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.5 定性分析与验证",
+            "anchor": "design-qualitative"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-QUALITATIVE-STATISTICS"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-040",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-041",
+      "source_file": "working/lei_full/ch03b.md",
+      "printed_page": 83,
+      "scan_page": 91,
+      "pdf_index_0": 90,
+      "image": "page-091.jpg",
+      "location": "精修注记／独立校验",
+      "original": "\\[\nG_c^n(s)=\\frac{c^{n+1}}{n!}s^ne^{-cs}.\n\\tag{3.75}\n\\]",
+      "proposed": "**精修注记／独立校验**：式 (3.75) 是定义在 \\(s\\ge0\\) 上的 Gamma／Erlang 密度，而非离散泊松分布。它非负且积分为 1，均值为 \\((n+1)/c\\)；当 \\(n>0\\) 时峰值位置为 \\(n/c\\)。",
+      "rationale": "精修注记／独立校验。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[9]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-041"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-3-10"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.2 时延系统",
+            "anchor": "design-dde"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-ERLANG-HISTORY"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[9]",
+        "visual_review_case": {
+          "id": "VR-TR-041",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-042",
+      "source_file": "working/lei_full/ch03b.md",
+      "printed_page": 83,
+      "scan_page": 91,
+      "pdf_index_0": 90,
+      "image": "page-091.jpg",
+      "location": "原书疑点",
+      "original": "原书指出，分布在 \\(s=n/c\\) 处取得最大值。如果 \\(n\\) 和 \\(c\\) 都增加而保持 \\(n/c\\) 不变，则概率密度 \\(G_c^n(s)\\) 趋向于 \\(\\delta\\) 函数 \\(\\delta(s-n/c)\\)，这时分布时滞 (3.74) 趋向于具有时滞 \\(\\tau=n/c\\) 的离散时滞；原书此处末式印作 \\(Z(t-\\tau)\\)。",
+      "proposed": "【原书疑点：按本页前面的定义，极限关系应为 \\(Z(t)=X(t-\\tau)\\)，而不是把 \\(Z\\) 再延迟一次。】",
+      "rationale": "原书疑点。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "source_inconsistency",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-042"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-3-10"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.2 时延系统",
+            "anchor": "design-dde"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-ERLANG-HISTORY"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-042",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-043",
+      "source_file": "working/lei_full/ch03b.md",
+      "printed_page": 84,
+      "scan_page": 92,
+      "pdf_index_0": 91,
+      "image": "page-092.jpg",
+      "location": "精修注记／独立校验（Erlang 链长与初值）",
+      "original": "因此近似有 \\(Z_n(t)=X(t-n/c)\\)。令时滞 \\(\\tau=n/c\\)，近似有 \\(Z(t)=Z_n(t)=Z(t-\\tau)\\)，从而重新得到时滞方程 (3.73)。原书据此认为，采用时滞方程简化中间状态变化过程在数学上是合理的。",
+      "proposed": "**精修注记／独立校验（Erlang 链长与初值）**：式 (3.77)—(3.78) 含 \\(Z_0,\\ldots,Z_n\\)，共 \\(n+1\\) 个节点，与核均值 \\((n+1)/c\\) 一致；因此本页快速链近似写成 \\(Z_n(t)\\approx X(t-n/c)\\) 与链长存在一步偏差。数值实现时，链初值必须与同一个过去历史 \\(X(s)=h(s)\\) 的卷积一致：",
+      "rationale": "精修注记／独立校验（Erlang 链长与初值）。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[9]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-043"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-3-10"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.2 时延系统",
+            "anchor": "design-dde"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§3.5 模拟前置",
+            "anchor": "design-problem"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-ERLANG-HISTORY"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[9]",
+        "visual_review_case": {
+          "id": "VR-TR-043",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-044",
+      "source_file": "working/lei_full/ch03b.md",
+      "printed_page": 85,
+      "scan_page": 93,
+      "pdf_index_0": 92,
+      "image": "page-093.jpg",
+      "location": "精修注记／独立校验（实虚部与穿轴条件）",
+      "original": "\\[\n\\tau_{crit}=\\frac{\\cos^{-1}(-\\delta/\\phi)}{\\omega}\n=\\frac{\\cos^{-1}\\left(-\\left[1+(x^*)^{-p}\\right]/p\\right)}\n{\\delta\\sqrt{\\left[p/\\left(1+(x^*)^{-p}\\right)\\right]^2-1}}.\n\\tag{3.84}\n\\]",
+      "proposed": "**精修注记／独立校验（实虚部与穿轴条件）**：原书上述两处平方大小关系的文字与 \\(\\omega^2=\\phi^2-\\delta^2\\) 及后续公式相反。有限、非零实频率必须满足 \\(\\phi>\\delta>0\\)，此时",
+      "rationale": "精修注记／独立校验（实虚部与穿轴条件）。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[9]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-044"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-3-10"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.2 时延系统",
+            "anchor": "design-dde"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.5 定性分析与验证",
+            "anchor": "design-qualitative"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-DDE-STABILITY"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[9]",
+        "visual_review_case": {
+          "id": "VR-TR-044",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-045",
+      "source_file": "working/lei_full/ch03b.md",
+      "printed_page": 88,
+      "scan_page": 96,
+      "pdf_index_0": 95,
+      "image": "page-096.jpg",
+      "location": "原书疑点",
+      "original": "\\[\nf(\\lambda)=(1+\\lambda)(\\delta+\\lambda)+ab e^{-\\tau_c\\lambda}=0.\n\\tag{3.89}\n\\]",
+      "proposed": "【原书疑点／独立校验：由式 (3.87) 的延迟项及式 (3.89) 可知，式 (3.88) 左下元素的指数应为 \\(e^{-\\tau_c\\lambda}\\)，扫描件在矩阵中印作 \\(e^{\\tau_c\\lambda}\\)。此处原式与校正分开保留。】",
+      "rationale": "原书疑点。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "source_inconsistency",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-045"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-3-10"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.2 时延系统",
+            "anchor": "design-dde"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.5 定性分析与验证",
+            "anchor": "design-qualitative"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-DDE-STABILITY"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-045",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-046",
+      "source_file": "working/lei_full/ch03b.md",
+      "printed_page": 89,
+      "scan_page": 97,
+      "pdf_index_0": 96,
+      "image": "page-097.jpg",
+      "location": "精修注记／独立校验",
+      "original": "对给定 \\(\\delta\\)，当 \\(\\omega\\) 改变时，方程 (3.90)—(3.91) 给出 \\((ab)\\)—\\(\\tau_c\\) 平面上的曲线，把平面分成平衡点稳定区域和不稳定区域，如图 3.31(a)。包含 \\(\\tau_c=0\\) 的参数区域对应平衡点稳定。需要注意，对给定 \\(\\delta,\\omega\\)，方程有无穷多组解。原书举例称，如果 \\((ab,\\tau_c)\\) 是一组解，则 \\((ab,\\tau_c+\\pi/\\omega)\\) 也是解，因此方程给出平面上无穷多条曲线。但这些曲线只对应特征方程存在纯虚特征值，并不一定是平衡点稳定性的分界线；只有 \\(\\tau_c\\) 最小的分支才对应稳定性分界，即发生霍普夫分岔。",
+      "proposed": "**精修注记／独立校验**：纯虚根的实部、虚部条件必须同时使用，不能只保留式 (3.91) 的正切消元式，因为 \\(\\cos(\\tau_c\\omega)=0\\) 的分支会在相除时漏掉。对同一正数 \\(ab\\)，三角条件按 \\(2\\pi/\\omega\\) 重复；原书所写平移 \\(\\pi/\\omega\\) 会使正弦、余弦同时变号，故该平移示例存在疑点。最小 \\(\\tau_c\\) 纯虚根分支用于首次稳定性分界；严格的非退化 Hopf 判定还应检查横截性及非线性非退化条件。",
+      "rationale": "精修注记／独立校验。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[8]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-046"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-3-10"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.2 时延系统",
+            "anchor": "design-dde"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.5 定性分析与验证",
+            "anchor": "design-qualitative"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-DDE-STABILITY"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[8]",
+        "visual_review_case": {
+          "id": "VR-TR-046",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-047",
+      "source_file": "working/lei_full/ch03b.md",
+      "printed_page": 93,
+      "scan_page": 101,
+      "pdf_index_0": 100,
+      "image": "page-101.jpg",
+      "location": "精修注记／独立校验",
+      "original": "\\[\n\\begin{gathered}\nv_m=1,\\quad k_m=0.1,\\quad v_p=0.5,\\quad\nk_{p1}=10,\\quad k_{p2}=0.03,\\quad k_{p3}=0.1,\\\\\nP_{crit}=0.1,\\quad J_p=0.05,\\quad r=1.2,\\quad\nk_a=800,\\quad k_d=4.\n\\end{gathered}\n\\]",
+      "proposed": "**精修注记／独立校验**：模型满足 \\(P_T=P_1+2P_2\\)，式 (3.103) 给出 \\(0<q\\le1\\)；两种水解项共享同一正分母。\\(k_{p1}\\gg k_{p2}\\) 对应 \\(\\alpha\\gg1\\)。图例参数及约 24 小时周期是该数值例子的结果，不是普适参数约束。",
+      "rationale": "精修注记／独立校验。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-047"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-3-12"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.3 反应主表示",
+            "anchor": "design-reaction-core"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.5 定性分析与验证",
+            "anchor": "design-qualitative"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-PER-TIM-CONSERVATION"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-047",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-048",
+      "source_file": "working/lei_full/ch03b.md",
+      "printed_page": 94,
+      "scan_page": 102,
+      "pdf_index_0": 101,
+      "image": "page-102.jpg",
+      "location": "式（3.104）—（3.106）Jacobian",
+      "original": "时（参考附录 A），矩阵 A 的特征值都具有正实部，平衡点不稳定。条件 (3.106) 即 \\(P_T\\) 零斜线 \\(M=g(P_T)/v_p\\) 在平衡点处的切线斜率比较小（小于 \\(-k_m/v_p\\)）。这时方程有稳定周期解，对应 \\(M\\)—\\(P_T\\) 平面的极限环，如图 3.34(b)。",
+      "proposed": "**精修注记／独立校验（PER/TIM Jacobian 与 Hopf 前提）**：按式 (3.104)—(3.105) 直接求导，上右元素应为 \\(+f'(P^*)\\)，不是原书矩阵中的 \\(-f'(P^*)\\)。正确的抽象形式为",
+      "rationale": "式（3.104）—（3.106）Jacobian。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "已按 visual_evidence 所列页图完成第二轮直接视觉复核，原式／原码转录与所见一致；数学一致性或回归检查按 verification_case 执行。原书自身的疑点或适用边界仍未因此关闭。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit; main_agent_second_pass_visual",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "VERIFIED",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[8]",
+      "visual_verified_by": "main_agent_second_pass",
+      "visual_verified_at": "2026-12-03",
+      "visual_evidence": [
+        "page-102.jpg"
+      ],
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-048"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第1至3章.md",
+          "anchor": "source-a-3-12"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.5 定性分析与验证",
+            "anchor": "design-qualitative"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-ODE-JACOBIAN",
+          "PT-PER-TIM-CONSERVATION"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[8]",
+        "visual_review_case": {
+          "id": "VR-TR-048",
+          "status": "VERIFIED"
+        }
+      }
+    },
+    {
+      "id": "TR-049",
+      "source_file": "working/lei_full/ch04.md",
+      "printed_page": 99,
+      "scan_page": 107,
+      "pdf_index_0": 106,
+      "image": "page-107.jpg",
+      "location": "式（4.3）与端点通量",
+      "original": "\\[\n\\frac{\\partial c}{\\partial t}+\\frac{\\partial J}{\\partial x}\n=f(x,t,c).\n\\tag{4.4}\n\\]",
+      "proposed": "**精修注记／独立校验**：式（4.3）原式第一项在方括号内多印了一个 \\(\\mathrm dx\\)；与式（4.2）及量纲一致的形式应是被积函数 \\(\\partial_tc+\\partial_xJ-f\\) 整体再对外层 \\(\\mathrm dx\\) 积分。此处保留扫描件原式，不把校正式冒充原文。端点通量的符号为“左端通量减右端通量”，不能将 \\(J(x_b,t)\\) 误写为流入。",
+      "rationale": "式（4.3）与端点通量。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "已按 visual_evidence 所列页图完成第二轮直接视觉复核，原式／原码转录与所见一致；数学一致性或回归检查按 verification_case 执行。原书自身的疑点或适用边界仍未因此关闭。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit; main_agent_second_pass_visual",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "VERIFIED",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[10]",
+      "visual_verified_by": "main_agent_second_pass",
+      "visual_verified_at": "2026-12-03",
+      "visual_evidence": [
+        "page-107.jpg"
+      ],
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-049"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-4-1"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.3 空间反应–扩散",
+            "anchor": "design-spatial"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-INTEGRATED-BUDGET"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[10]",
+        "visual_review_case": {
+          "id": "VR-TR-049",
+          "status": "VERIFIED"
+        }
+      }
+    },
+    {
+      "id": "TR-050",
+      "source_file": "working/lei_full/ch04.md",
+      "printed_page": 102,
+      "scan_page": 110,
+      "pdf_index_0": 109,
+      "image": "page-110.jpg",
+      "location": "精修注记／独立校验（矩阵扩散与端点通量）",
+      "original": "关于其他形式的流、相关守恒率方程以及初边界条件的讨论，原书从略。",
+      "proposed": "**精修注记／独立校验（矩阵扩散与端点通量）**：",
+      "rationale": "精修注记／独立校验（矩阵扩散与端点通量）。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[10]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-050"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-4-1"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.3 空间反应–扩散",
+            "anchor": "design-spatial"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.3 数学函数契约",
+            "anchor": "design-api-math"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-MATRIX-BOUNDARY"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[10]",
+        "visual_review_case": {
+          "id": "VR-TR-050",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-051",
+      "source_file": "working/lei_full/ch04.md",
+      "printed_page": 103,
+      "scan_page": 111,
+      "pdf_index_0": 110,
+      "image": "page-111.jpg",
+      "location": "式（4.14）—（4.15）动态源端",
+      "original": "原书特别提醒：由式（4.15）给出的空间差分格式是显式格式。这种计算格式便于编程，但计算稳定性受到限制，是条件稳定的。对方程（4.15）使用差分格式进行模拟时，时间步长 \\(\\Delta t\\) 与空间步长 \\(\\Delta x\\) 之间应满足一定条件；一般只有时间步长比较小时，计算结果才可靠。因此这种格式适合计算规模比较小的问题；大规模计算应采用稳定性更好的隐式差分格式。",
+      "proposed": "**精修注记／独立校验**：式（4.14）的源端是时间导数 \\(\\partial c/\\partial t\\)，不是空间导数；因此式（4.15）中的 \\(c_0\\) 是动态节点，不能误装成 \\(-Dc_x(0,t)=\\cdots\\) 的 Neumann 边界。右端 \\(c_n=0\\) 则直接固定。原书没有给出具体 CFL 常数，不能补写成书中结论；网格加密与时间步稳定性应分别检查。",
+      "rationale": "式（4.14）—（4.15）动态源端。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "已按 visual_evidence 所列页图完成第二轮直接视觉复核，原式／原码转录与所见一致；数学一致性或回归检查按 verification_case 执行。原书自身的疑点或适用边界仍未因此关闭。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit; main_agent_second_pass_visual",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "VERIFIED",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[10]",
+      "visual_verified_by": "main_agent_second_pass",
+      "visual_verified_at": "2026-12-03",
+      "visual_evidence": [
+        "page-110.jpg",
+        "page-111.jpg"
+      ],
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-051"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-4-2"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.3 空间反应–扩散",
+            "anchor": "design-spatial"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§3.5 模拟前置",
+            "anchor": "design-problem"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-MATRIX-BOUNDARY"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[10]",
+        "visual_review_case": {
+          "id": "VR-TR-051",
+          "status": "VERIFIED"
+        }
+      }
+    },
+    {
+      "id": "TR-052",
+      "source_file": "working/lei_full/ch04.md",
+      "printed_page": 110,
+      "scan_page": 118,
+      "pdf_index_0": 117,
+      "image": "page-118.jpg",
+      "location": "精修注记／独立校验",
+      "original": "这里 \\(a'(0)\\) 是参数，将在下面根据边值条件确定。注意到 \\(a'(x)<0\\)，可得到 \\(a(x)\\) 满足的一阶微分方程。",
+      "proposed": "**精修注记／独立校验**：上述能量积分原式印有未定义的 \\(F(\\gamma)\\)。由分部积分以及下一页的式（4.26）、（4.27）可知，独立校验所用形式为",
+      "rationale": "精修注记／独立校验。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[10]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-052"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-4-5"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.3 空间反应–扩散",
+            "anchor": "design-spatial"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-MORPHOGEN-BVP"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[10]",
+        "visual_review_case": {
+          "id": "VR-TR-052",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-053",
+      "source_file": "working/lei_full/ch04.md",
+      "printed_page": 112,
+      "scan_page": 120,
+      "pdf_index_0": 119,
+      "image": "page-120.jpg",
+      "location": "原书疑点",
+      "original": "以及下一页的下解表达式。",
+      "proposed": "**原书疑点**：本页 \\(b(x)/b(1)=\\sinh(\\sqrt\\psi(1-x))\\) 与边值 \\(b(1)=0\\) 冲突，左侧分母为零，该式无法成立，疑似排版或推导错误。式（4.35）本身也只能在 \\(\\beta\\ll1\\) 的近似意义下使用，不能视为全参数域恒等式。所有近似候选解都应代回相应近似方程和边界条件检查。",
+      "rationale": "原书疑点。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "source_inconsistency",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-053"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-4-5"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.3 空间反应–扩散",
+            "anchor": "design-spatial"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-MORPHOGEN-BVP"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-053",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-054",
+      "source_file": "working/lei_full/ch04.md",
+      "printed_page": 116,
+      "scan_page": 124,
+      "pdf_index_0": 123,
+      "image": "page-124.jpg",
+      "location": "精修注记／独立校验（模型C分母、端点条件与可去极限）",
+      "original": "为了由模型C所给出的机制在合理时间内形成具有生物学意义的信号浓度梯度，反应速率常数 \\(k_{\\rm on}\\)、\\(k_{\\rm off}\\)、\\(k_{\\rm deg}\\) 都必须至少比上面的估计大两个数量级，即受体和配体很快结合，然后很快进入细胞内降解和扩散。但是这样的速度超出了细胞的合理反应速度范围[53]，也是不合理的。通过简单分析，原书认为模型C也不太可能是 Dpp 在果蝇翅膀器官芽中输运的合理机制。",
+      "proposed": "**精修注记／独立校验（模型C分母、端点条件与可去极限）**：",
+      "rationale": "精修注记／独立校验（模型C分母、端点条件与可去极限）。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[10]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-054"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-4-6"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.3 空间反应–扩散",
+            "anchor": "design-spatial"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-MORPHOGEN-BVP"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[10]",
+        "visual_review_case": {
+          "id": "VR-TR-054",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-055",
+      "source_file": "working/lei_full/ch04.md",
+      "printed_page": 118,
+      "scan_page": 126,
+      "pdf_index_0": 125,
+      "image": "page-126.jpg",
+      "location": "原书符号待核",
+      "original": "**(f)** 根据式（4.50）讨论鲁棒性与参数 \\(\\beta\\) 的关系，并阐述所得到的结果。",
+      "proposed": "**原书符号待核**：式（4.47）右侧括号原印为 \\(0<a<a_0\\)，而本题式（4.46）源端记作 \\(a(0)=\\beta\\)，且积分上限也是 \\(\\beta\\)。这里照录原式，不擅自把 \\(a_0\\) 改作 \\(\\beta\\)；两者关系需在解题或排版校订时核实。本题不主动附解答。",
+      "rationale": "原书符号待核。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "source_inconsistency",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-055"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-4-5"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§10.4 来源与使用边界",
+            "anchor": "design-provenance"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.3 空间反应–扩散",
+            "anchor": "design-spatial"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-PARAMETER-PROVENANCE",
+          "PT-MORPHOGEN-BVP"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-055",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-056",
+      "source_file": "working/lei_full/ch05.md",
+      "printed_page": 123,
+      "scan_page": 131,
+      "pdf_index_0": 130,
+      "image": "page-131.jpg",
+      "location": "精修注记／特征线两支与初值退化。",
+      "original": ">",
+      "proposed": "**精修注记／特征线两支与初值退化。** 原书式（5.9）—（5.11）通过延拓 $P(-a,0)$ 处理初始年龄分布。直接按边界流入 $h(t)=P(t,0)=\\beta N(t)$ 与初值 $g$ 写出完整解，可明确看到两支：\n> \\[\n> P(t,a)=\n> \\begin{cases}\n> e^{-\\gamma a}h(t-a),&t\\ge a,\\\\\n> e^{-\\gamma t}g(a-t),&t<a.\n> \\end{cases}\n> \\]\n> 两支在 $t=a$ 处连续相接需要相容条件 $h(0)=g(0)$，即 $g(0)=\\beta N(0)$。只有 $\\beta>0$ 时才能写成 $N(0)=g(0)/\\beta$；若 $\\beta=0$，相容条件仅要求 $g(0)=0$，不能由该式恢复或唯一确定 $N(0)$。早段的生存因子为 $e^{-\\gamma t}$，晚段延迟项的生存因子为 $e^{-\\gamma\\tau}$，二者不可混用。",
+      "rationale": "精修注记／特征线两支与初值退化。。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[11]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-056"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-5-1"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.2 时延系统",
+            "anchor": "design-dde"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.4 群体与分裂",
+            "anchor": "design-population"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-AGE-DDE-HISTORY"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[11]",
+        "visual_review_case": {
+          "id": "VR-TR-056",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-057",
+      "source_file": "working/lei_full/ch05.md",
+      "printed_page": 126,
+      "scan_page": 134,
+      "pdf_index_0": 133,
+      "image": "page-134.jpg",
+      "location": "原书疑点／式（5.30）首行。",
+      "original": ">",
+      "proposed": "**原书疑点／式（5.30）首行。** 扫描件首行确实印作 $\\beta+\\kappa=\\beta+\\beta(e^{-\\gamma\\tau}-1)$。但由式（5.24）直接得到 $\\beta+\\kappa=2\\beta e^{-\\gamma\\tau}$；代入式（5.28）—（5.29）后恰好得到式（5.30）第二行。因此首行与式（5.24）及本式第二行不一致，疑漏因子或排版有误。以上保留原式，不作静默替换。",
+      "rationale": "原书疑点／式（5.30）首行。。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "source_inconsistency",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[11]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-057"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-5-2"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.4 群体与分裂",
+            "anchor": "design-population"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-HEMATOPOIESIS-EQUILIBRIUM"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[11]",
+        "visual_review_case": {
+          "id": "VR-TR-057",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-058",
+      "source_file": "working/lei_full/ch05.md",
+      "printed_page": 129,
+      "scan_page": 137,
+      "pdf_index_0": 136,
+      "image": "page-137.jpg",
+      "location": "原书疑点／无量纲符号。",
+      "original": ">",
+      "proposed": "**原书疑点／无量纲符号。** 式（5.39）前的扫描件明确印作 $q=Q/\\theta$，但 $Q$ 在本节模型推导中未定义；从上下文看是在缩放 $N$，可能意指 $q=N/\\theta$。本稿保留原符号，不把这一推测冒充原文。时间缩放也沿用了同一个 $t$ 符号，实际计算时应区分有量纲时间与无量纲时间。",
+      "rationale": "原书疑点／无量纲符号。。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "source_inconsistency",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-058"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-5-3"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.2 时延系统",
+            "anchor": "design-dde"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§3.1 模块组合",
+            "anchor": "design-composition"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-HEMATOPOIESIS-EQUILIBRIUM",
+          "PT-PARAMETER-PROVENANCE"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-058",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-059",
+      "source_file": "working/lei_full/ch05.md",
+      "printed_page": 130,
+      "scan_page": 138,
+      "pdf_index_0": 137,
+      "image": "page-138.jpg",
+      "location": "独立校验／正平衡的严格条件。",
+      "original": ">",
+      "proposed": "**独立校验／正平衡的严格条件。** 在 $b_1,n,\\delta>0$ 时，$\\delta<b_1(\\mu_1-1)$ 是存在唯一 $q_*>0$ 的充要条件；它同时要求 $\\mu_1>1$，即 $\\gamma\\tau<\\ln2$。仅有 $\\gamma\\tau<\\ln2$ 并不充分。有量纲形式为 $\\kappa<\\beta_0(2e^{-\\gamma\\tau}-1)$。当 $\\delta=0$ 时应另列退化分支，不能使用除以 $\\delta$ 的上述公式；式（5.25）在 $\\gamma=0$ 时也应取极限，不能直接除以零。",
+      "rationale": "独立校验／正平衡的严格条件。。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[11]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-059"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-5-2"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.4 群体与分裂",
+            "anchor": "design-population"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.5 定性分析与验证",
+            "anchor": "design-qualitative"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-HEMATOPOIESIS-EQUILIBRIUM"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[11]",
+        "visual_review_case": {
+          "id": "VR-TR-059",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-060",
+      "source_file": "working/lei_full/ch05.md",
+      "printed_page": 130,
+      "scan_page": 138,
+      "pdf_index_0": 137,
+      "image": "page-138.jpg",
+      "location": "独立校验／首个纯虚边界与零根分支。",
+      "original": ">",
+      "proposed": "**独立校验／首个纯虚边界与零根分支。** 式（5.45）保留原书的 $-a\\sec\\omega$。由实部、虚部两式联立，首个非零频率边界可直接参数化为\n> \\[\n> a=\\omega\\cot\\omega,\\qquad\n> b=-\\frac{\\omega}{\\sin\\omega},\\qquad 0<\\omega<\\pi.\n> \\]\n> 因而 $\\omega=a\\tan\\omega$ 与 $-a\\sec\\omega$ 在通常分支上给出同一边界；但在 $a=0$ 时，$\\omega=\\pi/2$、$b=-\\pi/2$，原写法出现 $0\\cdot\\sec(\\pi/2)$ 的可去奇点，不能直接计算。另有零根边界 $a+b=0$（即 $b=-a$），它不是非零频率的 Hopf 边界。稳定区域判定应同时检查实部、虚部条件，并单独记录零根分支。",
+      "rationale": "独立校验／首个纯虚边界与零根分支。。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[8]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-060"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-5-3"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.2 时延系统",
+            "anchor": "design-dde"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.5 定性分析与验证",
+            "anchor": "design-qualitative"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-DDE-STABILITY"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[8]",
+        "visual_review_case": {
+          "id": "VR-TR-060",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-061",
+      "source_file": "working/lei_full/ch05.md",
+      "printed_page": 134,
+      "scan_page": 142,
+      "pdf_index_0": 141,
+      "image": "page-142.jpg",
+      "location": "表 5.2 数量尺度",
+      "original": "综合上述分析，模型参数如表5.2。",
+      "proposed": "**表5.2　模型的参数估计[10]（书134页）。** $A$ 行的“单位”栏原表印作100，本稿不改写数值；其数量尺度与前文估计的关系另列入待核事项。",
+      "rationale": "表 5.2 数量尺度。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-061"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-5-4"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§10.4 来源与使用边界",
+            "anchor": "design-provenance"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-PARAMETER-PROVENANCE"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-061",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-062",
+      "source_file": "working/lei_full/ch05.md",
+      "printed_page": 138,
+      "scan_page": 146,
+      "pdf_index_0": 145,
+      "image": "page-146.jpg",
+      "location": "原书内部不一致／治疗模拟中的 $\\tau_S$。",
+      "original": ">",
+      "proposed": "**原书内部不一致／治疗模拟中的 $\\tau_S$。** 本节正文第4点及随后模拟说明均称“缩短”或“减小” $\\tau_S$；但图5.6图注明确给出 $\\tau_S:2.8\\to3.6$ 天，是增加而非缩短。两种说法必须同时保留，不能选择其一后声称与原书一致。图示结论是该参数组下振幅和最小值增加、周期缩短，不等于保证消除振荡。",
+      "rationale": "原书内部不一致／治疗模拟中的 $\\tau_S$。。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "source_inconsistency",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-062"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-5-5"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§10.4 来源与使用边界",
+            "anchor": "design-provenance"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.4 群体与分裂",
+            "anchor": "design-population"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-PARAMETER-PROVENANCE"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-062",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-063",
+      "source_file": "working/lei_full/ch05.md",
+      "printed_page": 140,
+      "scan_page": 148,
+      "pdf_index_0": 147,
+      "image": "page-148.jpg",
+      "location": "原书疑点／表5.3单位指数。",
+      "original": ">",
+      "proposed": "**原书疑点／表5.3单位指数。** $K_r$ 与 $K_p$ 的单位指数在扫描件中分别清楚印作 $-s_3$ 和 $-s_4$；本页模型函数使用的幂指数则为 $r$ 和 $m$，原书未说明 $s_3,s_4$ 与它们的关系。本稿按表转录，不自行替换。",
+      "rationale": "原书疑点／表5.3单位指数。。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "source_inconsistency",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-063"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-5-4"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§10.4 来源与使用边界",
+            "anchor": "design-provenance"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§3.1 模块组合",
+            "anchor": "design-composition"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-PARAMETER-PROVENANCE"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-063",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-064",
+      "source_file": "working/lei_full/ch06.md",
+      "printed_page": 143,
+      "scan_page": 151,
+      "pdf_index_0": 150,
+      "image": "page-151.jpg",
+      "location": "原书疑点／独立校验（式 6.4）：",
+      "original": "由上面的方程可以得到常温（\\(20^\\circ\\mathrm C\\)）时枪乌贼的平衡电位为 \\(-62\\,\\mathrm{mV}\\)。这个电位也就是在正常情况下，当细胞的离子进出细胞的过程达到平衡时细胞内外的电压差。这里平衡电位是负的，表示细胞内的电压比细胞外的要低。",
+      "proposed": "**原书疑点／独立校验（式 6.4）：** 扫描原式确实把 \\([\\mathrm{Cl}^-]_{\\mathrm{out}}\\) 放在分子、\\([\\mathrm{Cl}^-]_{\\mathrm{in}}\\) 放在分母，与钾、钠正离子的内外位置相同。按本章 \\(V_m=V_{\\mathrm{in}}-V_{\\mathrm{out}}\\) 的约定，若只保留氯离子项，式（6.4）给出 \\(V_m=(RT/F)\\ln([\\mathrm{Cl}^-]_{\\mathrm{out}}/[\\mathrm{Cl}^-]_{\\mathrm{in}})\\)；但式（6.2）对 \\(z=-1\\) 给出相反的符号。例如外／内浓度比为 2 时，两者分别为 \\(+(RT/F)\\ln2\\) 与 \\(-(RT/F)\\ln2\\)。因此阴离子项不能用内外浓度相等的测试来验收。用于计算时若采用氯离子反向的常见形式，应明确标作另一约定或校正版，不得冒充原式。",
+      "rationale": "原书疑点／独立校验（式 6.4）：。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "source_inconsistency",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-064"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-6-1"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§10.4 领域模块对照",
+            "anchor": "design-source-map"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.3 数学函数契约",
+            "anchor": "design-api-math"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-NERNST-CURRENT-SIGN"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-064",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-065",
+      "source_file": "working/lei_full/ch06.md",
+      "printed_page": 147,
+      "scan_page": 155,
+      "pdf_index_0": 154,
+      "image": "page-155.jpg",
+      "location": "独立校验（两态门控退化情形）：",
+      "original": "这里 \\(V_{\\mathrm{rev}}\\) 表示平衡电位。方程（6.23）和（6.24）是霍奇金—赫胥黎方程的基础。",
+      "proposed": "**独立校验（两态门控退化情形）：** 原式（6.12）～（6.13）默认 \\(k^++k^->0\\)。若 \\(k^+=k^-=0\\)，由未编号的 \\(N_{\\mathrm O}\\) 方程可得 \\(f_{\\mathrm O}(t)=f_{\\mathrm O}(0)\\)，门状态保持初值；此时 \\(f_\\infty\\) 与 \\(\\tau\\) 的原公式均为零除，不能据式（6.19）伪造极限。另当 \\(\\beta=\\alpha\\) 时，\\(S_0,V_0\\) 的定义式须另行处理。一般情况下，固定电压且速率和为正时，式（6.19）是初值与平衡值的凸组合；独立门幂次 \\(f_{\\mathrm O}^P\\) 只适用于门独立且相同的假设。",
+      "rationale": "独立校验（两态门控退化情形）：。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[13]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-065"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-6-3"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§10.4 领域模块对照",
+            "anchor": "design-source-map"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.3 数学函数契约",
+            "anchor": "design-api-math"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-GATING-LIMITS"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[13]",
+        "visual_review_case": {
+          "id": "VR-TR-065",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-066",
+      "source_file": "working/lei_full/ch06.md",
+      "printed_page": 153,
+      "scan_page": 161,
+      "pdf_index_0": 160,
+      "image": "page-161.jpg",
+      "location": "独立校验（HH 可去奇点与温度因子）：",
+      "original": "对给定的外加电流刺激 \\(I_m\\)，求解霍奇金—赫胥黎方程就可以得到细胞膜上电压和电导的变化关系。对于不同的初始电压和外加电流，霍奇金—赫胥黎方程可以表示出非常丰富的动力学行为。目前，对该方程组的动力学研究已有非常丰富的结果，感兴趣的读者可以参考相关文献。",
+      "proposed": "**独立校验（HH 可去奇点与温度因子）：** 式（6.41）／（6.57）在 \\(V=-35\\,\\mathrm{mV}\\) 处、式（6.45）／（6.61）在 \\(V=-50\\,\\mathrm{mV}\\) 处均为 \\(0/0\\) 的可去奇点，不能直接置零。令相应 \\(z=(V+35)/10\\) 或 \\(z=(V+50)/10\\)，由\n\\[\n\\frac{z}{1-e^{-z}}=1+\\frac z2+O(z^2)\n\\]\n可得\n\\[\n\\alpha_m(-35)=1,\n\\qquad\n\\alpha_n(-50)=0.1\n\\]\n（按原书速率单位）。数值实现可使用连续极限或 \\(\\operatorname{expm1}\\) 稳定计算，并检查两点及其小邻域无 NaN／Inf、左右极限一致。温度因子 \\(\\Phi(T)\\) 按式（6.48）～（6.50）乘在三个门控导数上，不能误乘到膜电压方程或平衡值 \\(y_\\infty\\) 上。上述 \\(m^3h,n^4\\)、速率函数和参数均属枪乌贼巨轴突的特定唯象模型，不是所有神经细胞的普适定律。",
+      "rationale": "独立校验（HH 可去奇点与温度因子）：。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[13]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-066"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-6-5"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§10.4 领域模块对照",
+            "anchor": "design-source-map"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.3 数学函数契约",
+            "anchor": "design-api-math"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-GATING-LIMITS"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[13]",
+        "visual_review_case": {
+          "id": "VR-TR-066",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-067",
+      "source_file": "working/lei_full/ch06.md",
+      "printed_page": 155,
+      "scan_page": 163,
+      "pdf_index_0": 162,
+      "image": "page-163.jpg",
+      "location": "精修注记：",
+      "original": "\\[\n\\frac{dn}{dt}=-(n-n_\\infty(V))/\\tau_n(V) .\n\\tag{6.74}\n\\]",
+      "proposed": "**精修注记：** 式（6.71）原书在时间导数处印作 \\(dV/dt\\)，而同一空间模型的式（6.66）、（6.69）、（6.70）均为 \\(\\partial V/\\partial t\\)，且 \\(V=V(x,t)\\)。空间实现时应把它理解为各空间点的局部时间导数，但不得据此改写上面的原式转录。无空间梯度时，该模型应回归局部 HH 膜方程；离散轴向散度和跨膜电流还须保持式（6.63）的电荷收支。",
+      "rationale": "精修注记：。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-067"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-6-6"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.3 空间反应–扩散",
+            "anchor": "design-spatial"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§10.4 领域模块对照",
+            "anchor": "design-source-map"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-CABLE-NETWORK"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-067",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-068",
+      "source_file": "working/lei_full/ch06.md",
+      "printed_page": 155,
+      "scan_page": 163,
+      "pdf_index_0": 162,
+      "image": "page-163.jpg",
+      "location": "原书疑点／独立校验（式 6.75）：",
+      "original": "根据这里给出的神经网络动力学方程，可以研究不同参数和神经元之间关联关系下网络系统的动力学行为。相关研究内容已经超出本讲义的范围，在这里从略。",
+      "proposed": "**原书疑点／独立校验（式 6.75）：** 扫描原式的钾电流项印为 \\(-\\bar g_{\\mathrm K}n^4(V_i-V_{\\mathrm K})\\)，其中 \\(n\\) 没有下标 \\(i\\)；同式钠项使用 \\(m_i^3h_i\\)，式（6.78）和随后正文又明确使用 \\(n_i\\)。因此这里保留原式，不静默改为 \\(n_i^4\\)。若实现逐神经元独立门控，通常需明确是否应写 \\(n_i^4\\)，并记录该版本差异。断开全部耦合时，各节点应回归相应的独立 HH 方程；只有在连接对称等附加条件下，才可使用耦合项总和相消等网络不变量。",
+      "rationale": "原书疑点／独立校验（式 6.75）：。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "source_inconsistency",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-068"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-6-7"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§3.1 模块组合",
+            "anchor": "design-composition"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§10.4 领域模块对照",
+            "anchor": "design-source-map"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-CABLE-NETWORK"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-068",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-069",
+      "source_file": "working/lei_full/ch06.md",
+      "printed_page": 157,
+      "scan_page": 165,
+      "pdf_index_0": 164,
+      "image": "page-165.jpg",
+      "location": "原书疑点（习题 6.1(c)）：",
+      "original": "(d) 根据计算结果，叙述所得到的结论。",
+      "proposed": "**原书疑点（习题 6.1(c)）：** 上面电流式按扫描件转录，其中钾电流项前面为负号。但由主方程（6.47）移项，若其余各项符号不变，则该项应为 \\(+\\bar g_{\\mathrm K}n^4(V-V_{\\mathrm K})\\)。这是原书内部的符号不一致；解题或实现时需先确认采用哪一式，不得把校正后的式子冒充原题干。",
+      "rationale": "原书疑点（习题 6.1(c)）：。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "source_inconsistency",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-069"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-6-5"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§10.4 领域模块对照",
+            "anchor": "design-source-map"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-NERNST-CURRENT-SIGN"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-069",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-070",
+      "source_file": "working/lei_full/appendix_ab.md",
+      "printed_page": 159,
+      "scan_page": 167,
+      "pdf_index_0": 166,
+      "image": "page-167.jpg",
+      "location": "精修注记／独立校验：有界性、Hurwitz 判据与 Floquet 理论",
+      "original": "引入矩阵 \\(R\\)，使\n\\[\nC=e^{TR},\\qquad R=T^{-1}\\ln C.\n\\]\n再取\n\\[\nP(t)=Y(t)e^{-tR},\n\\]\n则\n\\[\n\\begin{aligned}\nP(t+T)\n&=Y(t+T)e^{-(t+T)R}\\\\\n&=Y(t)Ce^{-tR}e^{-TR}=P(t),\n\\end{aligned}\n\\]\n故 \\(P(t)\\) 是周期矩阵。令 \\(y=P(t)z\\)，则\n\\[\n\\dot z=P^{-1}(t)\\bigl(A(t)P(t)-\\dot P(t)\\bigr)z.\n\\]\n由 \\(P\\) 的定义可得 \\(\\dot P=AP-PR\\)，因此 \\(z\\) 满足常系数线性方程\n\\[\n\\dot z=Rz.\n\\tag{1.4}\n\\]\n这把周期系数线性方程组变为常系数线性方程组，即 Floquet（弗洛凯）理论。原书同时指出，这种变换需要预先知道一组基础解矩阵，而这通常做不到，除非能够把方程解出来。",
+      "proposed": "### 精修注记／独立校验：有界性、Hurwitz 判据与 Floquet 理论\n\n1. **式（1.2）只表达了非负性。** \\(x_i\\le\\infty\\) 没有给出任何有限上界，不能单独作为有界性的证明。非负不变性与有限有界性应分别验证；前一页关于 \\(f_i\\) 的两个条件才是原书给出的充分条件。\n2. **“有界系统必有正平衡点”须结合原书前提理解。** 不能把它当作任意非负 ODE 的无条件结论；还需核对所用不变区域、向量场方向及不动点定理的全部假设。\n3. **Hurwitz 判据的准确含义。** 对光滑自治非线性系统，平衡点处 Jacobian \\(A\\) 的所有特征值实部均小于零（即 \\(A\\) 为 Hurwitz 矩阵）是局部渐近稳定的充分条件，而不是必要条件。临界特征值需要另作非线性分析。例如 \\(x'=-x^3\\) 在原点渐近稳定，但 \\(A=0\\)。\n4. **原书对 \\(C\\) 的“负实部”判据有误。** 对周期变分系统的零解，应检查 \\(R\\) 的特征值实部是否为负，或等价地检查单周期矩阵 \\(C\\) 的特征值模是否均小于 \\(1\\)。不能把 \\(C\\) 的特征值具有负实部作为通用稳定判据。\n5. 取 \\(R=T^{-1}\\ln C\\) 时要求 \\(C\\) 可逆，并须处理矩阵对数及其分支。可数值核验\n   \\[\n   Y(t+T)-Y(t)C=0,\\qquad P(t+T)-P(t)=0,\\qquad \\dot z-Rz=0.\n   \\]\n6. 对自治非线性系统的非平凡周期轨道，切向扰动 \\(\\dot x(t)\\) 给出一个平凡 Floquet 乘子 \\(1\\)。轨道稳定性应检查该乘子的简单性以及横截面上其余乘子，不能要求所有乘子的模都小于 \\(1\\)。",
+      "rationale": "精修注记／独立校验：有界性、Hurwitz 判据与 Floquet 理论。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[8]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-070"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-a-1"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.5 定性分析与验证",
+            "anchor": "design-qualitative"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-ODE-JACOBIAN",
+          "PT-FLOQUET"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[8]",
+        "visual_review_case": {
+          "id": "VR-TR-070",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-071",
+      "source_file": "working/lei_full/appendix_ab.md",
+      "printed_page": 161,
+      "scan_page": 169,
+      "pdf_index_0": 168,
+      "image": "page-169.jpg",
+      "location": "精修注记／独立校验：平面平衡点分类",
+      "original": "原书还指出，对二阶有界系统，不稳定平衡点通常也蕴含生物现象：若不稳定平衡点为不稳定焦点或结点，则根据庞加莱环域定理，方程至少存在一个稳定的非常数周期解；若不稳定平衡点为鞍点，则根据向量场指标理论，至少还存在两个非鞍点平衡点（假定所有平衡点均非退化）。特别地，若这些平衡点都稳定，系统存在双稳态，这也是许多具有双稳态的基因调控网络的共同特点。",
+      "proposed": "### 精修注记／独立校验：平面平衡点分类\n\n1. 特征值必须满足 \\(\\lambda_1+\\lambda_2=-p\\) 和 \\(\\lambda_1\\lambda_2=q\\)。先由 \\(q\\) 的符号区分鞍点，再由 \\(p\\) 的符号区分稳定性；\\(q>0\\) 时再用 \\(p^2-4q\\) 区分结点与焦点，等号情形另列。\n2. **原书不稳定情形的两个判别式条件写反了。** 正确分类是：\\(p<0,q>0,p^2>4q\\) 为不稳定结点；\\(p<0,q>0,p^2<4q\\) 为不稳定焦点。图 1.1 的区域标注与此正确分类一致。\n3. **原书把周期误称为频率。** 复特征值为\n   \\[\n   \\lambda_{1,2}=-\\frac p2\\pm i\\,\\frac{\\sqrt{4q-p^2}}2,\n   \\]\n   故角频率与线性周期分别是\n   \\[\n   \\omega_{\\mathrm{ang}}=\\frac{\\sqrt{4q-p^2}}2,\n   \\qquad\n   T=\\frac{2\\pi}{\\omega_{\\mathrm{ang}}}=\\frac{4\\pi}{\\sqrt{4q-p^2}}.\n   \\]\n   例如特征值 \\(-1\\pm2i\\) 的角频率为 \\(2\\)，线性周期为 \\(\\pi\\)。\n4. 反例 \\(A=\\operatorname{diag}(1,-1)\\) 虽有正判别式，但 \\(q<0\\)，应为鞍点而非结点。\n5. 使用环域定理断言周期解前，必须验证边界轨线方向以及环域内无平衡点，不能仅凭数值轨迹猜测。",
+      "rationale": "精修注记／独立校验：平面平衡点分类。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-071"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-a-2"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.5 定性分析与验证",
+            "anchor": "design-qualitative"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-ODE-JACOBIAN"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-071",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-072",
+      "source_file": "working/lei_full/appendix_ab.md",
+      "printed_page": 162,
+      "scan_page": 170,
+      "pdf_index_0": 169,
+      "image": "page-170.jpg",
+      "location": "精修注记／独立校验：定理 1 的严格次序",
+      "original": "**证明**　由条件所定义的 \\(\\Lambda\\)，先把（1.8）改写为\n\\[\n(L-\\Lambda)u+g(u)=0,\n\\]\n其中\n\\[\ng(u)=f(u)+\\Lambda u.\n\\]\n原书称 \\(g\\) 是单调的，即对任意 \\(u_0\\ge\\varphi_1\\ge\\varphi_2\\ge v_0\\)，都有 \\(g(\\varphi_1)>g(\\varphi_2)\\)，因为\n\\[\n\\begin{aligned}\ng(\\varphi_1)-g(\\varphi_2)\n&=f(\\varphi_1)+\\Lambda\\varphi_1-f(\\varphi_2)-\\Lambda\\varphi_2\\\\\n&>-\\Lambda(\\varphi_1-\\varphi_2)+\\Lambda(\\varphi_1-\\varphi_2)=0.\n\\end{aligned}\n\\]\n定义映 \\(H_0\\) 到 \\(H_2\\) 的算子 \\(T:H_0\\to H_2\\)，使对任意 \\(\\alpha\\in H_0\\)，\\(\\beta=T\\alpha\\) 满足\n\\[\n(L-\\Lambda)\\beta+g(\\alpha)=0.\n\\]\n即\n\\[\nT\\alpha=-(L-\\Lambda)^{-1}g(\\alpha).\n\\]\n下面证明 \\(T\\) 的单调性。若 \\(v_0\\le\\alpha_1\\le\\alpha_2\\le u_0\\)，则原书声称 \\(T\\alpha_1\\le T\\alpha_2\\)，并有下页计算。",
+      "proposed": "### 精修注记／独立校验：定理 1 的严格次序\n\n原书条件（2）允许 \\(\\varphi_1=\\varphi_2\\)，但严格不等式在此时会要求 \\(0>0\\)；证明中“对任意……都有 \\(g(\\varphi_1)>g(\\varphi_2)\\)”也存在同样问题。数学上应限定所比较的分量满足 \\(\\varphi_1>\\varphi_2\\)，或改用与定理所要求单调性相容的非严格形式\n\\[\nf_i(\\varphi_1)-f_i(\\varphi_2)\\ge-\\lambda_i(\\varphi_{1,i}-\\varphi_{2,i}),\n\\]\n并明确逐分量含义。不能在相等点要求严格不等式。",
+      "rationale": "精修注记／独立校验：定理 1 的严格次序。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[15]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-072"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-a-3"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.3 空间反应–扩散",
+            "anchor": "design-spatial"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§3.4 约束作用域",
+            "anchor": "design-constraints"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-UPPER-LOWER-CERTIFICATE"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[15]",
+        "visual_review_case": {
+          "id": "VR-TR-072",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-073",
+      "source_file": "working/lei_full/appendix_ab.md",
+      "printed_page": 165,
+      "scan_page": 173,
+      "pdf_index_0": 172,
+      "image": "page-173.jpg",
+      "location": "精修注记／独立校验：上下解算子及证明边界",
+      "original": "**定理 2**　考虑边值问题\n\\[\nu''-f(u,x)=0,\\qquad u(0)=u(1)=0.\n\\tag{1.19}\n\\]\n如果函数 \\(f\\) 关于 \\(u\\) 是单调的，则方程（1.19）至多有一个解。",
+      "proposed": "### 精修注记／独立校验：上下解算子及证明边界\n\n1. 书 163 页 \\(L=(L_1,L_2,L_2)\\) 与其后立即定义的 \\(L_3\\) 不一致；按上下文应为 \\(L=(L_1,L_2,L_3)\\)。这里保留原印法并标明这一排印疑点。\n2. 四种边界的 \\(L\\) 和 \\(f\\) 必须配套使用，边界项符号服务于 \\((L-\\Lambda)^{-1}\\) 的负性。不能把某一种 Dirichlet 边界的符号无条件复制到 Neumann 或混合边界。\n3. 原书若干极值论证由 \\(\\alpha_i\\ge0\\) 直接写出了 \\(\\beta'(0)>0\\)、\\(\\beta'(1)<0\\) 或 \\(\\beta(1)<0\\) 等严格不等式；仅由非严格假设通常只能先得到相应的 \\(\\ge\\) 或 \\(\\le\\)。严格号需要额外非退化条件，非严格负性结论应按相应的弱最大值原理重新核验。\n4. 应用上下解结论时，内部残差与边界残差须在同一 \\(L,f\\) 定义下检查，并验证 \\(v_0\\le u_0\\)、迭代单调性、上下夹逼及逆算子负性。数值解最终仍须代回原式 \\(u''-f(u,x)=0\\) 和原始边界，而不能只满足抽象迭代式。",
+      "rationale": "精修注记／独立校验：上下解算子及证明边界。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[15]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-073"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-a-3"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.3 空间反应–扩散",
+            "anchor": "design-spatial"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§3.4 约束作用域",
+            "anchor": "design-constraints"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-UPPER-LOWER-CERTIFICATE"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[15]",
+        "visual_review_case": {
+          "id": "VR-TR-073",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-074",
+      "source_file": "working/lei_full/appendix_ab.md",
+      "printed_page": 166,
+      "scan_page": 174,
+      "pdf_index_0": 173,
+      "image": "page-174.jpg",
+      "location": "精修注记／独立校验：唯一性、上下解标签与积分界",
+      "original": "**定理 4**　考虑两个边值问题\n\\[\nu_1''-q_1(x)u_1(x)+f(x)=0,\n\\qquad u_1'(0)=u_1(1)=0\n\\tag{1.22}\n\\]\n和\n\\[\nu_2''-q_2(x)u_2(x)+f(x)=0,\n\\qquad u_2'(0)=u_2(1)=0.\n\\tag{1.23}\n\\]",
+      "proposed": "### 精修注记／独立校验：唯一性、上下解标签与积分界\n\n1. **唯一性所需单调方向。** 定理 2 的证明实际使用 \\(q(x)\\ge0\\)，即 \\(f\\) 关于 \\(u\\) 单调不减，而非任意意义的“单调”。差商在 \\(u_1(x)=u_2(x)\\) 处需通过连续延拓或避免直接使用。更稳健的证明可直接对两解之差 \\(w\\) 分部积分；对混合齐次差边界有\n   \\[\n   -\\int_0^1|w'|^2\\,dx\n   =\\int_0^1w\\,[q(x,u_1)-q(x,u_2)]\\,dx\\ge0,\n   \\]\n   因而 \\(w\\equiv0\\)，无需在零点强行构造差商。齐次 Dirichlet 以外的唯一性只能使用原书列出的相容边界或另给证明。\n2. **定理 3 的上下解名称与最终夹逼方向相反。** 令\n   \\[\n   R[u]=u''-q(x,u)+f(x),\\qquad\n   U(x)=\\int_x^1\\int_0^s f(t)\\,dt\\,ds.\n   \\]\n   则\n   \\[\n   U'(0)=0,\\qquad U(1)=0,\\qquad U''=-f(x).\n   \\]\n   零函数成为下解需要\n   \\[\n   R[0]=f(x)-q(x,0)\\ge0,\n   \\]\n   而仅由 \\(f\\ge0,q\\ge0,q_u\\ge0\\) 不能推出这一条件。若另加 \\(q(x,0)=0\\) 且 \\(f\\ge0\\)，则 \\(R[0]\\ge0\\)；在相关正区间 \\(q\\ge0\\) 时，\\(R[U]=-q(x,U)\\le0\\)。因此 \\(0\\) 与 \\(U\\) 分别按下解、上解进入证书，才与 \\(0\\le u\\le U\\) 一致。\n3. 交叉审计材料曾以 \\(q\\equiv1,f\\equiv0,u=(x^2-1)/2\\) 作为反例，但该函数并不满足 \\(u''-u=0\\)，故这里不采用这一反例。需要保留的核心问题是：原书没有列出使零函数和 \\(U\\) 构成所声称上下解的完整残差条件。\n4. 积分界只对应本节特定混合边界 \\(u'(0)=u(1)=0\\)，不能直接推广到其他边界；所有单调性与符号条件均须在整个相关区间成立。",
+      "rationale": "精修注记／独立校验：唯一性、上下解标签与积分界。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[15]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-074"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-a-4"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.3 空间反应–扩散",
+            "anchor": "design-spatial"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.5 定性分析与验证",
+            "anchor": "design-qualitative"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-UPPER-LOWER-CERTIFICATE"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[15]",
+        "visual_review_case": {
+          "id": "VR-TR-074",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-075",
+      "source_file": "working/lei_full/appendix_ab.md",
+      "printed_page": 167,
+      "scan_page": 175,
+      "pdf_index_0": 174,
+      "image": "page-175.jpg",
+      "location": "精修注记／独立校验：比较定理",
+      "original": "**证明**　令\n\\[\nw(x)=u_2(x)-u_1(x),\n\\]\n则 \\(w\\) 满足\n\\[\nw''-q_2(x)w+(q_1(x)-q_2(x))u_1(x)=0,\n\\qquad w'(0)=w(1)=0.\n\\]\n根据最大值原理（文献[86]的定理 4.1），原书称上述方程只有正解，因此 \\(w(x)>0\\)，即 \\(u_1(x)<u_2(x)\\)。证明结束。",
+      "proposed": "### 精修注记／独立校验：比较定理\n\n比较结论必须保留逐点前提 \\(q_1>q_2\\) 和 \\(u_1>0\\)。严格不等式应理解为共同内点范围；在共同 Dirichlet 端点 \\(x=1\\)，两解均满足 \\(u_1(1)=u_2(1)=0\\)，故原书“对任意 \\(x\\in[0,1]\\) 都有严格小于”在端点不能成立。端点相等不与内部严格比较矛盾。\n\n# 附录 B　随机微分方程",
+      "rationale": "精修注记／独立校验：比较定理。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[15]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-075"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-a-4"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.3 空间反应–扩散",
+            "anchor": "design-spatial"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-UPPER-LOWER-CERTIFICATE"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[15]",
+        "visual_review_case": {
+          "id": "VR-TR-075",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-076",
+      "source_file": "working/lei_full/appendix_ab.md",
+      "printed_page": 170,
+      "scan_page": 178,
+      "pdf_index_0": 177,
+      "image": "page-178.jpg",
+      "location": "精修注记／独立校验：随机积分与一维伊藤公式",
+      "original": "原书用 Taylor 展开简单验证。随机过程 \\(x(t)\\) 除依赖于时间 \\(t\\)，还依赖于过程 \\(W_t\\)，故可记为 \\(x(t,W_t)\\)。把 \\(V(x,t)\\) 展开：\n\\[\n\\begin{aligned}\ndV(x,t)\n={}&V(x(t+dt),t+dt)-V(x(t),t)\\\\\n={}&\\frac{\\partial V}{\\partial t}dt+\\frac{\\partial V}{\\partial x}dx\n+\\frac12\\frac{\\partial^2V}{\\partial x^2}(dx)^2+o(dt)\\\\\n={}&\\frac{\\partial V}{\\partial t}dt\n+\\frac{\\partial V}{\\partial x}\\bigl(f(x,t)dt+g(x,t)dW_t\\bigr)\\\\\n&+\\frac12\\frac{\\partial^2V}{\\partial x^2}\n\\bigl(f(x,t)dt+g(x,t)dW_t\\bigr)^2+o(dt)\\\\\n={}&\\frac{\\partial V}{\\partial t}dt\n+\\frac{\\partial V}{\\partial x}\\bigl(f(x,t)dt+g(x,t)dW_t\\bigr)\n+\\frac12\\frac{\\partial^2V}{\\partial x^2}g(x,t)(dW_t)^2+o(dt)\\\\\n={}&\\left(\\frac{\\partial V}{\\partial t}+\\frac{\\partial V}{\\partial x}f(x,t)\n+\\frac12\\frac{\\partial^2V}{\\partial x^2}g(x,t)^2\\right)dt\n+\\frac{\\partial V}{\\partial x}g(x,t)dW_t+o(dt).\n\\end{aligned}\n\\]\n最后一步是关键，用到关系 \\(\\langle(dW_t)^2\\rangle=dt\\)。",
+      "proposed": "### 精修注记／独立校验：随机积分与一维伊藤公式\n\n1. \\(dW\\) 的缩放是 \\(\\sqrt{dt}\\)，不是 \\(dt\\)；不同噪声维度相互独立。白噪声写法只能作为形式输入，数值实现以积分增量为准。\n2. 每个 SDE 必须声明 Itô／Stratonovich 解释。左端点与中点例子可直接作为两种解释的单元测试；转换前后的漂移不能混用。\n3. 使用（2.7）要求 \\(V\\) 具有所需时间、空间导数，\\(f,g\\) 满足相应可积性。Itô 修正项 \\(\\tfrac12V_{xx}g^2\\) 不可遗漏。\n4. 书 170 页倒数第二个展开式中，二阶项印作 \\(g(x,t)(dW_t)^2\\)，没有给 \\(g\\) 加平方；最后一行恢复为 \\(g(x,t)^2\\)。这里保留该中间排印疑点，正确的二次项应为 \\(\\tfrac12V_{xx}g^2(dW_t)^2\\)。",
+      "rationale": "精修注记／独立校验：随机积分与一维伊藤公式。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[5]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-076"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-b-2"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.3 数学函数契约",
+            "anchor": "design-api-math"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-ITO-FORMULA"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[5]",
+        "visual_review_case": {
+          "id": "VR-TR-076",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-077",
+      "source_file": "working/lei_full/appendix_ab.md",
+      "printed_page": 171,
+      "scan_page": 179,
+      "pdf_index_0": 178,
+      "image": "page-179.jpg",
+      "location": "精修注记／独立校验：高维伊藤公式与线性例",
+      "original": "作为伊藤公式的应用，求解线性随机微分方程\n\\[\ndx=a(t)x\\,dt+b(t)x\\,dW_t.\n\\tag{2.9}\n\\]\n令 \\(V(x)=\\log x\\)。由伊藤公式，\n\\[\n\\begin{aligned}\ndV\n&=\\left(\\frac1x a(t)x-\\frac12\\frac1{x^2}(b(t)x)^2\\right)dt\n+\\frac1x b(t)x\\,dW_t\\\\\n&=\\left(a(t)-\\frac12b^2(t)\\right)dt+b(t)dW_t.\n\\end{aligned}\n\\]\n因此 \\(V(t)=V(x(t))\\) 由积分\n\\[\nV=V(0)+\\int_0^t\\left(a(s)-\\frac12b^2(s)\\right)ds\n+\\int_0^tb(s)dW_s\n\\]\n给出，从而（2.9）的解为\n\\[\nx(t)=x(0)\\exp\\left(\n\\int_0^t\\left(a(s)-\\frac12b^2(s)\\right)ds\n+\\int_0^tb(s)dW_s\n\\right).\n\\]",
+      "proposed": "### 精修注记／独立校验：高维伊藤公式与线性例\n\n1. **原书式（2.8）的随机项缺少梯度因子。** 它只印了 \\(\\sum_k b_k^j dW_t^k\\)，其中自由指标 \\(j\\) 与求和不完整。独立校验的完整常用形式为\n   \\[\n   dV=\\left[V_t+\\sum_jV_{X^j}a^j\n   +\\frac12\\sum_{i,j,k}b_k^iV_{X^iX^j}b_k^j\\right]dt\n   +\\sum_{j=1}^n\\sum_{k=1}^mV_{X^j}b_k^j\\,dW_t^k.\n   \\]\n   此式是校正形式，不冒充扫描件原式。矩阵写法中随机项为 \\(\\nabla V^{\\mathsf T}B\\,dW\\)，二次变差率为 \\(BB^{\\mathsf T}dt\\)。\n2. 用 \\(V(X)=X^j\\) 应回归原 SDE 的第 \\(j\\) 个分量；用常数 \\(V\\) 时漂移和随机项必须同时为零。一维、高维的二阶项均须保留因子 \\(\\tfrac12\\)。\n3. 对数变换要求过程位于 \\(x>0\\) 的定义域。指数中的漂移是 \\(a-\\tfrac12b^2\\)，不是 \\(a\\)；正初值下该显式公式保持正性。",
+      "rationale": "精修注记／独立校验：高维伊藤公式与线性例。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[16]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-077"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-b-2"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.3 数学函数契约",
+            "anchor": "design-api-math"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.5 生成元组合",
+            "anchor": "design-generators"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-ITO-FORMULA"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[16]",
+        "visual_review_case": {
+          "id": "VR-TR-077",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-078",
+      "source_file": "working/lei_full/appendix_ab.md",
+      "printed_page": 174,
+      "scan_page": 182,
+      "pdf_index_0": 181,
+      "image": "page-182.jpg",
+      "location": "精修注记／独立校验：FPE、概率流与 Kramers–Moyal 展开",
+      "original": "推导福克尔—普朗克方程时，对概率密度函数近似到 Taylor 展开的第二项，也可以包含更高阶项。特别地，若包含所有项，就得到克雷默斯—穆瓦亚尔（Kramers–Moyal）展开。对于一维方程，其形式为[96]\n\\[\n\\frac{\\partial P(x,t)}{\\partial t}\n=\\sum_{\\nu=1}^{\\infty}\\frac{(-1)^\\nu}{\\nu!}\n\\left(\\frac{\\partial}{\\partial x}\\right)^\\nu(a_\\nu(x)P),\n\\tag{2.15}\n\\]\n其中\n\\[\na_\\nu(x)=\\langle(\\Delta x)^\\nu\\rangle\n:=\\lim_{dt\\to0}\\frac1{dt}\n\\int_{\\Delta x\\in\\mathbb R}(\\Delta x)^\\nu\nW(\\Delta x,dt;x,t)d\\Delta x.\n\\]",
+      "proposed": "### 精修注记／独立校验：FPE、概率流与 Kramers–Moyal 展开\n\n1. **扩散矩阵与二阶项。** 上述公式即\n   \\[\n   G=BB^{\\mathsf T},\n   \\]\n   因而 \\(G=G^{\\mathsf T}\\) 且 \\(G\\) 半正定。二阶项前有 \\(\\tfrac12\\)，空间导数作用于整个 \\(G_{ij}P\\)，不能只作用于 \\(P\\)。\n2. **概率守恒。** 连续方程采用 \\(P_t+\\nabla\\cdot J=0\\)。在无通量边界等适当条件下，总概率守恒；离散格式也应检验离散归一。必须同时检查 \\(P\\ge0\\) 和 \\(\\int P=1\\)，并明确边界是否存在概率流损失。\n3. **静态不等于处处零流。** 静态条件只要求 \\(\\nabla\\cdot J=0\\)，不自动等价于每处 \\(J=0\\)。例如单位圆上的均匀密度配常数切向漂移，可有非零常数 \\(J\\) 而 \\(\\partial_xJ=0\\)。\n4. **随机积分解释须一致。** 若原始 SDE 是 Stratonovich 形式，接入这里的 Itô FPE 前必须先按（2.4）或（2.6）转换漂移，否则 FPE 漂移项会出错。\n5. **Kramers–Moyal 展开与截断。** 式（2.15）的 \\((-1)^\\nu/\\nu!\\)、导数阶数和矩定义须一致。对适当正则的 Itô 扩散过程，二阶 FPE 是精确前向方程；对原始跳跃过程，二阶形式一般是 Kramers–Moyal 展开的截断近似。推导中交换极限、积分和微分需要相应正则条件。\n6. 转移核 \\(W(\\Delta x,dt;x,t)\\) 不要与 Wiener 过程 \\(W_t\\) 混淆。书 171 页把密度定义写成 \\(P(x,t)dxdt\\) 并配一个时间区间；固定时刻的常用概率密度解释通常写为 \\(P(x,t)dx\\)，这里保留原书表达并标明这一差异。",
+      "rationale": "精修注记／独立校验：FPE、概率流与 Kramers–Moyal 展开。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[5]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-078"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-b-3"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§1.4E FPE",
+            "anchor": "design-fpe"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.3 数学函数契约",
+            "anchor": "design-api-math"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-FPE-PROBABILITY",
+          "PT-ITO-FORMULA"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[5]",
+        "visual_review_case": {
+          "id": "VR-TR-078",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-079",
+      "source_file": "working/lei_full/appendix_ab.md",
+      "printed_page": 175,
+      "scan_page": 183,
+      "pdf_index_0": 182,
+      "image": "page-183.jpg",
+      "location": "式（2.18）—（2.20）多噪声格式",
+      "original": "还可以用差分代替 \\(\\partial b_k^j/\\partial X_t^l\\)。定义\n\\[\nY_{t_i,k}=(Y_{t_i,k}^1,\\ldots,Y_{t_i,k}^n),\n\\]\n使\n\\[\nY_{t_i,k}^l=X_{t_i}^l+b_k^l(X_{t_i},t_i)\n\\left((\\Delta W_{t_i}^k)^2-\\Delta t\\right).\n\\]\n则近似到一阶，有\n\\[\nb_k^j(Y_{t_i,k},t_i)-b_k^j(X_{t_i},t_i)\n=\\sum_{l=1}^n\\frac{\\partial b_k^j}{\\partial X_t^l}(X_{t_i},t_i)\n b_k^l(X_{t_i},t_i)\\left((\\Delta W_{t_i}^k)^2-\\Delta t\\right).\n\\]\n因此得到无导数算法：\n\\[\nY_{t_i,k}^l=X_{t_i}^l+b_k^l(X_{t_i},t_i)\n\\left((\\Delta W_{t_i}^k)^2-\\Delta t\\right),\n\\tag{2.19}\n\\]\n\\[\n\\begin{aligned}\nX_{t_{i+1}}^j={}&X_{t_i}^j+a^j(X_{t_i},t_i)\\Delta t\n+\\sum_{k=1}^m b_k^j(X_{t_i},t_i)\\Delta W_{t_i}^k\\\\\n&+\\frac12\\sum_{k=1}^m\n\\left[b_k^j(Y_{t_i,k},t_i)-b_k^j(X_{t_i},t_i)\\right].\n\\end{aligned}\n\\tag{2.20}\n\\]",
+      "proposed": "### 精修注记／独立校验：多噪声格式与收敛含义\n\n1. **原书没有区分强、弱收敛阶。** “1.0 阶”只能作为原书称谓保留，不能自动扩张为强一阶或弱一阶结论。实现时必须另行声明噪声结构、积分解释和收敛检验类型。\n2. **独立增量的交叉积不能在路径上随意略去。** 交叉项均值为零，不等于每条路径上的交叉迭代积分为零。最小反例为\n   \\[\n   dX=dW_1,\\qquad dY=X\\,dW_2,\\qquad X(0)=Y(0)=0.\n   \\]\n   精确单步为\n   \\[\n   Y_h=\\int_0^hW_1(s)dW_2(s),\n   \\qquad \\operatorname{Var}(Y_h)=\\frac{h^2}{2},\n   \\]\n   而只保留对角修正的步骤给出零。累积到固定 \\(T\\) 时，独立局部遗漏项的总方差为 \\(Th/2\\)，故此例 RMS 误差仅为 \\(O(\\sqrt h)\\)。因此原推导不能解释为一般多噪声系统的强一阶 Milstein 格式。\n3. 式（2.18）中的 \\(\\Delta W^k\\) 必须是均值零、方差 \\(\\Delta t\\) 的高斯增量。冻结系数时，\\((\\Delta W^k)^2-\\Delta t\\) 的均值为零；修正项的 \\(\\tfrac12\\) 和减去的 \\(\\Delta t\\) 均不可省略。\n4. 当 \\(b\\) 与状态无关时，修正项为零，格式回归 Euler–Maruyama；无噪声时回归显式 Euler。导数形式与无导数形式应在相同步长、相同随机路径下比较小步长展开，辅助状态 \\(Y_{t_i,k}\\) 必须与同一个 \\(\\Delta W^k\\) 和时间格点配套。\n5. 状态非负性或概率保持不是该格式的自动性质，必须单独测试；一般多噪声强一阶性需要额外的迭代积分项。",
+      "rationale": "式（2.18）—（2.20）多噪声格式。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "已按 visual_evidence 所列页图完成第二轮直接视觉复核，原式／原码转录与所见一致；数学一致性或回归检查按 verification_case 执行。原书自身的疑点或适用边界仍未因此关闭。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit; main_agent_second_pass_visual",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "VERIFIED",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[16]",
+      "visual_verified_by": "main_agent_second_pass",
+      "visual_verified_at": "2026-12-03",
+      "visual_evidence": [
+        "page-183.jpg"
+      ],
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-079"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-b-4"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.3 数学函数契约",
+            "anchor": "design-api-math"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-MILSTEIN-MULTINOISE"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[16]",
+        "visual_review_case": {
+          "id": "VR-TR-079",
+          "status": "VERIFIED"
+        }
+      }
+    },
+    {
+      "id": "TR-080",
+      "source_file": "working/lei_full/appendix_ab.md",
+      "printed_page": 176,
+      "scan_page": 184,
+      "pdf_index_0": 183,
+      "image": "page-184.jpg",
+      "location": "精修注记／独立校验：Box–Muller、Brownian 增量与 Marsaglia 发生器",
+      "original": "原书最后称，所得序列 \\(\\{U_n\\}\\) 是区间 \\([0,1]\\) 内均匀分布的随机数。",
+      "proposed": "### 精修注记／独立校验：Box–Muller、Brownian 增量与 Marsaglia 发生器\n\n1. **原书正态变换漏了因子 2。** 原式\n   \\[\n   s_{\\mathrm{book}}=\\sqrt{-\\ln f_1}\\cos(2\\pi f_2)\n   \\]\n   的方差为 \\(1/2\\)，不是标准正态。因为\n   \\[\n   \\mathbb E[-\\ln U]=1,\n   \\qquad\n   \\mathbb E[\\cos^2(2\\pi V)]=\\frac12.\n   \\]\n   常用 Box–Muller 校正形式为\n   \\[\n   s_{\\mathrm{checked}}=\\sqrt{-2\\ln f_1}\\cos(2\\pi f_2),\n   \\qquad\n   \\Delta W=\\sqrt{\\Delta t}\\,s_{\\mathrm{checked}}.\n   \\]\n   校正式与原式必须分开保存。\n2. 取 \\(\\Delta t=1/4\\) 时，原书少因子 2 的版本给出增量方差 \\(1/8\\)，正确版本给出 \\(1/4\\)。只检查零均值无法发现该错误；大样本检验须同时检查正态数均值近 \\(0\\)、方差近 \\(1\\)，以及 \\(\\Delta W\\) 均值近 \\(0\\)、方差近 \\(\\Delta t\\)。\n3. 原书 \\(N(0,\\sqrt{\\Delta t})\\) 的第二参数实际指标准差；若接口采用方差参数化，应写 \\(N(0,\\Delta t)\\)。无论采用哪种记法，\\(\\Delta W\\) 的方差必须是 \\(\\Delta t\\)。\n4. 为使对数有限，应取 \\(0<f_1\\le1\\)（实际 Box–Muller 通常如此处理），避免 \\(f_1=0\\) 导致对数发散；\\(f_2\\) 为独立均匀数，\\(\\Delta t>0\\)。\n5. **第一种二元运算没有定义 \\(x=y\\) 的分支。** 实现时必须显式补充约定，不能产生未定义行为。两种运算 `\\cdot` 与 `\\circ` 不可混用。递推还需 97 个 \\(x\\) 初值和一个 \\(c_0\\)，合计 98 个种子值。\n6. 应测试均匀输出范围、序列递推、固定种子可复现性及不同流的独立性。原书声称的周期 \\(2^{144}\\) 在此只作算法资料记录，不重新证明；周期长也不能替代统计质量测试，更不意味着适用于所有科学计算用途。",
+      "rationale": "精修注记／独立校验：Box–Muller、Brownian 增量与 Marsaglia 发生器。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[17]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-080"
+        },
+        "formula_reference": {
+          "document": "雷书数学约束汇总_第4至6章及附录.md",
+          "anchor": "source-b-b-5"
+        },
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.4 模拟与随机流",
+            "anchor": "design-simulation"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.3 数学函数契约",
+            "anchor": "design-api-math"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-BROWNIAN-RNG"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[17]",
+        "visual_review_case": {
+          "id": "VR-TR-080",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-081",
+      "source_file": "working/lei_full/appendix_c.md",
+      "printed_page": 178,
+      "scan_page": 186,
+      "pdf_index_0": 185,
+      "image": "page-186.jpg",
+      "location": "式（3.2）与 eq2.ode",
+      "original": "```text\n# eq2.ode\ndx/dt=f(delay(x,tau)) - b * x\nf(x)=1/(1 + a * x)\npar a=1, b=2, tau=2\nx(0)=0\n@ total=100,bound=100,delay=100,maxstor=50000,dt=0.001,noutput=100\ndone\n```",
+      "proposed": "**精修注记：**式（3.2）及上述代码均按扫描件转录。式（3.2）的历史条件印为 \\(\\tau<s<0\\)，未擅加负号；式中分母含 \\(a x(t-\\tau)^2\\)，而 `eq2.ode` 的函数定义为 `f(x)=1/(1 + a * x)`，两者在平方项上不一致，属于原书疑点，本稿不直接改式或改码。",
+      "rationale": "式（3.2）与 eq2.ode。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "已按 visual_evidence 所列页图完成第二轮直接视觉复核，原式／原码转录与所见一致；数学一致性或回归检查按 verification_case 执行。原书自身的疑点或适用边界仍未因此关闭。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "main_agent_second_pass_visual",
+      "issue_type": "mathematical_refinement",
+      "visual_status": "VERIFIED",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "visual_verified_by": "main_agent_second_pass",
+      "visual_verified_at": "2026-12-03",
+      "visual_evidence": [
+        "page-186.jpg"
+      ],
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-081"
+        },
+        "formula_reference": null,
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.2 时延系统",
+            "anchor": "design-dde"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§10.4 来源与使用边界",
+            "anchor": "design-provenance"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-XPPAUT-DDE"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-081",
+          "status": "VERIFIED"
+        }
+      }
+    },
+    {
+      "id": "TR-082",
+      "source_file": "working/lei_full/appendix_c.md",
+      "printed_page": 179,
+      "scan_page": 187,
+      "pdf_index_0": 186,
+      "image": "page-187.jpg",
+      "location": "精修注记：",
+      "original": "该文件的结束语句 `done` 印在下页顶部。",
+      "proposed": "**精修注记：**式（3.4）左边界的导数在扫描件中明确印为 \\(\\partial c/\\partial t\\)，本稿据此保留，未改作空间导数。式（3.5）及代码中的指标范围、初值行和 `c100=0` 也均按原书保留。",
+      "rationale": "精修注记：。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "mathematical_refinement",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-082"
+        },
+        "formula_reference": null,
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§2.3 空间反应–扩散",
+            "anchor": "design-spatial"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§10.4 来源与使用边界",
+            "anchor": "design-provenance"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-XPPAUT-PDE"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-082",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-083",
+      "source_file": "working/lei_full/appendix_c.md",
+      "printed_page": 180,
+      "scan_page": 188,
+      "pdf_index_0": 187,
+      "image": "page-188.jpg",
+      "location": "原书疑点：",
+      "original": "- 图 3.1(a) 显示主界面、左侧菜单和右侧绘图区。图中可辨识的左侧菜单依次为 `Initialconds`、`Continue`、`Nullcline`、`Dir.field/flow`、`Window/zoom`、`phAse space`、`Kinescope`、`Graphic stuff`、`nUmerics`、`File`、`Parameters`、`Erase`、`Makewindow`、`Text,etc`、`Sing pts`、`Viewaxes`、`Xi vs t`、`Restore`、`3d-params`、`Bndryval`；底部可见 `Clear screen`，下方还有三个标为 `Par/Var?` 的控制条及 `go` 按钮。\n- 图 3.1(b) 的 ICs 窗口有 `Close`、`Ok`、`Default`、`Cancel`、`Go` 按钮，初值栏显示 `X` 为 `1`、`Y` 为 `0`。\n- 图 3.1(c) 同样有 `Close`、`Ok`、`Default`、`Cancel`、`Go` 按钮，数值栏显示 `mu=-1`、`gamma=3`。\n-",
+      "proposed": "**原书疑点：**图题将图 3.1(c) 称为“BCs 窗口”，但图内显示的是 `mu`、`gamma` 两个参数，正文也把 `Param` 说明为参数设置入口；本稿保留原图题，不据此改写为另一窗口名称。",
+      "rationale": "原书疑点：。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "原式／原文与相关公式、图注或代码的一致性检查；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "OPEN",
+      "reviewer": null,
+      "issue_type": "source_inconsistency",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "aivc_traceability": {
+        "linkage": "BACKGROUND",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-083"
+        },
+        "formula_reference": null,
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§10.4 来源与使用边界",
+            "anchor": "design-provenance"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-SOFTWARE-PROVENANCE"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-083",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-084",
+      "source_file": "working/lei_full/appendix_c.md",
+      "printed_page": 183,
+      "scan_page": 191,
+      "pdf_index_0": 190,
+      "image": "page-191.jpg",
+      "location": "原书疑点：",
+      "original": "这里 `Lab` 表示在图中的标号，`0` 表示没有标示；`Ty` 表示类型，其中 `EP` 表示端点，原书正文写作 `HP` 表示 Hopf 分岔点；`Im` 和 `V` 分别表示对应的数值。",
+      "proposed": "**原书疑点：**示例表内的类型值为 `HB`，紧接着的正文却用 `HP` 解释 Hopf 分岔点。两种写法均按原书保留。",
+      "rationale": "原书疑点：。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "既有数学一致性检查与回归案例；第二轮独立视觉复核尚未完成。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "existing_mathematical_audit",
+      "issue_type": "source_inconsistency",
+      "visual_status": "OPEN",
+      "audit_reference": "audit/foundations.md; audit/second_transcription.md#T-004",
+      "verification_case": "working/verify_audit_fixes.py::foundation_checks[8]",
+      "aivc_traceability": {
+        "linkage": "DIRECT",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-084"
+        },
+        "formula_reference": null,
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§5.5 定性分析与验证",
+            "anchor": "design-qualitative"
+          },
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§10.4 来源与使用边界",
+            "anchor": "design-provenance"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-BIFURCATION-LABEL"
+        ],
+        "existing_regression": "working/verify_audit_fixes.py::foundation_checks[8]",
+        "visual_review_case": {
+          "id": "VR-TR-084",
+          "status": "OPEN"
+        }
+      }
+    },
+    {
+      "id": "TR-085",
+      "source_file": "working/lei_full/appendix_c.md",
+      "printed_page": 184,
+      "scan_page": 192,
+      "pdf_index_0": 191,
+      "image": "page-192.jpg",
+      "location": "书页 184—185 run.csh 脚本",
+      "original": "建立 `output` 目录；运行脚本命令见下页。",
+      "proposed": "**精修注记／原书疑点：**以上脚本不擅自改写为可执行修正版。扫描件中的 `pars = \\`cat Im_to_use\\`` 在等号两侧留有空格；`sed` 的匹配文本印为 `par = xxx`，而前面的 ODE 行印为 `par Im=xxx`；`mv` 行中的输出路径印为 `output/output - $count.dat`，连字符两侧有空格。上述写法均与通常的脚本写法或前后文存在不一致，需与原书或作者源代码核对后才能另作校正。",
+      "rationale": "书页 184—185 run.csh 脚本。完整理由与推导保留在主稿对应注记中。",
+      "verification_method": "已按 visual_evidence 所列页图完成第二轮直接视觉复核，原式／原码转录与所见一致；数学一致性或回归检查按 verification_case 执行。原书自身的疑点或适用边界仍未因此关闭。",
+      "impact": "引用或实现前须区分原式与校正版，并检查本注记列出的适用边界。",
+      "status": "PARTIAL",
+      "reviewer": "main_agent_second_pass_visual",
+      "issue_type": "source_inconsistency",
+      "visual_status": "VERIFIED",
+      "audit_reference": "audit/second_transcription.md#T-003/T-004",
+      "verification_case": null,
+      "visual_verified_by": "main_agent_second_pass",
+      "visual_verified_at": "2026-12-03",
+      "visual_evidence": [
+        "page-192.jpg",
+        "page-193.jpg"
+      ],
+      "aivc_traceability": {
+        "linkage": "BACKGROUND",
+        "source": {
+          "document": "雷书全书内容提取与精修.md",
+          "anchor": "tr-085"
+        },
+        "formula_reference": null,
+        "design_targets": [
+          {
+            "document": "AIVC可组装约束系统_数学与函数设计.md",
+            "section": "§10.4 来源与使用边界",
+            "anchor": "design-provenance"
+          }
+        ],
+        "planned_test_ids": [
+          "PT-SOFTWARE-PROVENANCE"
+        ],
+        "existing_regression": null,
+        "visual_review_case": {
+          "id": "VR-TR-085",
+          "status": "VERIFIED"
+        }
+      }
+    }
+  ],
+  "priority_visual_review_count": 7,
+  "aivc_traceability": {
+    "schema_version": "1.0.0",
+    "issue_coverage": 85,
+    "direct_count": 83,
+    "background_count": 2,
+    "planned_test_count": 39,
+    "design_document": "AIVC可组装约束系统_数学与函数设计.md",
+    "design_crosswalk_anchor": "aivc-issue-crosswalk",
+    "planned_test_catalog_anchor": "aivc-planned-tests",
+    "status_rule": "PLANNED 不表示已执行；VERIFIED 只表示页图转录复核；FC-nn 只有 verification_case 指向的既有回归已执行。"
+  }
+}

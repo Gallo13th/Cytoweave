@@ -1,0 +1,93 @@
+{
+  "assembly": "GRCh38",
+  "cellranger_version": "3.0.0",
+  "chemistry": "10x Chromium Single Cell 3' v3",
+  "dataset_name": "1k PBMCs from a healthy donor (v3 chemistry)",
+  "dataset_url": "https://www.10xgenomics.com/datasets/1-k-pbmcs-from-a-healthy-donor-v-3-chemistry-3-0-0",
+  "feature_reference": "10x GRCh38 reference (Cell Ranger 3.0.0)",
+  "license": "CC BY 4.0",
+  "panel": [
+    {
+      "ensembl_id": "ENSG00000167286",
+      "feature_type": "Gene Expression",
+      "symbol": "CD3D"
+    },
+    {
+      "ensembl_id": "ENSG00000156738",
+      "feature_type": "Gene Expression",
+      "symbol": "MS4A1"
+    },
+    {
+      "ensembl_id": "ENSG00000090382",
+      "feature_type": "Gene Expression",
+      "symbol": "LYZ"
+    },
+    {
+      "ensembl_id": "ENSG00000105374",
+      "feature_type": "Gene Expression",
+      "symbol": "NKG7"
+    },
+    {
+      "ensembl_id": "ENSG00000115523",
+      "feature_type": "Gene Expression",
+      "symbol": "GNLY"
+    },
+    {
+      "ensembl_id": "ENSG00000196154",
+      "feature_type": "Gene Expression",
+      "symbol": "S100A4"
+    },
+    {
+      "ensembl_id": "ENSG00000019582",
+      "feature_type": "Gene Expression",
+      "symbol": "CD74"
+    },
+    {
+      "ensembl_id": "ENSG00000075624",
+      "feature_type": "Gene Expression",
+      "symbol": "ACTB"
+    }
+  ],
+  "provider": "10x Genomics",
+  "snapshot_id": "10x-pbmc-1k-v3-subset",
+  "source_dimensions": {
+    "barcodes": 1222,
+    "features": 33538
+  },
+  "source_files": {
+    "barcodes.tsv.gz": {
+      "sha256": "6a18898b32c36fafe82e891477ba6fbcb07601600dffa244f105686d77ad792e"
+    },
+    "features.tsv.gz": {
+      "sha256": "17b6d8a40256da939179f0c0c8e560b2ca40ca4d32f75993666bc7eb95e20749"
+    },
+    "matrix.mtx.gz": {
+      "sha256": "b80e55b5577ca56faa404f08faffbccd024119066ef194aa883708a9fe9170f6"
+    },
+    "tarball": {
+      "name": "pbmc_1k_v3_filtered_feature_bc_matrix.tar.gz",
+      "sha256": "9beae9e7852b2514b4449ecdc5d5a762445289dcfbe5ddb70a44866380b673ce"
+    }
+  },
+  "subset_dimensions": {
+    "barcodes": 200,
+    "features": 8,
+    "nnz": 763
+  },
+  "subset_files": {
+    "barcodes.tsv.gz": {
+      "sha256": "a921b7bc32cb78384d4cf7050cbf755634973f254460fc793b4bda8315973afc"
+    },
+    "features.tsv.gz": {
+      "sha256": "6d987855f92c80bfcf929a0ab1cf3f20503d6d6d79fb503cb0bd9748188804eb"
+    },
+    "matrix.mtx.gz": {
+      "sha256": "9bf83d8bcde3bc8026fa14dcbcaad5790297734e2bd799de757d9cb0cd47c6d1"
+    }
+  },
+  "subset_rule": {
+    "cells": "first 200 barcodes in source order",
+    "counts": "raw integer UMI counts copied without normalization, filtering or transposition",
+    "genes": "declared panel in declared order"
+  }
+}

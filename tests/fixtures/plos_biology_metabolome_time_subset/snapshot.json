@@ -1,0 +1,105 @@
+{
+  "assay": "untargeted LC-MS metabolomics (peak area)",
+  "calibration_refs": {
+    "calibration_curve": "none declared by the source",
+    "internal_standard": "none declared by the source",
+    "note": "peak areas are relative intensities; absolute concentration is not calibrated"
+  },
+  "dataset_name": "Intensities of metabolites determined by LC-MS in embryos from control and AgTL2-depleted mothers",
+  "dataset_url": "https://doi.org/10.1371/journal.pbio.3002960",
+  "detection_limit": null,
+  "instrument": "as reported by the study",
+  "license": "CC BY 4.0",
+  "missing_mechanism": "none: every selected source cell contains a positive peak area",
+  "panel": [
+    {
+      "analyte_id": "GABA",
+      "analyte_name": "GABA",
+      "id_level": "Level 1 ID"
+    },
+    {
+      "analyte_id": "\u03b2-Alanine",
+      "analyte_name": "\u03b2-Alanine",
+      "id_level": "Level 1 ID"
+    },
+    {
+      "analyte_id": "Xanthine",
+      "analyte_name": "Xanthine",
+      "id_level": "Level 1 ID"
+    },
+    {
+      "analyte_id": "Valine",
+      "analyte_name": "Valine",
+      "id_level": "Level 1 ID"
+    },
+    {
+      "analyte_id": "UMP",
+      "analyte_name": "UMP",
+      "id_level": "Level 1 ID"
+    },
+    {
+      "analyte_id": "UDP- glucose",
+      "analyte_name": "UDP- glucose",
+      "id_level": "Level 1 ID"
+    },
+    {
+      "analyte_id": "UTP",
+      "analyte_name": "UTP",
+      "id_level": "Level 1 ID"
+    },
+    {
+      "analyte_id": "UDP",
+      "analyte_name": "UDP",
+      "id_level": "Level 1 ID"
+    }
+  ],
+  "provider": "PLOS Biology",
+  "quantification": "peak area per metabolite and sample; relative intensity only",
+  "samples": [
+    "dsGFP_6h_Rep 1",
+    "dsGFP_24h_Rep 1",
+    "dsGFP_38h_Rep 1"
+  ],
+  "snapshot_id": "plos-biology-3002960-metabolome-time-subset",
+  "source_dimensions": {
+    "rows": 249,
+    "sample_columns": 18
+  },
+  "source_files": {
+    "plos_biology_s009.xlsx": {
+      "sha256": "3b893fac38046c84d16e3c21fb5d86537abfaec7bc6e5d7c0dbad5f624c4e2f5"
+    }
+  },
+  "subset_dimensions": {
+    "analytes": 8,
+    "samples": 3
+  },
+  "subset_files": {
+    "intensities.tsv": {
+      "sha256": "84c3781f7b5789e6fcde9f6c58aca20ffdc45c273218192716624ab73dce0725"
+    }
+  },
+  "subset_rule": {
+    "analytes": "first 8 qualifying rows in source order",
+    "filters": "only rows whose ID level starts with 'Level 1 ID'",
+    "samples": "dsGFP Rep 1 columns labelled 6h, 24h and 38h, in increasing time order",
+    "time": {
+      "design": "independent cross-sectional samples, not an individual trajectory",
+      "kind": "physical",
+      "origin": "source study time labels; no alternative zero origin is inferred",
+      "sample_ids": [
+        "dsGFP_6h_Rep 1",
+        "dsGFP_24h_Rep 1",
+        "dsGFP_38h_Rep 1"
+      ],
+      "unit": "h",
+      "values": [
+        6.0,
+        24.0,
+        38.0
+      ],
+      "values_ref": "time"
+    },
+    "values": "source peak areas copied verbatim; no normalization, imputation or batch correction"
+  }
+}

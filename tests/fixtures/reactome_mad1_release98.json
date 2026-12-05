@@ -1,0 +1,127 @@
+{
+  "records": [
+    {
+      "category": "binding",
+      "compartment": [
+        {
+          "accession": "0005829",
+          "className": "Compartment",
+          "databaseName": "GO",
+          "dbId": 70101,
+          "definition": "\"The part of the cytoplasm that does not contain organelles but which does contain other particulate matter, such as protein complexes.\" [GOC:hjd, GOC:jl]",
+          "displayName": "cytosol",
+          "name": "cytosol",
+          "schemaClass": "Compartment",
+          "url": "https://www.ebi.ac.uk/QuickGO/term/GO:0005829"
+        }
+      ],
+      "dbId": 141409,
+      "displayName": "Mad1 binds kinetochore",
+      "input": [
+        {
+          "className": "Protein",
+          "dbId": 141433,
+          "displayName": "MAD1L1 [cytosol]",
+          "endCoordinate": 718,
+          "name": [
+            "MAD1L1",
+            "HsMad1"
+          ],
+          "referenceType": "ReferenceGeneProduct",
+          "schemaClass": "EntityWithAccessionedSequence",
+          "speciesName": "Homo sapiens",
+          "stId": "R-HSA-141433",
+          "stIdVersion": "R-HSA-141433.1",
+          "startCoordinate": 1
+        },
+        {
+          "className": "Complex",
+          "dbId": 375305,
+          "displayName": "Kinetochore [cytosol]",
+          "name": [
+            "Kinetochore"
+          ],
+          "schemaClass": "Complex",
+          "speciesName": "Homo sapiens",
+          "stId": "R-HSA-375305",
+          "stIdVersion": "R-HSA-375305.3"
+        }
+      ],
+      "isInDisease": false,
+      "isInferred": false,
+      "literatureReference": [
+        {
+          "className": "LiteratureReference",
+          "dbId": 143441,
+          "displayName": "Mitotic checkpoint proteins HsMAD1 and HsMAD2 are associated with nuclear pore complexes in interphase",
+          "journal": "J Cell Sci",
+          "pages": "953-63",
+          "pubMedIdentifier": 11181178,
+          "schemaClass": "LiteratureReference",
+          "title": "Mitotic checkpoint proteins HsMAD1 and HsMAD2 are associated with nuclear pore complexes in interphase",
+          "url": "http://www.ncbi.nlm.nih.gov/pubmed/11181178",
+          "volume": 114,
+          "year": 2001
+        }
+      ],
+      "name": [
+        "Mad1 binds kinetochore"
+      ],
+      "output": [
+        {
+          "className": "Complex",
+          "dbId": 141441,
+          "displayName": "Mad1:kinetochore complex [cytosol]",
+          "name": [
+            "Mad1:kinetochore complex"
+          ],
+          "schemaClass": "Complex",
+          "speciesName": "Homo sapiens",
+          "stId": "R-HSA-141441",
+          "stIdVersion": "R-HSA-141441.2"
+        }
+      ],
+      "releaseDate": "2005-02-01",
+      "reviewStatus": {
+        "className": "ReviewStatus",
+        "dbId": 9821382,
+        "definition": "externally reviewed",
+        "displayName": "five stars",
+        "name": [
+          "five stars"
+        ],
+        "schemaClass": "ReviewStatus"
+      },
+      "schemaClass": "Reaction",
+      "species": [
+        {
+          "abbreviation": "HSA",
+          "className": "Species",
+          "dbId": 48887,
+          "displayName": "Homo sapiens",
+          "name": [
+            "Homo sapiens",
+            "H. sapiens",
+            "Hs",
+            "human",
+            "man"
+          ],
+          "schemaClass": "Species",
+          "taxId": "9606"
+        }
+      ],
+      "speciesName": "Homo sapiens",
+      "stId": "R-HSA-141409",
+      "stIdVersion": "R-HSA-141409.4"
+    }
+  ],
+  "schema": "cytoweave.reactome.snapshot/v1",
+  "source": {
+    "name": "Reactome",
+    "projection": "Selected Content Service fields for reaction structure and evidence; reference accessions are declared separately in the demo entity maps.",
+    "release": "98",
+    "retrieved_at": "2026-12-04",
+    "url": "https://reactome.org/ContentService/data/query/R-HSA-141409",
+    "version_url": "https://reactome.org/ContentService/data/database/version"
+  }
+}

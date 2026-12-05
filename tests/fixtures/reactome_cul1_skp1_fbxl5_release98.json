@@ -1,0 +1,160 @@
+{
+  "records": [
+    {
+      "category": "binding",
+      "compartment": [
+        {
+          "accession": "0005829",
+          "className": "Compartment",
+          "databaseName": "GO",
+          "dbId": 70101,
+          "definition": "\"The part of the cytoplasm that does not contain organelles but which does contain other particulate matter, such as protein complexes.\" [GOC:hjd, GOC:jl]",
+          "displayName": "cytosol",
+          "name": "cytosol",
+          "schemaClass": "Compartment",
+          "url": "https://www.ebi.ac.uk/QuickGO/term/GO:0005829"
+        }
+      ],
+      "dbId": 5691167,
+      "displayName": "CUL1, SKP1, FBXL5 bind",
+      "input": [
+        {
+          "className": "Protein",
+          "dbId": 174230,
+          "displayName": "CUL1 [cytosol]",
+          "endCoordinate": 776,
+          "name": [
+            "CUL1",
+            "Cul1"
+          ],
+          "referenceType": "ReferenceGeneProduct",
+          "schemaClass": "EntityWithAccessionedSequence",
+          "speciesName": "Homo sapiens",
+          "stId": "R-HSA-174230",
+          "stIdVersion": "R-HSA-174230.1",
+          "startCoordinate": 1
+        },
+        {
+          "className": "Protein",
+          "dbId": 391295,
+          "displayName": "FBXL5 [cytosol]",
+          "endCoordinate": 691,
+          "name": [
+            "FBXL5",
+            "FBL4/FBL5"
+          ],
+          "referenceType": "ReferenceGeneProduct",
+          "schemaClass": "EntityWithAccessionedSequence",
+          "speciesName": "Homo sapiens",
+          "stId": "R-HSA-391295",
+          "stIdVersion": "R-HSA-391295.1",
+          "startCoordinate": 1
+        },
+        {
+          "className": "Protein",
+          "dbId": 174150,
+          "displayName": "SKP1 [cytosol]",
+          "endCoordinate": 163,
+          "name": [
+            "SKP1",
+            "Skp1"
+          ],
+          "referenceType": "ReferenceGeneProduct",
+          "schemaClass": "EntityWithAccessionedSequence",
+          "speciesName": "Homo sapiens",
+          "stId": "R-HSA-174150",
+          "stIdVersion": "R-HSA-174150.1",
+          "startCoordinate": 2
+        }
+      ],
+      "isInDisease": false,
+      "isInferred": false,
+      "literatureReference": [
+        {
+          "className": "LiteratureReference",
+          "dbId": 5691156,
+          "displayName": "An E3 ligase possessing an iron-responsive hemerythrin domain is a regulator of iron homeostasis",
+          "journal": "Science",
+          "pages": "722-6",
+          "pubMedIdentifier": 19762597,
+          "schemaClass": "LiteratureReference",
+          "title": "An E3 ligase possessing an iron-responsive hemerythrin domain is a regulator of iron homeostasis",
+          "url": "http://www.ncbi.nlm.nih.gov/pubmed/19762597",
+          "volume": 326,
+          "year": 2009
+        },
+        {
+          "className": "LiteratureReference",
+          "dbId": 5691109,
+          "displayName": "Control of iron homeostasis by an iron-regulated ubiquitin ligase",
+          "journal": "Science",
+          "pages": "718-21",
+          "pubMedIdentifier": 19762596,
+          "schemaClass": "LiteratureReference",
+          "title": "Control of iron homeostasis by an iron-regulated ubiquitin ligase",
+          "url": "http://www.ncbi.nlm.nih.gov/pubmed/19762596",
+          "volume": 326,
+          "year": 2009
+        }
+      ],
+      "name": [
+        "CUL1, SKP1, FBXL5 bind"
+      ],
+      "output": [
+        {
+          "className": "Complex",
+          "dbId": 5691178,
+          "displayName": "SKP1:CUL1:FBXL5 [cytosol]",
+          "name": [
+            "SKP1:CUL1:FBXL5"
+          ],
+          "schemaClass": "Complex",
+          "speciesName": "Homo sapiens",
+          "stId": "R-HSA-5691178",
+          "stIdVersion": "R-HSA-5691178.1"
+        }
+      ],
+      "releaseDate": "2017-03-27",
+      "reviewStatus": {
+        "className": "ReviewStatus",
+        "dbId": 9821382,
+        "definition": "externally reviewed",
+        "displayName": "five stars",
+        "name": [
+          "five stars"
+        ],
+        "schemaClass": "ReviewStatus"
+      },
+      "schemaClass": "Reaction",
+      "species": [
+        {
+          "abbreviation": "HSA",
+          "className": "Species",
+          "dbId": 48887,
+          "displayName": "Homo sapiens",
+          "name": [
+            "Homo sapiens",
+            "H. sapiens",
+            "Hs",
+            "human",
+            "man"
+          ],
+          "schemaClass": "Species",
+          "taxId": "9606"
+        }
+      ],
+      "speciesName": "Homo sapiens",
+      "stId": "R-HSA-5691167",
+      "stIdVersion": "R-HSA-5691167.2"
+    }
+  ],
+  "schema": "cytoweave.reactome.snapshot/v1",
+  "source": {
+    "name": "Reactome",
+    "projection": "Selected Content Service fields for reaction structure and evidence; reference accessions are declared separately in the demo entity maps.",
+    "release": "98",
+    "retrieved_at": "2026-12-04",
+    "url": "https://reactome.org/ContentService/data/query/R-HSA-5691167",
+    "version_url": "https://reactome.org/ContentService/data/database/version"
+  }
+}

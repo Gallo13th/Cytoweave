@@ -1,0 +1,145 @@
+{
+  "records": [
+    {
+      "category": "binding",
+      "compartment": [
+        {
+          "accession": "0005886",
+          "className": "Compartment",
+          "databaseName": "GO",
+          "dbId": 876,
+          "definition": "\"The membrane surrounding a cell that separates the cell from its external environment. It consists of a phospholipid bilayer and associated proteins.\" [ISBN:0716731363]",
+          "displayName": "plasma membrane",
+          "name": "plasma membrane",
+          "schemaClass": "Compartment",
+          "url": "https://www.ebi.ac.uk/QuickGO/term/GO:0005886"
+        }
+      ],
+      "dbId": 373746,
+      "displayName": "SEMA4D interacts with CD45",
+      "input": [
+        {
+          "className": "Protein",
+          "dbId": 197931,
+          "displayName": "PTPRC [plasma membrane]",
+          "endCoordinate": 1306,
+          "name": [
+            "PTPRC",
+            "Leukocyte common antigen precursor",
+            "CD45_HUMAN"
+          ],
+          "referenceType": "ReferenceGeneProduct",
+          "schemaClass": "EntityWithAccessionedSequence",
+          "speciesName": "Homo sapiens",
+          "stId": "R-HSA-197931",
+          "stIdVersion": "R-HSA-197931.2",
+          "startCoordinate": 26
+        },
+        {
+          "className": "Protein",
+          "dbId": 197744,
+          "displayName": "SEMA4D [plasma membrane]",
+          "endCoordinate": 862,
+          "name": [
+            "SEMA4D",
+            "Semaphorin 4D"
+          ],
+          "referenceType": "ReferenceGeneProduct",
+          "schemaClass": "EntityWithAccessionedSequence",
+          "speciesName": "Homo sapiens",
+          "stId": "R-HSA-197744",
+          "stIdVersion": "R-HSA-197744.1",
+          "startCoordinate": 22
+        }
+      ],
+      "isInDisease": false,
+      "isInferred": false,
+      "literatureReference": [
+        {
+          "className": "LiteratureReference",
+          "dbId": 373538,
+          "displayName": "CD100 is associated with CD45 at the surface of human T lymphocytes. Role in T cell homotypic adhesion",
+          "journal": "J Immunol",
+          "pages": "5262-8",
+          "pubMedIdentifier": 8955171,
+          "schemaClass": "LiteratureReference",
+          "title": "CD100 is associated with CD45 at the surface of human T lymphocytes. Role in T cell homotypic adhesion",
+          "url": "http://www.ncbi.nlm.nih.gov/pubmed/8955171",
+          "volume": 157,
+          "year": 1996
+        },
+        {
+          "className": "LiteratureReference",
+          "dbId": 373571,
+          "displayName": "Switch in the protein tyrosine phosphatase associated with human CD100 semaphorin at terminal B-cell differentiation stage",
+          "journal": "Blood",
+          "pages": "965-72",
+          "pubMedIdentifier": 10648410,
+          "schemaClass": "LiteratureReference",
+          "title": "Switch in the protein tyrosine phosphatase associated with human CD100 semaphorin at terminal B-cell differentiation stage",
+          "url": "http://www.ncbi.nlm.nih.gov/pubmed/10648410",
+          "volume": 95,
+          "year": 2000
+        }
+      ],
+      "name": [
+        "SEMA4D interacts with CD45"
+      ],
+      "output": [
+        {
+          "className": "Complex",
+          "dbId": 373689,
+          "displayName": "SEMA4D:PTPRC [plasma membrane]",
+          "name": [
+            "SEMA4D:PTPRC"
+          ],
+          "schemaClass": "Complex",
+          "speciesName": "Homo sapiens",
+          "stId": "R-HSA-373689",
+          "stIdVersion": "R-HSA-373689.1"
+        }
+      ],
+      "releaseDate": "2009-09-30",
+      "reviewStatus": {
+        "className": "ReviewStatus",
+        "dbId": 9821382,
+        "definition": "externally reviewed",
+        "displayName": "five stars",
+        "name": [
+          "five stars"
+        ],
+        "schemaClass": "ReviewStatus"
+      },
+      "schemaClass": "Reaction",
+      "species": [
+        {
+          "abbreviation": "HSA",
+          "className": "Species",
+          "dbId": 48887,
+          "displayName": "Homo sapiens",
+          "name": [
+            "Homo sapiens",
+            "H. sapiens",
+            "Hs",
+            "human",
+            "man"
+          ],
+          "schemaClass": "Species",
+          "taxId": "9606"
+        }
+      ],
+      "speciesName": "Homo sapiens",
+      "stId": "R-HSA-373746",
+      "stIdVersion": "R-HSA-373746.2"
+    }
+  ],
+  "schema": "cytoweave.reactome.snapshot/v1",
+  "source": {
+    "name": "Reactome",
+    "projection": "Selected Content Service fields for reaction structure and evidence; reference accessions are declared separately in the demo entity maps.",
+    "release": "98",
+    "retrieved_at": "2026-12-04",
+    "url": "https://reactome.org/ContentService/data/query/R-HSA-373746",
+    "version_url": "https://reactome.org/ContentService/data/database/version"
+  }
+}

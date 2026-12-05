@@ -1,0 +1,65 @@
+{
+  "assembly": "GRCh38",
+  "cellranger_version": "3.0.0",
+  "chemistry": "10x Chromium Single Cell 3' v3 with Feature Barcoding",
+  "dataset_name": "1k PBMCs with surface protein antibodies (v3 chemistry)",
+  "dataset_url": "https://www.10xgenomics.com/datasets/1-k-pbmcs-with-surface-protein-antibodies-v-3-chemistry-3-0-0",
+  "feature_reference": "10x GRCh38 reference (Cell Ranger 3.0.0)",
+  "feature_type": "Gene Expression",
+  "license": "CC BY 4.0",
+  "panel": [
+    {
+      "feature_id": "ENSG00000081237",
+      "feature_name": "PTPRC",
+      "feature_type": "Gene Expression"
+    },
+    {
+      "feature_id": "ENSG00000187764",
+      "feature_name": "SEMA4D",
+      "feature_type": "Gene Expression"
+    }
+  ],
+  "provider": "10x Genomics",
+  "snapshot_id": "10x-pbmc-1k-protein-v3-gene-subset",
+  "source_dimensions": {
+    "barcodes": 713,
+    "features": 33555
+  },
+  "source_files": {
+    "barcodes.tsv.gz": {
+      "sha256": "7e7ac6dda272cb9fc8210a4f1d7eea182dcccac2db07f7ac0a099562c34c9cba"
+    },
+    "features.tsv.gz": {
+      "sha256": "90ce02c3887d0f789b60a3a8e3bccf81865f78edce655a8c47d8e5a7ed07046d"
+    },
+    "matrix.mtx.gz": {
+      "sha256": "018d9933672ca39f6af2b0879840affbc0d2eece4e9965c7e38e975094d1cc04"
+    },
+    "tarball": {
+      "name": "pbmc_1k_protein_v3_filtered_feature_bc_matrix.tar.gz",
+      "sha256": "4e37acda6a67f905d9eb8fd66b70e6197bb5efe5e4020e1e88633f5419f0d0d5"
+    }
+  },
+  "subset_dimensions": {
+    "barcodes": 200,
+    "features": 2,
+    "nnz": 257
+  },
+  "subset_files": {
+    "barcodes.tsv.gz": {
+      "sha256": "1a839671484f21050d50616b0fb3bac2b8e90a3b6a8f3698d4c21d50cf401acb"
+    },
+    "features.tsv.gz": {
+      "sha256": "2b9aea70f4f2b1cad293c80a48cf136268a15027eceb2b6f2934b74460f11658"
+    },
+    "matrix.mtx.gz": {
+      "sha256": "3556407aa13a9710d875a3409016ec623d0823b3c74bcefdc532a7c37976266a"
+    }
+  },
+  "subset_rule": {
+    "cells": "first 200 barcodes in source order",
+    "counts": "raw integer counts copied without normalization, filtering or transposition",
+    "features": "declared Gene Expression features in declared order",
+    "genes": "declared Ensembl gene IDs"
+  }
+}

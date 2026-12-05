@@ -1,0 +1,55 @@
+{
+  "schema": "cytoweave.real-data-sources/v1",
+  "sources": {
+    "pbmc_1k_v3": {
+      "provider": "10x Genomics",
+      "dataset_url": "https://www.10xgenomics.com/datasets/1-k-pbmcs-from-a-healthy-donor-v-3-chemistry-3-0-0",
+      "download_url": "https://cf.10xgenomics.com/samples/cell-exp/3.0.0/pbmc_1k_v3/pbmc_1k_v3_filtered_feature_bc_matrix.tar.gz",
+      "license": "CC BY 4.0",
+      "path": "pbmc_1k_v3/pbmc_1k_v3_filtered_feature_bc_matrix.tar.gz",
+      "bytes": 9610650,
+      "sha256": "9beae9e7852b2514b4449ecdc5d5a762445289dcfbe5ddb70a44866380b673ce",
+      "kind": "10x_tar_gz",
+      "members": {
+        "filtered_feature_bc_matrix/barcodes.tsv.gz": "6a18898b32c36fafe82e891477ba6fbcb07601600dffa244f105686d77ad792e",
+        "filtered_feature_bc_matrix/features.tsv.gz": "17b6d8a40256da939179f0c0c8e560b2ca40ca4d32f75993666bc7eb95e20749",
+        "filtered_feature_bc_matrix/matrix.mtx.gz": "b80e55b5577ca56faa404f08faffbccd024119066ef194aa883708a9fe9170f6"
+      }
+    },
+    "pbmc_1k_protein_v3": {
+      "provider": "10x Genomics",
+      "dataset_url": "https://www.10xgenomics.com/datasets/1-k-pbmcs-with-surface-protein-antibodies-v-3-chemistry-3-0-0",
+      "download_url": "https://cf.10xgenomics.com/samples/cell-exp/3.0.0/pbmc_1k_protein_v3/pbmc_1k_protein_v3_filtered_feature_bc_matrix.tar.gz",
+      "license": "CC BY 4.0",
+      "path": "pbmc_1k_protein_v3/pbmc_1k_protein_v3_filtered_feature_bc_matrix.tar.gz",
+      "bytes": 5537246,
+      "sha256": "4e37acda6a67f905d9eb8fd66b70e6197bb5efe5e4020e1e88633f5419f0d0d5",
+      "kind": "10x_tar_gz",
+      "members": {
+        "filtered_feature_bc_matrix/barcodes.tsv.gz": "7e7ac6dda272cb9fc8210a4f1d7eea182dcccac2db07f7ac0a099562c34c9cba",
+        "filtered_feature_bc_matrix/features.tsv.gz": "90ce02c3887d0f789b60a3a8e3bccf81865f78edce655a8c47d8e5a7ed07046d",
+        "filtered_feature_bc_matrix/matrix.mtx.gz": "018d9933672ca39f6af2b0879840affbc0d2eece4e9965c7e38e975094d1cc04"
+      }
+    },
+    "pxd006847_proteome": {
+      "provider": "PRIDE / ProteomeXchange",
+      "dataset_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD006847",
+      "download_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2018/01/PXD006847/Vail_Prep_Vail_proteinGroups.txt",
+      "license": "EBI Terms of Use",
+      "path": "stage_f1_sources/Vail_Prep_Vail_proteinGroups.txt",
+      "bytes": 2145928,
+      "sha256": "6482d92b2815457f8ff7090098d7a16740ce254d058cfc8060c5b213ee1f05ad",
+      "kind": "file"
+    },
+    "plos_biology_metabolome": {
+      "provider": "PLOS Biology",
+      "dataset_url": "https://doi.org/10.1371/journal.pbio.3002960",
+      "download_url": "https://journals.plos.org/plosbiology/article/file?type=supplementary&id=10.1371/journal.pbio.3002960.s009",
+      "license": "CC BY 4.0",
+      "path": "stage_f1_sources/plos_biology_s009.xlsx",
+      "bytes": 82303,
+      "sha256": "3b893fac38046c84d16e3c21fb5d86537abfaec7bc6e5d7c0dbad5f624c4e2f5",
+      "kind": "file"
+    }
+  }
+}

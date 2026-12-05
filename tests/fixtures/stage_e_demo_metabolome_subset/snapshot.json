@@ -1,0 +1,57 @@
+{
+  "assay": "untargeted LC-MS metabolomics (peak area)",
+  "calibration_refs": {
+    "calibration_curve": "none declared by the source",
+    "internal_standard": "none declared by the source",
+    "note": "peak areas are relative intensities; absolute concentration is not calibrated"
+  },
+  "dataset_name": "Intensities of metabolites determined by LC-MS in embryos from control and AgTL2-depleted mothers",
+  "dataset_url": "https://doi.org/10.1371/journal.pbio.3002960",
+  "detection_limit": null,
+  "instrument": "as reported by the study",
+  "license": "CC BY 4.0",
+  "missing_mechanism": "none: the source table reports a positive peak area for every selected cell",
+  "panel": [
+    {
+      "analyte_id": "Creatinine",
+      "analyte_name": "Creatinine",
+      "id_level": "Level 1 ID"
+    }
+  ],
+  "provider": "PLOS Biology",
+  "quantification": "peak area per metabolite and sample; relative intensity only",
+  "samples": [
+    "dsGFP_6h_Rep 1",
+    "dsTL2_6h_Rep 1",
+    "dsGFP_6h_Rep 2",
+    "dsTL2_6h_Rep 2",
+    "dsGFP_6h_Rep 3",
+    "dsTL2_6h_Rep 3"
+  ],
+  "snapshot_id": "stage-e-demo-metabolome-subset",
+  "source_dimensions": {
+    "rows": 249,
+    "sample_columns": 18
+  },
+  "source_files": {
+    "plos_biology_s009.xlsx": {
+      "sha256": "3b893fac38046c84d16e3c21fb5d86537abfaec7bc6e5d7c0dbad5f624c4e2f5"
+    }
+  },
+  "subset_dimensions": {
+    "analytes": 1,
+    "samples": 6
+  },
+  "subset_files": {
+    "intensities.tsv": {
+      "sha256": "80202718b66d76ead977a5c985847bb8a3826cdd9930fb6d06b49153b6b574c8"
+    }
+  },
+  "subset_rule": {
+    "analytes": "declared metabolite names in declared order",
+    "filters": "declared metabolite names with a Level 1 ID",
+    "samples": "the six 6h sample columns in source order",
+    "time": "source time points exist but the subset keeps a single 6h condition; no observation time axis is declared",
+    "values": "source peak areas copied verbatim; no normalization, imputation or batch correction"
+  }
+}

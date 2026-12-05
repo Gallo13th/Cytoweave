@@ -1,0 +1,171 @@
+{
+  "assay": "label-free LC-MS/MS proteomics (MaxQuant proteinGroups, LFQ intensity)",
+  "calibration_refs": {
+    "calibration_curve": "none declared by the source",
+    "internal_standard": "none declared by the source",
+    "note": "LFQ intensities are relative; no absolute concentration calibration is provided"
+  },
+  "dataset_name": "Nanodroplet processing platform for deep, quantitative proteome profiling of 10-100 mammalian cells",
+  "dataset_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD006847",
+  "detection_limit": {
+    "identified_from_model": false,
+    "rule": "minimum positive LFQ intensity in the declared subset; MaxQuant 0 is treated as below this limit",
+    "unit": "1",
+    "value": 29783.0
+  },
+  "instrument": "Orbitrap Elite (as reported by the study)",
+  "license": "EBI Terms of Use",
+  "missing_mechanism": "MNAR: MaxQuant reports 0 for proteins not quantified in a sample",
+  "panel": [
+    {
+      "analyte_id": "O43707",
+      "analyte_name": "ACTN4",
+      "gene_names": [
+        "ACTN4"
+      ],
+      "protein_group_members": [
+        "O43707"
+      ],
+      "zero_samples": []
+    },
+    {
+      "analyte_id": "P00338;Q6ZMR3;P07864",
+      "analyte_name": "LDHA",
+      "gene_names": [
+        "LDHA"
+      ],
+      "protein_group_members": [
+        "P00338",
+        "Q6ZMR3",
+        "P07864"
+      ],
+      "zero_samples": []
+    },
+    {
+      "analyte_id": "P00558",
+      "analyte_name": "PGK1",
+      "gene_names": [
+        "PGK1"
+      ],
+      "protein_group_members": [
+        "P00558"
+      ],
+      "zero_samples": []
+    },
+    {
+      "analyte_id": "P02545",
+      "analyte_name": "LMNA",
+      "gene_names": [
+        "LMNA"
+      ],
+      "protein_group_members": [
+        "P02545"
+      ],
+      "zero_samples": []
+    },
+    {
+      "analyte_id": "P04075;P05062",
+      "analyte_name": "ALDOA",
+      "gene_names": [
+        "ALDOA"
+      ],
+      "protein_group_members": [
+        "P04075",
+        "P05062"
+      ],
+      "zero_samples": []
+    },
+    {
+      "analyte_id": "A0AVT1",
+      "analyte_name": "UBA6",
+      "gene_names": [
+        "UBA6"
+      ],
+      "protein_group_members": [
+        "A0AVT1"
+      ],
+      "zero_samples": [
+        "10HeLa_25uLPrep_lowTryp_080217_1",
+        "10HeLa_25uLPrep_lowTryp_080217_2",
+        "10HeLa_25uLPrep_lowTryp_080217_3",
+        "40HeLa_25uLPrep_lowTryp_080217_2",
+        "40HeLa_25uLPrep_lowTryp_080217_3",
+        "140HeLa_25uLPrep_LowTrp_080217_3"
+      ]
+    },
+    {
+      "analyte_id": "A0FGR8",
+      "analyte_name": "ESYT2",
+      "gene_names": [
+        "ESYT2"
+      ],
+      "protein_group_members": [
+        "A0FGR8"
+      ],
+      "zero_samples": [
+        "10HeLa_25uLPrep_lowTryp_080217_1",
+        "10HeLa_25uLPrep_lowTryp_080217_2",
+        "10HeLa_25uLPrep_lowTryp_080217_3",
+        "40HeLa_25uLPrep_lowTryp_080217_1",
+        "40HeLa_25uLPrep_lowTryp_080217_2",
+        "40HeLa_25uLPrep_lowTryp_080217_3",
+        "140HeLa_25uLPrep_LowTrp_080217_3"
+      ]
+    },
+    {
+      "analyte_id": "A5YKK6",
+      "analyte_name": "CNOT1",
+      "gene_names": [
+        "CNOT1"
+      ],
+      "protein_group_members": [
+        "A5YKK6"
+      ],
+      "zero_samples": [
+        "10HeLa_25uLPrep_lowTryp_080217_1",
+        "10HeLa_25uLPrep_lowTryp_080217_2",
+        "10HeLa_25uLPrep_lowTryp_080217_3",
+        "40HeLa_25uLPrep_lowTryp_080217_1",
+        "40HeLa_25uLPrep_lowTryp_080217_2"
+      ]
+    }
+  ],
+  "provider": "PRIDE / ProteomeXchange",
+  "quantification": "MaxQuant LFQ intensity; 0 means not quantified in that sample",
+  "samples": [
+    "10HeLa_25uLPrep_lowTryp_080217_1",
+    "10HeLa_25uLPrep_lowTryp_080217_2",
+    "10HeLa_25uLPrep_lowTryp_080217_3",
+    "40HeLa_25uLPrep_lowTryp_080217_1",
+    "40HeLa_25uLPrep_lowTryp_080217_2",
+    "40HeLa_25uLPrep_lowTryp_080217_3",
+    "140HeLa_25uLPrep_LowTrp_080217_3",
+    "140HeLa_25uLPrep_lowTryp_080217_1",
+    "140HeLa_25uLPrep_lowTryp_080217_2"
+  ],
+  "snapshot_id": "pride-pxd006847-proteome-subset",
+  "source_dimensions": {
+    "lfq_columns": 9,
+    "rows": 2199
+  },
+  "source_files": {
+    "Vail_Prep_Vail_proteinGroups.txt": {
+      "sha256": "6482d92b2815457f8ff7090098d7a16740ce254d058cfc8060c5b213ee1f05ad"
+    }
+  },
+  "subset_dimensions": {
+    "analytes": 8,
+    "samples": 9
+  },
+  "subset_files": {
+    "intensities.tsv": {
+      "sha256": "e88d9ed38c78292c536d9ad937c57b35b5933f6e9038c41c7f532cdf58f918eb"
+    }
+  },
+  "subset_rule": {
+    "analytes": "first 5 all-positive rows in source order, then first 3 rows with at least one zero and at least one positive LFQ value",
+    "filters": "Potential contaminant, Reverse and Only identified by site rows are excluded",
+    "samples": "all LFQ intensity columns in source order",
+    "values": "source LFQ intensities copied verbatim; no normalization, imputation or batch correction"
+  }
+}

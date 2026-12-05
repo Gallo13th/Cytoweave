@@ -1,0 +1,461 @@
+{
+  "head" : {
+    "vars" : [
+      "reaction",
+      "accession",
+      "equation",
+      "role",
+      "participant",
+      "coefficient",
+      "compound",
+      "chebi",
+      "name"
+    ]
+  },
+  "results" : {
+    "bindings" : [
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/19890"
+        },
+        "role" : {
+          "type" : "literal",
+          "value" : "product"
+        },
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_33019"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "alpha-D-glucose 1-phosphate + UTP + H(+) => UDP-alpha-D-glucose + diphosphate"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:19890"
+        },
+        "compound" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Compound_2106"
+        },
+        "participant" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Participant_19889_compound_2106"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "diphosphate"
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/19890"
+        },
+        "role" : {
+          "type" : "literal",
+          "value" : "product"
+        },
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_58885"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "alpha-D-glucose 1-phosphate + UTP + H(+) => UDP-alpha-D-glucose + diphosphate"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:19890"
+        },
+        "compound" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Compound_2309"
+        },
+        "participant" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Participant_19889_compound_2309"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "UDP-alpha-D-glucose"
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/19890"
+        },
+        "role" : {
+          "type" : "literal",
+          "value" : "reactant"
+        },
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_15378"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "alpha-D-glucose 1-phosphate + UTP + H(+) => UDP-alpha-D-glucose + diphosphate"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:19890"
+        },
+        "compound" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Compound_3249"
+        },
+        "participant" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Participant_19889_compound_3249"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "H(+)"
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/19890"
+        },
+        "role" : {
+          "type" : "literal",
+          "value" : "reactant"
+        },
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_46398"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "alpha-D-glucose 1-phosphate + UTP + H(+) => UDP-alpha-D-glucose + diphosphate"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:19890"
+        },
+        "compound" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Compound_6435"
+        },
+        "participant" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Participant_19889_compound_6435"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "UTP"
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/19890"
+        },
+        "role" : {
+          "type" : "literal",
+          "value" : "reactant"
+        },
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_58601"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "alpha-D-glucose 1-phosphate + UTP + H(+) => UDP-alpha-D-glucose + diphosphate"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:19890"
+        },
+        "compound" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Compound_3943"
+        },
+        "participant" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Participant_19889_compound_3943"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "alpha-D-glucose 1-phosphate"
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/24401"
+        },
+        "role" : {
+          "type" : "literal",
+          "value" : "product"
+        },
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_456216"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "UMP + ATP => UDP + ADP"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:24401"
+        },
+        "compound" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Compound_2710"
+        },
+        "participant" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Participant_24400_compound_2710"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "ADP"
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/24401"
+        },
+        "role" : {
+          "type" : "literal",
+          "value" : "product"
+        },
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_58223"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "UMP + ATP => UDP + ADP"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:24401"
+        },
+        "compound" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Compound_2692"
+        },
+        "participant" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Participant_24400_compound_2692"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "UDP"
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/24401"
+        },
+        "role" : {
+          "type" : "literal",
+          "value" : "reactant"
+        },
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_30616"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "UMP + ATP => UDP + ADP"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:24401"
+        },
+        "compound" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Compound_6372"
+        },
+        "participant" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Participant_24400_compound_6372"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "ATP"
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/24401"
+        },
+        "role" : {
+          "type" : "literal",
+          "value" : "reactant"
+        },
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_57865"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "UMP + ATP => UDP + ADP"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:24401"
+        },
+        "compound" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Compound_2283"
+        },
+        "participant" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Participant_24400_compound_2283"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "UMP"
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/25099"
+        },
+        "role" : {
+          "type" : "literal",
+          "value" : "product"
+        },
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_456216"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "UDP + ATP => UTP + ADP"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:25099"
+        },
+        "compound" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Compound_2710"
+        },
+        "participant" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Participant_25098_compound_2710"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "ADP"
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/25099"
+        },
+        "role" : {
+          "type" : "literal",
+          "value" : "product"
+        },
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_46398"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "UDP + ATP => UTP + ADP"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:25099"
+        },
+        "compound" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Compound_6435"
+        },
+        "participant" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Participant_25098_compound_6435"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "UTP"
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/25099"
+        },
+        "role" : {
+          "type" : "literal",
+          "value" : "reactant"
+        },
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_30616"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "UDP + ATP => UTP + ADP"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:25099"
+        },
+        "compound" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Compound_6372"
+        },
+        "participant" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Participant_25098_compound_6372"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "ATP"
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/25099"
+        },
+        "role" : {
+          "type" : "literal",
+          "value" : "reactant"
+        },
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_58223"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "UDP + ATP => UTP + ADP"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:25099"
+        },
+        "compound" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Compound_2692"
+        },
+        "participant" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Participant_25098_compound_2692"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "UDP"
+        }
+      }
+    ]
+  }
+}

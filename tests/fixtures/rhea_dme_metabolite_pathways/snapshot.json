@@ -1,0 +1,225 @@
+{
+  "entity_map": {
+    "entries": [
+      {
+        "canonical_id": "UMP",
+        "chebi_id": "CHEBI:57865",
+        "evidence": "Rhea participant UMP is the Level-1 source analyte UMP.",
+        "relation": "exact"
+      },
+      {
+        "canonical_id": "UDP",
+        "chebi_id": "CHEBI:58223",
+        "evidence": "Rhea participant UDP is the Level-1 source analyte UDP.",
+        "relation": "exact"
+      },
+      {
+        "canonical_id": "UTP",
+        "chebi_id": "CHEBI:46398",
+        "evidence": "Rhea participant UTP is the Level-1 source analyte UTP.",
+        "relation": "exact"
+      },
+      {
+        "canonical_id": "UDP- glucose",
+        "chebi_id": "CHEBI:58885",
+        "evidence": "Declared exact mapping from the Level-1 source label UDP-glucose to Rhea/ChEBI UDP-alpha-D-glucose; the alpha-D form is the biochemical UDP-glucose species used by Ugp (ChEBI:58885).",
+        "relation": "exact"
+      }
+    ],
+    "map_version": "rhea-dme-level1-metabolites-v1",
+    "source_release": "2026_04"
+  },
+  "license": "CC BY 4.0",
+  "license_urls": {
+    "Rhea": "https://www.rhea-db.org/help/license-disclaimer",
+    "UniProt": "https://www.uniprot.org/help/license"
+  },
+  "records": [
+    {
+      "direction": "left-to-right",
+      "enzymes": [
+        {
+          "accession": "Q9VSW2",
+          "catalyzed_reaction_id": "RHEA:19889",
+          "entry_version": 193,
+          "evidence_codes": [
+            "ECO:0000256"
+          ],
+          "gene": "Ugp",
+          "organism": "Drosophila melanogaster",
+          "physiological_reaction_id": "RHEA:19890",
+          "protein_name": "UTP--glucose-1-phosphate uridylyltransferase",
+          "review_status": "UniProtKB unreviewed (TrEMBL)",
+          "source_url": "https://rest.uniprot.org/uniprotkb/Q9VSW2.json",
+          "taxon_id": 7227
+        }
+      ],
+      "equation": "alpha-D-glucose 1-phosphate + UTP + H(+) => UDP-alpha-D-glucose + diphosphate",
+      "master_id": "RHEA:19889",
+      "products": [
+        {
+          "chebi_id": "CHEBI:33019",
+          "coefficient": 1,
+          "name": "diphosphate"
+        },
+        {
+          "chebi_id": "CHEBI:58885",
+          "coefficient": 1,
+          "name": "UDP-alpha-D-glucose"
+        }
+      ],
+      "reactants": [
+        {
+          "chebi_id": "CHEBI:15378",
+          "coefficient": 1,
+          "name": "H(+)"
+        },
+        {
+          "chebi_id": "CHEBI:46398",
+          "coefficient": 1,
+          "name": "UTP"
+        },
+        {
+          "chebi_id": "CHEBI:58601",
+          "coefficient": 1,
+          "name": "alpha-D-glucose 1-phosphate"
+        }
+      ],
+      "reaction_id": "RHEA:19890",
+      "source_url": "https://www.rhea-db.org/rhea/19890"
+    },
+    {
+      "direction": "left-to-right",
+      "enzymes": [
+        {
+          "accession": "Q9VBI2",
+          "catalyzed_reaction_id": "RHEA:24400",
+          "entry_version": 199,
+          "evidence_codes": [
+            "ECO:0000256",
+            "ECO:0000256"
+          ],
+          "gene": "Cmpk",
+          "organism": "Drosophila melanogaster",
+          "physiological_reaction_id": null,
+          "protein_name": "UMP-CMP kinase",
+          "review_status": "UniProtKB unreviewed (TrEMBL)",
+          "source_url": "https://rest.uniprot.org/uniprotkb/Q9VBI2.json",
+          "taxon_id": 7227
+        }
+      ],
+      "equation": "UMP + ATP => UDP + ADP",
+      "master_id": "RHEA:24400",
+      "products": [
+        {
+          "chebi_id": "CHEBI:456216",
+          "coefficient": 1,
+          "name": "ADP"
+        },
+        {
+          "chebi_id": "CHEBI:58223",
+          "coefficient": 1,
+          "name": "UDP"
+        }
+      ],
+      "reactants": [
+        {
+          "chebi_id": "CHEBI:30616",
+          "coefficient": 1,
+          "name": "ATP"
+        },
+        {
+          "chebi_id": "CHEBI:57865",
+          "coefficient": 1,
+          "name": "UMP"
+        }
+      ],
+      "reaction_id": "RHEA:24401",
+      "source_url": "https://www.rhea-db.org/rhea/24401"
+    },
+    {
+      "direction": "left-to-right",
+      "enzymes": [
+        {
+          "accession": "Q9VY27",
+          "catalyzed_reaction_id": "RHEA:25098",
+          "entry_version": 197,
+          "evidence_codes": [
+            "ECO:0000256"
+          ],
+          "gene": "nmdyn-D6",
+          "organism": "Drosophila melanogaster",
+          "physiological_reaction_id": "RHEA:25099",
+          "protein_name": "Nucleoside diphosphate kinase",
+          "review_status": "UniProtKB unreviewed (TrEMBL)",
+          "source_url": "https://rest.uniprot.org/uniprotkb/Q9VY27.json",
+          "taxon_id": 7227
+        }
+      ],
+      "equation": "UDP + ATP => UTP + ADP",
+      "master_id": "RHEA:25098",
+      "products": [
+        {
+          "chebi_id": "CHEBI:456216",
+          "coefficient": 1,
+          "name": "ADP"
+        },
+        {
+          "chebi_id": "CHEBI:46398",
+          "coefficient": 1,
+          "name": "UTP"
+        }
+      ],
+      "reactants": [
+        {
+          "chebi_id": "CHEBI:30616",
+          "coefficient": 1,
+          "name": "ATP"
+        },
+        {
+          "chebi_id": "CHEBI:58223",
+          "coefficient": 1,
+          "name": "UDP"
+        }
+      ],
+      "reaction_id": "RHEA:25099",
+      "source_url": "https://www.rhea-db.org/rhea/25099"
+    }
+  ],
+  "release": "2026_04",
+  "release_urls": {
+    "Rhea": "https://sparql.rhea-db.org/.well-known/void",
+    "UniProt": "https://www.uniprot.org/release-notes/2026-11-03-release"
+  },
+  "retrieved_at": "2026-12-04",
+  "schema": "cytoweave.rhea.snapshot/v1",
+  "scope": "Selected Rhea left-to-right reactions touching measured Drosophila metabolites, with exact UniProt catalytic annotations. Structure and enzyme evidence only; no rates, fluxes or kinetics.",
+  "source_documents": {
+    "rhea_license.html": {
+      "normalization": "Remove at most one request-specific Cloudflare challenge script immediately before </body>; the CC BY 4.0 license text and all other bytes are retained.",
+      "sha256": "6562a5f794e8f5174eb87583f6e202f1e70db4453cb02dc2d323dd11ca7c4e6f",
+      "url": "https://www.rhea-db.org/help/license-disclaimer"
+    },
+    "rhea_participants.json": {
+      "sha256": "8997d86e4e3d509a07c4a718502cf3af0c8e0d21dd2808ae0edbd46326a73b1c",
+      "url": "https://sparql.rhea-db.org/sparql?query=PREFIX+rh%3A+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F%3E%0ASELECT+%3Freaction+%3Faccession+%3Fequation+%3Frole+%3Fparticipant+%3Fcoefficient+%3Fcompound+%3Fchebi+%3Fname%0AWHERE+%7B%0A++VALUES+%3Freaction+%7B+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F19890%3E+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F24401%3E+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F25099%3E+%7D%0A++%3Freaction+rh%3Aaccession+%3Faccession+%3B+rh%3Aequation+%3Fequation+.%0A++%7B+%3Freaction+rh%3Asubstrates+%3Fside+.+BIND%28%22reactant%22+AS+%3Frole%29+%7D%0A++UNION%0A++%7B+%3Freaction+rh%3Aproducts+%3Fside+.+BIND%28%22product%22+AS+%3Frole%29+%7D%0A++%3Fside+rh%3Acontains+%3Fparticipant+.%0A++%3Fparticipant+rh%3Acompound+%3Fcompound+.%0A++OPTIONAL+%7B+%3Fparticipant+rh%3Acoefficient+%3Fcoefficient+%7D%0A++%3Fcompound+rh%3Achebi+%3Fchebi+%3B+rh%3Aname+%3Fname+.%0A%7D+ORDER+BY+%3Freaction+%3Frole+%3Fchebi&format=application%2Fsparql-results%2Bjson"
+    },
+    "rhea_void.html": {
+      "sha256": "11fee207239e0f002dd05026e10d406bbd505c5b5f5f10b0ad0998d663db0f71",
+      "url": "https://sparql.rhea-db.org/.well-known/void"
+    },
+    "uniprot_Q9VBI2.json": {
+      "sha256": "34bc420f959494badd3ff6ab66ee6bb051ce319bea4b5f362de86f1f9174e8f5",
+      "url": "https://rest.uniprot.org/uniprotkb/Q9VBI2.json"
+    },
+    "uniprot_Q9VSW2.json": {
+      "sha256": "0bb9ac15ad6705f43d040b7296248868074488cf7011db94830b9f96c89dc9b5",
+      "url": "https://rest.uniprot.org/uniprotkb/Q9VSW2.json"
+    },
+    "uniprot_Q9VY27.json": {
+      "sha256": "c1276fe8d9308777e4ec54a8045285a5b7bf84b5b009303e70601a99e43d6d0c",
+      "url": "https://rest.uniprot.org/uniprotkb/Q9VY27.json"
+    }
+  },
+  "uniprot_release": "2026_04"
+}

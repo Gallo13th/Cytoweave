@@ -1,0 +1,95 @@
+{
+  "assay": "label-free LC-MS/MS proteomics (MaxQuant proteinGroups, LFQ intensity)",
+  "calibration_refs": {
+    "calibration_curve": "none declared by the source",
+    "internal_standard": "none declared by the source",
+    "note": "LFQ intensities are relative; no absolute concentration calibration is provided"
+  },
+  "dataset_name": "Nanodroplet processing platform for deep, quantitative proteome profiling of 10-100 mammalian cells",
+  "dataset_url": "https://www.ebi.ac.uk/pride/archive/projects/PXD006847",
+  "detection_limit": {
+    "identified_from_model": false,
+    "rule": "minimum positive LFQ intensity in the declared subset; MaxQuant 0 is treated as below this limit",
+    "unit": "1",
+    "value": 435130.0
+  },
+  "instrument": "Orbitrap Elite (as reported by the study)",
+  "license": "EBI Terms of Use",
+  "missing_mechanism": "MNAR: MaxQuant reports 0 for proteins not quantified in a sample",
+  "panel": [
+    {
+      "accession": "P63208",
+      "analyte_id": "P63208",
+      "analyte_name": "SKP1",
+      "gene_names": [
+        "SKP1"
+      ],
+      "protein_group_members": [
+        "P63208"
+      ],
+      "zero_samples": [
+        "10HeLa_25uLPrep_lowTryp_080217_1",
+        "10HeLa_25uLPrep_lowTryp_080217_2",
+        "10HeLa_25uLPrep_lowTryp_080217_3",
+        "40HeLa_25uLPrep_lowTryp_080217_1",
+        "40HeLa_25uLPrep_lowTryp_080217_2",
+        "140HeLa_25uLPrep_lowTryp_080217_1"
+      ]
+    },
+    {
+      "accession": "Q8NE71",
+      "analyte_id": "Q8NE71",
+      "analyte_name": "ABCF1",
+      "gene_names": [
+        "ABCF1"
+      ],
+      "protein_group_members": [
+        "Q8NE71"
+      ],
+      "zero_samples": [
+        "10HeLa_25uLPrep_lowTryp_080217_1",
+        "10HeLa_25uLPrep_lowTryp_080217_2",
+        "10HeLa_25uLPrep_lowTryp_080217_3",
+        "40HeLa_25uLPrep_lowTryp_080217_2"
+      ]
+    }
+  ],
+  "provider": "PRIDE / ProteomeXchange",
+  "quantification": "MaxQuant LFQ intensity; 0 means not quantified in that sample",
+  "samples": [
+    "10HeLa_25uLPrep_lowTryp_080217_1",
+    "10HeLa_25uLPrep_lowTryp_080217_2",
+    "10HeLa_25uLPrep_lowTryp_080217_3",
+    "40HeLa_25uLPrep_lowTryp_080217_1",
+    "40HeLa_25uLPrep_lowTryp_080217_2",
+    "40HeLa_25uLPrep_lowTryp_080217_3",
+    "140HeLa_25uLPrep_LowTrp_080217_3",
+    "140HeLa_25uLPrep_lowTryp_080217_1",
+    "140HeLa_25uLPrep_lowTryp_080217_2"
+  ],
+  "snapshot_id": "stage-e-demo-proteome-subset",
+  "source_dimensions": {
+    "lfq_columns": 9,
+    "rows": 2199
+  },
+  "source_files": {
+    "Vail_Prep_Vail_proteinGroups.txt": {
+      "sha256": "6482d92b2815457f8ff7090098d7a16740ce254d058cfc8060c5b213ee1f05ad"
+    }
+  },
+  "subset_dimensions": {
+    "analytes": 2,
+    "samples": 9
+  },
+  "subset_files": {
+    "intensities.tsv": {
+      "sha256": "4be7718aac40baefdb49662931e5ec42765becc845112e212390f8f1ab531490"
+    }
+  },
+  "subset_rule": {
+    "analytes": "declared UniProt accessions in declared order",
+    "filters": "Potential contaminant, Reverse and Only identified by site rows are excluded",
+    "samples": "all LFQ intensity columns in source order",
+    "values": "source LFQ intensities copied verbatim; no normalization, imputation or batch correction"
+  }
+}
