@@ -10,13 +10,14 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from functools import partial
 import hashlib
 import json
 from pathlib import Path
 import re
-from typing import Any, NoReturn
+from typing import Any
 
-from .errors import contract_error
+from .errors import contract_fail
 from .specs import FrozenSpec, stable_digest
 
 
@@ -26,10 +27,7 @@ RHEA_ID = re.compile(r"RHEA:[1-9][0-9]*")
 SHA256 = re.compile(r"[0-9a-f]{64}")
 
 
-def _fail(code: str, path: str, expected: Any, actual: Any, remedy: str = "") -> NoReturn:
-    raise contract_error(
-        code, path, expected, actual, stage="compile", blocking_scope="compile", remedy=remedy,
-    )
+_fail = partial(contract_fail, stage="compile")
 
 
 def _text(value: Any) -> str:
@@ -276,7 +274,7 @@ def load_rhea_snapshot(
     parsed_records = tuple(_reaction(item, f"/records/{index}") for index, item in enumerate(records))
     identifiers = [item.reaction_id for item in parsed_records]
     if len(set(identifiers)) != len(identifiers):
-        _fail("E-SOURCE-CONFLICT", "/records", "unique directed Rhea IDs", identifiers)
+        _fail("E-SOURCE-003", "/records", "unique directed Rhea IDs", identifiers)
     return RheaSnapshot(
         release=release,
         uniprot_release=_text(payload.get("uniprot_release")),
@@ -316,14 +314,14 @@ def adapt_rhea_snapshot(
     for index, entry in enumerate(entity_map.entries):
         path = f"/entity_map/entries/{index}"
         if entry.relation != "exact":
-            _fail("E-ENTITY-MAP-001", path + "/relation", "exact", entry.relation)
+            _fail("E-SOURCE-004", path + "/relation", "exact", entry.relation)
         if not entry.canonical_id or not entry.evidence:
-            _fail("E-ENTITY-MAP-001", path, "canonical ID and mapping evidence", entry)
+            _fail("E-SOURCE-004", path, "canonical ID and mapping evidence", entry)
         if entry.canonical_id not in observed:
             _fail("E-CONTEXT-001", path + "/canonical_id", "analyte in the observed panel", entry.canonical_id)
         if entry.chebi_id in canonical_by_chebi or entry.canonical_id in canonical_sources:
             _fail(
-                "E-ENTITY-MAP-001", path, "one-to-one ChEBI/analyte mapping",
+                "E-SOURCE-004", path, "one-to-one ChEBI/analyte mapping",
                 {"chebi_id": entry.chebi_id, "canonical_id": entry.canonical_id},
             )
         canonical_by_chebi[entry.chebi_id] = entry.canonical_id
@@ -335,7 +333,7 @@ def adapt_rhea_snapshot(
     for reaction in snapshot.records:
         base = f"/records/{reaction.reaction_id}"
         if reaction.reaction_id in reaction_ids:
-            _fail("E-SOURCE-CONFLICT", base, "unique directed reaction ID", reaction.reaction_id)
+            _fail("E-SOURCE-003", base, "unique directed reaction ID", reaction.reaction_id)
         reaction_ids.add(reaction.reaction_id)
         if not reaction.enzymes:
             _fail("E-SOURCE-003", base + "/enzymes", "at least one UniProt enzyme annotation", ())
@@ -363,14 +361,14 @@ def adapt_rhea_snapshot(
                 mapped_here.add(canonical)
             elif participant.name in observed_set:
                 _fail(
-                    "E-ENTITY-MAP-001", base + f"/participants/{participant.chebi_id}",
+                    "E-SOURCE-004", base + f"/participants/{participant.chebi_id}",
                     "exact map for a Rhea participant with the same name as an observed analyte", participant.name,
                 )
         if not mapped_here:
-            _fail("E-ENTITY-MAP-001", base, "at least one exactly mapped observed participant", ())
+            _fail("E-SOURCE-004", base, "at least one exactly mapped observed participant", ())
     unused = sorted(set(canonical_by_chebi) - used_chebi)
     if unused:
-        _fail("E-ENTITY-MAP-001", "/entity_map/entries", "every map entry used by the snapshot", unused)
+        _fail("E-SOURCE-004", "/entity_map/entries", "every map entry used by the snapshot", unused)
 
     mapped = tuple(item for item in observed if item in canonical_sources)
     unmapped = tuple(item for item in observed if item not in canonical_sources)

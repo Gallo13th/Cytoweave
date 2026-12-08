@@ -14,13 +14,8 @@ from typing import Any
 
 import numpy as np
 
+from ._numeric import readonly_array
 from .errors import FrozenMap, contract_error
-
-
-def _readonly(values: Any, dtype: Any = np.float64) -> np.ndarray:
-    array = np.array(values, dtype=dtype, copy=True)
-    array.setflags(write=False)
-    return array
 
 
 @dataclass(frozen=True)
@@ -38,8 +33,8 @@ class LinearDecoder:
     metadata: FrozenMap | dict[str, Any] | None = None
 
     def __post_init__(self) -> None:
-        object.__setattr__(self, "matrix", _readonly(self.matrix))
-        object.__setattr__(self, "offset", _readonly(self.offset))
+        object.__setattr__(self, "matrix", readonly_array(self.matrix))
+        object.__setattr__(self, "offset", readonly_array(self.offset))
         object.__setattr__(self, "physical_axis", tuple(self.physical_axis))
         object.__setattr__(self, "latent_axis", tuple(self.latent_axis))
         object.__setattr__(self, "physical_units", tuple(self.physical_units))
@@ -59,7 +54,7 @@ class LinearDecoder:
         values = np.asarray(latent, dtype=float)
         if values.ndim == 0 or values.shape[-1] != len(self.latent_axis) or not np.all(np.isfinite(values)):
             raise contract_error("E-SCHEMA-001", "/latent", f"a finite final latent axis of length {len(self.latent_axis)}", values.shape, stage="run")
-        result = _readonly(values @ self.matrix.T + self.offset)
+        result = readonly_array(values @ self.matrix.T + self.offset)
         return result
 
     def jacobian(self) -> np.ndarray:
@@ -69,7 +64,7 @@ class LinearDecoder:
         values = np.asarray(latent_tangent, dtype=float)
         if values.ndim == 0 or values.shape[-1] != len(self.latent_axis) or not np.all(np.isfinite(values)):
             raise contract_error("E-SCHEMA-001", "/latent_tangent", f"a finite final latent axis of length {len(self.latent_axis)}", values.shape, stage="run")
-        return _readonly(values @ self.matrix.T)
+        return readonly_array(values @ self.matrix.T)
 
     def transform_covariance(self, latent_covariance: Any) -> np.ndarray:
         covariance = np.asarray(latent_covariance, dtype=float)
@@ -78,7 +73,7 @@ class LinearDecoder:
             raise contract_error("E-SCHEMA-001", "/latent_covariance", f"a finite covariance with shape {expected}", covariance.shape, stage="run")
         if not np.allclose(covariance, covariance.T, rtol=0.0, atol=1e-12):
             raise contract_error("E-NUM-001", "/latent_covariance", "a symmetric covariance matrix", covariance, stage="run")
-        return _readonly(self.matrix @ covariance @ self.matrix.T)
+        return readonly_array(self.matrix @ covariance @ self.matrix.T)
 
     def physical_drift(self, latent_drift: Any) -> np.ndarray:
         """Map a latent tangent only through this explicit affine decoder."""

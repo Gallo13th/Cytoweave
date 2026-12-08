@@ -20,7 +20,13 @@ import json
 from pathlib import Path
 from typing import Any, NoReturn
 
-from .errors import TestStatus, ValidationReport, contract_error
+from .errors import (
+    SOURCE_ERROR_CATALOG,
+    SOURCE_ERROR_CODES,
+    TestStatus,
+    ValidationReport,
+    contract_error,
+)
 from .pathway import (
     EvidenceRecord,
     PathwayKind,
@@ -41,6 +47,16 @@ from .specs import (
     stable_digest,
 )
 from .units import UnitParseError, compatible, parse_unit
+
+
+#: The versioned extension catalog for controlled-source adapters, together
+#: with its code tuple, is defined in :mod:`cytoweave.errors` (so the registry
+#: has no reverse import) and re-exported here unchanged.  These codes are
+#: registered in ``docs/design/data-boundaries.md`` §5.2.1, not in the base
+#: catalog, because they only concern immutable pathway/kinetics evidence.
+#: ``E-SOURCE-004`` canonically names an unsatisfied entity mapping or mapping
+#: evidence; the historical multi-segment spelling remains readable through
+#: :data:`cytoweave.errors.LEGACY_ERROR_ALIASES` but is no longer emitted.
 
 
 def _fail(code: str, path: str, expected: Any, actual: Any, remedy: str = "") -> NoReturn:
@@ -217,7 +233,7 @@ def _deduplicate_records(
             by_json[key] = record
     if duplicates:
         _conflict(
-            conflicts, "E-SOURCE-CONFLICT", "/records", "each source record enters once",
+            conflicts, "E-SOURCE-003", "/records", "each source record enters once",
             {"exact_duplicates": duplicates}, blocking=False,
             resolution="byte-equivalent JSON records collapsed before adaptation",
         )
@@ -232,7 +248,7 @@ def _deduplicate_records(
     for reaction_id, records in sorted(grouped.items()):
         if len(records) != 1:
             _conflict(
-                conflicts, "E-SOURCE-CONFLICT", f"/records/{reaction_id}",
+                conflicts, "E-SOURCE-003", f"/records/{reaction_id}",
                 "one content version per stable reaction ID",
                 tuple(_text(item.get("stIdVersion")) for item in records),
             )
@@ -252,13 +268,13 @@ def _normalize_overlays(
         reaction_id = overlay.reaction_id
         if reaction_id in unique and seen[reaction_id] != key:
             _conflict(
-                conflicts, "E-SOURCE-CONFLICT", f"/kinetic_overlays/{reaction_id}",
+                conflicts, "E-SOURCE-003", f"/kinetic_overlays/{reaction_id}",
                 "one kinetic overlay per reaction version", reaction_id,
             )
             continue
         if reaction_id in unique:
             _conflict(
-                conflicts, "E-SOURCE-CONFLICT", f"/kinetic_overlays/{reaction_id}",
+                conflicts, "E-SOURCE-003", f"/kinetic_overlays/{reaction_id}",
                 "each overlay enters once", overlay.overlay_id, blocking=False,
                 resolution="identical overlay collapsed",
             )
@@ -290,7 +306,7 @@ def _participants(
         counts[entity_id] += 1
         if entity_id in selected and canonical_json(selected[entity_id]) != canonical_json(participant):
             _conflict(
-                conflicts, "E-SOURCE-CONFLICT", path,
+                conflicts, "E-SOURCE-003", path,
                 "consistent repeated participant records for stoichiometric multiplicity",
                 {"previous": selected[entity_id].get("stIdVersion"), "current": version},
             )
@@ -332,7 +348,7 @@ def _validate_overlay(
         return
     parameters = {item.id: item for item in overlay.parameters}
     if len(parameters) != len(overlay.parameters):
-        _conflict(conflicts, "E-SOURCE-CONFLICT", base + "/parameters", "unique parameter IDs", tuple(item.id for item in overlay.parameters))
+        _conflict(conflicts, "E-SOURCE-003", base + "/parameters", "unique parameter IDs", tuple(item.id for item in overlay.parameters))
     for node in dag.nodes:
         if node.op == "state":
             name = node.params.get("name")
@@ -415,7 +431,7 @@ def adapt_reactome_snapshot(
             continue
         mapping_seen.add(key)
         if entry.relation != "exact":
-            _conflict(conflicts, "E-ENTITY-MAP-001", "/entity_map/entries", "exact relations for E2 canonical identity", entry)
+            _conflict(conflicts, "E-SOURCE-004", "/entity_map/entries", "exact relations for E2 canonical identity", entry)
         mappings[(entry.source_id, entry.source_version)].append(entry)
 
     for reaction_id in sorted(set(overlays) - {item.get("stId") for item in records}):
@@ -454,7 +470,7 @@ def adapt_reactome_snapshot(
             entity_id = participant["stId"]
             all_entity_ids.add(entity_id)
             if entity_id in entities_by_id and canonical_json(entities_by_id[entity_id]) != canonical_json(participant):
-                _conflict(conflicts, "E-SOURCE-CONFLICT", f"/entities/{entity_id}", "one physical-entity version", participant.get("stIdVersion"))
+                _conflict(conflicts, "E-SOURCE-003", f"/entities/{entity_id}", "one physical-entity version", participant.get("stIdVersion"))
             entities_by_id[entity_id] = participant
             if entity_id in compartments and compartments[entity_id] != compartment:
                 _conflict(conflicts, "E-CAP-001", f"/entities/{entity_id}/compartment", "one compartment per local entity in E2", (compartments[entity_id], compartment))
@@ -464,7 +480,7 @@ def adapt_reactome_snapshot(
             entries = mappings.get((entity_id, participant["stIdVersion"]), [])
             if not entries:
                 _conflict(
-                    conflicts, "E-ENTITY-MAP-001", f"/entities/{entity_id}",
+                    conflicts, "E-SOURCE-004", f"/entities/{entity_id}",
                     "exact map entry matching the source entity version", participant["stIdVersion"],
                 )
 
@@ -515,7 +531,7 @@ def adapt_reactome_snapshot(
             for parameter in overlay.parameters:
                 previous = parameters_by_id.get(parameter.id)
                 if previous is not None and canonical_json(previous) != canonical_json(parameter):
-                    _conflict(conflicts, "E-SOURCE-CONFLICT", f"/parameters/{parameter.id}", "identical shared declaration", parameter)
+                    _conflict(conflicts, "E-SOURCE-003", f"/parameters/{parameter.id}", "identical shared declaration", parameter)
                 parameters_by_id[parameter.id] = parameter
             literature = tuple(
                 {"pubmed": item.get("pubMedIdentifier"), "title": item.get("title")}

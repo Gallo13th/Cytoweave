@@ -29,7 +29,7 @@
 ## 3. 必须随发布留存的报告
 
 - [ ] 三个 `validation-report-py3.11`、`validation-report-py3.12`、`validation-report-py3.13` CI 构件，包含测试输出、Notebook 结果、文档检查、审计修正复核、wheel 元数据、独立安装冒烟和实际依赖清单。
-- [ ] `audit/five-stage-review-response.md` 中与目标提交一致的阶段 0／1 闭环记录。
+- [ ] 保留的审计报告（`docs/audit/formalization-audit-2026-12.md`、`foundations.md`、`contracts.md`、`second-derivations.md`）在目标提交上复核通过；里程碑与已关闭项与 [`docs/history.md`](history.md) 一致。
 - [ ] 发布说明：明确测试数量、Python 矩阵、依赖边界、已知限制和未覆盖能力；数字必须来自目标提交的报告，不得沿用旧运行结果。
 - [ ] 若任何检查失败，保留失败报告和修复提交之间的关联；不得只保留最后一次成功截图。
 
@@ -40,3 +40,8 @@
 - 固定真实子集只提供观测层契约演示，不构成绝对分子数、绝对浓度、绝对速率、唯一动力学、反应通量或个体轨迹证据。
 - 不得跨生物学上下文联合观测，不得由伪时序推断物理速率。
 - 未测试的后端、方程族和参数域必须继续拒绝或标为 `NOT_TESTABLE`，不得由 CI 全绿外推其正确性。
+
+## 5. 已知限制（不阻断库本体发布，但必须随发布说明披露）
+
+- wheel 与 sdist 仅分发库本体，不包含 `tests/fixtures/` 下的固定夹具；依赖默认夹具路径的示例辅助函数（如 `load_mad1_snapshot()`、`pbmc_reactome_module()`、Rhea 演示入口等）须在仓库检出内运行或显式传入夹具路径。核心库导入、发行元数据与 ODE 冒烟测试不依赖夹具。
+- 在仅含声明运行时依赖（NumPy、SciPy）的干净环境中，上述依赖夹具的测试项会因缺少夹具而以 `FileNotFoundError` 失败；这不表示库本体导入或后端实现失败。发布说明必须区分这两类结果。

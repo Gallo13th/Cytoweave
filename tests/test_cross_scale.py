@@ -1,6 +1,6 @@
 """Stage-B cross-scale weak-consistency contract tests."""
 
-from dataclasses import FrozenInstanceError
+from dataclasses import FrozenInstanceError, fields, replace
 import unittest
 
 import numpy as np
@@ -110,6 +110,29 @@ class BirthDeathCrossScaleTests(unittest.TestCase):
             self.assertEqual(len(item["ssa"]["rng_metadata"]["substreams"]), 96)
             self.assertEqual(len(item["cle"]["rng_metadata"]["substreams"]), 96)
 
+    def test_cross_scale_without_physical_volume_unit(self):
+        # The numeric comparison stays: Omega is a scale parameter, not litres.
+        report = self.report
+        self.assertIsNone(report.volume_unit)
+        self.assertTrue(any("not a physical volume" in item for item in report.limitations))
+        volume_unit_field = next(
+            item for item in fields(ConsistencyReport) if item.name == "volume_unit"
+        )
+        self.assertIsNone(volume_unit_field.default)
+
+        # The additive field does not alter any numeric result.
+        copied = replace(report)
+        self.assertIsNone(copied.volume_unit)
+        self.assertEqual(copied.status, report.status)
+        np.testing.assert_array_equal(copied.omega_grid, report.omega_grid)
+        for before, after in zip(report.points, copied.points):
+            for name in (
+                "ode_mean", "ssa_mean", "cle_mean",
+                "ssa_variance", "cle_variance",
+                "ssa_mean_standard_error", "cle_mean_standard_error",
+            ):
+                np.testing.assert_array_equal(getattr(before, name), getattr(after, name))
+
     def test_equivalent_rate_units_replay_identical_cross_scale_statistics(self):
         converted = self.problem.updated(parameter_bindings={
             "k_birth": {"value": 240.0, "unit": "1/min"},
@@ -165,6 +188,11 @@ class CrossScaleRejectionTests(unittest.TestCase):
         bad["initial_concentration"] = {"X": 1.0 / 3.0}
         with self.assertRaises(ContractError):
             cross_scale_check(self.problem.model, (1.5, 2.0, 3.0), bad)
+
+    def test_unrepresentable_omega_is_a_contract_error_not_an_overflow(self):
+        with self.assertRaises(ContractError) as caught:
+            cross_scale_check(self.problem.model, (10**400, 2.0, 4.0), self.spec)
+        self.assertIn("E-NUM-001", {item.code for item in caught.exception.report.errors})
 
     def test_mean_closure_certificate_is_required_and_must_be_explicit_true(self):
         missing = dict(self.spec)

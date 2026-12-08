@@ -1,12 +1,10 @@
-"""Regression tests for the eight blocking findings of the five-stage review.
+"""Regression tests for eight blocking correctness findings.
 
-Each test reproduces the *exact* counterexample written in
-``docs/audit/five-stage-project-review.md`` and asserts the reviewed behaviour.  The
-test names carry the review numbering (A1, A2, B1, C1, D1, E1, E2, E3F) so the
-audit response can cite them.
+Each test reproduces the counterexample that exposed the bug and asserts the
+corrected behaviour.  The test names keep the finding identifiers (A1, A2, B1,
+C1, D1, E1, E2, E3F) so the failures remain individually citable.
 
-All eight tests failed on ``11886ac`` (the reviewed baseline) and pass after the
-fix commit; ``docs/audit/five-stage-review-response.md`` records the verification.
+All eight cases failed before the fix and pass after it.
 """
 
 from dataclasses import replace

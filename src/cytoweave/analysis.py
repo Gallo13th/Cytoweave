@@ -11,23 +11,21 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 import math
-import numbers
 from typing import Any
 
 import numpy as np
 from scipy.optimize import root
 
-from .backends import (
-    CompiledProblem,
+from ._backend_contract import (
     _bound_theta,
     _normalized_theta,
     _same_mapping,
     _state_domain_error,
     _state_vector,
     _time_varying_input,
-    drift,
-    drift_jacobian,
 )
+from ._numeric import readonly_array, representable_array, representable_float
+from .backends import CompiledProblem, drift, drift_jacobian
 from .errors import FrozenMap, contract_error, freeze_value
 
 
@@ -46,9 +44,9 @@ class Equilibrium:
     problem_digest: str
 
     def __post_init__(self) -> None:
-        object.__setattr__(self, "values", _readonly(self.values, np.float64))
-        object.__setattr__(self, "residual", _readonly(self.residual, np.float64))
-        object.__setattr__(self, "source_guess", _readonly(self.source_guess, np.float64))
+        object.__setattr__(self, "values", readonly_array(self.values, np.float64))
+        object.__setattr__(self, "residual", readonly_array(self.residual, np.float64))
+        object.__setattr__(self, "source_guess", readonly_array(self.source_guess, np.float64))
         object.__setattr__(self, "state_axis", tuple(self.state_axis))
         object.__setattr__(self, "parameters", freeze_value(self.parameters))
 
@@ -98,8 +96,8 @@ class StabilityReport:
     scope: str
 
     def __post_init__(self) -> None:
-        object.__setattr__(self, "jacobian", _readonly(self.jacobian, np.float64))
-        object.__setattr__(self, "eigenvalues", _readonly(self.eigenvalues, np.complex128))
+        object.__setattr__(self, "jacobian", readonly_array(self.jacobian, np.float64))
+        object.__setattr__(self, "eigenvalues", readonly_array(self.eigenvalues, np.complex128))
         if self.classification not in {"stable", "unstable", "undetermined"}:
             raise ValueError("invalid stability classification")
 
@@ -108,16 +106,11 @@ class StabilityReport:
         return self.classification
 
 
-def _readonly(values: Any, dtype: Any) -> np.ndarray:
-    result = np.array(values, dtype=dtype, copy=True)
-    result.setflags(write=False)
-    return result
-
-
 def _positive_tolerance(value: Any, path: str) -> float:
-    if isinstance(value, bool) or not isinstance(value, numbers.Real) or not math.isfinite(float(value)) or value <= 0:
+    number = representable_float(value)
+    if number is None or number <= 0:
         raise contract_error("E-NUM-001", path, "a finite positive tolerance", value, stage="run")
-    return float(value)
+    return number
 
 
 def _parameters(compiled: CompiledProblem, supplied: Any) -> Mapping[str, Any]:
@@ -377,7 +370,7 @@ class BifurcationScan:
     disabled_claims: tuple[str, ...]
 
     def __post_init__(self) -> None:
-        object.__setattr__(self, "parameter_values", _readonly(self.parameter_values, np.float64))
+        object.__setattr__(self, "parameter_values", readonly_array(self.parameter_values, np.float64))
         object.__setattr__(self, "points", tuple(self.points))
         object.__setattr__(self, "change_intervals", tuple(self.change_intervals))
         object.__setattr__(self, "disabled_claims", tuple(self.disabled_claims))
@@ -409,7 +402,24 @@ def bifurcation_scan(
     if isinstance(raw_values, (str, bytes, bytearray)):
         raise contract_error("E-SCHEMA-001", "/continuation_spec/values", "a non-empty increasing numeric grid", raw_values, stage="run")
     try:
-        values = np.asarray(tuple(raw_values), dtype=float)
+        raw_grid = tuple(raw_values)
+    except TypeError as exc:
+        raise contract_error(
+            "E-SCHEMA-001", "/continuation_spec/values", "a non-empty increasing numeric grid",
+            raw_values, stage="run",
+        ) from exc
+    # Reject type-allowed but float-unrepresentable grid values (e.g. 10**400)
+    # before the ``np.asarray(..., dtype=float)`` conversion can overflow.  NaN
+    # and infinities stay with the finite-value diagnostic below, so their code
+    # and path are unchanged.
+    grid_mask = representable_array(raw_grid, allow_non_finite=True)
+    if grid_mask is not None and not grid_mask.all():
+        raise contract_error(
+            "E-NUM-001", "/continuation_spec/values",
+            "explicit parameter values representable as finite floats", raw_values, stage="run",
+        )
+    try:
+        values = np.asarray(raw_grid, dtype=float)
     except (TypeError, ValueError) as exc:
         raise contract_error("E-SCHEMA-001", "/continuation_spec/values", "a non-empty increasing numeric grid", raw_values, stage="run") from exc
     if values.ndim != 1 or not len(values) or not np.all(np.isfinite(values)) or np.any(np.diff(values) <= 0):

@@ -12,11 +12,12 @@ from dataclasses import dataclass, fields, is_dataclass, replace
 from enum import Enum
 import hashlib
 import json
-import math
 import numbers
+import re
 import unicodedata
 from typing import Any, TypeAlias, TypeVar
 
+from ._numeric import representable_float
 from .errors import (
     ContractError,
     Diagnostic,
@@ -443,8 +444,11 @@ def _canonical_value(value: Any) -> Any:
             raise contract_error("E-SERIAL-001", "", "JSON safe integer", integer)
         return integer
     if isinstance(value, numbers.Real):
-        number = float(value)
-        if not math.isfinite(number):
+        # A numeric ``numbers.Real`` may still be unrepresentable as a finite
+        # float (e.g. ``Fraction(10**400)``); report it through the codec's own
+        # E-SERIAL-001 diagnostic instead of leaking ``OverflowError``.
+        number = _representable_float(value)
+        if number is None:
             raise contract_error("E-SERIAL-001", "", "finite JSON number", repr(value))
         return number
     # Pure-data operators own their stable public codec.  Handle RateDAG before
@@ -592,10 +596,39 @@ def _numeric_leaves(value: Any) -> Iterable[Any]:
         yield value
 
 
+def _representable_float(value: Any) -> float | None:
+    """Return ``value`` as a finite ``float``, or ``None`` when it cannot be one.
+
+    This is the single explicit conversion boundary for numeric validator
+    inputs.  ``float(10**400)`` raises ``OverflowError`` and some
+    ``numbers.Real`` implementations raise ``ValueError``; a validator must
+    report a diagnostic at the offending field instead of leaking a Python
+    error, so every finite check funnels through the shared pure helper in
+    :mod:`cytoweave._numeric`.
+    """
+
+    return representable_float(value)
+
+
 def _check_finite(v: _Validator, value: Any, path: str, *, code: str = "E-NUM-001") -> None:
     for item in _numeric_leaves(value):
-        if isinstance(item, bool) or not isinstance(item, numbers.Real) or not math.isfinite(float(item)):
+        if _representable_float(item) is None:
             v.error(code, path, "finite numeric values", item, stage="problem", scope="problem")
+
+
+def _leaf_items(value: Any, suffix: str = "") -> Iterable[tuple[str, Any]]:
+    """Yield ``(JSON-pointer suffix, scalar leaf)`` for a nested plain value.
+
+    Mappings are leaves here: parameter bindings are numeric scalars or nested
+    numeric sequences, never label→value maps, so an unexpected mapping is
+    reported at its own path instead of being silently traversed.
+    """
+
+    if _is_sequence(value):
+        for index, item in enumerate(value):
+            yield from _leaf_items(item, suffix + _pointer(index))
+    else:
+        yield suffix, value
 
 
 def _domain_kind(domain: str) -> str:
@@ -612,25 +645,134 @@ def _domain_kind(domain: str) -> str:
     return "other"
 
 
-def _check_domain(v: _Validator, value: Any, domain: str, path: str) -> None:
+def _check_domain(v: _Validator, value: Any, domain: str, path: str, *, leaf_paths: bool = False) -> None:
     kind = _domain_kind(domain)
     if kind == "other":
         return
-    for item in _numeric_leaves(value):
+    if leaf_paths:
+        items: Iterable[tuple[str, Any]] = _leaf_items(value)
+    else:
+        items = (("", item) for item in _numeric_leaves(value))
+    for suffix, item in items:
         if isinstance(item, bool) or not isinstance(item, numbers.Real):
-            v.error("E-STATE-001", path, domain, item, stage="problem")
+            v.error("E-STATE-001", path + suffix, domain, item, stage="problem")
+            continue
+        number = _representable_float(item)
+        if number is None:
+            # The calling validator already reported non-finite/unrepresentable
+            # leaves with E-NUM-001; domain membership is undefined for them.
             continue
         bad = False
         if kind == "nonnegative_integer":
-            bad = not float(item).is_integer() or item < 0
+            bad = not number.is_integer() or item < 0
         elif kind == "integer":
-            bad = not float(item).is_integer()
+            bad = not number.is_integer()
         elif kind == "nonnegative_real":
             bad = item < 0
         elif kind == "unit_interval":
             bad = not 0 <= item <= 1
         if bad:
-            v.error("E-STATE-001", path, domain, item, stage="problem")
+            v.error("E-STATE-001", path + suffix, domain, item, stage="problem")
+
+
+def _check_binding_numeric_leaves(v: _Validator, value: Any, path: str) -> bool:
+    """Reject non-real, boolean, complex, and non-finite binding leaves.
+
+    Returns ``True`` only when every leaf is a finite real number representable
+    as a ``float``, so callers can safely run shape, unit-conversion, domain,
+    and bounds checks afterwards.  Diagnostics carry the JSON pointer of the
+    offending leaf; an oversized integer is reported rather than overflowing
+    ``float`` conversion.
+    """
+
+    valid = True
+    for suffix, leaf in _leaf_items(value):
+        if _representable_float(leaf) is None:
+            v.error(
+                "E-NUM-001", path + suffix,
+                "a finite real numeric parameter value representable as float", leaf,
+                stage="problem",
+            )
+            valid = False
+    return valid
+
+
+def _validated_bounds(
+    v: _Validator, bounds: Any, path: str,
+) -> tuple[float | None, float | None] | None:
+    """Return numeric inclusive bounds or ``None`` after reporting a bad shape."""
+
+    if bounds is None:
+        return None
+    if not _is_sequence(bounds) or len(bounds) != 2:
+        v.error("E-SCHEMA-001", path + "/bounds", "(lower, upper) or None", bounds, stage="problem")
+        return None
+    lower, upper = bounds
+    for name, item in (("lower", lower), ("upper", upper)):
+        if item is None:
+            continue
+        if _representable_float(item) is None:
+            v.error(
+                "E-NUM-001", path + "/bounds/" + name,
+                "a finite real bound or None", item, stage="problem",
+            )
+            return None
+    return (
+        None if lower is None else float(lower),
+        None if upper is None else float(upper),
+    )
+
+
+def _output_unit_kind(declared_unit: Any, target_unit: Any) -> str | None:
+    """Classify a declared mapped output unit relative to the declared unit.
+
+    Declarations use the same structural rule as the backend output-semantics
+    projection; this wrapper keeps the declaration-side call sites stable while
+    the shared classification lives in ``_backend_contract``.  The import is
+    local because the contract module imports this declaration module.
+    """
+
+    from ._backend_contract import _mapped_unit_kind
+
+    return _mapped_unit_kind(declared_unit, target_unit)
+
+
+# Explicit level vocabulary for cross-layer approximation claims.  Matching is
+# by whole words (see ``_approximation_levels``), never by substring guessing.
+_APPROXIMATION_LEVEL_TOKENS: Mapping[str, str] = {
+    "cme": "count",
+    "ssa": "count",
+    "count": "count",
+    "discrete": "count",
+    "molecule": "count",
+    "ode": "continuous",
+    "cle": "continuous",
+    "sde": "continuous",
+    "dae": "continuous",
+    "pde": "continuous",
+    "continuous": "continuous",
+    "concentration": "concentration",
+    "density": "density",
+}
+
+
+def _approximation_levels(level: Any) -> frozenset[str]:
+    if not isinstance(level, str) or not level.strip():
+        return frozenset()
+    words = re.split(r"[^a-z0-9]+", level.lower())
+    return frozenset(
+        _APPROXIMATION_LEVEL_TOKENS[word] for word in words if word in _APPROXIMATION_LEVEL_TOKENS
+    )
+
+
+def _missing_metadata(value: Any) -> bool:
+    if value is None:
+        return True
+    if isinstance(value, str):
+        return not value.strip()
+    if isinstance(value, (Mapping, Sequence)) and not isinstance(value, (str, bytes, bytearray)):
+        return len(value) == 0
+    return False
 
 
 def _target_id(target: Any) -> str:
@@ -656,6 +798,37 @@ def _reaction_has_delay(model: ModelSpec) -> bool:
 # Model validation
 
 
+_MODEL_SEQUENCE_FIELDS = (
+    "blocks", "entities", "variables", "parameters", "channels",
+    "observations", "interventions", "constraints", "state_order", "channel_order",
+)
+
+
+def _model_collections_are_traversable(v: _Validator, model: ModelSpec) -> bool:
+    """Report non-sequence top-level model collections before iterating them.
+
+    ``ModelSpec`` fields are typed but Python does not enforce annotations, so a
+    caller can construct e.g. ``ModelSpec(variables=object())``.  Iterating such
+    a field would raise ``TypeError`` instead of returning a report.
+    """
+
+    valid = True
+    for name in _MODEL_SEQUENCE_FIELDS:
+        value = getattr(model, name)
+        if not _is_sequence(value):
+            v.error("E-SCHEMA-001", "/" + name, "an ordered immutable sequence", type(value).__name__)
+            valid = False
+    return valid
+
+
+def _model_traversable(model: Any) -> bool:
+    """True only when a model's ordered collections can be iterated safely."""
+
+    return isinstance(model, ModelSpec) and all(
+        _is_sequence(getattr(model, name)) for name in _MODEL_SEQUENCE_FIELDS
+    )
+
+
 def validate_model(model: ModelSpec, strict: bool = True) -> ValidationReport:
     """Validate model-level hard gates without raising on user input errors.
 
@@ -666,6 +839,8 @@ def validate_model(model: ModelSpec, strict: bool = True) -> ValidationReport:
     v = _Validator()
     if not isinstance(model, ModelSpec):
         v.error("E-SCHEMA-001", "", "ModelSpec", type(model).__name__)
+        return v.report()
+    if not _model_collections_are_traversable(v, model):
         return v.report()
 
     for index, entity in enumerate(model.entities):
@@ -699,6 +874,10 @@ def validate_model(model: ModelSpec, strict: bool = True) -> ValidationReport:
         if not _valid_id(variable.owner):
             v.error("E-SCHEMA-001", base + "/owner", "non-empty owner ID", variable.owner,
                     object_ref=("variable", variable.id))
+        if not _is_sequence(variable.axes) or not _is_sequence(variable.shape):
+            v.error("E-SCHEMA-001", base, "ordered axis names and shape dimensions",
+                    {"axes": variable.axes, "shape": variable.shape}, object_ref=("variable", variable.id))
+            continue
         if len(variable.axes) != len(variable.shape):
             v.error("E-SCHEMA-001", base, "one axis per shape dimension",
                     {"axes": variable.axes, "shape": variable.shape}, object_ref=("variable", variable.id))
@@ -736,6 +915,7 @@ def validate_model(model: ModelSpec, strict: bool = True) -> ValidationReport:
         _unit(v, parameter.unit, base + "/unit", ("parameter", parameter.id))
         if not parameter.domain:
             v.error("E-SCHEMA-001", base + "/domain", "explicit parameter domain", parameter.domain)
+        _validated_bounds(v, parameter.bounds, base)
 
     channel_by_id: dict[str, Any] = {}
     reaction_ids: set[str] = set()
@@ -787,21 +967,27 @@ def validate_model(model: ModelSpec, strict: bool = True) -> ValidationReport:
                     object_ref=("regulation", channel.id))
 
     for field_name, expected_ids in (("state_order", variable_set), ("channel_order", set(channel_by_id))):
-        order = getattr(model, field_name)
-        duplicates = _duplicates(order)
+        order = tuple(getattr(model, field_name))
+        entries = []
         for ref in order:
+            if not isinstance(ref, str):
+                v.error("E-SCHEMA-001", "/" + field_name, "string axis entries", ref)
+                continue
+            entries.append(ref)
+        duplicates = _duplicates(entries)
+        for ref in entries:
             if ref not in expected_ids:
                 v.error("E-SCHEMA-001", "/" + field_name, f"declared {field_name} reference", ref)
         for duplicate in sorted(duplicates):
             v.error("E-SCHEMA-001", "/" + field_name, "unique fixed axis entries", duplicate)
         if field_name == "channel_order":
-            missing = expected_ids - set(order)
+            missing = expected_ids - set(entries)
             expected_description = "every declared channel exactly once"
         else:
             missing = {
                 item.id for item in model.variables
                 if isinstance(item, VariableSpec) and item.role.lower() in {"state", "dynamic"}
-            } - set(order)
+            } - set(entries)
             expected_description = "every dynamic state exactly once in fixed order"
         for ref in sorted(missing):
             v.error("E-SCHEMA-001", "/" + field_name, expected_description, ref)
@@ -818,6 +1004,10 @@ def validate_model(model: ModelSpec, strict: bool = True) -> ValidationReport:
         if block.id in block_by_id:
             v.error("E-SCHEMA-001", base + "/id", "unique block ID", block.id)
         block_by_id[block.id] = block
+        if not _is_sequence(block.variables) or not _is_sequence(block.constraints):
+            v.error("E-SCHEMA-001", base, "ordered block variable/constraint references",
+                    {"variables": block.variables, "constraints": block.constraints})
+            continue
         for variable_id in block.variables:
             if variable_id not in variable_set:
                 v.error("E-SCHEMA-001", base + "/variables", "declared variable reference", variable_id)
@@ -852,9 +1042,13 @@ def validate_model(model: ModelSpec, strict: bool = True) -> ValidationReport:
             if observation_id in kernel_ids:
                 v.error("E-SCHEMA-001", base, "unique observation kernel ID", observation_id)
             kernel_ids.add(observation_id)
-            for ref in observation.state_refs:
-                if ref not in variable_set:
-                    v.error("E-SCHEMA-001", base + "/state_refs", "declared variable reference", ref)
+            if not _is_sequence(observation.state_refs):
+                v.error("E-SCHEMA-001", base + "/state_refs", "ordered state references",
+                        observation.state_refs)
+            else:
+                for ref in observation.state_refs:
+                    if ref not in variable_set:
+                        v.error("E-SCHEMA-001", base + "/state_refs", "declared variable reference", ref)
             _unit(v, observation.observed_unit, base + "/observed_unit", ("observation", observation_id))
             if not observation.support:
                 v.error("E-OBS-001", base + "/support", "explicit observation support", observation.support)
@@ -887,6 +1081,10 @@ def validate_model(model: ModelSpec, strict: bool = True) -> ValidationReport:
         if isinstance(intervention, InterventionDirective):
             if intervention.stage is not DirectiveStage.STRUCTURE:
                 v.error("E-INT-001", base + "/stage", "structure directive in ModelSpec", intervention.stage)
+            if not _is_sequence(intervention.resolved_targets):
+                v.error("E-SCHEMA-001", base + "/resolved_targets", "ordered resolved targets",
+                        intervention.resolved_targets)
+                continue
             for target in intervention.resolved_targets:
                 target_id = _target_id(target)
                 if target_id not in channel_by_id and target_id not in parameter_by_id:
@@ -1065,7 +1263,13 @@ def _scale_numeric(value: Any, factor: float, path: str) -> Any:
     if isinstance(value, bool):
         return value
     if isinstance(value, numbers.Real):
-        return float(value) * factor
+        number = _representable_float(value)
+        if number is None:
+            raise contract_error(
+                "E-NUM-001", path, "finite numeric parameter values representable as float",
+                value, stage="problem",
+            )
+        return number * factor
     if isinstance(value, (list, tuple)):
         return type(value)(_scale_numeric(item, factor, path) for item in value)
     raise contract_error(
@@ -1121,7 +1325,11 @@ def normalized_parameter_bindings(problem: "ProblemSpec") -> dict[str, Any]:
 
 
 def _validate_bindings(v: _Validator, problem: ProblemSpec) -> None:
-    parameters = {item.id: item for item in problem.model.parameters if isinstance(item, ParameterSpec)}
+    model = problem.model
+    if not isinstance(model, ModelSpec):
+        # The caller already reported the invalid model; never dereference it.
+        return
+    parameters = {item.id: item for item in model.parameters if isinstance(item, ParameterSpec)}
     bindings = problem.parameter_bindings
     if not isinstance(bindings, Mapping):
         v.error("E-SCHEMA-001", "/parameter_bindings", "complete immutable parameter mapping", bindings,
@@ -1135,24 +1343,45 @@ def _validate_bindings(v: _Validator, problem: ProblemSpec) -> None:
     for ref, parameter in parameters.items():
         if ref not in bindings:
             continue
-        value, unit_expression = _binding_parts(bindings[ref])
         path = "/parameter_bindings/" + ref.translate(_POINTER_ESCAPE)
-        _check_finite(v, value, path)
+        value, unit_expression = _binding_parts(bindings[ref])
+        if isinstance(value, Mapping):
+            v.error("E-SCHEMA-001", path, "a scalar or rectangular numeric parameter value",
+                    value, stage="problem")
+            continue
+        # Type and finiteness come first: a bool, complex, or NaN leaf must never
+        # reach unit conversion or numeric bounds comparison.
+        if not _check_binding_numeric_leaves(v, value, path):
+            continue
+        if _nested_shape(value) is None:
+            v.error("E-SCHEMA-001", path, "a scalar or rectangular numeric parameter value",
+                    value, stage="problem")
+            continue
         if unit_expression is not None:
             try:
                 value = binding_value_in_declared_unit(parameter, bindings[ref])
             except ContractError as exc:
                 v.diagnostics.extend(exc.report.diagnostics)
                 continue
-        _check_domain(v, value, parameter.domain, path)
-        if parameter.bounds is not None and isinstance(value, numbers.Real):
-            lower, upper = parameter.bounds
-            if lower is not None and value < lower or upper is not None and value > upper:
-                v.error("E-STATE-001", path, f"value within {parameter.bounds}", value, stage="problem")
+        domain = parameter.domain if isinstance(parameter.domain, str) else ""
+        if domain:
+            _check_domain(v, value, domain, path, leaf_paths=True)
+        bounds = _validated_bounds(v, parameter.bounds, path)
+        if bounds is None:
+            continue
+        lower, upper = bounds
+        # Bounds are inclusive and use the declared parameter unit, so they are
+        # checked only after the unit conversion above.
+        for suffix, leaf in _leaf_items(value):
+            if (lower is not None and float(leaf) < lower) or (
+                upper is not None and float(leaf) > upper
+            ):
+                v.error("E-STATE-001", path + suffix, f"value within {parameter.bounds}",
+                        leaf, stage="problem")
 
 
 def _finite_real(value: Any) -> bool:
-    return not isinstance(value, bool) and isinstance(value, numbers.Real) and math.isfinite(float(value))
+    return _representable_float(value) is not None
 
 
 def _valid_span(span: Any) -> bool:
@@ -1163,6 +1392,12 @@ def _valid_span(span: Any) -> bool:
 
 
 def _validate_events(v: _Validator, problem: ProblemSpec) -> None:
+    if not _model_traversable(problem.model):
+        return
+    if not _is_sequence(problem.scheduled_events):
+        v.error("E-SCHEMA-001", "/scheduled_events", "ordered scheduled events",
+                problem.scheduled_events, stage="problem")
+        return
     variables = {item.id: item for item in problem.model.variables if isinstance(item, VariableSpec)}
     parameters = {item.id: item for item in problem.model.parameters if isinstance(item, ParameterSpec)}
     t0, t1 = problem.time_span if _valid_span(problem.time_span) else (None, None)
@@ -1174,11 +1409,22 @@ def _validate_events(v: _Validator, problem: ProblemSpec) -> None:
             v.error("E-SCHEMA-001", base, "ScheduledEvent", type(event).__name__, stage="problem")
             continue
         directive = event.directive
+        if not isinstance(directive, InterventionDirective):
+            v.error("E-SCHEMA-001", base + "/directive", "InterventionDirective",
+                    type(directive).__name__, stage="problem")
+            continue
+        if not _is_sequence(directive.resolved_targets):
+            v.error("E-SCHEMA-001", base + "/directive/resolved_targets", "ordered resolved targets",
+                    directive.resolved_targets, stage="problem")
+            continue
         if directive.stage is not DirectiveStage.EVENT:
             v.error("E-INT-001", base + "/directive/stage", "event directive", directive.stage, stage="problem")
         time, order = event.time, event.order
-        if isinstance(time, bool) or not isinstance(time, numbers.Real) or not math.isfinite(float(time)):
+        if _representable_float(time) is None:
             v.error("E-TIME-001", base + "/time", "finite physical event time", time, stage="problem")
+            if isinstance(time, numbers.Real) and not isinstance(time, bool):
+                v.error("E-NUM-001", base + "/time", "a representable finite event time", time,
+                        stage="problem")
             continue
         if t0 is not None and not t0 <= time <= t1:
             v.error("E-TIME-001", base + "/time", f"event within closed time span {problem.time_span}", time,
@@ -1214,14 +1460,249 @@ def _validate_events(v: _Validator, problem: ProblemSpec) -> None:
             v.error("E-EVENT-001", "/scheduled_events", "unique explicit order for every same-time event",
                     {"time": time, "orders": orders}, stage="problem",
                     remedy="Give non-commuting same-time writes a unique total order.")
-        targets: dict[str, int] = {}
-        for index, event in events:
+        # ``events`` is the same-time sub-list, not the global event tuple, so
+        # store the previous write's order (never a global index) per target.
+        # A repeated same-time write to one target is unambiguous only when the
+        # two events carry distinct explicit orders.
+        last_order_by_target: dict[str, int] = {}
+        for global_index, event in events:
             for target in event.directive.resolved_targets:
                 target_id = _target_id(target)
-                if target_id in targets and event.order == events[targets[target_id]][1].order:
-                    v.error("E-EVENT-001", _pointer("scheduled_events", index), "unambiguous same-time write order",
-                            target_id, stage="problem")
-                targets[target_id] = index
+                if target_id in last_order_by_target and event.order == last_order_by_target[target_id]:
+                    v.error(
+                        "E-EVENT-001",
+                        _pointer("scheduled_events", global_index),
+                        "unambiguous same-time write order",
+                        target_id,
+                        stage="problem",
+                    )
+                last_order_by_target[target_id] = event.order
+
+
+def _validate_approximations(v: _Validator, problem: ProblemSpec) -> None:
+    """Validate approximation records and their cross-layer mappings.
+
+    A record that declares a volume scale or claims a count/density/concentration
+    level change must also declare its state mapping, assumptions, and validity
+    domain.  A same-scale level relabel (e.g. ODE -> CLE, both continuous) needs
+    assumptions and a validity domain but no Omega, because it is not a volume
+    claim.  A volume scale whose target unit is not declared stays allowed but is
+    reported explicitly, so a caller never mistakes an undetermined unit for the
+    declared count unit.
+    """
+
+    approximations = problem.approximations
+    if not _is_sequence(approximations):
+        v.error("E-SCHEMA-001", "/approximations", "ordered approximation records",
+                approximations, stage="problem")
+        return
+    state_variables: dict[str, VariableSpec] = {}
+    if _model_traversable(problem.model):
+        variables = {item.id: item for item in problem.model.variables if isinstance(item, VariableSpec)}
+        state_variables = {
+            ref: variables[ref] for ref in problem.model.state_order if ref in variables
+        }
+    seen: set[str] = set()
+    volumes: list[float] = []
+    output_units: dict[str, Unit] = {}
+    mapping_texts: list[str] = []
+    for index, record in enumerate(approximations):
+        base = _pointer("approximations", index)
+        if not isinstance(record, ApproximationRecord):
+            v.error("E-APPROX-001", base, "ApproximationRecord",
+                    type(record).__name__, stage="problem")
+            continue
+        _check_id(v, record.id, base + "/id", "approximation")
+        if isinstance(record.id, str):
+            if record.id in seen:
+                v.error("E-APPROX-001", base + "/id", "unique approximation ID", record.id,
+                        stage="problem")
+            seen.add(record.id)
+        if not isinstance(record.source_model, str) or not record.source_model.strip():
+            v.error("E-SCHEMA-001", base + "/source_model", "non-empty source model identity",
+                    record.source_model, stage="problem")
+        source_levels = _approximation_levels(record.source_level)
+        target_levels = _approximation_levels(record.target_level)
+        for name, level in (("source_level", record.source_level), ("target_level", record.target_level)):
+            if not isinstance(level, str) or not level.strip():
+                v.error("E-SCHEMA-001", base + "/" + name, "explicit source/target level",
+                        level, stage="problem")
+
+        assumptions_ok = _is_sequence(record.assumptions)
+        if not assumptions_ok:
+            v.error("E-SCHEMA-001", base + "/assumptions", "ordered assumption records",
+                    record.assumptions, stage="problem")
+        if not _is_sequence(record.dropped_terms):
+            v.error("E-SCHEMA-001", base + "/dropped_terms", "ordered dropped-term records",
+                    record.dropped_terms, stage="problem")
+        scaling = record.scaling
+        if scaling is not None and not isinstance(scaling, Mapping):
+            v.error("E-SCHEMA-001", base + "/scaling", "an explicit state/drift/noise mapping",
+                    scaling, stage="problem")
+            scaling = None
+
+        volume = record.volume
+        declared_volume = volume is not None
+        if declared_volume:
+            converted_volume = _representable_float(volume)
+            if converted_volume is None or converted_volume <= 0:
+                v.error("E-APPROX-001", base + "/volume", "a finite positive Omega representable as float",
+                        volume, stage="problem")
+                volume = None
+            else:
+                volume = converted_volume
+                volumes.append(volume)
+
+        declared_units: dict[str, str] = {}
+        units = record.units
+        if units is not None:
+            if not isinstance(units, Mapping):
+                v.error("E-SCHEMA-001", base + "/units", "a component-to-unit mapping", units,
+                        stage="problem")
+            else:
+                for name, expression in units.items():
+                    unit_path = base + "/units/" + str(name).translate(_POINTER_ESCAPE)
+                    if not isinstance(name, str) or not name:
+                        v.error("E-SCHEMA-001", unit_path, "a non-empty declared ID", name,
+                                stage="problem")
+                        continue
+                    if _unit(v, expression, unit_path, ("approximation", record.id)) is None:
+                        continue
+                    variable = state_variables.get(name)
+                    if variable is not None and _output_unit_kind(variable.unit, expression) is None:
+                        v.error(
+                            "E-UNIT-001", unit_path,
+                            f"a unit derived from {variable.unit!r} by a volume scale",
+                            expression, stage="problem",
+                            remedy="A mapped output unit is either the declared unit or the declared unit per volume (e.g. molecule/L).",
+                        )
+                    declared_units[name] = expression
+
+        mapping_text = scaling.get("state") if isinstance(scaling, Mapping) else None
+        has_mapping = isinstance(mapping_text, str) and bool(mapping_text.strip())
+        same_scale = bool(source_levels) and source_levels == target_levels
+        level_change = bool(source_levels) and bool(target_levels) and source_levels != target_levels
+        # A level change that involves the count/density/concentration scale is a
+        # physical-volume claim: it needs an explicit Omega and state mapping.  A
+        # same-scale relabel (e.g. ODE -> CLE, both continuous) is a declared
+        # approximation but not a volume claim, so it requires assumptions and a
+        # validity domain without inventing a physical unit.
+        physical_claim = level_change and bool(
+            (source_levels | target_levels) & {"count", "density", "concentration"}
+        )
+        # ``units`` alone is descriptive metadata (e.g. a fixed buffered species);
+        # a declared volume map, a cross-scale level change, or a same-scale
+        # relabel makes the record a claim about the computed states.
+        semantic_change = volume is not None or level_change or same_scale
+        if not semantic_change:
+            continue
+        if volume is not None and not has_mapping:
+            v.error(
+                "E-APPROX-001", base + "/scaling",
+                "an explicit state mapping for the declared volume scale", scaling,
+                stage="problem",
+                remedy='Declare scaling={"state": "x=X/Omega", ...} for the Omega mapping.',
+            )
+        if volume is None and physical_claim and not declared_volume:
+            v.error(
+                "E-APPROX-001", base + "/volume",
+                "a finite positive Omega for the declared count/density/concentration level change",
+                None, stage="problem",
+                remedy="A count/density/concentration claim needs an explicit Omega state mapping.",
+            )
+        if not assumptions_ok or not record.assumptions:
+            v.error(
+                "E-APPROX-001", base + "/assumptions",
+                "explicit assumptions for a declared approximation (same-scale relabel or cross-scale claim)",
+                record.assumptions, stage="problem",
+            )
+        if _missing_metadata(record.validity_domain):
+            v.error(
+                "E-APPROX-001", base + "/validity_domain",
+                "an explicit validity domain for a declared approximation",
+                record.validity_domain, stage="problem",
+            )
+        claims_concentration = bool(target_levels & {"concentration", "density"})
+        if volume is not None:
+            if has_mapping:
+                mapping_texts.append(mapping_text.strip())
+            for name, expression in declared_units.items():
+                try:
+                    parsed_unit = parse_unit(expression)
+                except (UnitParseError, TypeError, ValueError):
+                    continue
+                previous = output_units.get(name)
+                if previous is not None and previous != parsed_unit:
+                    v.error(
+                        "E-APPROX-001", base + "/units/" + name.translate(_POINTER_ESCAPE),
+                        "one consistent declared output unit for the state", expression,
+                        stage="problem",
+                        remedy="Equal Omega values do not reconcile conflicting unit declarations.",
+                    )
+                else:
+                    output_units[name] = parsed_unit
+            undeclared_states = tuple(
+                name for name in declared_units if state_variables and name not in state_variables
+            )
+            if undeclared_states:
+                v.error(
+                    "E-APPROX-001", base + "/units",
+                    "output units for states of the volume mapping", undeclared_states,
+                    stage="problem",
+                )
+            missing_units = tuple(ref for ref in state_variables if ref not in declared_units)
+            misdeclared_units = tuple(
+                ref for ref, expression in declared_units.items()
+                if ref in state_variables
+                and _output_unit_kind(state_variables[ref].unit, expression) != "concentration"
+            )
+            if claims_concentration and misdeclared_units:
+                v.error(
+                    "E-UNIT-001", base + "/units",
+                    "an amount-per-volume unit for every state of the claim",
+                    misdeclared_units, stage="problem",
+                    remedy="A concentration/density claim cannot re-use a proportional scale unit.",
+                )
+            elif claims_concentration and missing_units:
+                v.error(
+                    "E-APPROX-001", base + "/units",
+                    "a declared concentration/density output unit for every state", missing_units,
+                    stage="problem",
+                    remedy="A concentration/density claim needs an explicit unit such as 'molecule/L'.",
+                )
+            elif missing_units:
+                v.warning(
+                    "W-MAP-001", base + "/units",
+                    "one declared output unit per volume-scaled state", missing_units,
+                    stage="problem",
+                    remedy=(
+                        "Declare ApproximationRecord.units (e.g. {'X': 'molecule/L'}); "
+                        "otherwise the reported unit is explicitly undetermined rather than the declared count unit."
+                    ),
+                )
+        elif claims_concentration:
+            missing_units = tuple(
+                ref for ref in state_variables if ref not in declared_units
+            )
+            if missing_units:
+                v.error(
+                    "E-APPROX-001", base + "/units",
+                    "a declared concentration/density output unit for every state", missing_units,
+                    stage="problem",
+                    remedy="A concentration/density claim needs an explicit unit such as 'molecule/L'.",
+                )
+    if len(mapping_texts) > 1 and len(set(mapping_texts)) > 1:
+        v.error(
+            "E-APPROX-001", "/approximations", "one consistent state mapping", mapping_texts,
+            stage="problem",
+            remedy="Equal Omega values do not reconcile conflicting state mappings.",
+        )
+    if len(volumes) > 1 and any(item != volumes[0] for item in volumes[1:]):
+        v.error(
+            "E-APPROX-001", "/approximations", "one consistent positive volume", volumes,
+            stage="problem",
+            remedy="One compiled problem is evaluated at one Omega; split the run per volume.",
+        )
 
 
 def validate_problem(problem: ProblemSpec, strict: bool = True) -> ValidationReport:
@@ -1234,13 +1715,28 @@ def validate_problem(problem: ProblemSpec, strict: bool = True) -> ValidationRep
     model_report = validate_model(problem.model, strict=strict)
     v.diagnostics.extend(model_report.diagnostics)
 
-    _validate_bindings(v, problem)
-    _validate_initial(v, problem)
+    # An invalid or non-traversable model is reported once and never
+    # dereferenced below; problem-level fields that do not depend on it are
+    # still checked.
+    if _model_traversable(problem.model):
+        _validate_bindings(v, problem)
+        _validate_initial(v, problem)
+    elif not isinstance(problem.parameter_bindings, Mapping):
+        v.error("E-SCHEMA-001", "/parameter_bindings", "complete immutable parameter mapping",
+                problem.parameter_bindings, stage="problem")
 
     span = problem.time_span
     span_ok = _valid_span(span)
     if not span_ok:
         v.error("E-TIME-001", "/time_span", "(t0,t1) with finite t0<t1", span, stage="problem")
+        if _is_sequence(span):
+            for index, item in enumerate(span):
+                if (
+                    isinstance(item, numbers.Real) and not isinstance(item, bool)
+                    and _representable_float(item) is None
+                ):
+                    v.error("E-NUM-001", _pointer("time_span", index), "a finite representable time",
+                            item, stage="problem")
 
     grid = problem.output_grid
     if not _is_sequence(grid) or not grid:
@@ -1256,14 +1752,7 @@ def validate_problem(problem: ProblemSpec, strict: bool = True) -> ValidationRep
             if span_ok and item_ok and not span[0] <= item <= span[1]:
                 v.error("E-TIME-001", _pointer("output_grid", index), f"time within {span}", item, stage="problem")
 
-    for index, approximation in enumerate(problem.approximations):
-        if not isinstance(approximation, ApproximationRecord):
-            v.error("E-APPROX-001", _pointer("approximations", index), "ApproximationRecord",
-                    type(approximation).__name__, stage="problem")
-        elif approximation.units is not None:
-            for name, expression in approximation.units.items():
-                _unit(v, expression, _pointer("approximations", index, "units", name))
-
+    _validate_approximations(v, problem)
     _validate_events(v, problem)
     return v.report()
 

@@ -261,7 +261,11 @@ class AlgebraicContinuationEvaluationTests(unittest.TestCase):
                     self._fold_problem(), np.asarray([0.16]), 1.0, {}, 1e-10, self._ambiguous_state(),
                 )
         self.assertEqual(solve.call_count, 2)
-        self.assertIn("E-STATE-001", {item.code for item in caught.exception.report.errors})
+        codes = {item.code for item in caught.exception.report.errors}
+        self.assertIn("E-BRANCH-001", codes)
+        self.assertIn("E-BRANCH-001", cw.DEFAULT_ERROR_CATALOG)
+        # Branch ambiguity is not a state-domain error: keep the pairing explicit.
+        self.assertNotIn("E-STATE-001", codes)
         roots = caught.exception.report.errors[0].actual
         self.assertAlmostEqual(roots["continuation"][0], -0.4, places=7)
         self.assertAlmostEqual(roots["previous_start"][0], 0.4, places=7)
@@ -294,4 +298,4 @@ class AlgebraicContinuationEvaluationTests(unittest.TestCase):
             result = cw.simulate(compiled, rng=20261204)
         self.assertIsInstance(result, cw.IncompleteResult)
         self.assertEqual(result.states.size, 0)
-        self.assertIn("E-STATE-001", {item.code for item in result.diagnostics})
+        self.assertIn("E-BRANCH-001", {item.code for item in result.diagnostics})

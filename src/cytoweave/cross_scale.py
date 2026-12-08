@@ -5,7 +5,9 @@ The exact discrete model is interpreted in molecule counts.  For every volume
 ``c_new = c_old * Omega**(1-reaction_order)`` and its initial count is
 ``X0 = Omega*x0``.  Continuous problems use concentration ``x=X/Omega`` and an
 explicit volume record, so the existing backends evaluate drift
-``S*a(Omega*x)/Omega`` and CLE noise ``G(Omega*x)/Omega``.
+``S*a(Omega*x)/Omega`` and CLE noise ``G(Omega*x)/Omega``.  ``Omega`` here is a
+numeric scale parameter: this module never declares a physical volume unit, so
+its numeric comparison is not a claim about litres.
 
 This module compares terminal weak statistics from independently sampled SSA
 and CLE ensembles with the ODE solution.  It is not a pathwise coupling, a
@@ -17,12 +19,14 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from functools import partial
 import math
 import numbers
-from typing import Any, NoReturn
+from typing import Any
 
 import numpy as np
 
+from ._numeric import readonly_array
 from .backends import (
     EnsembleResult,
     IncompleteResult,
@@ -38,6 +42,7 @@ from .errors import (
     Severity,
     TestStatus,
     contract_error,
+    contract_fail,
     freeze_value,
 )
 from .reaction import drift_jacobian as reaction_drift_jacobian
@@ -74,33 +79,12 @@ _LIMITATIONS = (
     "CLE uses fixed-step Euler-Maruyama and stops at the first declared domain exit.",
     "Mean agreement is certified only for numerically verified affine reaction drift.",
     "No pathwise coupling, strong-error estimate, path equivalence, or uniqueness claim is made.",
+    "Omega is a numeric scale parameter, not a physical volume: without an explicitly "
+    "declared volume unit no comparison is a per-litre claim.",
 )
 
 
-def _fail(
-    code: str,
-    path: str,
-    expected: Any,
-    actual: Any,
-    *,
-    stage: DiagnosticStage | str = DiagnosticStage.SCHEMA,
-    remedy: str = "",
-) -> NoReturn:
-    raise contract_error(
-        code,
-        path,
-        expected,
-        actual,
-        stage=stage,
-        blocking_scope=stage,
-        remedy=remedy,
-    )
-
-
-def _readonly(value: Any) -> np.ndarray:
-    array = np.array(value, dtype=np.float64, copy=True)
-    array.setflags(write=False)
-    return array
+_fail = partial(contract_fail, stage=DiagnosticStage.SCHEMA)
 
 
 def _diagnostic(
@@ -160,7 +144,7 @@ class CrossScalePoint:
             "ode_mean_standard_error", "ssa_mean_standard_error",
             "cle_mean_standard_error",
         ):
-            object.__setattr__(self, name, _readonly(getattr(self, name)))
+            object.__setattr__(self, name, readonly_array(getattr(self, name)))
         object.__setattr__(self, "status", TestStatus(self.status))
         object.__setattr__(self, "diagnostics", tuple(self.diagnostics))
 
@@ -209,17 +193,22 @@ class ConsistencyReport:
     diagnostics: tuple[Diagnostic, ...] = ()
     scope: str = _SCOPE
     limitations: tuple[str, ...] = _LIMITATIONS
+    # ``None`` records that Omega is only a numeric scale parameter: no physical
+    # volume unit (e.g. litre) is declared, so the numeric comparison must not be
+    # read as a per-litre quantity.  The field is additive with a default for
+    # backward-compatible construction.
+    volume_unit: str | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "state_axis", tuple(self.state_axis))
         object.__setattr__(self, "terminal_time", float(self.terminal_time))
-        object.__setattr__(self, "omega_grid", _readonly(self.omega_grid))
+        object.__setattr__(self, "omega_grid", readonly_array(self.omega_grid))
         object.__setattr__(self, "points", tuple(self.points))
         for name in (
             "ssa_variance_slope", "ssa_slope_standard_error",
             "cle_variance_slope", "cle_slope_standard_error",
         ):
-            object.__setattr__(self, name, _readonly(getattr(self, name)))
+            object.__setattr__(self, name, readonly_array(getattr(self, name)))
         for name in (
             "ssa_slope_status", "cle_slope_status",
             "ssa_mean_status", "cle_mean_status",
@@ -234,6 +223,13 @@ class ConsistencyReport:
         object.__setattr__(self, "scaled_problem_digests", tuple(self.scaled_problem_digests))
         object.__setattr__(self, "diagnostics", tuple(self.diagnostics))
         object.__setattr__(self, "limitations", tuple(self.limitations))
+        if self.volume_unit is not None:
+            if not isinstance(self.volume_unit, str) or not self.volume_unit.strip():
+                _fail(
+                    "E-SCHEMA-001", "/volume_unit",
+                    "None or a non-empty declared physical volume unit", self.volume_unit,
+                )
+            object.__setattr__(self, "volume_unit", self.volume_unit.strip())
 
     @property
     def status(self) -> TestStatus:
@@ -270,7 +266,10 @@ def _finite_real(value: Any, path: str) -> float:
         value = value.item()
     if isinstance(value, bool) or not isinstance(value, numbers.Real):
         _fail("E-NUM-001", path, "a finite real scalar", repr(value))
-    result = float(value)
+    try:
+        result = float(value)
+    except (OverflowError, ValueError):
+        _fail("E-NUM-001", path, "a finite real scalar representable as float", repr(value))
     if not math.isfinite(result):
         _fail("E-NUM-001", path, "a finite real scalar", repr(value))
     return result

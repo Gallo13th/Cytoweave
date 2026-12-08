@@ -9,8 +9,9 @@ its own real observations:
   form a same-context joint observation;
 * **human HeLa** — two real Reactome modules (``R-HSA-5691167`` and
   ``R-HSA-5227009``) with real PRIDE PXD006847 LFQ protein intensities;
-* **Drosophila embryo** — a declared metabolite module with real PLOS Biology
-  LC-MS peak areas.
+* **Anopheles gambiae embryo** — a declared metabolite module with real PLOS
+  Biology LC-MS peak areas from the *Anopheles gambiae* malaria vector (NCBI
+  taxon ``7165``); this is the same source as Stage E/F, not *Drosophila*.
 
 Joining modalities across contexts is refused.  Every response scale, noise
 level, kinetic parameter and initial value is a declared hypothesis: nothing is
@@ -23,6 +24,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
+import warnings
 
 from .data import CountDataset, load_count_data
 from .intensity_data import IntensityDataset, load_intensity_data
@@ -107,7 +109,23 @@ from .transcriptome_source import (
 
 PBMC_CONTEXT_ID = "human-pbmc-10x-pbmc-1k-protein-v3"
 HELA_CONTEXT_ID = "human-hela-pride-pxd006847"
-DROSOPHILA_CONTEXT_ID = "drosophila-embryo-plos-biology-3002960"
+ANOPHELES_CONTEXT_ID = "anopheles-gambiae-embryo-plos-biology-3002960"
+
+ANOPHELES_ORGANISM = "Anopheles gambiae"
+"""Data organism of the PLOS Biology metabolite peak areas (malaria vector)."""
+
+ANOPHELES_TAXON_ID = 7165
+"""NCBI taxon ID of *Anopheles gambiae*."""
+
+ANOPHELES_ORGANISM_REF: Mapping[str, Any] = {
+    "id": "taxon:7165",
+    "scientific_name": ANOPHELES_ORGANISM,
+}
+"""Context organism reference used by the Anopheles gambiae demo assembly."""
+
+#: DEPRECATED compatibility alias.  The PLOS Biology data are *Anopheles
+#: gambiae*, not *Drosophila*; use :data:`ANOPHELES_CONTEXT_ID`.
+DROSOPHILA_CONTEXT_ID = ANOPHELES_CONTEXT_ID
 
 PBMC_SNAPSHOT_DIGEST = "040cfd941a886dae3aab387dc63ddb694ccfa1f1954dca6fb9b868573a044de8"
 HELA_CUL1_SNAPSHOT_DIGEST = "edf6a36a3a9f2193e45de0bfbb162b8f3480c35edb55abf845c0dbc3e3d9ccfb"
@@ -131,8 +149,12 @@ PBMC_ADT_RESPONSE = 5.0
 PBMC_TRANSCRIPT_DISPERSION = 0.1
 HELA_RESPONSE_SCALE = 1.0e6
 HELA_SIGMA = 0.3
-DROSOPHILA_RESPONSE_SCALE = 1.0e6
-DROSOPHILA_SIGMA = 0.3
+ANOPHELES_RESPONSE_SCALE = 1.0e6
+ANOPHELES_SIGMA = 0.3
+
+#: DEPRECATED compatibility aliases; the species label was wrong.
+DROSOPHILA_RESPONSE_SCALE = ANOPHELES_RESPONSE_SCALE
+DROSOPHILA_SIGMA = ANOPHELES_SIGMA
 
 #: Mandatory non-identifiable claims for the count modalities of this demo.
 PBMC_COUNT_NONIDENTIFIABLE: tuple[str, ...] = REAL_TRANSCRIPTOME_NONIDENTIFIABLE + (
@@ -457,10 +479,16 @@ def declared_metabolite_module(
 # Assemblies
 
 
-def _context(context_id: str, cell_type: str, tissue: str, culture: str) -> ContextProfile:
+def _context(
+    context_id: str,
+    cell_type: str,
+    tissue: str,
+    culture: str,
+    organism_ref: Mapping[str, Any],
+) -> ContextProfile:
     return ContextProfile(
         context_id,
-        {"id": "homo_sapiens" if "human" in context_id else "drosophila_melanogaster"},
+        dict(organism_ref),
         {"id": cell_type},
         {"id": tissue},
         unknown_ref("developmental stage is outside this demonstration"),
@@ -480,7 +508,10 @@ def pbmc_assembly() -> AssemblyResult:
     )
     plan = plan_assembly(
         modules=modules,
-        context=_context(PBMC_CONTEXT_ID, "peripheral_blood_mononuclear_cell", "blood", "defined_medium"),
+        context=_context(
+            PBMC_CONTEXT_ID, "peripheral_blood_mononuclear_cell", "blood", "defined_medium",
+            {"id": "homo_sapiens"},
+        ),
         focus=FocusSpec(
             "stage-e-real-pbmc-focus",
             pathway_refs=({"id": "pbmc_cd45_sema4d"}, {"id": "declared_transcription"}),
@@ -504,7 +535,10 @@ def hela_assembly() -> AssemblyResult:
     modules = hela_reactome_modules()
     plan = plan_assembly(
         modules=modules,
-        context=_context(HELA_CONTEXT_ID, "hela_cell_line", "cell_line", "defined_medium"),
+        context=_context(
+            HELA_CONTEXT_ID, "hela_cell_line", "cell_line", "defined_medium",
+            {"id": "homo_sapiens"},
+        ),
         focus=FocusSpec(
             "stage-e-real-hela-focus",
             pathway_refs=({"id": "cul1_skp1_fbxl5_binding"}, {"id": "abcf1_eif2_binding"}),
@@ -522,15 +556,23 @@ def hela_assembly() -> AssemblyResult:
     return assemble_pathways(plan)
 
 
-def drosophila_assembly() -> AssemblyResult:
-    """Assemble the declared metabolite module for the Drosophila context."""
+def anopheles_assembly() -> AssemblyResult:
+    """Assemble the declared metabolite module for the Anopheles gambiae context.
+
+    The module is *declared* (no database structure), so the real peak areas are
+    attached to a species-neutral observation layer; no *Drosophila* structure
+    enters this binding.
+    """
 
     module = declared_metabolite_module((("creatinine", "Creatinine"),))
     plan = plan_assembly(
         modules=(module,),
-        context=_context(DROSOPHILA_CONTEXT_ID, "embryo", "embryo", "defined_medium"),
+        context=_context(
+            ANOPHELES_CONTEXT_ID, "embryo", "embryo", "defined_medium",
+            ANOPHELES_ORGANISM_REF,
+        ),
         focus=FocusSpec(
-            "stage-e-real-drosophila-focus",
+            "stage-e-real-anopheles-focus",
             pathway_refs=({"id": "declared_metabolite"},),
             dynamic_layers=("ODE",),
             time_regime="transient",
@@ -538,9 +580,24 @@ def drosophila_assembly() -> AssemblyResult:
             intended_claims=("claim.stage_e_real_omics_demo",),
         ),
         selections=(ModuleSelection("declared_metabolite", "1.0.0"),),
-        plan_id="stage-e-real-drosophila",
+        plan_id="stage-e-real-anopheles",
     )
     return assemble_pathways(plan)
+
+
+def drosophila_assembly() -> AssemblyResult:
+    """DEPRECATED: use :func:`anopheles_assembly`.
+
+    The PLOS Biology data are *Anopheles gambiae*, not *Drosophila*.
+    """
+
+    warnings.warn(
+        "drosophila_assembly() is deprecated because the PLOS Biology data are "
+        "Anopheles gambiae, not Drosophila; use anopheles_assembly() instead.",
+        DeprecationWarning,
+        stacklevel=2,
+    )
+    return anopheles_assembly()
 
 
 def _base_problem(
@@ -1125,14 +1182,18 @@ def hela_proteome_case(work_directory: str | Path) -> RealDemoCase:
     )
 
 
-def drosophila_metabolome_case(work_directory: str | Path) -> RealDemoCase:
-    """Real Drosophila peak areas on a declared metabolite module."""
+def anopheles_metabolome_case(work_directory: str | Path) -> RealDemoCase:
+    """Real Anopheles gambiae peak areas on a declared metabolite module.
+
+    This is a standalone species-neutral observation analysis: the real data are
+    attached to a declared metabolite module, never to a Drosophila structure.
+    """
 
     workdir = Path(work_directory)
     workdir.mkdir(parents=True, exist_ok=True)
-    assembly = drosophila_assembly()
+    assembly = anopheles_assembly()
     entity_map = AnalyteEntityMapSpec(
-        "stage-e-real-drosophila-metabolite-map-v1",
+        "stage-e-real-anopheles-metabolite-map-v1",
         (
             AnalyteEntityMapEntry(
                 analyte_id="Creatinine", analyte_name="Creatinine",
@@ -1152,17 +1213,17 @@ def drosophila_metabolome_case(work_directory: str | Path) -> RealDemoCase:
     )
     item, dataset = _intensity_input(
         assembly, workdir,
-        context_id=DROSOPHILA_CONTEXT_ID,
+        context_id=ANOPHELES_CONTEXT_ID,
         modality="metabolomics",
-        observation_id="drosophila_metabolome_peak_area",
+        observation_id="anopheles_metabolome_peak_area",
         snapshot_dir=_fixture("stage_e_demo_metabolome_subset"),
         entity_map=entity_map,
         entity_entries=entries,
         analytes=("Creatinine",),
         semantics="metabolite_relative_intensity",
-        entity_label="drosophila_metabolite_panel",
-        response_scale=DROSOPHILA_RESPONSE_SCALE,
-        sigma=DROSOPHILA_SIGMA,
+        entity_label="anopheles_metabolite_panel",
+        response_scale=ANOPHELES_RESPONSE_SCALE,
+        sigma=ANOPHELES_SIGMA,
         nonidentifiable_claims=METABOLOME_NONIDENTIFIABLE,
         mandatory_nonidentifiable=METABOLOME_NONIDENTIFIABLE,
     )
@@ -1170,13 +1231,28 @@ def drosophila_metabolome_case(work_directory: str | Path) -> RealDemoCase:
     bundle = inject_real_joint_omics_constraints(inputs)
     evaluation = evaluate_real_joint_omics_constraints(bundle)
     return RealDemoCase(
-        context_id=DROSOPHILA_CONTEXT_ID,
+        context_id=ANOPHELES_CONTEXT_ID,
         assembly=assembly,
         inputs=inputs,
         bundle=bundle,
         evaluation=evaluation,
         datasets={"metabolomics": dataset},
     )
+
+
+def drosophila_metabolome_case(work_directory: str | Path) -> RealDemoCase:
+    """DEPRECATED: use :func:`anopheles_metabolome_case`.
+
+    The PLOS Biology data are *Anopheles gambiae*, not *Drosophila*.
+    """
+
+    warnings.warn(
+        "drosophila_metabolome_case() is deprecated because the PLOS Biology data "
+        "are Anopheles gambiae, not Drosophila; use anopheles_metabolome_case().",
+        DeprecationWarning,
+        stacklevel=2,
+    )
+    return anopheles_metabolome_case(work_directory)
 
 
 def declared_latent_simulations(
@@ -1242,12 +1318,24 @@ def cross_context_inputs(
 
 
 __all__ = [
+    "ANOPHELES_CONTEXT_ID",
+    "ANOPHELES_ORGANISM",
+    "ANOPHELES_ORGANISM_REF",
+    "ANOPHELES_RESPONSE_SCALE",
+    "ANOPHELES_SIGMA",
+    "ANOPHELES_TAXON_ID",
+    # Deprecated aliases retained for compatibility; they label the data as
+    # Drosophila, which is a corrected provenance bug.  Use the ANOPHELES_* names.
     "DROSOPHILA_CONTEXT_ID",
+    "DROSOPHILA_RESPONSE_SCALE",
+    "DROSOPHILA_SIGMA",
     "HELA_CONTEXT_ID",
     "PBMC_ADT_TARGETS",
     "PBMC_CONTEXT_ID",
     "PBMC_GENES",
     "RealDemoCase",
+    "anopheles_assembly",
+    "anopheles_metabolome_case",
     "cross_context_inputs",
     "declared_latent_simulations",
     "evaluate_declared_latents",

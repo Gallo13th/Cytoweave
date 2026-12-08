@@ -1,0 +1,1359 @@
+{
+  "schema": "cytoweave.retrospective.control-review/v1",
+  "study": "10.1371/journal.pbio.3002960",
+  "organism": "Anopheles gambiae",
+  "fixture_sha256": "bcddc40de2b29270ed3c4636af85163e302bf69e5b2e37b4f36bd3779e7f4fb0",
+  "source_sha256": "3b893fac38046c84d16e3c21fb5d86537abfaec7bc6e5d7c0dbad5f624c4e2f5",
+  "training_digest": "12aabb33a9efb681780a26c9ccf866e57303887c37dc4f031a31aeb6a25acba1",
+  "analysis_scope": "Retrospective within-study temporal and control-column comparison; not blinded or external validation.",
+  "pathway_comparison": "BLOCKED: Drosophila enzyme evidence is not evidence for this mosquito cohort.",
+  "training": {
+    "schema": "cytoweave.retrospective.observation_trajectory_forecast/v1",
+    "selection_rule": "training_only",
+    "threshold": {
+      "metric": "max_abs_log_error",
+      "comparison": "<=",
+      "value": 0.6931471805599453,
+      "float_slack": 1e-12
+    },
+    "config": {
+      "training_abs_log_tolerance": 0.6931471805599453,
+      "candidate_shapes": [
+        {
+          "name": "constant",
+          "log_slope_per_h": 0.0,
+          "response_period_h": 18.0
+        },
+        {
+          "name": "up_slow",
+          "log_slope_per_h": 0.03850817669777474,
+          "response_period_h": 18.0
+        },
+        {
+          "name": "down_slow",
+          "log_slope_per_h": -0.03850817669777474,
+          "response_period_h": 18.0
+        },
+        {
+          "name": "up_fast",
+          "log_slope_per_h": 0.07701635339554948,
+          "response_period_h": 18.0
+        },
+        {
+          "name": "down_fast",
+          "log_slope_per_h": -0.07701635339554948,
+          "response_period_h": 18.0
+        }
+      ]
+    },
+    "analytes": [
+      {
+        "analyte_id": "UDP",
+        "anchor_time_h": 6.0,
+        "anchor_value": 10012668.8747809,
+        "times_h": [
+          6.0,
+          24.0
+        ],
+        "observed_values": [
+          10012668.8747809,
+          853575.423912121
+        ],
+        "last_training_time_h": 24.0,
+        "last_training_value": 853575.423912121,
+        "candidates": [
+          {
+            "shape_name": "constant",
+            "log_slope_per_h": 0.0,
+            "amplitude": 10012668.8747809,
+            "predicted_values": [
+              10012668.874780905,
+              10012668.874780905
+            ],
+            "abs_log_errors": [
+              0.0,
+              2.4621725491621653
+            ],
+            "max_abs_log_error": 2.4621725491621653,
+            "feasible": false
+          },
+          {
+            "shape_name": "up_slow",
+            "log_slope_per_h": 0.03850817669777474,
+            "amplitude": 10012668.8747809,
+            "predicted_values": [
+              10012668.874780905,
+              20025337.749561775
+            ],
+            "abs_log_errors": [
+              0.0,
+              3.155319729722109
+            ],
+            "max_abs_log_error": 3.155319729722109,
+            "feasible": false
+          },
+          {
+            "shape_name": "down_slow",
+            "log_slope_per_h": -0.03850817669777474,
+            "amplitude": 10012668.8747809,
+            "predicted_values": [
+              10012668.874780905,
+              5006334.437390451
+            ],
+            "abs_log_errors": [
+              0.0,
+              1.76902536860222
+            ],
+            "max_abs_log_error": 1.76902536860222,
+            "feasible": false
+          },
+          {
+            "shape_name": "up_fast",
+            "log_slope_per_h": 0.07701635339554948,
+            "amplitude": 10012668.8747809,
+            "predicted_values": [
+              10012668.874780905,
+              40050675.499123625
+            ],
+            "abs_log_errors": [
+              0.0,
+              3.848466910282056
+            ],
+            "max_abs_log_error": 3.848466910282056,
+            "feasible": false
+          },
+          {
+            "shape_name": "down_fast",
+            "log_slope_per_h": -0.07701635339554948,
+            "amplitude": 10012668.8747809,
+            "predicted_values": [
+              10012668.874780905,
+              2503167.2186952257
+            ],
+            "abs_log_errors": [
+              0.0,
+              1.0758781880422745
+            ],
+            "max_abs_log_error": 1.0758781880422745,
+            "feasible": false
+          }
+        ],
+        "feasible_shapes": [],
+        "outcome": "NO_CANDIDATE"
+      },
+      {
+        "analyte_id": "UDP_glucose",
+        "anchor_time_h": 6.0,
+        "anchor_value": 3522187.87631685,
+        "times_h": [
+          6.0,
+          24.0
+        ],
+        "observed_values": [
+          3522187.87631685,
+          2578045.77554052
+        ],
+        "last_training_time_h": 24.0,
+        "last_training_value": 2578045.77554052,
+        "candidates": [
+          {
+            "shape_name": "constant",
+            "log_slope_per_h": 0.0,
+            "amplitude": 3522187.87631685,
+            "predicted_values": [
+              3522187.87631685,
+              3522187.87631685
+            ],
+            "abs_log_errors": [
+              0.0,
+              0.3120506917146191
+            ],
+            "max_abs_log_error": 0.3120506917146191,
+            "feasible": true
+          },
+          {
+            "shape_name": "up_slow",
+            "log_slope_per_h": 0.03850817669777474,
+            "amplitude": 3522187.87631685,
+            "predicted_values": [
+              3522187.87631685,
+              7044375.752633701
+            ],
+            "abs_log_errors": [
+              0.0,
+              1.0051978722745645
+            ],
+            "max_abs_log_error": 1.0051978722745645,
+            "feasible": false
+          },
+          {
+            "shape_name": "down_slow",
+            "log_slope_per_h": -0.03850817669777474,
+            "amplitude": 3522187.87631685,
+            "predicted_values": [
+              3522187.87631685,
+              1761093.938158425
+            ],
+            "abs_log_errors": [
+              0.0,
+              0.3810964888453263
+            ],
+            "max_abs_log_error": 0.3810964888453263,
+            "feasible": true
+          },
+          {
+            "shape_name": "up_fast",
+            "log_slope_per_h": 0.07701635339554948,
+            "amplitude": 3522187.87631685,
+            "predicted_values": [
+              3522187.87631685,
+              14088751.505267404
+            ],
+            "abs_log_errors": [
+              0.0,
+              1.6983450528345099
+            ],
+            "max_abs_log_error": 1.6983450528345099,
+            "feasible": false
+          },
+          {
+            "shape_name": "down_fast",
+            "log_slope_per_h": -0.07701635339554948,
+            "amplitude": 3522187.87631685,
+            "predicted_values": [
+              3522187.87631685,
+              880546.9690792124
+            ],
+            "abs_log_errors": [
+              0.0,
+              1.0742436694052717
+            ],
+            "max_abs_log_error": 1.0742436694052717,
+            "feasible": false
+          }
+        ],
+        "feasible_shapes": [
+          "constant",
+          "down_slow"
+        ],
+        "outcome": "AMBIGUOUS"
+      },
+      {
+        "analyte_id": "UMP",
+        "anchor_time_h": 6.0,
+        "anchor_value": 5174418.55348696,
+        "times_h": [
+          6.0,
+          24.0
+        ],
+        "observed_values": [
+          5174418.55348696,
+          29704682.6324373
+        ],
+        "last_training_time_h": 24.0,
+        "last_training_value": 29704682.6324373,
+        "candidates": [
+          {
+            "shape_name": "constant",
+            "log_slope_per_h": 0.0,
+            "amplitude": 5174418.55348696,
+            "predicted_values": [
+              5174418.553486958,
+              5174418.553486958
+            ],
+            "abs_log_errors": [
+              0.0,
+              1.7475777217479411
+            ],
+            "max_abs_log_error": 1.7475777217479411,
+            "feasible": false
+          },
+          {
+            "shape_name": "up_slow",
+            "log_slope_per_h": 0.03850817669777474,
+            "amplitude": 5174418.55348696,
+            "predicted_values": [
+              5174418.553486958,
+              10348837.1069739
+            ],
+            "abs_log_errors": [
+              0.0,
+              1.0544305411879975
+            ],
+            "max_abs_log_error": 1.0544305411879975,
+            "feasible": false
+          },
+          {
+            "shape_name": "down_slow",
+            "log_slope_per_h": -0.03850817669777474,
+            "amplitude": 5174418.55348696,
+            "predicted_values": [
+              5174418.553486958,
+              2587209.276743479
+            ],
+            "abs_log_errors": [
+              0.0,
+              2.4407249023078865
+            ],
+            "max_abs_log_error": 2.4407249023078865,
+            "feasible": false
+          },
+          {
+            "shape_name": "up_fast",
+            "log_slope_per_h": 0.07701635339554948,
+            "amplitude": 5174418.55348696,
+            "predicted_values": [
+              5174418.553486958,
+              20697674.213947836
+            ],
+            "abs_log_errors": [
+              0.0,
+              0.36128336062805033
+            ],
+            "max_abs_log_error": 0.36128336062805033,
+            "feasible": true
+          },
+          {
+            "shape_name": "down_fast",
+            "log_slope_per_h": -0.07701635339554948,
+            "amplitude": 5174418.55348696,
+            "predicted_values": [
+              5174418.553486958,
+              1293604.6383717393
+            ],
+            "abs_log_errors": [
+              0.0,
+              3.133872082867832
+            ],
+            "max_abs_log_error": 3.133872082867832,
+            "feasible": false
+          }
+        ],
+        "feasible_shapes": [
+          "up_fast"
+        ],
+        "outcome": "UNIQUE"
+      },
+      {
+        "analyte_id": "UTP",
+        "anchor_time_h": 6.0,
+        "anchor_value": 17193107.2237606,
+        "times_h": [
+          6.0,
+          24.0
+        ],
+        "observed_values": [
+          17193107.2237606,
+          1962725.01779836
+        ],
+        "last_training_time_h": 24.0,
+        "last_training_value": 1962725.01779836,
+        "candidates": [
+          {
+            "shape_name": "constant",
+            "log_slope_per_h": 0.0,
+            "amplitude": 17193107.2237606,
+            "predicted_values": [
+              17193107.223760605,
+              17193107.223760605
+            ],
+            "abs_log_errors": [
+              0.0,
+              2.1701747378435634
+            ],
+            "max_abs_log_error": 2.1701747378435634,
+            "feasible": false
+          },
+          {
+            "shape_name": "up_slow",
+            "log_slope_per_h": 0.03850817669777474,
+            "amplitude": 17193107.2237606,
+            "predicted_values": [
+              17193107.223760605,
+              34386214.44752115
+            ],
+            "abs_log_errors": [
+              0.0,
+              2.863321918403507
+            ],
+            "max_abs_log_error": 2.863321918403507,
+            "feasible": false
+          },
+          {
+            "shape_name": "down_slow",
+            "log_slope_per_h": -0.03850817669777474,
+            "amplitude": 17193107.2237606,
+            "predicted_values": [
+              17193107.223760605,
+              8596553.611880302
+            ],
+            "abs_log_errors": [
+              0.0,
+              1.477027557283618
+            ],
+            "max_abs_log_error": 1.477027557283618,
+            "feasible": false
+          },
+          {
+            "shape_name": "up_fast",
+            "log_slope_per_h": 0.07701635339554948,
+            "amplitude": 17193107.2237606,
+            "predicted_values": [
+              17193107.223760605,
+              68772428.89504243
+            ],
+            "abs_log_errors": [
+              0.0,
+              3.556469098963454
+            ],
+            "max_abs_log_error": 3.556469098963454,
+            "feasible": false
+          },
+          {
+            "shape_name": "down_fast",
+            "log_slope_per_h": -0.07701635339554948,
+            "amplitude": 17193107.2237606,
+            "predicted_values": [
+              17193107.223760605,
+              4298276.80594015
+            ],
+            "abs_log_errors": [
+              0.0,
+              0.7838803767236726
+            ],
+            "max_abs_log_error": 0.7838803767236726,
+            "feasible": false
+          }
+        ],
+        "feasible_shapes": [],
+        "outcome": "NO_CANDIDATE"
+      }
+    ],
+    "disabled_claims": [
+      "absolute_concentration",
+      "absolute_flux",
+      "absolute_rate",
+      "biological_rate_estimate",
+      "causal_effect",
+      "intervention_optimization",
+      "mechanistic_identification",
+      "response_scale_identification",
+      "unique_dynamics",
+      "unique_mechanism"
+    ]
+  },
+  "heldout": {
+    "1": {
+      "schema": "cytoweave.retrospective.observation_trajectory_forecast/v1",
+      "training_digest": "12aabb33a9efb681780a26c9ccf866e57303887c37dc4f031a31aeb6a25acba1",
+      "selection_rule": "training_only",
+      "prediction_rule": "median_of_training_feasible_candidates",
+      "baseline_rule": "persistence_last_training_value",
+      "analytes": [
+        {
+          "analyte_id": "UDP",
+          "training_outcome": "NO_CANDIDATE",
+          "feasible_shapes": [],
+          "points": [
+            {
+              "analyte_id": "UDP",
+              "time_h": 38.0,
+              "observed_value": 616523.276805085,
+              "predictions": [],
+              "median_prediction": null,
+              "median_prediction_abs_log_error": null,
+              "baseline_prediction": 853575.423912121,
+              "baseline_abs_log_error": 0.32533783020083185
+            }
+          ],
+          "observed_median": 616523.276805085,
+          "median_prediction_abs_log_error": null,
+          "baseline_abs_log_error": 0.32533783020083185,
+          "candidate_abs_log_error_medians": {}
+        },
+        {
+          "analyte_id": "UDP_glucose",
+          "training_outcome": "AMBIGUOUS",
+          "feasible_shapes": [
+            "constant",
+            "down_slow"
+          ],
+          "points": [
+            {
+              "analyte_id": "UDP_glucose",
+              "time_h": 38.0,
+              "observed_value": 3219221.99634444,
+              "predictions": [
+                {
+                  "shape_name": "constant",
+                  "log_slope_per_h": 0.0,
+                  "predicted_value": 3522187.87631685,
+                  "abs_log_error": 0.08994263797569602
+                },
+                {
+                  "shape_name": "down_slow",
+                  "log_slope_per_h": -0.03850817669777474,
+                  "predicted_value": 1027183.6101416345,
+                  "abs_log_error": 1.1423190163530954
+                }
+              ],
+              "median_prediction": 2274685.743229242,
+              "median_prediction_abs_log_error": 0.3472978063032297,
+              "baseline_prediction": 2578045.77554052,
+              "baseline_abs_log_error": 0.22210805373892306
+            }
+          ],
+          "observed_median": 3219221.99634444,
+          "median_prediction_abs_log_error": 0.3472978063032297,
+          "baseline_abs_log_error": 0.22210805373892306,
+          "candidate_abs_log_error_medians": {
+            "constant": 0.08994263797569602,
+            "down_slow": 1.1423190163530954
+          }
+        },
+        {
+          "analyte_id": "UMP",
+          "training_outcome": "UNIQUE",
+          "feasible_shapes": [
+            "up_fast"
+          ],
+          "points": [
+            {
+              "analyte_id": "UMP",
+              "time_h": 38.0,
+              "observed_value": 1667120.66531427,
+              "predictions": [
+                {
+                  "shape_name": "up_fast",
+                  "log_slope_per_h": 0.07701635339554948,
+                  "predicted_value": 60840171.40424471,
+                  "abs_log_error": 3.597152298821772
+                }
+              ],
+              "median_prediction": 60840171.40424471,
+              "median_prediction_abs_log_error": 3.597152298821772,
+              "baseline_prediction": 29704682.6324373,
+              "baseline_abs_log_error": 2.8802067119121304
+            }
+          ],
+          "observed_median": 1667120.66531427,
+          "median_prediction_abs_log_error": 3.597152298821772,
+          "baseline_abs_log_error": 2.8802067119121304,
+          "candidate_abs_log_error_medians": {
+            "up_fast": 3.597152298821772
+          }
+        },
+        {
+          "analyte_id": "UTP",
+          "training_outcome": "NO_CANDIDATE",
+          "feasible_shapes": [],
+          "points": [
+            {
+              "analyte_id": "UTP",
+              "time_h": 38.0,
+              "observed_value": 2256112.63213581,
+              "predictions": [],
+              "median_prediction": null,
+              "median_prediction_abs_log_error": null,
+              "baseline_prediction": 1962725.01779836,
+              "baseline_abs_log_error": 0.1393094351293147
+            }
+          ],
+          "observed_median": 2256112.63213581,
+          "median_prediction_abs_log_error": null,
+          "baseline_abs_log_error": 0.1393094351293147,
+          "candidate_abs_log_error_medians": {}
+        }
+      ],
+      "disabled_claims": [
+        "absolute_concentration",
+        "absolute_flux",
+        "absolute_rate",
+        "biological_rate_estimate",
+        "causal_effect",
+        "intervention_optimization",
+        "mechanistic_identification",
+        "response_scale_identification",
+        "unique_dynamics",
+        "unique_mechanism"
+      ]
+    },
+    "2": {
+      "schema": "cytoweave.retrospective.observation_trajectory_forecast/v1",
+      "training_digest": "12aabb33a9efb681780a26c9ccf866e57303887c37dc4f031a31aeb6a25acba1",
+      "selection_rule": "training_only",
+      "prediction_rule": "median_of_training_feasible_candidates",
+      "baseline_rule": "persistence_last_training_value",
+      "analytes": [
+        {
+          "analyte_id": "UDP",
+          "training_outcome": "NO_CANDIDATE",
+          "feasible_shapes": [],
+          "points": [
+            {
+              "analyte_id": "UDP",
+              "time_h": 38.0,
+              "observed_value": 1256745.05438992,
+              "predictions": [],
+              "median_prediction": null,
+              "median_prediction_abs_log_error": null,
+              "baseline_prediction": 853575.423912121,
+              "baseline_abs_log_error": 0.3868464588598517
+            }
+          ],
+          "observed_median": 1256745.05438992,
+          "median_prediction_abs_log_error": null,
+          "baseline_abs_log_error": 0.3868464588598517,
+          "candidate_abs_log_error_medians": {}
+        },
+        {
+          "analyte_id": "UDP_glucose",
+          "training_outcome": "AMBIGUOUS",
+          "feasible_shapes": [
+            "constant",
+            "down_slow"
+          ],
+          "points": [
+            {
+              "analyte_id": "UDP_glucose",
+              "time_h": 38.0,
+              "observed_value": 3976067.87394962,
+              "predictions": [
+                {
+                  "shape_name": "constant",
+                  "log_slope_per_h": 0.0,
+                  "predicted_value": 3522187.87631685,
+                  "abs_log_error": 0.12121100726544931
+                },
+                {
+                  "shape_name": "down_slow",
+                  "log_slope_per_h": -0.03850817669777474,
+                  "predicted_value": 1027183.6101416345,
+                  "abs_log_error": 1.3534726615942407
+                }
+              ],
+              "median_prediction": 2274685.743229242,
+              "median_prediction_abs_log_error": 0.558451451544375,
+              "baseline_prediction": 2578045.77554052,
+              "baseline_abs_log_error": 0.4332616989800684
+            }
+          ],
+          "observed_median": 3976067.87394962,
+          "median_prediction_abs_log_error": 0.558451451544375,
+          "baseline_abs_log_error": 0.4332616989800684,
+          "candidate_abs_log_error_medians": {
+            "constant": 0.12121100726544931,
+            "down_slow": 1.3534726615942407
+          }
+        },
+        {
+          "analyte_id": "UMP",
+          "training_outcome": "UNIQUE",
+          "feasible_shapes": [
+            "up_fast"
+          ],
+          "points": [
+            {
+              "analyte_id": "UMP",
+              "time_h": 38.0,
+              "observed_value": 13037284.1595733,
+              "predictions": [
+                {
+                  "shape_name": "up_fast",
+                  "log_slope_per_h": 0.07701635339554948,
+                  "predicted_value": 60840171.40424471,
+                  "abs_log_error": 1.5404370198464683
+                }
+              ],
+              "median_prediction": 60840171.40424471,
+              "median_prediction_abs_log_error": 1.5404370198464683,
+              "baseline_prediction": 29704682.6324373,
+              "baseline_abs_log_error": 0.8234914329368266
+            }
+          ],
+          "observed_median": 13037284.1595733,
+          "median_prediction_abs_log_error": 1.5404370198464683,
+          "baseline_abs_log_error": 0.8234914329368266,
+          "candidate_abs_log_error_medians": {
+            "up_fast": 1.5404370198464683
+          }
+        },
+        {
+          "analyte_id": "UTP",
+          "training_outcome": "NO_CANDIDATE",
+          "feasible_shapes": [],
+          "points": [
+            {
+              "analyte_id": "UTP",
+              "time_h": 38.0,
+              "observed_value": 1906315.73126167,
+              "predictions": [],
+              "median_prediction": null,
+              "median_prediction_abs_log_error": null,
+              "baseline_prediction": 1962725.01779836,
+              "baseline_abs_log_error": 0.02916138009994107
+            }
+          ],
+          "observed_median": 1906315.73126167,
+          "median_prediction_abs_log_error": null,
+          "baseline_abs_log_error": 0.02916138009994107,
+          "candidate_abs_log_error_medians": {}
+        }
+      ],
+      "disabled_claims": [
+        "absolute_concentration",
+        "absolute_flux",
+        "absolute_rate",
+        "biological_rate_estimate",
+        "causal_effect",
+        "intervention_optimization",
+        "mechanistic_identification",
+        "response_scale_identification",
+        "unique_dynamics",
+        "unique_mechanism"
+      ]
+    },
+    "3": {
+      "schema": "cytoweave.retrospective.observation_trajectory_forecast/v1",
+      "training_digest": "12aabb33a9efb681780a26c9ccf866e57303887c37dc4f031a31aeb6a25acba1",
+      "selection_rule": "training_only",
+      "prediction_rule": "median_of_training_feasible_candidates",
+      "baseline_rule": "persistence_last_training_value",
+      "analytes": [
+        {
+          "analyte_id": "UDP",
+          "training_outcome": "NO_CANDIDATE",
+          "feasible_shapes": [],
+          "points": [
+            {
+              "analyte_id": "UDP",
+              "time_h": 38.0,
+              "observed_value": 4538704.9269117,
+              "predictions": [],
+              "median_prediction": null,
+              "median_prediction_abs_log_error": null,
+              "baseline_prediction": 853575.423912121,
+              "baseline_abs_log_error": 1.6709630834846774
+            }
+          ],
+          "observed_median": 4538704.9269117,
+          "median_prediction_abs_log_error": null,
+          "baseline_abs_log_error": 1.6709630834846774,
+          "candidate_abs_log_error_medians": {}
+        },
+        {
+          "analyte_id": "UDP_glucose",
+          "training_outcome": "AMBIGUOUS",
+          "feasible_shapes": [
+            "constant",
+            "down_slow"
+          ],
+          "points": [
+            {
+              "analyte_id": "UDP_glucose",
+              "time_h": 38.0,
+              "observed_value": 1061266.26295957,
+              "predictions": [
+                {
+                  "shape_name": "constant",
+                  "log_slope_per_h": 0.0,
+                  "predicted_value": 3522187.87631685,
+                  "abs_log_error": 1.1996195694265221
+                },
+                {
+                  "shape_name": "down_slow",
+                  "log_slope_per_h": -0.03850817669777474,
+                  "predicted_value": 1027183.6101416345,
+                  "abs_log_error": 0.032642084902269275
+                }
+              ],
+              "median_prediction": 2274685.743229242,
+              "median_prediction_abs_log_error": 0.7623791251475964,
+              "baseline_prediction": 2578045.77554052,
+              "baseline_abs_log_error": 0.8875688777119031
+            }
+          ],
+          "observed_median": 1061266.26295957,
+          "median_prediction_abs_log_error": 0.7623791251475964,
+          "baseline_abs_log_error": 0.8875688777119031,
+          "candidate_abs_log_error_medians": {
+            "constant": 1.1996195694265221,
+            "down_slow": 0.032642084902269275
+          }
+        },
+        {
+          "analyte_id": "UMP",
+          "training_outcome": "UNIQUE",
+          "feasible_shapes": [
+            "up_fast"
+          ],
+          "points": [
+            {
+              "analyte_id": "UMP",
+              "time_h": 38.0,
+              "observed_value": 2054245.84009114,
+              "predictions": [
+                {
+                  "shape_name": "up_fast",
+                  "log_slope_per_h": 0.07701635339554948,
+                  "predicted_value": 60840171.40424471,
+                  "abs_log_error": 3.3883414918809027
+                }
+              ],
+              "median_prediction": 60840171.40424471,
+              "median_prediction_abs_log_error": 3.3883414918809027,
+              "baseline_prediction": 29704682.6324373,
+              "baseline_abs_log_error": 2.671395904971261
+            }
+          ],
+          "observed_median": 2054245.84009114,
+          "median_prediction_abs_log_error": 3.3883414918809027,
+          "baseline_abs_log_error": 2.671395904971261,
+          "candidate_abs_log_error_medians": {
+            "up_fast": 3.3883414918809027
+          }
+        },
+        {
+          "analyte_id": "UTP",
+          "training_outcome": "NO_CANDIDATE",
+          "feasible_shapes": [],
+          "points": [
+            {
+              "analyte_id": "UTP",
+              "time_h": 38.0,
+              "observed_value": 402770.110289879,
+              "predictions": [],
+              "median_prediction": null,
+              "median_prediction_abs_log_error": null,
+              "baseline_prediction": 1962725.01779836,
+              "baseline_abs_log_error": 1.5837231485848289
+            }
+          ],
+          "observed_median": 402770.110289879,
+          "median_prediction_abs_log_error": null,
+          "baseline_abs_log_error": 1.5837231485848289,
+          "candidate_abs_log_error_medians": {}
+        }
+      ],
+      "disabled_claims": [
+        "absolute_concentration",
+        "absolute_flux",
+        "absolute_rate",
+        "biological_rate_estimate",
+        "causal_effect",
+        "intervention_optimization",
+        "mechanistic_identification",
+        "response_scale_identification",
+        "unique_dynamics",
+        "unique_mechanism"
+      ]
+    }
+  },
+  "results": {
+    "UMP": {
+      "train": {
+        "analyte_id": "UMP",
+        "anchor_time_h": 6.0,
+        "anchor_value": 5174418.55348696,
+        "times_h": [
+          6.0,
+          24.0
+        ],
+        "observed_values": [
+          5174418.55348696,
+          29704682.6324373
+        ],
+        "last_training_time_h": 24.0,
+        "last_training_value": 29704682.6324373,
+        "candidates": [
+          {
+            "shape_name": "constant",
+            "log_slope_per_h": 0.0,
+            "amplitude": 5174418.55348696,
+            "predicted_values": [
+              5174418.553486958,
+              5174418.553486958
+            ],
+            "abs_log_errors": [
+              0.0,
+              1.7475777217479411
+            ],
+            "max_abs_log_error": 1.7475777217479411,
+            "feasible": false
+          },
+          {
+            "shape_name": "up_slow",
+            "log_slope_per_h": 0.03850817669777474,
+            "amplitude": 5174418.55348696,
+            "predicted_values": [
+              5174418.553486958,
+              10348837.1069739
+            ],
+            "abs_log_errors": [
+              0.0,
+              1.0544305411879975
+            ],
+            "max_abs_log_error": 1.0544305411879975,
+            "feasible": false
+          },
+          {
+            "shape_name": "down_slow",
+            "log_slope_per_h": -0.03850817669777474,
+            "amplitude": 5174418.55348696,
+            "predicted_values": [
+              5174418.553486958,
+              2587209.276743479
+            ],
+            "abs_log_errors": [
+              0.0,
+              2.4407249023078865
+            ],
+            "max_abs_log_error": 2.4407249023078865,
+            "feasible": false
+          },
+          {
+            "shape_name": "up_fast",
+            "log_slope_per_h": 0.07701635339554948,
+            "amplitude": 5174418.55348696,
+            "predicted_values": [
+              5174418.553486958,
+              20697674.213947836
+            ],
+            "abs_log_errors": [
+              0.0,
+              0.36128336062805033
+            ],
+            "max_abs_log_error": 0.36128336062805033,
+            "feasible": true
+          },
+          {
+            "shape_name": "down_fast",
+            "log_slope_per_h": -0.07701635339554948,
+            "amplitude": 5174418.55348696,
+            "predicted_values": [
+              5174418.553486958,
+              1293604.6383717393
+            ],
+            "abs_log_errors": [
+              0.0,
+              3.133872082867832
+            ],
+            "max_abs_log_error": 3.133872082867832,
+            "feasible": false
+          }
+        ],
+        "feasible_shapes": [
+          "up_fast"
+        ],
+        "outcome": "UNIQUE"
+      },
+      "control_peak_areas": {
+        "6": [
+          5174418.55348696,
+          7370368.08473938,
+          8097852.33015676
+        ],
+        "24": [
+          29704682.6324373,
+          34042494.1651722,
+          31139898.8099075
+        ],
+        "38": [
+          1667120.66531427,
+          13037284.1595733,
+          2054245.84009114
+        ]
+      },
+      "early_fold_rep1": 5.74068029584112,
+      "early_fold_other_column_medians": 4.213955531194011,
+      "direction_concordant": true,
+      "prediction_38": 60840171.40424471,
+      "persistence_38": 29704682.6324373,
+      "holdout_median_fold_error": 29.616791825434817,
+      "baseline_median_fold_error": 14.460140092638314,
+      "holdout_observations": [
+        1667120.66531427,
+        13037284.1595733,
+        2054245.84009114
+      ]
+    },
+    "UDP": {
+      "train": {
+        "analyte_id": "UDP",
+        "anchor_time_h": 6.0,
+        "anchor_value": 10012668.8747809,
+        "times_h": [
+          6.0,
+          24.0
+        ],
+        "observed_values": [
+          10012668.8747809,
+          853575.423912121
+        ],
+        "last_training_time_h": 24.0,
+        "last_training_value": 853575.423912121,
+        "candidates": [
+          {
+            "shape_name": "constant",
+            "log_slope_per_h": 0.0,
+            "amplitude": 10012668.8747809,
+            "predicted_values": [
+              10012668.874780905,
+              10012668.874780905
+            ],
+            "abs_log_errors": [
+              0.0,
+              2.4621725491621653
+            ],
+            "max_abs_log_error": 2.4621725491621653,
+            "feasible": false
+          },
+          {
+            "shape_name": "up_slow",
+            "log_slope_per_h": 0.03850817669777474,
+            "amplitude": 10012668.8747809,
+            "predicted_values": [
+              10012668.874780905,
+              20025337.749561775
+            ],
+            "abs_log_errors": [
+              0.0,
+              3.155319729722109
+            ],
+            "max_abs_log_error": 3.155319729722109,
+            "feasible": false
+          },
+          {
+            "shape_name": "down_slow",
+            "log_slope_per_h": -0.03850817669777474,
+            "amplitude": 10012668.8747809,
+            "predicted_values": [
+              10012668.874780905,
+              5006334.437390451
+            ],
+            "abs_log_errors": [
+              0.0,
+              1.76902536860222
+            ],
+            "max_abs_log_error": 1.76902536860222,
+            "feasible": false
+          },
+          {
+            "shape_name": "up_fast",
+            "log_slope_per_h": 0.07701635339554948,
+            "amplitude": 10012668.8747809,
+            "predicted_values": [
+              10012668.874780905,
+              40050675.499123625
+            ],
+            "abs_log_errors": [
+              0.0,
+              3.848466910282056
+            ],
+            "max_abs_log_error": 3.848466910282056,
+            "feasible": false
+          },
+          {
+            "shape_name": "down_fast",
+            "log_slope_per_h": -0.07701635339554948,
+            "amplitude": 10012668.8747809,
+            "predicted_values": [
+              10012668.874780905,
+              2503167.2186952257
+            ],
+            "abs_log_errors": [
+              0.0,
+              1.0758781880422745
+            ],
+            "max_abs_log_error": 1.0758781880422745,
+            "feasible": false
+          }
+        ],
+        "feasible_shapes": [],
+        "outcome": "NO_CANDIDATE"
+      },
+      "control_peak_areas": {
+        "6": [
+          10012668.8747809,
+          10069492.045028,
+          8308279.51701962
+        ],
+        "24": [
+          853575.423912121,
+          1269594.40504507,
+          2562937.63718885
+        ],
+        "38": [
+          616523.276805085,
+          1256745.05438992,
+          4538704.9269117
+        ]
+      },
+      "early_fold_rep1": 0.08524954081544009,
+      "early_fold_other_column_medians": 0.20854171732924215,
+      "direction_concordant": true,
+      "prediction_38": null,
+      "persistence_38": 853575.423912121,
+      "holdout_median_fold_error": null,
+      "baseline_median_fold_error": 1.4723304106273167,
+      "holdout_observations": [
+        616523.276805085,
+        1256745.05438992,
+        4538704.9269117
+      ]
+    },
+    "UTP": {
+      "train": {
+        "analyte_id": "UTP",
+        "anchor_time_h": 6.0,
+        "anchor_value": 17193107.2237606,
+        "times_h": [
+          6.0,
+          24.0
+        ],
+        "observed_values": [
+          17193107.2237606,
+          1962725.01779836
+        ],
+        "last_training_time_h": 24.0,
+        "last_training_value": 1962725.01779836,
+        "candidates": [
+          {
+            "shape_name": "constant",
+            "log_slope_per_h": 0.0,
+            "amplitude": 17193107.2237606,
+            "predicted_values": [
+              17193107.223760605,
+              17193107.223760605
+            ],
+            "abs_log_errors": [
+              0.0,
+              2.1701747378435634
+            ],
+            "max_abs_log_error": 2.1701747378435634,
+            "feasible": false
+          },
+          {
+            "shape_name": "up_slow",
+            "log_slope_per_h": 0.03850817669777474,
+            "amplitude": 17193107.2237606,
+            "predicted_values": [
+              17193107.223760605,
+              34386214.44752115
+            ],
+            "abs_log_errors": [
+              0.0,
+              2.863321918403507
+            ],
+            "max_abs_log_error": 2.863321918403507,
+            "feasible": false
+          },
+          {
+            "shape_name": "down_slow",
+            "log_slope_per_h": -0.03850817669777474,
+            "amplitude": 17193107.2237606,
+            "predicted_values": [
+              17193107.223760605,
+              8596553.611880302
+            ],
+            "abs_log_errors": [
+              0.0,
+              1.477027557283618
+            ],
+            "max_abs_log_error": 1.477027557283618,
+            "feasible": false
+          },
+          {
+            "shape_name": "up_fast",
+            "log_slope_per_h": 0.07701635339554948,
+            "amplitude": 17193107.2237606,
+            "predicted_values": [
+              17193107.223760605,
+              68772428.89504243
+            ],
+            "abs_log_errors": [
+              0.0,
+              3.556469098963454
+            ],
+            "max_abs_log_error": 3.556469098963454,
+            "feasible": false
+          },
+          {
+            "shape_name": "down_fast",
+            "log_slope_per_h": -0.07701635339554948,
+            "amplitude": 17193107.2237606,
+            "predicted_values": [
+              17193107.223760605,
+              4298276.80594015
+            ],
+            "abs_log_errors": [
+              0.0,
+              0.7838803767236726
+            ],
+            "max_abs_log_error": 0.7838803767236726,
+            "feasible": false
+          }
+        ],
+        "feasible_shapes": [],
+        "outcome": "NO_CANDIDATE"
+      },
+      "control_peak_areas": {
+        "6": [
+          17193107.2237606,
+          14241287.1944247,
+          1871445.65071887
+        ],
+        "24": [
+          1962725.01779836,
+          2523427.81277327,
+          423508.848595227
+        ],
+        "38": [
+          2256112.63213581,
+          1906315.73126167,
+          402770.110289879
+        ]
+      },
+      "early_fold_rep1": 0.11415766750328324,
+      "early_fold_other_column_medians": 0.18289489993354624,
+      "direction_concordant": true,
+      "prediction_38": null,
+      "persistence_38": 1962725.01779836,
+      "holdout_median_fold_error": null,
+      "baseline_median_fold_error": 1.1494797343881367,
+      "holdout_observations": [
+        2256112.63213581,
+        1906315.73126167,
+        402770.110289879
+      ]
+    },
+    "UDP_glucose": {
+      "train": {
+        "analyte_id": "UDP_glucose",
+        "anchor_time_h": 6.0,
+        "anchor_value": 3522187.87631685,
+        "times_h": [
+          6.0,
+          24.0
+        ],
+        "observed_values": [
+          3522187.87631685,
+          2578045.77554052
+        ],
+        "last_training_time_h": 24.0,
+        "last_training_value": 2578045.77554052,
+        "candidates": [
+          {
+            "shape_name": "constant",
+            "log_slope_per_h": 0.0,
+            "amplitude": 3522187.87631685,
+            "predicted_values": [
+              3522187.87631685,
+              3522187.87631685
+            ],
+            "abs_log_errors": [
+              0.0,
+              0.3120506917146191
+            ],
+            "max_abs_log_error": 0.3120506917146191,
+            "feasible": true
+          },
+          {
+            "shape_name": "up_slow",
+            "log_slope_per_h": 0.03850817669777474,
+            "amplitude": 3522187.87631685,
+            "predicted_values": [
+              3522187.87631685,
+              7044375.752633701
+            ],
+            "abs_log_errors": [
+              0.0,
+              1.0051978722745645
+            ],
+            "max_abs_log_error": 1.0051978722745645,
+            "feasible": false
+          },
+          {
+            "shape_name": "down_slow",
+            "log_slope_per_h": -0.03850817669777474,
+            "amplitude": 3522187.87631685,
+            "predicted_values": [
+              3522187.87631685,
+              1761093.938158425
+            ],
+            "abs_log_errors": [
+              0.0,
+              0.3810964888453263
+            ],
+            "max_abs_log_error": 0.3810964888453263,
+            "feasible": true
+          },
+          {
+            "shape_name": "up_fast",
+            "log_slope_per_h": 0.07701635339554948,
+            "amplitude": 3522187.87631685,
+            "predicted_values": [
+              3522187.87631685,
+              14088751.505267404
+            ],
+            "abs_log_errors": [
+              0.0,
+              1.6983450528345099
+            ],
+            "max_abs_log_error": 1.6983450528345099,
+            "feasible": false
+          },
+          {
+            "shape_name": "down_fast",
+            "log_slope_per_h": -0.07701635339554948,
+            "amplitude": 3522187.87631685,
+            "predicted_values": [
+              3522187.87631685,
+              880546.9690792124
+            ],
+            "abs_log_errors": [
+              0.0,
+              1.0742436694052717
+            ],
+            "max_abs_log_error": 1.0742436694052717,
+            "feasible": false
+          }
+        ],
+        "feasible_shapes": [
+          "constant",
+          "down_slow"
+        ],
+        "outcome": "AMBIGUOUS"
+      },
+      "control_peak_areas": {
+        "6": [
+          3522187.87631685,
+          4293302.70956951,
+          1315469.38830753
+        ],
+        "24": [
+          2578045.77554052,
+          3130605.20698026,
+          1536877.83383712
+        ],
+        "38": [
+          3219221.99634444,
+          3976067.87394962,
+          1061266.26295957
+        ]
+      },
+      "early_fold_rep1": 0.7319444237700293,
+      "early_fold_other_column_medians": 0.8321755563190123,
+      "direction_concordant": true,
+      "prediction_38": 2274685.743229242,
+      "persistence_38": 2578045.77554052,
+      "holdout_median_fold_error": 1.747963597074742,
+      "baseline_median_fold_error": 1.5422797809383295,
+      "holdout_observations": [
+        3219221.99634444,
+        3976067.87394962,
+        1061266.26295957
+      ]
+    }
+  }
+}

@@ -1,6 +1,6 @@
 """Acceptance tests for immutable compilation and reaction-derived backends."""
 
-from dataclasses import FrozenInstanceError
+from dataclasses import FrozenInstanceError, replace
 import unittest
 
 import numpy as np
@@ -9,7 +9,9 @@ from cytoweave.backends import (
     CompiledProblem,
     EnsembleResult,
     IncompleteResult,
+    SensitivityResult,
     SimulationResult,
+    UNDETERMINED_UNIT,
     backend_capability,
     compile,
     diffusion,
@@ -20,8 +22,10 @@ from cytoweave.backends import (
     validate_compilation,
 )
 from cytoweave.errors import ContractError
-from cytoweave.specs import Capability
+from cytoweave.examples import delayed_decay_problem
+from cytoweave.specs import Capability, validate_problem
 from cytoweave.rates import RateDAG, RateNode, mass_action
+from cytoweave.stage_d_examples import diffusion_field_problem
 from cytoweave.specs import (
     ApproximationRecord,
     EntitySpec,
@@ -485,3 +489,353 @@ class DeclaredSolverSurfaceTests(unittest.TestCase):
         self.assertIs(backend_capability("DAE").supports_algebraic_init, Capability.NATIVE)
         self.assertIs(backend_capability("SSA").supports_exact_jump, Capability.NATIVE)
         self.assertIs(backend_capability("ODE").supports_exact_jump, Capability.UNSUPPORTED)
+
+
+def concentration_record(omega=10.0, **changes):
+    """An explicit count->concentration record with a mapped output unit."""
+
+    values = {"units": {"X": "molecule/L"}}
+    values.update(changes)
+    return volume_record(omega).updated(**values)
+
+
+def scaled_cle_problem(record, **changes):
+    values = dict(
+        time_span=(0.0, 1.0), output_grid=(0.0, 0.1, 1.0),
+        approximations=(record,),
+    )
+    values.update(changes)
+    return birth_death_problem(**values)
+
+
+class CrossLayerOutputSemanticsTests(unittest.TestCase):
+    """WP-2: a result must say what it computes, including its scale."""
+
+    def test_same_scale_ode_records_continuation(self):
+        result = simulate(compile(birth_death_problem(), "ODE"), rng=1)
+        semantics = result.output_semantics
+        self.assertEqual(len(semantics), 1)
+        item = semantics[0]
+        self.assertEqual(item.state_id, "X")
+        self.assertEqual(item.representation, "continuous_state")
+        self.assertEqual(item.continuation, "continuous_extension")
+        self.assertFalse(item.exact)
+        self.assertIsNone(item.volume)
+        self.assertEqual(item.approximation_ids, ())
+        self.assertEqual(item.mapping, None)
+        # The declared unit is kept, but an ODE trajectory is continuous, so the
+        # discrete nonnegative-integer domain is no longer what was computed.
+        self.assertEqual(result.units, ("molecule",))
+        self.assertEqual(result.validity_domain, ("nonnegative_real",))
+
+    def test_scaled_results_report_mapped_units_and_domain(self):
+        record = concentration_record()
+        result = simulate(compile(scaled_cle_problem(record), "CLE", {"dt": 0.1}), rng=0)
+        self.assertIsInstance(result, SimulationResult)
+        self.assertEqual(result.units, ("molecule/L",))
+        self.assertEqual(result.validity_domain, ("nonnegative_real",))
+        item = result.output_semantics[0]
+        self.assertEqual(item.representation, "concentration")
+        self.assertTrue(item.unit_determined)
+        self.assertEqual(item.continuation, "volume_scaled_extension")
+        self.assertEqual(item.approximation_ids, ("count_to_concentration",))
+        self.assertEqual(item.mapping, "x=X/Omega")
+        self.assertEqual(item.volume, 10.0)
+        self.assertNotIn("W-MAP-001", {diagnostic.code for diagnostic in result.diagnostics})
+
+    def test_permuted_scaled_records_expose_same_sorted_labels(self):
+        # NX-4: only the derived ``approximation_ids`` label is sorted; the
+        # declaration tuple, numbers and a single-record projection are
+        # unchanged.
+        def record(record_id):
+            return volume_record(10.0).updated(id=record_id)
+
+        first_records = (record("order-a"), record("order-b"))
+        second_records = (record("order-b"), record("order-a"))
+        first = scaled_cle_problem(first_records[0], approximations=first_records)
+        second = scaled_cle_problem(second_records[0], approximations=second_records)
+
+        first_compiled = compile(first, "CLE", {"dt": 0.1})
+        second_compiled = compile(second, "CLE", {"dt": 0.1})
+        self.assertEqual(
+            first_compiled.output_semantics, second_compiled.output_semantics
+        )
+        item = first_compiled.output_semantics[0]
+        self.assertEqual(item.approximation_ids, ("order-a", "order-b"))
+        # The declaration tuple itself is not reordered.
+        self.assertEqual(
+            [entry.id for entry in first_compiled.approximations],
+            ["order-a", "order-b"],
+        )
+        self.assertEqual(
+            [entry.id for entry in second_compiled.approximations],
+            ["order-b", "order-a"],
+        )
+
+        first_result = simulate(first_compiled, rng=0)
+        second_result = simulate(second_compiled, rng=0)
+        self.assertEqual(
+            first_result.output_semantics, second_result.output_semantics
+        )
+        np.testing.assert_array_equal(first_result.states, second_result.states)
+        first_warnings = [
+            entry for entry in first_result.diagnostics if entry.code == "W-MAP-001"
+        ]
+        second_warnings = [
+            entry for entry in second_result.diagnostics if entry.code == "W-MAP-001"
+        ]
+        self.assertEqual(len(first_warnings), 1)
+        self.assertEqual(
+            [entry.actual for entry in first_warnings],
+            [entry.actual for entry in second_warnings],
+        )
+        self.assertEqual(
+            first_warnings[0].actual["approximation_ids"], ("order-a", "order-b")
+        )
+
+        # A normal single-record projection keeps its expected fields.
+        single_result = simulate(
+            compile(scaled_cle_problem(concentration_record()), "CLE", {"dt": 0.1}),
+            rng=0,
+        )
+        single_item = single_result.output_semantics[0]
+        self.assertEqual(single_item.state_id, "X")
+        self.assertEqual(single_item.representation, "concentration")
+        self.assertEqual(single_item.unit, "molecule/L")
+        self.assertTrue(single_item.unit_determined)
+        self.assertEqual(single_item.continuation, "volume_scaled_extension")
+        self.assertEqual(single_item.approximation_ids, ("count_to_concentration",))
+        self.assertEqual(single_item.mapping, "x=X/Omega")
+        self.assertEqual(single_item.volume, 10.0)
+        self.assertEqual([entry.code for entry in single_result.diagnostics], [])
+
+    def test_undetermined_scaled_unit_is_explicit_not_declared_count_unit(self):
+        problem = scaled_cle_problem(volume_record(10.0))
+        report = validate_compilation(problem, "CLE", {"dt": 0.1})
+        self.assertTrue(report.ok)
+        self.assertIn("W-MAP-001", {item.code for item in report.warnings})
+        result = simulate(compile(problem, "CLE", {"dt": 0.1}), rng=0)
+        self.assertEqual(result.units, (UNDETERMINED_UNIT,))
+        self.assertEqual(result.validity_domain, ("nonnegative_real",))
+        item = result.output_semantics[0]
+        self.assertFalse(item.unit_determined)
+        self.assertEqual(item.representation, "scaled_continuous")
+        self.assertNotIn("molecule", result.units)
+        self.assertIn("W-MAP-001", {diagnostic.code for diagnostic in result.diagnostics})
+
+    def test_incomplete_result_preserves_output_semantics(self):
+        problem = scaled_cle_problem(concentration_record())
+        successful = simulate(compile(problem, "CLE", {"dt": 0.1}), rng=0)
+        truncated = simulate(compile(problem, "CLE", {"dt": 0.1, "max_steps": 1}), rng=0)
+        self.assertIsInstance(truncated, IncompleteResult)
+        self.assertLess(len(truncated.time), len(successful.time))
+        for name in ("units", "validity_domain", "output_semantics"):
+            self.assertEqual(getattr(truncated, name), getattr(successful, name))
+        self.assertEqual(truncated.units, ("molecule/L",))
+        self.assertEqual(truncated.output_semantics[0].representation, "concentration")
+        self.assertIn("E-NUM-001", {item.code for item in truncated.diagnostics})
+
+    def test_exact_ssa_rejects_scaling_approximations(self):
+        problem = scaled_cle_problem(concentration_record())
+        report = validate_compilation(problem, "SSA")
+        self.assertFalse(report.ok)
+        self.assertIn("E-APPROX-001", {item.code for item in report.errors})
+        with self.assertRaises(ContractError):
+            compile(problem, "SSA")
+        exact = simulate(compile(birth_death_problem(), "SSA"), rng=3)
+        item = exact.output_semantics[0]
+        self.assertEqual(item.representation, "count")
+        self.assertTrue(item.exact)
+        self.assertEqual(item.continuation, "exact")
+        self.assertEqual(exact.units, ("molecule",))
+        self.assertEqual(exact.validity_domain, ("nonnegative_integer",))
+
+    def test_claimed_density_without_mapping_is_rejected(self):
+        # A semantic level change without the explicit Omega state mapping.
+        no_mapping = concentration_record(target_level="density", scaling=None)
+        report = validate_compilation(scaled_cle_problem(no_mapping), "CLE", {"dt": 0.1})
+        self.assertFalse(report.ok)
+        self.assertIn("E-APPROX-001", {item.code for item in report.errors})
+        with self.assertRaises(ContractError):
+            compile(scaled_cle_problem(no_mapping), "CLE", {"dt": 0.1})
+
+        # A density claim with a scale but no declared output unit is also
+        # contradictory: the target unit cannot be inferred from Omega.
+        no_units = concentration_record(target_level="density", units=None)
+        report = validate_compilation(scaled_cle_problem(no_units), "CLE", {"dt": 0.1})
+        self.assertFalse(report.ok)
+        self.assertIn("E-APPROX-001", {item.code for item in report.errors})
+        with self.assertRaises(ContractError):
+            compile(scaled_cle_problem(no_units), "CLE", {"dt": 0.1})
+
+    def test_bad_model_in_problem_returns_report_from_compilation(self):
+        bad = birth_death_problem().updated(model=object())
+        report = validate_compilation(bad, "ODE")
+        self.assertFalse(report.ok)
+        self.assertIn("E-SCHEMA-001", {item.code for item in report.errors})
+        with self.assertRaises(ContractError):
+            compile(bad, "ODE")
+
+    def test_bad_approximation_records_return_report_from_compilation(self):
+        for bad_record in (object(), volume_record(10.0).updated(units="molecule/L")):
+            with self.subTest(record=type(bad_record).__name__):
+                problem = birth_death_problem(approximations=(bad_record,))
+                report = validate_compilation(problem, "CLE", {"dt": 0.1})
+                self.assertFalse(report.ok)
+                self.assertTrue(
+                    {"E-APPROX-001", "E-SCHEMA-001"} & {item.code for item in report.errors}
+                )
+                with self.assertRaises(ContractError):
+                    compile(problem, "CLE", {"dt": 0.1})
+
+
+    def test_volume_mapping_is_rejected_on_backends_without_it(self):
+        from cytoweave.stage_c_examples import linear_dae_problem
+
+        dae = linear_dae_problem(
+            time_span=(0.0, 1.0), output_grid=tuple(index / 10 for index in range(11)),
+        )
+        scaled = dae.updated(approximations=(volume_record(10.0),))
+        report = validate_compilation(scaled, "DAE")
+        self.assertFalse(report.ok)
+        self.assertIn("E-APPROX-001", {item.code for item in report.errors})
+        with self.assertRaises(ContractError):
+            compile(scaled, "DAE")
+        self.assertTrue(validate_compilation(dae, "DAE").ok)
+
+
+class ValidatorBoundaryAndResultIdempotencyTests(unittest.TestCase):
+    """RP-1: unrepresentable input yields reports; result warnings stay unique."""
+
+    def test_huge_volume_returns_report_from_problem_and_compilation(self):
+        problem = birth_death_problem(approximations=(volume_record(10**400),))
+        problem_report = validate_problem(problem)
+        self.assertFalse(problem_report.ok)
+        self.assertIn(
+            "/approximations/0/volume",
+            {item.path for item in problem_report.errors if item.code == "E-APPROX-001"},
+        )
+        compilation_report = validate_compilation(problem, "CLE", {"dt": 0.1})
+        self.assertFalse(compilation_report.ok)
+        self.assertIn(
+            "/approximations/0/volume",
+            {item.path for item in compilation_report.errors if item.code == "E-APPROX-001"},
+        )
+        with self.assertRaises(ContractError) as caught:
+            compile(problem, "CLE", {"dt": 0.1})
+        self.assertIn(
+            "E-APPROX-001", {item.code for item in caught.exception.report.diagnostics},
+        )
+
+    def test_same_scale_relabel_compiles_without_omega(self):
+        record = ApproximationRecord(
+            id="ode_to_cle", source_model="birth_death_ode",
+            source_level="ODE", target_level="CLE",
+            assumptions=("fixed_step_continuous_extension",),
+            dropped_terms=("intrinsic_jump_noise",),
+            validity_domain={"finite_time": True}, tolerance={"weak": 0.05},
+            scaling=None, volume=None, units=None,
+        )
+        problem = birth_death_problem(
+            time_span=(0.0, 1.0), output_grid=(0.0, 0.1, 1.0),
+            approximations=(record,),
+        )
+        report = validate_compilation(problem, "CLE", {"dt": 0.1})
+        self.assertTrue(report.ok, [item.code for item in report.errors])
+        result = simulate(compile(problem, "CLE", {"dt": 0.1}), rng=0)
+        self.assertEqual(result.units, ("molecule",))
+        self.assertEqual(result.validity_domain, ("nonnegative_real",))
+        self.assertEqual([item.code for item in result.diagnostics], [])
+
+    @staticmethod
+    def _keys(value):
+        return [(item.code, item.stage, item.path) for item in value.diagnostics]
+
+    def test_result_warning_idempotent_after_replace(self):
+        compiled = compile(scaled_cle_problem(volume_record(10.0)), "CLE", {"dt": 0.1})
+        result = simulate(compiled, rng=0)
+        self.assertEqual([item.code for item in result.diagnostics], ["W-MAP-001"])
+        replaced = replace(result)
+        self.assertEqual(self._keys(replaced), self._keys(result))
+
+        truncated = simulate(
+            compile(scaled_cle_problem(volume_record(10.0)), "CLE", {"dt": 0.1, "max_steps": 1}),
+            rng=0,
+        )
+        self.assertIsInstance(truncated, IncompleteResult)
+        # Original failure diagnostics keep their order; the semantic warning is
+        # appended once and is not re-appended when the result is reconstructed.
+        self.assertEqual(
+            [item.code for item in truncated.diagnostics], ["E-NUM-001", "W-MAP-001"],
+        )
+        self.assertEqual(self._keys(replace(truncated)), self._keys(truncated))
+
+        ensemble = simulate(compiled, rng=0, ensemble_size=2)
+        self.assertIsInstance(ensemble, EnsembleResult)
+        self.assertEqual([item.code for item in ensemble.diagnostics], ["W-MAP-001"])
+        self.assertEqual(self._keys(replace(ensemble)), self._keys(ensemble))
+        for member in ensemble.members:
+            self.assertEqual([item.code for item in member.diagnostics], ["W-MAP-001"])
+            self.assertEqual(self._keys(replace(member)), self._keys(member))
+
+    def test_cross_backend_controls_keep_semantics_and_numbers(self):
+        # DDE: continuous extension of a declared count domain with real numbers
+        # unchanged by the validator/result-diagnostic repairs.
+        delayed = simulate(
+            compile(delayed_decay_problem(), "DDE", {"rtol": 1e-10, "atol": 1e-12}),
+            rng=20261203,
+        )
+        self.assertIsInstance(delayed, SimulationResult)
+        self.assertEqual(delayed.state_axis, ("X",))
+        self.assertEqual(delayed.units, ("molecule",))
+        self.assertEqual(delayed.validity_domain, ("nonnegative_real",))
+        self.assertEqual([item.code for item in delayed.diagnostics], [])
+        np.testing.assert_allclose(
+            delayed.states[:, 0],
+            [4.0, 3.75, 3.5, 3.2578125, 3.0312499999999996],
+            rtol=0.0, atol=1e-9,
+        )
+
+        # RD_PDE: finite-volume field with the declared dimensionless state unit.
+        field = simulate(
+            compile(diffusion_field_problem(), "RD_PDE", {"rtol": 1e-10, "atol": 1e-12}),
+            rng=1,
+        )
+        self.assertEqual(field.axes, ("time", "space", "state"))
+        self.assertEqual(field.state_axis, ("U",))
+        self.assertEqual(field.units, ("1",))
+        self.assertEqual(field.validity_domain, ("real",))
+        self.assertEqual([item.code for item in field.diagnostics], [])
+        np.testing.assert_allclose(
+            field.states[0, 0, 0], 2.999807240482065, rtol=0.0, atol=1e-9,
+        )
+        np.testing.assert_allclose(
+            field.states[-1, 0, 0], 2.9058549009136745, rtol=0.0, atol=1e-9,
+        )
+        np.testing.assert_allclose(
+            field.states[-1, -1, 0], 1.0941450990918546, rtol=0.0, atol=1e-9,
+        )
+
+        # Forward sensitivities keep the state projection and parameter order.
+        base = birth_death_problem(
+            x0=12, k=8.0, gamma=2.0, time_span=(0.0, 2.0),
+            output_grid=tuple(np.linspace(0.0, 2.0, 41)),
+        )
+        trainable = base.model.updated(parameters=tuple(
+            item.updated(trainable=True) for item in base.model.parameters
+        ))
+        sensitivity = simulate(compile(base.updated(model=trainable), "ODE"), sensitivities=True)
+        self.assertIsInstance(sensitivity, SensitivityResult)
+        self.assertEqual(sensitivity.state_axis, ("X",))
+        self.assertEqual(sensitivity.units, ("molecule",))
+        self.assertEqual(sensitivity.validity_domain, ("nonnegative_real",))
+        self.assertEqual(sensitivity.parameter_axis, ("k", "gamma"))
+        self.assertEqual([item.code for item in sensitivity.diagnostics], [])
+        np.testing.assert_allclose(
+            sensitivity.states[-1, 0], 4.146525160001054, rtol=0.0, atol=1e-9,
+        )
+        np.testing.assert_allclose(
+            sensitivity.sensitivities[-1, 0, :],
+            [0.49084217749993414, -2.2564188751365104],
+            rtol=0.0, atol=1e-9,
+        )

@@ -7,6 +7,7 @@ import io
 import json
 from pathlib import Path
 import shutil
+import sys
 import tarfile
 import tempfile
 import unittest
@@ -35,11 +36,45 @@ class RealDataPipelineTests(unittest.TestCase):
 
     def test_catalog_matches_every_versioned_source_declaration(self) -> None:
         result = pipeline.validate_catalog_against_fixtures(self.catalog, self.fixtures)
-        self.assertEqual(result, {"source_manifests_checked": 8})
-        self.assertEqual(len(pipeline.managed_fixture_files(self.fixtures)), 33)
+        self.assertEqual(
+            result,
+            {"source_manifests_checked": 8, "control_replicate_fixtures_checked": 1},
+        )
+        self.assertEqual(len(pipeline.managed_fixture_files(self.fixtures)), 34)
         comparison = pipeline.compare_fixture_trees(self.fixtures, self.fixtures)
-        self.assertEqual(comparison["fixture_groups"], 13)
-        self.assertEqual(comparison["files"], 33)
+        self.assertEqual(comparison["fixture_groups"], 14)
+        self.assertEqual(comparison["files"], 34)
+
+    def test_full_rebuild_command_rebuilds_the_control_replicate_projection(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            output = root / "fixtures"
+            output.mkdir()
+            with mock.patch.object(pipeline.subprocess, "run") as run:
+                pipeline.build_fixtures(root / "data", output)
+        commands = [call.args[0] for call in run.call_args_list]
+        rebuild = [
+            command for command in commands
+            if Path(command[1]).name == "verify_stage_g_replicates.py"
+        ]
+        expected = [
+            sys.executable,
+            str(ROOT / "tools" / "data" / "verify_stage_g_replicates.py"),
+            "--write",
+        ]
+        self.assertEqual(rebuild, [expected])
+        self.assertIn(pipeline.CONTROL_REPLICATES_FIXTURE, pipeline.MANAGED_GROUPS)
+
+    def test_control_replicate_fixture_source_drift_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            fixtures = Path(temporary) / "fixtures"
+            shutil.copytree(self.fixtures, fixtures)
+            path = fixtures / pipeline.CONTROL_REPLICATES_FIXTURE
+            manifest = json.loads(path.read_text(encoding="utf-8"))
+            manifest["source"]["sha256"] = "0" * 64
+            path.write_text(json.dumps(manifest), encoding="utf-8")
+            with self.assertRaisesRegex(pipeline.PipelineError, "full-source identity"):
+                pipeline.validate_catalog_against_fixtures(self.catalog, fixtures)
 
     def test_catalog_rejects_unsafe_paths_and_non_https_downloads(self) -> None:
         for path in ("../escape", "/absolute", ".", "a\\b"):

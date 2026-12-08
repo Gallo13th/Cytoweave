@@ -1,0 +1,3045 @@
+{
+  "prediction_digest": "244675aa385b69dbf406cd67b80df8b505107eb6f93cd469984f0f303c3fea2f",
+  "holdout_digest": "e60f0704001f8383984dab1da76b0fc4c17ce9dcf6d6c536c61a803226ee2a0f",
+  "rows": [
+    {
+      "id": "S2:3",
+      "name": "GABA",
+      "early_medians": [
+        40119681.9006588,
+        39163280.6053443
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 40119681.9006588,
+        "down_slow": 11700193.498918705
+      },
+      "peak_area": {
+        "candidate": 25909937.699788753,
+        "persistence": 39163280.6053443,
+        "continuation": 38435203.49689139
+      },
+      "log2fc": {
+        "candidate": -0.5959960742099374,
+        "persistence": 0.0,
+        "continuation": -0.02707331388794384
+      },
+      "direction": {
+        "candidate": "down",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 29290974.6985492,
+      "actual_log2fc": -0.41904541905392817
+    },
+    {
+      "id": "S2:4",
+      "name": "β-Alanine",
+      "early_medians": [
+        35425005.7742154,
+        28823066.834911
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 35425005.7742154,
+        "down_slow": 10331074.490693469
+      },
+      "peak_area": {
+        "candidate": 22878040.132454433,
+        "persistence": 28823066.834911,
+        "continuation": 24551319.311993353
+      },
+      "log2fc": {
+        "candidate": -0.3332603818026439,
+        "persistence": 0.0,
+        "continuation": -0.2314232968713943
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 27255348.4868714,
+      "actual_log2fc": -0.08068448275634316
+    },
+    {
+      "id": "S2:9",
+      "name": "Xanthine",
+      "early_medians": [
+        445359.907279239,
+        2522079.70112997
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "UNIQUE",
+      "retained_38": {
+        "up_fast": 5236486.53763968
+      },
+      "peak_area": {
+        "candidate": 5236486.53763968,
+        "persistence": 2522079.70112997,
+        "continuation": 9715442.029546821
+      },
+      "log2fc": {
+        "candidate": 1.053985281124547,
+        "persistence": 0.0,
+        "continuation": 1.9456657690018955
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": false,
+      "n_holdout": 3,
+      "observed_38": 1592423.05060876,
+      "actual_log2fc": -0.6633902075391694
+    },
+    {
+      "id": "S2:10",
+      "name": "Valine",
+      "early_medians": [
+        908585819.95171,
+        1264480925.44049
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 908585819.95171,
+        "up_slow": 3115518908.236915
+      },
+      "peak_area": {
+        "candidate": 2012052364.0943127,
+        "persistence": 1264480925.44049,
+        "continuation": 1635156881.0980384
+      },
+      "log2fc": {
+        "candidate": 0.6701225778149726,
+        "persistence": 0.0,
+        "continuation": 0.3708837839198422
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 717142987.695978,
+      "actual_log2fc": -0.8182125695093687
+    },
+    {
+      "id": "S2:11",
+      "name": "UMP",
+      "early_medians": [
+        7370368.08473938,
+        31139898.8099075
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "UNIQUE",
+      "retained_38": {
+        "up_fast": 86659873.55926968
+      },
+      "peak_area": {
+        "candidate": 86659873.55926968,
+        "persistence": 31139898.8099075,
+        "continuation": 95515163.44607201
+      },
+      "log2fc": {
+        "candidate": 1.476599875311977,
+        "persistence": 0.0,
+        "continuation": 1.6169655290783391
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": false,
+      "n_holdout": 3,
+      "observed_38": 2054245.84009114,
+      "actual_log2fc": -3.922083505961383
+    },
+    {
+      "id": "S2:12",
+      "name": "UDP- glucose",
+      "early_medians": [
+        3522187.87631685,
+        2578045.77554052
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 3522187.87631685,
+        "down_slow": 1027183.6101416341
+      },
+      "peak_area": {
+        "candidate": 2274685.743229242,
+        "persistence": 2578045.77554052,
+        "continuation": 2022482.1961627735
+      },
+      "log2fc": {
+        "candidate": -0.18061063519464163,
+        "persistence": 0.0,
+        "continuation": -0.35015087756650703
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 3219221.99634444,
+      "actual_log2fc": 0.3204341876706454
+    },
+    {
+      "id": "S2:13",
+      "name": "UTP",
+      "early_medians": [
+        14241287.1944247,
+        1962725.01779836
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "UNIQUE",
+      "retained_38": {
+        "down_fast": 1211212.5752365338
+      },
+      "peak_area": {
+        "candidate": 1211212.5752365338,
+        "persistence": 1962725.01779836,
+        "continuation": 420178.73456256144
+      },
+      "log2fc": {
+        "candidate": -0.696405973049564,
+        "persistence": 0.0,
+        "continuation": -2.2237830086157713
+      },
+      "direction": {
+        "candidate": "down",
+        "persistence": "flat",
+        "continuation": "down"
+      },
+      "candidate_direction_ambiguous": false,
+      "n_holdout": 3,
+      "observed_38": 1906315.73126167,
+      "actual_log2fc": -0.042070978455662794
+    },
+    {
+      "id": "S2:15",
+      "name": "UDP",
+      "early_medians": [
+        10012668.8747809,
+        1269594.40504507
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "UNIQUE",
+      "retained_38": {
+        "down_fast": 851571.2299911925
+      },
+      "peak_area": {
+        "candidate": 851571.2299911925,
+        "persistence": 1269594.40504507,
+        "continuation": 254734.57238481872
+      },
+      "log2fc": {
+        "candidate": -0.5761685606852835,
+        "persistence": 0.0,
+        "continuation": -2.3173009960102116
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "down"
+      },
+      "candidate_direction_ambiguous": false,
+      "n_holdout": 3,
+      "observed_38": 1256745.05438992,
+      "actual_log2fc": -0.014675663836356193
+    },
+    {
+      "id": "S2:16",
+      "name": "Uridine",
+      "early_medians": [
+        2315366.3270409,
+        20033746.542321
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "NO_CANDIDATE",
+      "retained_38": {},
+      "peak_area": {
+        "candidate": null,
+        "persistence": 20033746.542321,
+        "continuation": 107312609.724875
+      },
+      "log2fc": {
+        "candidate": null,
+        "persistence": 0.0,
+        "continuation": 2.4213154571996394
+      },
+      "direction": {
+        "candidate": "abstain",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": false,
+      "n_holdout": 3,
+      "observed_38": 70682287.19992,
+      "actual_log2fc": 1.8189164776050213
+    },
+    {
+      "id": "S2:18",
+      "name": "Uracil",
+      "early_medians": [
+        3618651.82362145,
+        20430437.9750223
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "UNIQUE",
+      "retained_38": {
+        "up_fast": 42547659.20569953
+      },
+      "peak_area": {
+        "candidate": 42547659.20569953,
+        "persistence": 20430437.9750223,
+        "continuation": 78515834.13531312
+      },
+      "log2fc": {
+        "candidate": 1.0583596310442034,
+        "persistence": 0.0,
+        "continuation": 1.942263496842163
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": false,
+      "n_holdout": 3,
+      "observed_38": 86247772.6946652,
+      "actual_log2fc": 2.0777670683840532
+    },
+    {
+      "id": "S2:19",
+      "name": "UDP-GlcNAc",
+      "early_medians": [
+        10584792.1367573,
+        19214088.5997633
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 10584792.1367573,
+        "up_slow": 36294997.47594286
+      },
+      "peak_area": {
+        "candidate": 23439894.80635008,
+        "persistence": 19214088.5997633,
+        "continuation": 30550307.607307926
+      },
+      "log2fc": {
+        "candidate": 0.28680154995201457,
+        "persistence": 0.0,
+        "continuation": 0.6690223611465874
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 18732828.898059,
+      "actual_log2fc": -0.036595763753913185
+    },
+    {
+      "id": "S2:20",
+      "name": "Tyrosine",
+      "early_medians": [
+        285955198.55517,
+        1178835488.51273
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "UNIQUE",
+      "retained_38": {
+        "up_fast": 3362225748.4964066
+      },
+      "peak_area": {
+        "candidate": 3362225748.4964066,
+        "persistence": 1178835488.51273,
+        "continuation": 3547376219.75449
+      },
+      "log2fc": {
+        "candidate": 1.5120541959278755,
+        "persistence": 0.0,
+        "continuation": 1.5893899463770844
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": false,
+      "n_holdout": 3,
+      "observed_38": 2635571603.4267,
+      "actual_log2fc": 1.1607534896986622
+    },
+    {
+      "id": "S2:21",
+      "name": "Tryptophan",
+      "early_medians": [
+        669460307.938594,
+        253669703.445993
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "down_slow": 195236222.5134848,
+        "down_fast": 56937180.784781106
+      },
+      "peak_area": {
+        "candidate": 126086701.64913295,
+        "persistence": 253669703.445993,
+        "continuation": 119252999.0673265
+      },
+      "log2fc": {
+        "candidate": -1.008535101379254,
+        "persistence": 0.0,
+        "continuation": -1.0889256754723027
+      },
+      "direction": {
+        "candidate": "down",
+        "persistence": "flat",
+        "continuation": "down"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 298730208.148454,
+      "actual_log2fc": 0.23589190882504843
+    },
+    {
+      "id": "S2:25",
+      "name": "TMP",
+      "early_medians": [
+        5756611.59013726,
+        1134964.77732645
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "UNIQUE",
+      "retained_38": {
+        "down_fast": 489596.2179216689
+      },
+      "peak_area": {
+        "candidate": 489596.2179216689,
+        "persistence": 1134964.77732645,
+        "continuation": 321000.35762072454
+      },
+      "log2fc": {
+        "candidate": -1.2129832068668551,
+        "persistence": 0.0,
+        "continuation": -1.822000715646767
+      },
+      "direction": {
+        "candidate": "down",
+        "persistence": "flat",
+        "continuation": "down"
+      },
+      "candidate_direction_ambiguous": false,
+      "n_holdout": 3,
+      "observed_38": 776989.702765642,
+      "actual_log2fc": -0.5466801411632913
+    },
+    {
+      "id": "S2:26",
+      "name": "Thymine",
+      "early_medians": [
+        14027366.9257673,
+        14322894.8289844
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 14027366.9257673,
+        "up_slow": 48099503.5695449
+      },
+      "peak_area": {
+        "candidate": 31063435.2476561,
+        "persistence": 14322894.8289844,
+        "continuation": 14557047.701226383
+      },
+      "log2fc": {
+        "candidate": 1.1168942754556765,
+        "persistence": 0.0,
+        "continuation": 0.023394685754850143
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 12159094.6068811,
+      "actual_log2fc": -0.2362873015469396
+    },
+    {
+      "id": "S2:27",
+      "name": "dTTP",
+      "early_medians": [
+        1016274.83270992,
+        748614.382365428
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 1016274.83270992,
+        "down_slow": 296378.5261366204
+      },
+      "peak_area": {
+        "candidate": 656326.6794232702,
+        "persistence": 748614.382365428,
+        "continuation": 590209.0029949907
+      },
+      "log2fc": {
+        "candidate": -0.1898086862508995,
+        "persistence": 0.0,
+        "continuation": -0.34299683785608437
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 633983.85908376,
+      "actual_log2fc": -0.23977665500576986
+    },
+    {
+      "id": "S2:28",
+      "name": "Thymidine",
+      "early_medians": [
+        3829139.60138765,
+        1983772.52897731
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 3829139.60138765,
+        "down_slow": 1116700.6354024021
+      },
+      "peak_area": {
+        "candidate": 2472920.118395026,
+        "persistence": 1983772.52897731,
+        "continuation": 1189463.948184511
+      },
+      "log2fc": {
+        "candidate": 0.31796903045182406,
+        "persistence": 0.0,
+        "continuation": -0.7379350619582028
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "down"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 1256598.19578771,
+      "actual_log2fc": -0.6587231935224527
+    },
+    {
+      "id": "S2:29",
+      "name": "Threonine",
+      "early_medians": [
+        262617857.413217,
+        236553820.635081
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 262617857.413217,
+        "down_slow": 76587839.24594438
+      },
+      "peak_area": {
+        "candidate": 169602848.3295807,
+        "persistence": 236553820.635081,
+        "continuation": 218083746.40957662
+      },
+      "log2fc": {
+        "candidate": -0.48000806344702657,
+        "persistence": 0.0,
+        "continuation": -0.11728621114798585
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 203729770.676727,
+      "actual_log2fc": -0.21551164811328058
+    },
+    {
+      "id": "S2:30",
+      "name": "Taurine",
+      "early_medians": [
+        514497.002892079,
+        3552699.11081403
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "UNIQUE",
+      "retained_38": {
+        "up_fast": 6049391.930583256
+      },
+      "peak_area": {
+        "candidate": 6049391.930583256,
+        "persistence": 3552699.11081403,
+        "continuation": 15968000.722022502
+      },
+      "log2fc": {
+        "candidate": 0.7678746261634073,
+        "persistence": 0.0,
+        "continuation": 2.1681962784161155
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": false,
+      "n_holdout": 3,
+      "observed_38": 4732378.80858468,
+      "actual_log2fc": 0.4136500529540109
+    },
+    {
+      "id": "S2:32",
+      "name": "Succinic acid",
+      "early_medians": [
+        56213190.6167208,
+        91051461.9160533
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 56213190.6167208,
+        "up_slow": 192753677.65262687
+      },
+      "peak_area": {
+        "candidate": 124483434.13467383,
+        "persistence": 91051461.9160533,
+        "continuation": 132492549.61689238
+      },
+      "log2fc": {
+        "candidate": 0.45119967941801814,
+        "persistence": 0.0,
+        "continuation": 0.5411571493396956
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 87639151.59128,
+      "actual_log2fc": -0.05510666310959429
+    },
+    {
+      "id": "S2:34",
+      "name": "Serine",
+      "early_medians": [
+        109470991.949866,
+        42121639.3945287
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "down_slow": 31925272.775180493,
+        "down_fast": 9310439.44715921
+      },
+      "peak_area": {
+        "candidate": 20617856.111169852,
+        "persistence": 42121639.3945287,
+        "continuation": 20039545.869609706
+      },
+      "log2fc": {
+        "candidate": -1.030667261858329,
+        "persistence": 0.0,
+        "continuation": -1.0717117728774663
+      },
+      "direction": {
+        "candidate": "down",
+        "persistence": "flat",
+        "continuation": "down"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 31699281.522863,
+      "actual_log2fc": -0.4101114463793684
+    },
+    {
+      "id": "S2:35",
+      "name": "SH7P",
+      "early_medians": [
+        912916.460064645,
+        4189592.6747993
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "UNIQUE",
+      "retained_38": {
+        "up_fast": 10733958.479385184
+      },
+      "peak_area": {
+        "candidate": 10733958.479385184,
+        "persistence": 4189592.6747993,
+        "continuation": 13704369.588258747
+      },
+      "log2fc": {
+        "candidate": 1.3573003200999274,
+        "persistence": 0.0,
+        "continuation": 1.709754072021044
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": false,
+      "n_holdout": 3,
+      "observed_38": 3382688.80271055,
+      "actual_log2fc": -0.30863952786177334
+    },
+    {
+      "id": "S2:42",
+      "name": "Proline",
+      "early_medians": [
+        5528802037.21645,
+        4674019629.1499
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 5528802037.21645,
+        "down_slow": 1612377032.6201453
+      },
+      "peak_area": {
+        "candidate": 3570589534.918298,
+        "persistence": 4674019629.1499,
+        "continuation": 4101654033.3810687
+      },
+      "log2fc": {
+        "candidate": -0.3885014976872402,
+        "persistence": 0.0,
+        "continuation": -0.18845798451670825
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 3560803094.86349,
+      "actual_log2fc": -0.39246113309955394
+    },
+    {
+      "id": "S2:46",
+      "name": "Phosphoenolpyruvate",
+      "early_medians": [
+        1142874.08773429,
+        554489.849532268
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "down_slow": 333298.9529802779,
+        "down_fast": 97200.7268779522
+      },
+      "peak_area": {
+        "candidate": 215249.83992911503,
+        "persistence": 554489.849532268,
+        "continuation": 315929.2802985566
+      },
+      "log2fc": {
+        "candidate": -1.3651488859542535,
+        "persistence": 0.0,
+        "continuation": -0.8115593985806365
+      },
+      "direction": {
+        "candidate": "down",
+        "persistence": "flat",
+        "continuation": "down"
+      },
+      "candidate_direction_ambiguous": false,
+      "n_holdout": 3,
+      "observed_38": 5918012.69500493,
+      "actual_log2fc": 3.4158798355005913
+    },
+    {
+      "id": "S2:47",
+      "name": "Phosphocholine",
+      "early_medians": [
+        4057081626.69718,
+        1390418349.80259
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "down_slow": 1183175883.3682425,
+        "down_fast": 345052256.71879476
+      },
+      "peak_area": {
+        "candidate": 764114070.0435187,
+        "persistence": 1390418349.80259,
+        "continuation": 604540967.6474242
+      },
+      "log2fc": {
+        "candidate": -0.8636590962951086,
+        "persistence": 0.0,
+        "continuation": -1.201607012759971
+      },
+      "direction": {
+        "candidate": "down",
+        "persistence": "flat",
+        "continuation": "down"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 755439397.520017,
+      "actual_log2fc": -0.8801310971180142
+    },
+    {
+      "id": "S2:49",
+      "name": "Phenylalanine",
+      "early_medians": [
+        1102287661.14158,
+        579786202.556949
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 1102287661.14158,
+        "down_slow": 321462641.6720228
+      },
+      "peak_area": {
+        "candidate": 711875151.4068015,
+        "persistence": 579786202.556949,
+        "continuation": 351760298.87229735
+      },
+      "log2fc": {
+        "candidate": 0.2961032423435714,
+        "persistence": 0.0,
+        "continuation": -0.7209283378740062
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "down"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 994749915.492766,
+      "actual_log2fc": 0.778812870037273
+    },
+    {
+      "id": "S2:54",
+      "name": "pantothenic acid",
+      "early_medians": [
+        118062973.295136,
+        109107737.526837
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 118062973.295136,
+        "down_slow": 34430971.71186893
+      },
+      "peak_area": {
+        "candidate": 76246972.50350246,
+        "persistence": 109107737.526837,
+        "continuation": 102614872.54338774
+      },
+      "log2fc": {
+        "candidate": -0.5170014564969966,
+        "persistence": 0.0,
+        "continuation": -0.0885135721091202
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 90749099.2086522,
+      "actual_log2fc": -0.2657981881631116
+    },
+    {
+      "id": "S2:58",
+      "name": "Ornithine",
+      "early_medians": [
+        6216014.89554447,
+        3964933.87100543
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 6216014.89554447,
+        "down_slow": 1812790.4715225813
+      },
+      "peak_area": {
+        "candidate": 4014402.683533526,
+        "persistence": 3964933.87100543,
+        "continuation": 2794824.480466957
+      },
+      "log2fc": {
+        "candidate": 0.017888536070590655,
+        "persistence": 0.0,
+        "continuation": -0.50453912188391
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 5530758.62646839,
+      "actual_log2fc": 0.48018057709096984
+    },
+    {
+      "id": "S2:74",
+      "name": "NAD+",
+      "early_medians": [
+        2206043.64168448,
+        1877947.59714022
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 2206043.64168448,
+        "down_slow": 643353.4926492987
+      },
+      "peak_area": {
+        "candidate": 1424698.5671668893,
+        "persistence": 1877947.59714022,
+        "continuation": 1656887.3383122263
+      },
+      "log2fc": {
+        "candidate": -0.3985000950238559,
+        "persistence": 0.0,
+        "continuation": -0.1806812976993404
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 1967940.21713157,
+      "actual_log2fc": 0.06752958845839485
+    },
+    {
+      "id": "S2:76",
+      "name": "Niacin (NA)",
+      "early_medians": [
+        45030261.7768386,
+        29120331.869078
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 45030261.7768386,
+        "down_slow": 13132277.005599162
+      },
+      "peak_area": {
+        "candidate": 29081269.391218882,
+        "persistence": 29120331.869078,
+        "continuation": 20747063.99969844
+      },
+      "log2fc": {
+        "candidate": -0.0019365533020972634,
+        "persistence": 0.0,
+        "continuation": -0.48911960792737513
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 43043062.781432,
+      "actual_log2fc": 0.5637539410001507
+    },
+    {
+      "id": "S2:85",
+      "name": "N-Acetyl-glucosamine 1-phosphate",
+      "early_medians": [
+        18005393.0431225,
+        4314015.15477614
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "UNIQUE",
+      "retained_38": {
+        "down_fast": 1531347.4251431494
+      },
+      "peak_area": {
+        "candidate": 1531347.4251431494,
+        "persistence": 4314015.15477614,
+        "continuation": 1419888.5886503465
+      },
+      "log2fc": {
+        "candidate": -1.4942296125088248,
+        "persistence": 0.0,
+        "continuation": -1.6032535112585684
+      },
+      "direction": {
+        "candidate": "down",
+        "persistence": "flat",
+        "continuation": "down"
+      },
+      "candidate_direction_ambiguous": false,
+      "n_holdout": 3,
+      "observed_38": 1937513.13639627,
+      "actual_log2fc": -1.1548251526398499
+    },
+    {
+      "id": "S2:102",
+      "name": "Methionine",
+      "early_medians": [
+        331852.733234739,
+        1811387.46300532
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "UNIQUE",
+      "retained_38": {
+        "up_fast": 3901883.267128231
+      },
+      "peak_area": {
+        "candidate": 3901883.267128231,
+        "persistence": 1811387.46300532,
+        "continuation": 6780861.6091204975
+      },
+      "log2fc": {
+        "candidate": 1.107075439876728,
+        "persistence": 0.0,
+        "continuation": 1.904373423305755
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": false,
+      "n_holdout": 3,
+      "observed_38": 12924869.8815652,
+      "actual_log2fc": 2.834982673945701
+    },
+    {
+      "id": "S2:104",
+      "name": "Malic acid",
+      "early_medians": [
+        120327631.334355,
+        564153794.960783
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "UNIQUE",
+      "retained_38": {
+        "up_fast": 1414797361.1673894
+      },
+      "peak_area": {
+        "candidate": 1414797361.1673894,
+        "persistence": 564153794.960783,
+        "continuation": 1876339431.6559
+      },
+      "log2fc": {
+        "candidate": 1.3264350162936762,
+        "persistence": 0.0,
+        "continuation": 1.7337604194259062
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": false,
+      "n_holdout": 3,
+      "observed_38": 325323301.145799,
+      "actual_log2fc": -0.7942143533706817
+    },
+    {
+      "id": "S2:105",
+      "name": "Lysine",
+      "early_medians": [
+        550393689.318971,
+        376848988.625181
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 550393689.318971,
+        "down_slow": 160512555.4475037
+      },
+      "peak_area": {
+        "candidate": 355453122.38323736,
+        "persistence": 376848988.625181,
+        "continuation": 280684332.62480557
+      },
+      "log2fc": {
+        "candidate": -0.08432721291806311,
+        "persistence": 0.0,
+        "continuation": -0.4250379837816242
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 268506706.252353,
+      "actual_log2fc": -0.48902839925585473
+    },
+    {
+      "id": "S2:112",
+      "name": "Isoleu + Leucine",
+      "early_medians": [
+        1684464202.69944,
+        2529983515.66996
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 1684464202.69944,
+        "up_slow": 5775987208.381975
+      },
+      "peak_area": {
+        "candidate": 3730225705.5407076,
+        "persistence": 2529983515.66996,
+        "continuation": 3471496478.880625
+      },
+      "log2fc": {
+        "candidate": 0.5601349416259049,
+        "persistence": 0.0,
+        "continuation": 0.45642972317800606
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 1295635102.35927,
+      "actual_log2fc": -0.965468524546481
+    },
+    {
+      "id": "S2:114",
+      "name": "Inositol",
+      "early_medians": [
+        35950.6565771048,
+        3172725.39603908
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "NO_CANDIDATE",
+      "retained_38": {},
+      "peak_area": {
+        "candidate": null,
+        "persistence": 3172725.39603908,
+        "continuation": 103460521.63304512
+      },
+      "log2fc": {
+        "candidate": null,
+        "persistence": 0.0,
+        "continuation": 5.027213900986399
+      },
+      "direction": {
+        "candidate": "abstain",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": false,
+      "n_holdout": 3,
+      "observed_38": 3335374.91481646,
+      "actual_log2fc": 0.0721262782040537
+    },
+    {
+      "id": "S2:116",
+      "name": "Inosine",
+      "early_medians": [
+        6453788.7078634,
+        4131004.40041704
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 6453788.7078634,
+        "down_slow": 1882132.9857527695
+      },
+      "peak_area": {
+        "candidate": 4167960.8468080848,
+        "persistence": 4131004.40041704,
+        "continuation": 2919807.009664515
+      },
+      "log2fc": {
+        "candidate": 0.012849128243259912,
+        "persistence": 0.0,
+        "continuation": -0.5006195824626529
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 12252383.1855695,
+      "actual_log2fc": 1.5684978900429878
+    },
+    {
+      "id": "S2:119",
+      "name": "IMP",
+      "early_medians": [
+        5429589.7218852,
+        33121919.1750367
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "UNIQUE",
+      "retained_38": {
+        "up_fast": 63840442.34527803
+      },
+      "peak_area": {
+        "candidate": 63840442.34527803,
+        "persistence": 33121919.1750367,
+        "continuation": 135189227.9431185
+      },
+      "log2fc": {
+        "candidate": 0.9466843789372635,
+        "persistence": 0.0,
+        "continuation": 2.0291220262586713
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": false,
+      "n_holdout": 3,
+      "observed_38": 17156244.0796571,
+      "actual_log2fc": -0.9490525227081006
+    },
+    {
+      "id": "S2:128",
+      "name": "Hexose-phosphate",
+      "early_medians": [
+        4705266.34102582,
+        17443622.3886309
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "up_slow": 16134245.034261914,
+        "up_fast": 55323937.89399239
+      },
+      "peak_area": {
+        "candidate": 35729091.46412715,
+        "persistence": 17443622.3886309,
+        "continuation": 48331807.64881708
+      },
+      "log2fc": {
+        "candidate": 1.0343995637889218,
+        "persistence": 0.0,
+        "continuation": 1.4702732886561534
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 10128407.0090259,
+      "actual_log2fc": -0.7842923794833541
+    },
+    {
+      "id": "S2:130",
+      "name": "Guanosine triphosphate (GTP)",
+      "early_medians": [
+        3240831.04577031,
+        1788110.49195105
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 3240831.04577031,
+        "down_slow": 945130.8818127252
+      },
+      "peak_area": {
+        "candidate": 2092980.9637915175,
+        "persistence": 1788110.49195105,
+        "continuation": 1125962.370289923
+      },
+      "log2fc": {
+        "candidate": 0.227123302848426,
+        "persistence": 0.0,
+        "continuation": -0.6672772738222265
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "down"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 2112359.56413435,
+      "actual_log2fc": 0.24041954286430614
+    },
+    {
+      "id": "S2:131",
+      "name": "GMP",
+      "early_medians": [
+        498018.486830788,
+        4271332.89946439
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "NO_CANDIDATE",
+      "retained_38": {},
+      "peak_area": {
+        "candidate": null,
+        "persistence": 4271332.89946439,
+        "continuation": 22723613.136708897
+      },
+      "log2fc": {
+        "candidate": null,
+        "persistence": 0.0,
+        "continuation": 2.411433998464198
+      },
+      "direction": {
+        "candidate": "abstain",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": false,
+      "n_holdout": 3,
+      "observed_38": 4520552.79612097,
+      "actual_log2fc": 0.08181286025757548
+    },
+    {
+      "id": "S2:133",
+      "name": "Guanosine",
+      "early_medians": [
+        1935178.10600426,
+        2613417.43528068
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 1935178.10600426,
+        "up_slow": 6635679.148484631
+      },
+      "peak_area": {
+        "candidate": 4285428.6272444455,
+        "persistence": 2613417.43528068,
+        "continuation": 3301408.9788936763
+      },
+      "log2fc": {
+        "candidate": 0.7135019279728091,
+        "persistence": 0.0,
+        "continuation": 0.337144289352636
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 7348369.45359869,
+      "actual_log2fc": 1.4914865810851305
+    },
+    {
+      "id": "S2:137",
+      "name": "Glycine",
+      "early_medians": [
+        13007743.5754855,
+        10780777.5827576
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 13007743.5754855,
+        "down_slow": 3793477.655040875
+      },
+      "peak_area": {
+        "candidate": 8400610.615263186,
+        "persistence": 10780777.5827576,
+        "continuation": 9315814.790565008
+      },
+      "log2fc": {
+        "candidate": -0.3598951367855526,
+        "persistence": 0.0,
+        "continuation": -0.21070737632913206
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 5422737.47954904,
+      "actual_log2fc": -0.9913680040239937
+    },
+    {
+      "id": "S2:138",
+      "name": "Glycerylphosphorylcholine",
+      "early_medians": [
+        60573670.1040057,
+        505204966.546663
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "NO_CANDIDATE",
+      "retained_38": {},
+      "peak_area": {
+        "candidate": null,
+        "persistence": 505204966.546663,
+        "continuation": 2629927889.445077
+      },
+      "log2fc": {
+        "candidate": null,
+        "persistence": 0.0,
+        "continuation": 2.3800825154057175
+      },
+      "direction": {
+        "candidate": "abstain",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": false,
+      "n_holdout": 3,
+      "observed_38": 82341546.8874646,
+      "actual_log2fc": -2.6171763651466184
+    },
+    {
+      "id": "S2:139",
+      "name": "GSSG",
+      "early_medians": [
+        3410857.3121972,
+        11571302.1302022
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "up_slow": 11695747.629005818,
+        "up_fast": 40104437.119733326
+      },
+      "peak_area": {
+        "candidate": 25900092.374369573,
+        "persistence": 11571302.1302022,
+        "continuation": 29923188.9183962
+      },
+      "log2fc": {
+        "candidate": 1.1624060218904182,
+        "persistence": 0.0,
+        "continuation": 1.3707127101327674
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 16138796.2842227,
+      "actual_log2fc": 0.4799817573952397
+    },
+    {
+      "id": "S2:142",
+      "name": "Glutamine",
+      "early_medians": [
+        1450992468.419,
+        1396508300.99983
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 1450992468.419,
+        "down_slow": 423156212.65424865
+      },
+      "peak_area": {
+        "candidate": 937074340.5366243,
+        "persistence": 1396508300.99983,
+        "continuation": 1355550126.7100563
+      },
+      "log2fc": {
+        "candidate": -0.575588738907505,
+        "persistence": 0.0,
+        "continuation": -0.0429456857898357
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 954244826.963077,
+      "actual_log2fc": -0.5493927835718908
+    },
+    {
+      "id": "S2:143",
+      "name": "Glutamic acid",
+      "early_medians": [
+        1076731840.65072,
+        1068242213.61786
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 1076731840.65072,
+        "down_slow": 314009739.9888271
+      },
+      "peak_area": {
+        "candidate": 695370790.3197734,
+        "persistence": 1068242213.61786,
+        "continuation": 1061685475.2605689
+      },
+      "log2fc": {
+        "candidate": -0.6193844295626196,
+        "persistence": 0.0,
+        "continuation": -0.008882370835857658
+      },
+      "direction": {
+        "candidate": "down",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 868297988.576014,
+      "actual_log2fc": -0.29897665436736154
+    },
+    {
+      "id": "S2:144",
+      "name": "Glucuronic acid",
+      "early_medians": [
+        472167.584522687,
+        2619739.18684087
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "UNIQUE",
+      "retained_38": {
+        "up_fast": 5551687.880859578
+      },
+      "peak_area": {
+        "candidate": 5551687.880859578,
+        "persistence": 2619739.18684087,
+        "continuation": 9932318.464047555
+      },
+      "log2fc": {
+        "candidate": 1.0835032723966977,
+        "persistence": 0.0,
+        "continuation": 1.9227073313457783
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": false,
+      "n_holdout": 3,
+      "observed_38": 4021305.00045769,
+      "actual_log2fc": 0.6182405744964071
+    },
+    {
+      "id": "S2:145",
+      "name": "Glucose",
+      "early_medians": [
+        1772524.7946418,
+        4197504.70664956
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "up_slow": 6077944.858658247,
+        "up_fast": 20841126.632790208
+      },
+      "peak_area": {
+        "candidate": 13459535.745724227,
+        "persistence": 4197504.70664956,
+        "continuation": 8207111.148666356
+      },
+      "log2fc": {
+        "candidate": 1.6810248005494013,
+        "persistence": 0.0,
+        "continuation": 0.9673425489535583
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 17107092.4264603,
+      "actual_log2fc": 2.0269907278535064
+    },
+    {
+      "id": "S2:149",
+      "name": "Fumaric acid",
+      "early_medians": [
+        19267523.8215031,
+        78663695.570312
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "UNIQUE",
+      "retained_38": {
+        "up_fast": 226545154.7296389
+      },
+      "peak_area": {
+        "candidate": 226545154.7296389,
+        "persistence": 78663695.570312,
+        "continuation": 234939730.41383508
+      },
+      "log2fc": {
+        "candidate": 1.5260287654330391,
+        "persistence": 0.0,
+        "continuation": 1.5785208367619572
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": false,
+      "n_holdout": 3,
+      "observed_38": 48668921.0213029,
+      "actual_log2fc": -0.6926971740106822
+    },
+    {
+      "id": "S2:150",
+      "name": "Fru-1,6-bP",
+      "early_medians": [
+        2205856.46581517,
+        5449628.03181255
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "up_slow": 7563828.729430398,
+        "up_fast": 25936186.662541647
+      },
+      "peak_area": {
+        "candidate": 16750007.695986021,
+        "persistence": 5449628.03181255,
+        "continuation": 11012093.51165278
+      },
+      "log2fc": {
+        "candidate": 1.6199320922338214,
+        "persistence": 0.0,
+        "continuation": 1.014859099865676
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 8082775.29883119,
+      "actual_log2fc": 0.568692980205719
+    },
+    {
+      "id": "S2:155",
+      "name": "Dihydrouracil",
+      "early_medians": [
+        15642682.409832,
+        7777970.81670057
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "down_slow": 4561910.821983884,
+        "down_fast": 1330400.3624501883
+      },
+      "peak_area": {
+        "candidate": 2946155.592217036,
+        "persistence": 7777970.81670057,
+        "continuation": 4517036.446883215
+      },
+      "log2fc": {
+        "candidate": -1.4005601978032578,
+        "persistence": 0.0,
+        "continuation": -0.7840172671425217
+      },
+      "direction": {
+        "candidate": "down",
+        "persistence": "flat",
+        "continuation": "down"
+      },
+      "candidate_direction_ambiguous": false,
+      "n_holdout": 3,
+      "observed_38": 5258391.70706978,
+      "actual_log2fc": -0.5647722068138781
+    },
+    {
+      "id": "S2:159",
+      "name": "Deoxyguanosine diphosphate",
+      "early_medians": [
+        6339387.31079719,
+        3764424.14579637
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 6339387.31079719,
+        "down_slow": 1848769.8477913167
+      },
+      "peak_area": {
+        "candidate": 4094078.5792942536,
+        "persistence": 3764424.14579637,
+        "continuation": 2509860.2107435446
+      },
+      "log2fc": {
+        "candidate": 0.12110960406246045,
+        "persistence": 0.0,
+        "continuation": -0.5848221747664756
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 3853056.9588675,
+      "actual_log2fc": 0.033574324398946385
+    },
+    {
+      "id": "S2:163",
+      "name": "Cytidine 5'-triphosphate",
+      "early_medians": [
+        6161378.99070525,
+        1406223.77277116
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "UNIQUE",
+      "retained_38": {
+        "down_fast": 524021.43236476247
+      },
+      "peak_area": {
+        "candidate": 524021.43236476247,
+        "persistence": 1406223.77277116,
+        "continuation": 445670.55853038706
+      },
+      "log2fc": {
+        "candidate": -1.4241284651312602,
+        "persistence": 0.0,
+        "continuation": -1.657776625885563
+      },
+      "direction": {
+        "candidate": "down",
+        "persistence": "flat",
+        "continuation": "down"
+      },
+      "candidate_direction_ambiguous": false,
+      "n_holdout": 3,
+      "observed_38": 1716117.27523872,
+      "actual_log2fc": 0.2873219573086057
+    },
+    {
+      "id": "S2:164",
+      "name": "Cytidine",
+      "early_medians": [
+        3093103.56371889,
+        19010379.0584516
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "UNIQUE",
+      "retained_38": {
+        "up_fast": 36368327.966225825
+      },
+      "peak_area": {
+        "candidate": 36368327.966225825,
+        "persistence": 19010379.0584516,
+        "continuation": 78044709.1053739
+      },
+      "log2fc": {
+        "candidate": 0.9358953004510193,
+        "persistence": 0.0,
+        "continuation": 2.0375135317479725
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": false,
+      "n_holdout": 3,
+      "observed_38": 50393777.3060697,
+      "actual_log2fc": 1.406458299759872
+    },
+    {
+      "id": "S2:169",
+      "name": "Creatinine",
+      "early_medians": [
+        6747848.14023488,
+        1837859.2124263
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "down_slow": 1967890.2025584197,
+        "down_fast": 573900.2669954307
+      },
+      "peak_area": {
+        "candidate": 1270895.2347769253,
+        "persistence": 1837859.2124263,
+        "continuation": 668316.3426691424
+      },
+      "log2fc": {
+        "candidate": -0.5321811466436575,
+        "persistence": 0.0,
+        "continuation": -1.459423195822211
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "down"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 2994808.89533191,
+      "actual_log2fc": 0.7044376902457993
+    },
+    {
+      "id": "S2:170",
+      "name": "CMP",
+      "early_medians": [
+        1185871.09662298,
+        7613563.12164927
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "UNIQUE",
+      "retained_38": {
+        "up_fast": 13943325.232795864
+      },
+      "peak_area": {
+        "candidate": 13943325.232795864,
+        "persistence": 7613563.12164927,
+        "continuation": 32335736.8297185
+      },
+      "log2fc": {
+        "candidate": 0.8729309658567065,
+        "persistence": 0.0,
+        "continuation": 2.086485791987994
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": false,
+      "n_holdout": 3,
+      "observed_38": 1632814.06268712,
+      "actual_log2fc": -2.221211275326204
+    },
+    {
+      "id": "S2:171",
+      "name": "Citric acid",
+      "early_medians": [
+        89148434.4337677,
+        267071740.042876
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "up_slow": 305687835.9964762,
+        "up_fast": 1048196232.1574247
+      },
+      "peak_area": {
+        "candidate": 676942034.0769504,
+        "persistence": 267071740.042876,
+        "continuation": 626974825.633576
+      },
+      "log2fc": {
+        "candidate": 1.3418049758765416,
+        "persistence": 0.0,
+        "continuation": 1.2311801903657824
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 539652271.656841,
+      "actual_log2fc": 1.0148027704385434
+    },
+    {
+      "id": "S2:172",
+      "name": "Choline",
+      "early_medians": [
+        837881448.672347,
+        4918777971.8816
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "UNIQUE",
+      "retained_38": {
+        "up_fast": 9851706124.41276
+      },
+      "peak_area": {
+        "candidate": 9851706124.41276,
+        "persistence": 4918777971.8816,
+        "continuation": 19485666994.34454
+      },
+      "log2fc": {
+        "candidate": 1.0020736581081355,
+        "persistence": 0.0,
+        "continuation": 1.9860414757924378
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": false,
+      "n_holdout": 3,
+      "observed_38": 6264748188.48025,
+      "actual_log2fc": 0.3489565866975038
+    },
+    {
+      "id": "S2:174",
+      "name": "Carnitine",
+      "early_medians": [
+        4289394445.322,
+        2394559534.81711
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 4289394445.322,
+        "down_slow": 1250925795.6661503
+      },
+      "peak_area": {
+        "candidate": 2770160120.4940753,
+        "persistence": 2394559534.81711,
+        "continuation": 1521652101.6140845
+      },
+      "log2fc": {
+        "candidate": 0.21020906411262544,
+        "persistence": 0.0,
+        "continuation": -0.6541217548054925
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "down"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 3682007531.54429,
+      "actual_log2fc": 0.6207322726488352
+    },
+    {
+      "id": "S2:183",
+      "name": "Betaine",
+      "early_medians": [
+        143034059.598743,
+        249030125.265884
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 143034059.598743,
+        "up_slow": 490460347.7362809
+      },
+      "peak_area": {
+        "candidate": 316747203.66751194,
+        "persistence": 249030125.265884,
+        "continuation": 383310254.2017651
+      },
+      "log2fc": {
+        "candidate": 0.34701160670865566,
+        "persistence": 0.0,
+        "continuation": 0.6221923170025332
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 638995745.982682,
+      "actual_log2fc": 1.3594860504804729
+    },
+    {
+      "id": "S2:185",
+      "name": "Aspartic acid",
+      "early_medians": [
+        233370871.707174,
+        189421856.355941
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 233370871.707174,
+        "down_slow": 68058474.7094027
+      },
+      "peak_area": {
+        "candidate": 150714673.20828834,
+        "persistence": 189421856.355941,
+        "continuation": 161046222.24279186
+      },
+      "log2fc": {
+        "candidate": -0.3297829241321154,
+        "persistence": 0.0,
+        "continuation": -0.2341279861706942
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 91779712.4302922,
+      "actual_log2fc": -1.0453556135998716
+    },
+    {
+      "id": "S2:186",
+      "name": "Asparagine",
+      "early_medians": [
+        279982784.631193,
+        151110019.233994
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 279982784.631193,
+        "down_slow": 81652012.21341805
+      },
+      "peak_area": {
+        "candidate": 180817398.42230552,
+        "persistence": 151110019.233994,
+        "continuation": 93535132.05514462
+      },
+      "log2fc": {
+        "candidate": 0.2589341814601968,
+        "persistence": 0.0,
+        "continuation": -0.692019068298048
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "down"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 87971689.6715781,
+      "actual_log2fc": -0.7804880932096905
+    },
+    {
+      "id": "S2:187",
+      "name": "Arginine",
+      "early_medians": [
+        2238518956.70007,
+        1573837154.0848
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 2238518956.70007,
+        "down_slow": 652824342.1580657
+      },
+      "peak_area": {
+        "candidate": 1445671649.4290679,
+        "persistence": 1573837154.0848,
+        "continuation": 1196627637.4933915
+      },
+      "log2fc": {
+        "candidate": -0.12254635701763011,
+        "persistence": 0.0,
+        "continuation": -0.3953119828152937
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 2211862888.29993,
+      "actual_log2fc": 0.49097568476579523
+    },
+    {
+      "id": "S2:193",
+      "name": "alpha ketoglutaric acid",
+      "early_medians": [
+        1963678.19671422,
+        1394423.76635288
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 1963678.19671422,
+        "down_slow": 572671.9102123999
+      },
+      "peak_area": {
+        "candidate": 1268175.05346331,
+        "persistence": 1394423.76635288,
+        "continuation": 1068459.939921936
+      },
+      "log2fc": {
+        "candidate": -0.13691516118774938,
+        "persistence": 0.0,
+        "continuation": -0.38413624623853465
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 10709557.1376406,
+      "actual_log2fc": 2.941157853915133
+    },
+    {
+      "id": "S2:195",
+      "name": "Alanine",
+      "early_medians": [
+        119641584.268543,
+        112221225.906422
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 119641584.268543,
+        "down_slow": 34891345.59753712
+      },
+      "peak_area": {
+        "candidate": 77266464.93304007,
+        "persistence": 112221225.906422,
+        "continuation": 106769504.67367922
+      },
+      "log2fc": {
+        "candidate": -0.5384312791082846,
+        "persistence": 0.0,
+        "continuation": -0.07184593230034018
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 108356387.398038,
+      "actual_log2fc": -0.05056137802822015
+    },
+    {
+      "id": "S2:196",
+      "name": "Adenosine triphosphate (ATP)",
+      "early_medians": [
+        35272595.2155592,
+        14886549.1388114
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "down_slow": 10286626.655040849,
+        "down_fast": 2999912.1780957207
+      },
+      "peak_area": {
+        "candidate": 6643269.416568285,
+        "persistence": 14886549.1388114,
+        "continuation": 7610351.927170287
+      },
+      "log2fc": {
+        "candidate": -1.1640440315998837,
+        "persistence": 0.0,
+        "continuation": -0.9679742853007016
+      },
+      "direction": {
+        "candidate": "down",
+        "persistence": "flat",
+        "continuation": "down"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 16053732.0687516,
+      "actual_log2fc": 0.10889936428836952
+    },
+    {
+      "id": "S2:197",
+      "name": "Adenosine monophosphate (AMP)",
+      "early_medians": [
+        6349999.69406187,
+        25025751.5633567
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "up_slow": 21773996.115413565,
+        "up_fast": 74662508.61041784
+      },
+      "peak_area": {
+        "candidate": 48218252.3629157,
+        "persistence": 25025751.5633567,
+        "continuation": 72718014.88528818
+      },
+      "log2fc": {
+        "candidate": 0.9461659662557352,
+        "persistence": 0.0,
+        "continuation": 1.5388994200708541
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 44346291.7526151,
+      "actual_log2fc": 0.8254000749180557
+    },
+    {
+      "id": "S2:198",
+      "name": "ADP",
+      "early_medians": [
+        58436856.7783849,
+        54890078.7357548
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 58436856.7783849,
+        "down_slow": 17042072.603384104
+      },
+      "peak_area": {
+        "candidate": 37739464.6908845,
+        "persistence": 54890078.7357548,
+        "continuation": 52280983.29790384
+      },
+      "log2fc": {
+        "candidate": -0.5404714493358637,
+        "persistence": 0.0,
+        "continuation": -0.0702591332344456
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 57442917.4337216,
+      "actual_log2fc": 0.06558361443766046
+    },
+    {
+      "id": "S2:199",
+      "name": "Adenosine",
+      "early_medians": [
+        13070407.4744775,
+        23410379.3441882
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 13070407.4744775,
+        "up_slow": 44818112.643734656
+      },
+      "peak_area": {
+        "candidate": 28944260.059106078,
+        "persistence": 23410379.3441882,
+        "continuation": 36836557.44249333
+      },
+      "log2fc": {
+        "candidate": 0.30612896327447026,
+        "persistence": 0.0,
+        "continuation": 0.6539899285624551
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 19703854.7767538,
+      "actual_log2fc": -0.2486704123188575
+    },
+    {
+      "id": "S2:202",
+      "name": "Aconitic acid",
+      "early_medians": [
+        5879467.58654317,
+        6803701.28593073
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 5879467.58654317,
+        "up_slow": 20160552.843775243
+      },
+      "peak_area": {
+        "candidate": 13020010.215159206,
+        "persistence": 6803701.28593073,
+        "continuation": 7621877.737739112
+      },
+      "log2fc": {
+        "candidate": 0.9363388739096739,
+        "persistence": 0.0,
+        "continuation": 0.16382666473507465
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 9154647.99659207,
+      "actual_log2fc": 0.4281846129488312
+    },
+    {
+      "id": "S2:205",
+      "name": "Acetylcholine",
+      "early_medians": [
+        229196.397224383,
+        875826.158261861
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "up_slow": 785908.9296488202,
+        "up_fast": 2694862.8040478
+      },
+      "peak_area": {
+        "candidate": 1740385.8668483102,
+        "persistence": 875826.158261861,
+        "continuation": 2484551.536885809
+      },
+      "log2fc": {
+        "candidate": 0.9906907618880212,
+        "persistence": 0.0,
+        "continuation": 1.504269023467965
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 10945967.671656,
+      "actual_log2fc": 3.643611151170357
+    },
+    {
+      "id": "S2:206",
+      "name": "Acetylcarnitine",
+      "early_medians": [
+        739717378.080461,
+        2834329614.13872
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "up_slow": 2536473085.4853067,
+        "up_fast": 8697505160.804188
+      },
+      "peak_area": {
+        "candidate": 5616989123.144747,
+        "persistence": 2834329614.13872,
+        "continuation": 8057380627.248214
+      },
+      "log2fc": {
+        "candidate": 0.9867894651721895,
+        "persistence": 0.0,
+        "continuation": 1.507303365358056
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "up"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 2015415735.14095,
+      "actual_log2fc": -0.49193007894609414
+    },
+    {
+      "id": "S2:225",
+      "name": "3-Ureidopropionic acid",
+      "early_medians": [
+        469247.788659482,
+        580120.763306452
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 469247.788659482,
+        "up_slow": 1609039.3731818052
+      },
+      "peak_area": {
+        "candidate": 1039143.5809206436,
+        "persistence": 580120.763306452,
+        "continuation": 684170.4673611465
+      },
+      "log2fc": {
+        "candidate": 0.840969847226601,
+        "persistence": 0.0,
+        "continuation": 0.23800257437746464
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 2452299.38021934,
+      "actual_log2fc": 2.079709954689969
+    },
+    {
+      "id": "S2:227",
+      "name": "3-Phosphoglyceric acid",
+      "early_medians": [
+        2643810.92414957,
+        2156672.28841087
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 2643810.92414957,
+        "down_slow": 771020.5545422607
+      },
+      "peak_area": {
+        "candidate": 1707415.7393459154,
+        "persistence": 2156672.28841087,
+        "continuation": 1840740.8150844048
+      },
+      "log2fc": {
+        "candidate": -0.33699258860294445,
+        "persistence": 0.0,
+        "continuation": -0.22852046936004952
+      },
+      "direction": {
+        "candidate": "flat",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 31851405.6984541,
+      "actual_log2fc": 3.884478167111865
+    },
+    {
+      "id": "S2:235",
+      "name": "dGMP",
+      "early_medians": [
+        2016944.67047567,
+        2384594.11281837
+      ],
+      "n_train": [
+        3,
+        3
+      ],
+      "candidate_outcome": "AMBIGUOUS",
+      "retained_38": {
+        "constant": 2016944.67047567,
+        "up_slow": 6916054.730051367
+      },
+      "peak_area": {
+        "candidate": 4466499.700263518,
+        "persistence": 2384594.11281837,
+        "continuation": 2716281.9199076165
+      },
+      "log2fc": {
+        "candidate": 0.9054009423976547,
+        "persistence": 0.0,
+        "continuation": 0.18788950035553384
+      },
+      "direction": {
+        "candidate": "up",
+        "persistence": "flat",
+        "continuation": "flat"
+      },
+      "candidate_direction_ambiguous": true,
+      "n_holdout": 3,
+      "observed_38": 3042158.5032614,
+      "actual_log2fc": 0.3513515999318962
+    }
+  ],
+  "all": {
+    "candidate": {
+      "eligible_for_scoring": 76,
+      "n_predicted": 72,
+      "hits": 33,
+      "confusion": {
+        "down": {
+          "down": 2,
+          "flat": 5,
+          "up": 8,
+          "abstain": 1
+        },
+        "flat": {
+          "down": 9,
+          "flat": 20,
+          "up": 9,
+          "abstain": 2
+        },
+        "up": {
+          "down": 1,
+          "flat": 7,
+          "up": 11,
+          "abstain": 1
+        }
+      },
+      "coverage": 0.9473684210526315,
+      "accuracy_including_abstentions": 0.4342105263157895,
+      "conditional_accuracy": 0.4583333333333333,
+      "median_abs_log2_error": 0.6260143413587008,
+      "spearman": 0.16628078976139948,
+      "wasserstein_log2": 0.35922448151272085,
+      "observed": {
+        "class_fractions": {
+          "down": 0.20833333333333334,
+          "flat": 0.5277777777777778,
+          "up": 0.2638888888888889
+        },
+        "q1_median_q3": [
+          -0.5056175945003935,
+          0.009449330281295097,
+          0.6188634990345141
+        ]
+      },
+      "predicted": {
+        "class_fractions": {
+          "down": 0.16666666666666666,
+          "flat": 0.4444444444444444,
+          "up": 0.3888888888888889
+        },
+        "q1_median_q3": [
+          -0.48925641170951906,
+          0.24302874215431142,
+          0.956710650495995
+        ]
+      }
+    },
+    "persistence": {
+      "eligible_for_scoring": 76,
+      "n_predicted": 76,
+      "hits": 40,
+      "confusion": {
+        "down": {
+          "down": 0,
+          "flat": 16,
+          "up": 0,
+          "abstain": 0
+        },
+        "flat": {
+          "down": 0,
+          "flat": 40,
+          "up": 0,
+          "abstain": 0
+        },
+        "up": {
+          "down": 0,
+          "flat": 20,
+          "up": 0,
+          "abstain": 0
+        }
+      },
+      "coverage": 1.0,
+      "accuracy_including_abstentions": 0.5263157894736842,
+      "conditional_accuracy": 0.5263157894736842,
+      "median_abs_log2_error": 0.5642630739070145,
+      "spearman": null,
+      "wasserstein_log2": 0.8922025111980123,
+      "observed": {
+        "class_fractions": {
+          "down": 0.21052631578947367,
+          "flat": 0.5263157894736842,
+          "up": 0.2631578947368421
+        },
+        "q1_median_q3": [
+          -0.5056175945003935,
+          0.04957896941830342,
+          0.6188634990345141
+        ]
+      },
+      "predicted": {
+        "class_fractions": {
+          "down": 0.0,
+          "flat": 1.0,
+          "up": 0.0
+        },
+        "q1_median_q3": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "continuation": {
+      "eligible_for_scoring": 76,
+      "n_predicted": 76,
+      "hits": 36,
+      "confusion": {
+        "down": {
+          "down": 4,
+          "flat": 4,
+          "up": 8,
+          "abstain": 0
+        },
+        "flat": {
+          "down": 9,
+          "flat": 21,
+          "up": 10,
+          "abstain": 0
+        },
+        "up": {
+          "down": 4,
+          "flat": 5,
+          "up": 11,
+          "abstain": 0
+        }
+      },
+      "coverage": 1.0,
+      "accuracy_including_abstentions": 0.47368421052631576,
+      "conditional_accuracy": 0.47368421052631576,
+      "median_abs_log2_error": 0.9051785787839226,
+      "spearman": 0.043308270676691726,
+      "wasserstein_log2": 0.3187386175106416,
+      "observed": {
+        "class_fractions": {
+          "down": 0.21052631578947367,
+          "flat": 0.5263157894736842,
+          "up": 0.2631578947368421
+        },
+        "q1_median_q3": [
+          -0.5056175945003935,
+          0.04957896941830342,
+          0.6188634990345141
+        ]
+      },
+      "predicted": {
+        "class_fractions": {
+          "down": 0.2236842105263158,
+          "flat": 0.39473684210526316,
+          "up": 0.3815789473684211
+        },
+        "q1_median_q3": [
+          -0.5015994673179672,
+          -0.01797784236190075,
+          1.5152023790362557
+        ]
+      }
+    }
+  },
+  "common": {
+    "candidate": {
+      "eligible_for_scoring": 72,
+      "n_predicted": 72,
+      "hits": 33,
+      "confusion": {
+        "down": {
+          "down": 2,
+          "flat": 5,
+          "up": 8,
+          "abstain": 0
+        },
+        "flat": {
+          "down": 9,
+          "flat": 20,
+          "up": 9,
+          "abstain": 0
+        },
+        "up": {
+          "down": 1,
+          "flat": 7,
+          "up": 11,
+          "abstain": 0
+        }
+      },
+      "coverage": 1.0,
+      "accuracy_including_abstentions": 0.4583333333333333,
+      "conditional_accuracy": 0.4583333333333333,
+      "median_abs_log2_error": 0.6260143413587008,
+      "spearman": 0.16628078976139948,
+      "wasserstein_log2": 0.35922448151272085,
+      "observed": {
+        "class_fractions": {
+          "down": 0.20833333333333334,
+          "flat": 0.5277777777777778,
+          "up": 0.2638888888888889
+        },
+        "q1_median_q3": [
+          -0.5056175945003935,
+          0.009449330281295097,
+          0.6188634990345141
+        ]
+      },
+      "predicted": {
+        "class_fractions": {
+          "down": 0.16666666666666666,
+          "flat": 0.4444444444444444,
+          "up": 0.3888888888888889
+        },
+        "q1_median_q3": [
+          -0.48925641170951906,
+          0.24302874215431142,
+          0.956710650495995
+        ]
+      }
+    },
+    "persistence": {
+      "eligible_for_scoring": 72,
+      "n_predicted": 72,
+      "hits": 38,
+      "confusion": {
+        "down": {
+          "down": 0,
+          "flat": 15,
+          "up": 0,
+          "abstain": 0
+        },
+        "flat": {
+          "down": 0,
+          "flat": 38,
+          "up": 0,
+          "abstain": 0
+        },
+        "up": {
+          "down": 0,
+          "flat": 19,
+          "up": 0,
+          "abstain": 0
+        }
+      },
+      "coverage": 1.0,
+      "accuracy_including_abstentions": 0.5277777777777778,
+      "conditional_accuracy": 0.5277777777777778,
+      "median_abs_log2_error": 0.5642630739070145,
+      "spearman": null,
+      "wasserstein_log2": 0.8780188731921619,
+      "observed": {
+        "class_fractions": {
+          "down": 0.20833333333333334,
+          "flat": 0.5277777777777778,
+          "up": 0.2638888888888889
+        },
+        "q1_median_q3": [
+          -0.5056175945003935,
+          0.009449330281295097,
+          0.6188634990345141
+        ]
+      },
+      "predicted": {
+        "class_fractions": {
+          "down": 0.0,
+          "flat": 1.0,
+          "up": 0.0
+        },
+        "q1_median_q3": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "continuation": {
+      "eligible_for_scoring": 72,
+      "n_predicted": 72,
+      "hits": 35,
+      "confusion": {
+        "down": {
+          "down": 4,
+          "flat": 4,
+          "up": 7,
+          "abstain": 0
+        },
+        "flat": {
+          "down": 9,
+          "flat": 21,
+          "up": 8,
+          "abstain": 0
+        },
+        "up": {
+          "down": 4,
+          "flat": 5,
+          "up": 10,
+          "abstain": 0
+        }
+      },
+      "coverage": 1.0,
+      "accuracy_including_abstentions": 0.4861111111111111,
+      "conditional_accuracy": 0.4861111111111111,
+      "median_abs_log2_error": 0.8966956468094202,
+      "spearman": 0.04579072609171009,
+      "wasserstein_log2": 0.3023211625039936,
+      "observed": {
+        "class_fractions": {
+          "down": 0.20833333333333334,
+          "flat": 0.5277777777777778,
+          "up": 0.2638888888888889
+        },
+        "q1_median_q3": [
+          -0.5056175945003935,
+          0.009449330281295097,
+          0.6188634990345141
+        ]
+      },
+      "predicted": {
+        "class_fractions": {
+          "down": 0.2361111111111111,
+          "flat": 0.4166666666666667,
+          "up": 0.3472222222222222
+        },
+        "q1_median_q3": [
+          -0.5246098851045514,
+          -0.056602409512140656,
+          1.395602854763614
+        ]
+      }
+    }
+  }
+}

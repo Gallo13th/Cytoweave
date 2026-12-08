@@ -66,10 +66,23 @@ jobs:
           python tools/data/real_data_pipeline.py catalog --fixtures tests/fixtures 2>&1 | tee validation-artifacts/real-data-catalog.txt
           PYTHONPATH=src python tools/verify/verify_real_data_snapshots.py 2>&1 | tee validation-artifacts/real-data-snapshots.txt
 
+      - name: Verify Stage G truthful NO_GO (Anopheles data vs Drosophila structure)
+        run: |
+          set -o pipefail
+          PYTHONPATH=src python tools/verify/verify_stage_g_real_data.py \
+            --json validation-artifacts/stage-g-real-data.json \
+            --markdown validation-artifacts/stage-g-real-data.md 2>&1 \
+            | tee validation-artifacts/stage-g-real-data.txt
+
       - name: Verify audit fixes
         run: |
           set -o pipefail
           python tools/verify/verify_audit_fixes.py 2>&1 | tee validation-artifacts/audit-fixes.txt
+
+      - name: Verify formalization, function and data-structure contracts
+        run: |
+          set -o pipefail
+          PYTHONPATH=src python tools/verify/verify_formalization.py 2>&1 | tee validation-artifacts/formalization.txt
 
       - name: Build wheel and verify metadata
         run: |
@@ -84,7 +97,7 @@ jobs:
           with zipfile.ZipFile(wheel) as archive:
               names = archive.namelist()
               assert any(name.endswith("cytoweave/__init__.py") for name in names), names[:5]
-              assert any(name.endswith("aivc/__init__.py") for name in names), names[:5]
+              assert not any(name.endswith("aivc/__init__.py") for name in names), names[:5]
               metadata_name = next(name for name in names if name.endswith("METADATA"))
               message = email.parser.Parser().parsestr(archive.read(metadata_name).decode("utf-8"))
           assert message["Name"] == "cytoweave", message["Name"]

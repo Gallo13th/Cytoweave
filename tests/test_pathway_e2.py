@@ -181,7 +181,7 @@ class ConflictAndDeduplicationTests(ReactomeAdapterCase):
         second = self.plain_record()
         second["stIdVersion"] = "R-HSA-141409.5"
         result = self.adapt(self.snapshot_with_records((first, second)))
-        self.assertBlockingConflict(result, "E-SOURCE-CONFLICT")
+        self.assertBlockingConflict(result, "E-SOURCE-003")
 
     def test_repeated_participant_is_stoichiometry_not_record_deduplication(self):
         record = self.plain_record()
@@ -203,17 +203,17 @@ class ConflictAndDeduplicationTests(ReactomeAdapterCase):
         first = mad1_kinetic_overlay()
         second = first.updated(overlay_id="a-different-overlay")
         result = self.adapt(overlays=(first, second))
-        self.assertBlockingConflict(result, "E-SOURCE-CONFLICT")
+        self.assertBlockingConflict(result, "E-SOURCE-003")
 
     def test_missing_mapping_wrong_release_and_nonexact_relation_block(self):
         entity_map = mad1_entity_map()
         missing = self.adapt(entity_map=entity_map.updated(entries=entity_map.entries[1:]))
-        self.assertBlockingConflict(missing, "E-ENTITY-MAP-001")
+        self.assertBlockingConflict(missing, "E-SOURCE-004")
         wrong_release = self.adapt(entity_map=entity_map.updated(source_release="97"))
         self.assertBlockingConflict(wrong_release, "E-SOURCE-002")
         nonexact = entity_map.entries[0].updated(relation="related")
         result = self.adapt(entity_map=entity_map.updated(entries=(nonexact,) + entity_map.entries[1:]))
-        self.assertBlockingConflict(result, "E-ENTITY-MAP-001")
+        self.assertBlockingConflict(result, "E-SOURCE-004")
 
     def test_one_to_many_mapping_is_preserved_and_entry_order_is_irrelevant(self):
         entity_map = mad1_entity_map()

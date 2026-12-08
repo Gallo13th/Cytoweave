@@ -6,7 +6,8 @@ Cytoweave 是面向 AI 虚拟细胞（AIVC）的可组装、可审计数学约�
 
 1. [项目 README](../README.md) — 定位、安装、快速开始、Notebook 索引、科学边界。
 2. [架构与模块地图](architecture.md) — 编译链、包结构、模块职责、门禁与错误契约。
-3. [数据来源与许可](data-sources.md) — 真实数据夹具的来源、许可证、复现方式与版权政策。
+3. [里程碑与状态记录](history.md) — 2026-12 审计与修复轮次、当前权威文档、已结案与延期项。
+4. [数据来源与许可](data-sources.md) — 真实数据夹具的来源、许可证、复现方式与版权政策。
 
 ## 权威设计规范
 
@@ -16,11 +17,15 @@ Cytoweave 是面向 AI 虚拟细胞（AIVC）的可组装、可审计数学约�
 |---|---|
 | [AIVC 研究总述](design/aivc-overview.md) | AIVC 为何需要动力学结构；研究目标与系统边界 |
 | [可组装约束系统：数学形式化与函数设计](design/constraint-system.md) | 核心数学对象、统一编译链、函数契约、验收门槛、疑点双向追溯 |
+| [函数设计规则](design/function-design-rules.md) | 命名、函数分类、输入/输出、边界条件、错误处理、副作用与可重放 |
+| [数据结构规范](design/data-structure-spec.md) | 类型、约束、不变量、生命周期、序列化与实现差异（`INV`/`DIFF`） |
 | [数据语义边界与可机器检查约束](design/data-boundaries.md) | 组学模态、观测/干预语义、时间角色、可识别性与拒绝条件 |
 | [Stage E：单位化、可插拔通路整合规范](design/stage-e-pathway-integration.md) | E0 模块与端口、E1 组装与解耦、E2 Reactome 固定快照、E3 联合观测 |
 | [Stage F0：真实转录组接入规范](design/stage-f0-transcriptome-integration.md) | 原始 UMI 计数、捕获 thinning、复合分布、尺度不可识别性 |
 | [Stage F1：真实蛋白组与代谢组观测核规范](design/stage-f1-intensity-observation.md) | 对数正态仪器响应、检测限左删失似然、相对强度与分析物映射边界 |
 | [Stage E 真实组学接入演示规范](design/stage-e-real-omics-demo.md) | 真实 Reactome 模块、真实观测绑定与跨上下文拒绝 |
+| [Stage G 来源核验](design/stage-g-real-data-integration.md) | 果蝇酶证据与按蚊观测不能作为同物种动力学绑定 |
+| [真实研究回顾性检验](reports/control-retrospective.md) | 固定对照数据、38 h 留出、重复列核对和不支持的解释 |
 
 ## 教材数学骨架
 
@@ -35,19 +40,18 @@ Cytoweave 是面向 AI 虚拟细胞（AIVC）的可组装、可审计数学约�
 
 | 文档 | 主题 |
 |---|---|
+| [形式化审计（2026-12）](audit/formalization-audit-2026-12.md) | 定义/记号/推导一致性、函数与数据结构规范、修订与残余风险（含合并后的逐条判定） |
 | [数学基础审计](audit/foundations.md) | 教材公式的前提、修正与适用范围 |
 | [软件契约审计](audit/contracts.md) | 从声明层到可核验结果的接口契约 |
 | [第二轮推导审计](audit/second-derivations.md) | 独立推导复核 |
-| [转录审计](audit/second-transcription.md) | 逐页转录流程与已知缺口 |
-| [五阶段项目复审](audit/five-stage-project-review.md) | 8 项 P1 阻塞问题与复现反例 |
-| [五阶段复审响应](audit/five-stage-review-response.md) | 修复方案、回归测试与验收记录 |
-| [历史开发计划（2026-12）](audit/development-plan-history.md) | 当时的阶段 0—5 计划、验收快照与待决事项（非当前承诺） |
+| [里程碑与状态记录](history.md) | 2026-12 轮次摘要、保留的权威报告与已关闭/延期事项 |
 
 ## 发布、路线与验收
 
 - [发布清单](release.md)：研究演示基线与可发布库的工程门槛、必须留存的报告及不可更改的科学边界。
-- [路线图](roadmap.md)：当前能力状态、保持关闭的门禁与下一阶段方向。
+- [路线图](roadmap.md)：当前能力状态、保持关闭的门禁、G4 决策门与下一阶段方向。
 - [端到端真实数据管线报告](reports/real-data-pipeline-report.json)：四个公开来源的下载摘要、解包与逐字节比对结果。
+- [里程碑与状态记录](history.md)：形式化审计、WP/RP/NX 修复与解冻轮次、当前权威文档与延期事项。
 
 ## 可执行实例
 

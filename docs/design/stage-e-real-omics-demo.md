@@ -1,7 +1,7 @@
 # Cytoweave Stage E 真实组学接入演示规范
 
 > 版本：v0.1
-> 状态：**演示链 `IMPLEMENTED`**。真实 Reactome 快照经 E2 适配为 `PathwayModuleSpec`，与显式声明的模块一起通过 E0 校验与 E1 组装；真实组学数据（10x PBMC 基因表达与同细胞表面蛋白 ADT 计数、PRIDE PXD006847 蛋白 LFQ 强度、PLOS Biology 代谢物峰面积）作为真实观测绑定到组装后的模型，并通过支持计数与强度混合模态的联合观测路线评价。`simulate / fit / identify` 门禁与全部不可识别断言保持关闭。
+> 状态：**演示链 `IMPLEMENTED`**。真实 Reactome 快照经 E2 适配为 `PathwayModuleSpec`，与显式声明的模块一起通过 E0 校验与 E1 组装；真实组学数据（10x PBMC 基因表达与同细胞表面蛋白 ADT 计数、PRIDE PXD006847 蛋白 LFQ 强度、PLOS Biology **Anopheles gambiae（按蚊）** 胚胎代谢物峰面积）作为真实观测绑定到组装后的模型，并通过支持计数与强度混合模态的联合观测路线评价。`simulate / fit / identify` 门禁与全部不可识别断言保持关闭。
 > 上游规范：[Cytoweave Stage E：单位化、可插拔通路整合规范](stage-e-pathway-integration.md)；[Stage F0 真实转录组接入规范](stage-f0-transcriptome-integration.md)；[Stage F1 真实蛋白组与代谢组观测核规范](stage-f1-intensity-observation.md)；[AIVC 数据语义边界与可机器检查约束](data-boundaries.md)。
 
 ---
@@ -26,9 +26,11 @@
 |---|---|---|---|
 | `human-pbmc-10x-pbmc-1k-protein-v3` | 10x `pbmc_1k_protein_v3`（CC BY 4.0）同一批细胞的基因表达与表面蛋白 ADT 原始计数 | 真实 Reactome `R-HSA-373746`（SEMA4D interacts with CD45）+ 声明的转录模块 | 转录组计数 + 表面蛋白计数（**同上下文联合**） |
 | `human-hela-pride-pxd006847` | PRIDE PXD006847 MaxQuant LFQ 蛋白强度（EBI Terms of Use） | 真实 Reactome `R-HSA-5691167`、`R-HSA-5227009` | 蛋白强度（单模态） |
-| `drosophila-embryo-plos-biology-3002960` | PLOS Biology LC-MS 代谢物峰面积（CC BY 4.0） | 声明的代谢物模块（无数据库证据） | 代谢相对强度（单模态） |
+| `anopheles-gambiae-embryo-plos-biology-3002960` | PLOS Biology LC-MS 代谢物峰面积（**Anopheles gambiae 按蚊胚胎 dsGFP 对照，NCBI taxon 7165**；CC BY 4.0） | 声明的代谢物模块（无数据库证据） | 代谢相对强度（单模态） |
 
-**上下文门禁**：联合注入要求所有模态声明同一 `context_id`；合法、非空的声明标签不同时（例如人 PBMC 与 HeLa、果蝇胚胎）**必须**被 `E-CONTEXT-001` 拒绝。**标签相同不是上下文相同或细胞配对的证明**——该门禁只比较调用方声明的标签，不核对样本对应表、来源清单或混杂结构，因此不等同于落实 [AIVC §1.3](data-boundaries.md) 的完整检查。三份真实数据来自分离的生物学上下文，因此本演示**不**声称跨模态联合生物学结论。
+> **物种来源说明：** 该 PLOS Biology 数据集是 **Anopheles gambiae（按蚊）** 胚胎的 dsGFP 对照样本，不是果蝇。本演示把它绑定到**声明的**代谢物模块，不绑定到任何 Rhea/Reactome 果蝇结构；Rhea/UniProt 的 *Drosophila melanogaster*（taxon 7227）证据是独立的跨物种结构来源，既不构成本演示的验证，也不参与此处的观测绑定。`drosophila-embryo-plos-biology-3002960` 与 `DROSOPHILA_CONTEXT_ID` 仅作为已废弃（DEPRECATED）的历史别名保留，内部等价于 `ANOPHELES_CONTEXT_ID`。
+
+**上下文门禁**：联合注入要求所有模态声明同一 `context_id`；合法、非空的声明标签不同时（例如人 PBMC 与 HeLa、**Anopheles gambiae 按蚊胚胎**）**必须**被 `E-CONTEXT-001` 拒绝。**标签相同不是上下文相同或细胞配对的证明**——该门禁只比较调用方声明的标签，不核对样本对应表、来源清单或混杂结构，因此不等同于落实 [AIVC §1.3](data-boundaries.md) 的完整检查。三份真实数据来自分离的生物学上下文，因此本演示**不**声称跨模态联合生物学结论。
 
 真实模块与声明模块的区分：
 
@@ -112,8 +114,9 @@ $$
 
 - 真实 Reactome 模块：`pbmc_reactome_module()`、`hela_reactome_modules()`（E2 适配器 + 声明动力学覆盖 + 版本化实体映射）。
 - 声明模块：`declared_transcription_module()`、`declared_metabolite_module()`（`declared_contract_structure` 证据、显式 `entity_map_ref` 版本与 `validation` 元数据）。
-- 组装：`pbmc_assembly()`、`hela_assembly()`、`drosophila_assembly()`（E0 校验 + E1 组装 + 证书重验）。
-- 真实绑定：`pbmc_joint_case()`、`hela_proteome_case()`、`drosophila_metabolome_case()`。
+- 组装：`pbmc_assembly()`、`hela_assembly()`、`anopheles_assembly()`（E0 校验 + E1 组装 + 证书重验）。
+- 真实绑定：`pbmc_joint_case()`、`hela_proteome_case()`、`anopheles_metabolome_case()`。
+- 已废弃别名（DEPRECATED，仅为兼容旧代码保留）：`DROSOPHILA_CONTEXT_ID`（等于 `ANOPHELES_CONTEXT_ID`）、`drosophila_assembly()`、`drosophila_metabolome_case()`；后两者发出 `DeprecationWarning` 并委托到上文的按蚊 API，不得在新代码或叙述中使用。
 - 联合路线：`real_joint_omics.inject_real_joint_omics_constraints` / `evaluate_real_joint_omics_constraints`（计数模态用 `omics`，强度模态用 `intensity_omics`）。
 - 声明潜变量：`declared_latent_simulations()`、`evaluate_declared_latents()`。
 

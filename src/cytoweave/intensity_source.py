@@ -26,6 +26,7 @@ from typing import Any, NoReturn
 
 import numpy as np
 
+from ._hashing import require_text, sha256_file
 from .deterministic_npz import save_deterministic_npz
 from .errors import FrozenMap, contract_error
 from .intensity_data import INTENSITY_SEMANTICS
@@ -250,20 +251,6 @@ class RealIntensityPanel:
         )
 
 
-def _sha256(path: Path) -> str:
-    try:
-        return hashlib.sha256(path.read_bytes()).hexdigest()
-    except OSError as exc:
-        _fail("/snapshot", "readable snapshot files", str(path), code="E-REF-001", remedy=str(exc))
-
-
-def _require_text(mapping: Mapping[str, Any], key: str, path: str) -> str:
-    value = mapping.get(key)
-    if not isinstance(value, str) or not value.strip():
-        _fail(f"{path}/{key}", "a non-empty provenance string", value)
-    return value
-
-
 def load_intensity_table_snapshot(
     directory: str | Path,
     *,
@@ -275,7 +262,7 @@ def load_intensity_table_snapshot(
     if not root.is_dir():
         _fail("/snapshot", "an existing snapshot directory", str(root), code="E-REF-001")
     table_path = root / _TABLE_FILE
-    digest = _sha256(table_path)
+    digest = sha256_file(table_path, fail=_fail)
     if expected_digests is not None:
         if set(expected_digests) != {_TABLE_FILE}:
             _fail("/expected_digests", f"exactly {_TABLE_FILE}", sorted(expected_digests), code="E-REF-001")
@@ -348,17 +335,17 @@ def load_intensity_table_snapshot(
     dimensions = {"analytes": len(rows), "samples": len(header) - 2}
 
     return IntensityTableSnapshot(
-        snapshot_id=_require_text(manifest, "snapshot_id", "/snapshot.json"),
-        provider=_require_text(manifest, "provider", "/snapshot.json"),
-        dataset_name=_require_text(manifest, "dataset_name", "/snapshot.json"),
-        dataset_url=_require_text(manifest, "dataset_url", "/snapshot.json"),
-        license=_require_text(manifest, "license", "/snapshot.json"),
-        assay=_require_text(manifest, "assay", "/snapshot.json"),
-        instrument=_require_text(manifest, "instrument", "/snapshot.json"),
-        quantification=_require_text(manifest, "quantification", "/snapshot.json"),
+        snapshot_id=require_text(manifest, "snapshot_id", "/snapshot.json", fail=_fail),
+        provider=require_text(manifest, "provider", "/snapshot.json", fail=_fail),
+        dataset_name=require_text(manifest, "dataset_name", "/snapshot.json", fail=_fail),
+        dataset_url=require_text(manifest, "dataset_url", "/snapshot.json", fail=_fail),
+        license=require_text(manifest, "license", "/snapshot.json", fail=_fail),
+        assay=require_text(manifest, "assay", "/snapshot.json", fail=_fail),
+        instrument=require_text(manifest, "instrument", "/snapshot.json", fail=_fail),
+        quantification=require_text(manifest, "quantification", "/snapshot.json", fail=_fail),
         calibration_refs=dict(calibration_refs),
         detection_limit=dict(detection_limit) if isinstance(detection_limit, Mapping) else None,
-        missing_mechanism=_require_text(manifest, "missing_mechanism", "/snapshot.json"),
+        missing_mechanism=require_text(manifest, "missing_mechanism", "/snapshot.json", fail=_fail),
         file_digests={_TABLE_FILE: digest},
         dimensions=dimensions,
         subset_rule=dict(subset_rule),
@@ -385,9 +372,9 @@ def read_intensity_table(
 
     root = Path(directory)
     table_path = root / _TABLE_FILE
-    if _sha256(table_path) != snapshot.file_digests[_TABLE_FILE]:
+    if sha256_file(table_path, fail=_fail) != snapshot.file_digests[_TABLE_FILE]:
         _fail(
-            f"/file_digests/{_TABLE_FILE}", snapshot.file_digests[_TABLE_FILE], _sha256(table_path),
+            f"/file_digests/{_TABLE_FILE}", snapshot.file_digests[_TABLE_FILE], sha256_file(table_path, fail=_fail),
             code="E-REF-001", remedy="The parsed bytes must be the verified snapshot bytes.",
         )
 

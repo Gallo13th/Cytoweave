@@ -20,12 +20,19 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-import math
-import numbers
 from typing import Any
 
 import numpy as np
 
+from ._numeric import representable_float
+from ._omics_checks import (
+    resolve_reduce_axes,
+    select_per_statistic,
+    statistic_unit,
+    validate_scale,
+    verify_cached_likelihood,
+)
+from ._omics_report import ConstraintIdMixin, ReportMixin
 from .constraints import (
     ConstraintReport,
     ObjectiveReport,
@@ -35,7 +42,7 @@ from .constraints import (
 from .errors import FrozenMap, TestStatus, contract_error
 from .intensity_data import IntensityDataset
 from .lifecycle import add_constraint
-from .observation import DataBinding, LogProb, log_prob, simulation_summary
+from .observation import DataBinding, LogProb, log_prob
 from .specs import ConstraintSpec, ConstraintStage, Hardness, ProblemSpec, stable_digest, validate_problem
 
 
@@ -56,14 +63,6 @@ def _fail(
     remedy: str = "",
 ) -> None:
     raise contract_error(code, path, expected, actual, stage=stage, blocking_scope=stage, remedy=remedy)
-
-
-def _statistic_unit(dataset: IntensityDataset, statistic: str) -> str:
-    if statistic == "mean":
-        return dataset.unit
-    if statistic == "variance":
-        return f"{dataset.unit}^2"
-    return "1"
 
 
 def _validate_binding_dataset(binding: DataBinding, dataset: IntensityDataset) -> None:
@@ -87,17 +86,12 @@ def _validate_binding_dataset(binding: DataBinding, dataset: IntensityDataset) -
 
 
 def _reduce_axes(dataset: IntensityDataset, axes: Sequence[str] | None) -> tuple[str, ...]:
-    if axes is None:
-        _fail(
-            "/reduce_axes", "an explicitly declared reduction axis for intensity panels", None,
-            remedy="An intensity panel has no cell axis; declare the axis to reduce over.",
-        )
-    if isinstance(axes, (str, bytes)):
-        _fail("/reduce_axes", "a sequence of declared data axis names", axes)
-    selected = tuple(axes)
-    if not selected or len(set(selected)) != len(selected) or any(axis not in dataset.axes for axis in selected):
-        _fail("/reduce_axes", "unique declared data axis names", selected)
-    return selected
+    return resolve_reduce_axes(
+        dataset.axes, axes,
+        missing_expected="an explicitly declared reduction axis for intensity panels",
+        missing_remedy="An intensity panel has no cell axis; declare the axis to reduce over.",
+        fail=_fail,
+    )
 
 
 def _summarize_intensities(
@@ -148,18 +142,6 @@ def observed_intensity_statistics(
     })
 
 
-def _scale(scale: Any, shape: tuple[int, ...]) -> Any:
-    array = np.asarray(scale, dtype=float)
-    if array.ndim == 0:
-        value = float(array)
-        if not math.isfinite(value) or value <= 0:
-            _fail("/scale", "a finite positive scalar", scale, code="E-NUM-001")
-        return value
-    if array.shape != shape or not np.all(np.isfinite(array)) or np.any(array <= 0):
-        _fail("/scale", f"a finite positive scalar or array with shape {shape}", scale, code="E-NUM-001")
-    return array
-
-
 def intensity_statistics(
     constraint_id: str,
     dataset: IntensityDataset,
@@ -182,12 +164,15 @@ def intensity_statistics(
     except (TypeError, ValueError):
         _fail("/hardness", "explicit HARD, SOFT, or TEST", hardness)
     if level is Hardness.SOFT:
-        if isinstance(weight, bool) or not isinstance(weight, numbers.Real) or not math.isfinite(float(weight)) or weight <= 0:
+        soft_weight = representable_float(weight)
+        if soft_weight is None or soft_weight <= 0:
             _fail("/weight", "a finite positive SOFT weight", weight, code="E-NUM-001")
+    else:
+        soft_weight = None
     summary = observed_intensity_statistics(dataset, reduce_axes=reduce_axes)
     residual_axes = tuple(summary["axes"])
     residual_shape = tuple(np.asarray(summary["mask"]).shape)
-    normalized_scale = _scale(scale, residual_shape)
+    normalized_scale = validate_scale(scale, residual_shape, fail=_fail)
     semantics = {
         "statistic": statistic,
         "observation_id": dataset.observation_id,
@@ -206,8 +191,8 @@ def intensity_statistics(
         "observed_n_valid": summary["n_valid"],
         "ddof": 0,
         "time": dataset.time,
-        "unit": _statistic_unit(dataset, statistic),
-        "weight": float(weight) if level is Hardness.SOFT else None,
+        "unit": statistic_unit(dataset, statistic),
+        "weight": soft_weight,
         "scale": normalized_scale,
         "sampling": {
             "reduce_axes": summary["reduce_axes"],
@@ -245,7 +230,7 @@ def intensity_statistics(
 
 
 @dataclass(frozen=True)
-class IntensityConstraintBundle:
+class IntensityConstraintBundle(ConstraintIdMixin):
     """An immutable derived problem plus its original binding and dataset."""
 
     problem: ProblemSpec
@@ -257,18 +242,6 @@ class IntensityConstraintBundle:
         object.__setattr__(
             self, "summary", self.summary if isinstance(self.summary, FrozenMap) else FrozenMap(self.summary),
         )
-
-    @property
-    def constraint_ids(self) -> tuple[str, ...]:
-        return tuple(self.summary["added_constraint_ids"])
-
-
-def _per_statistic(value: Any, statistic: str, name: str) -> Any:
-    if isinstance(value, Mapping):
-        if statistic not in value:
-            _fail(f"/{name}", f"an entry for every requested statistic; missing {statistic!r}", value)
-        return value[statistic]
-    return value
 
 
 def inject_intensity_omics_constraints(
@@ -301,9 +274,9 @@ def inject_intensity_omics_constraints(
         constraint = intensity_statistics(
             f"{base}_{statistic}", dataset, statistic,
             hardness=hardness, reduce_axes=reduce_axes,
-            weight=_per_statistic(weights, statistic, "weights"),
-            scale=_per_statistic(scales, statistic, "scales"),
-            tolerance=_per_statistic(tolerances, statistic, "tolerances"),
+            weight=select_per_statistic(weights, statistic, "weights", fail=_fail),
+            scale=select_per_statistic(scales, statistic, "scales", fail=_fail),
+            tolerance=select_per_statistic(tolerances, statistic, "tolerances", fail=_fail),
         )
         model = add_constraint(model, constraint)
         added.append(constraint)
@@ -340,7 +313,7 @@ def inject_intensity_omics_constraints(
 
 
 @dataclass(frozen=True)
-class IntensityOmicsEvaluation:
+class IntensityOmicsEvaluation(ReportMixin):
     """Constraint, likelihood and scalar-objective evidence kept separate."""
 
     constraint_report: ConstraintReport
@@ -351,54 +324,6 @@ class IntensityOmicsEvaluation:
     def __post_init__(self) -> None:
         object.__setattr__(
             self, "summary", self.summary if isinstance(self.summary, FrozenMap) else FrozenMap(self.summary),
-        )
-
-    @property
-    def report(self) -> ConstraintReport:
-        return self.constraint_report
-
-
-def _verify_cached_likelihood(
-    binding: DataBinding,
-    dataset: Any,
-    likelihood: LogProb,
-    simulation: Any,
-    allowed_problem_digests: set[str],
-) -> None:
-    """Refuse a cached LogProb that is not bound to the current evidence."""
-
-    evidence = dict(likelihood.evidence)
-    required = ("dataset_sha256", "observation_spec_digest", "problem_digest", "simulation_digest")
-    missing = sorted(key for key in required if not evidence.get(key))
-    if missing:
-        _fail(
-            "/likelihood/evidence", f"a LogProb bound to {list(required)}", missing,
-            code="E-REF-001", stage="fit",
-            remedy="Recompute the likelihood with log_prob; an unbound cached record cannot be reused.",
-        )
-    if evidence["dataset_sha256"] != dataset.file_sha256:
-        _fail(
-            "/likelihood/evidence/dataset_sha256", dataset.file_sha256, evidence["dataset_sha256"],
-            code="E-REF-001", stage="fit", remedy="A cached likelihood belongs to one dataset only.",
-        )
-    if evidence["observation_spec_digest"] != binding.observation_spec_digest:
-        _fail(
-            "/likelihood/evidence/observation_spec_digest", binding.observation_spec_digest,
-            evidence["observation_spec_digest"], code="E-REF-001", stage="fit",
-            remedy="A cached likelihood belongs to one observation design only.",
-        )
-    if evidence["problem_digest"] not in allowed_problem_digests:
-        _fail(
-            "/likelihood/evidence/problem_digest", sorted(allowed_problem_digests),
-            evidence["problem_digest"], code="E-REF-001", stage="fit",
-            remedy="A cached likelihood belongs to one problem only.",
-        )
-    current = simulation_summary(binding.kernel, simulation)
-    if stable_digest(current) != stable_digest(likelihood.simulation_summary):
-        _fail(
-            "/likelihood/evidence/simulation_digest", stable_digest(current),
-            stable_digest(likelihood.simulation_summary), code="E-REF-001", stage="fit",
-            remedy="The cached likelihood was computed from different latent evidence.",
         )
 
 
@@ -431,13 +356,14 @@ def evaluate_intensity_omics_constraints(
                 code="E-REF-001",
                 remedy="A precomputed LogProb is only reusable together with its latent evidence.",
             )
-        _verify_cached_likelihood(
+        verify_cached_likelihood(
             bundle.binding, bundle.dataset, likelihood, simulation,
             {
                 bundle.problem.problem_digest,
                 str(bundle.summary.get("source_problem_digest", "")),
                 bundle.binding.problem_digest,
             },
+            fail=_fail,
         )
         if likelihood.observation_id != bundle.binding.observation_id:
             _fail(

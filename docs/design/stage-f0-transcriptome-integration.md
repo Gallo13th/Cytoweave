@@ -256,7 +256,7 @@ $$
 - 契约测试：`tests/test_transcriptome_source.py`。
 - 可执行实例：`notebooks/stage_f0_real_transcriptome.ipynb`。
 
-验收覆盖：摘要强制核对、整数计数与维度校验、非基因表达特征拒绝、重复 barcode 拒绝、映射缺失／重复／符号冲突拒绝、独立解析的计数交叉校验、零值语义与全假掩码、五条适配器声明门禁、时间门禁、确定性重放，以及 `simulate_ready / fit_ready / identify_ready` 保持 `False`。
+验收覆盖：摘要强制核对、整数计数与维度校验、非基因表达特征拒绝、重复 barcode 拒绝、映射缺失／重复／符号冲突拒绝、独立解析的计数交叉校验、零值语义与全假掩码、五条适配器声明门禁、时间门禁、确定性重放，以及 数据层 `simulation_ready / fit_ready / identify_ready` 与 E1 `AssemblyReport.simulate_ready` 保持 `False`。
 
 ## 7. 与既有文档的关系
 

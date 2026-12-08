@@ -5,6 +5,7 @@ backends and scientific claims are rejected explicitly by their validators.
 """
 
 from .errors import (
+    canonical_error_code,
     BASE_ERROR_CODES,
     BASE_WARNING_CODES,
     BlockingScope,
@@ -13,6 +14,7 @@ from .errors import (
     CompileStatus,
     ContractError,
     DEFAULT_ERROR_CATALOG,
+    LEGACY_ERROR_ALIASES,
     Diagnostic,
     DiagnosticStage,
     ErrorCatalog,
@@ -22,6 +24,47 @@ from .errors import (
     contract_error,
 )
 from .units import Unit, UnitParseError, compatible, parse_unit
+from .identity import PROFILE, SUPPORTED_PROFILES, semantic_digest, semantic_form
+from .claims import (
+    CLAIM_REPORT_VERSION,
+    CLAIM_STATUSES,
+    DEFAULT_CLAIM_POLICY,
+    EVIDENCE_NAMES,
+    EVIDENCE_VOCABULARY,
+    EVIDENCE_VOCABULARY_VERSION,
+    STATUS_ALLOW,
+    STATUS_LIMIT,
+    STATUS_NOT_TESTABLE,
+    ClaimDecision,
+    ClaimGateReport,
+    ClaimPolicy,
+    ClaimRequest,
+    evidence_from_count_binding,
+    evidence_from_intensity_binding,
+    validate_claims,
+)
+from .cache import CompileCache
+from .lifecycle_state import (
+    TRANSITIONS,
+    Action,
+    LifecycleState,
+    describe,
+    ensure_transition,
+    reachable_states,
+    transition_table,
+)
+from .serialization import (
+    DECLARATION_KINDS,
+    SAFE_INTEGER_LIMIT,
+    SCHEMA_VERSION,
+    SUPPORTED_KINDS,
+    decode_declaration,
+    decode_envelope,
+    decode_rate_dag_payload,
+    decode_rate_dag_text,
+    encode_declaration,
+    encode_envelope,
+)
 from .rates import (
     RateDAG,
     RateNode,
@@ -108,11 +151,13 @@ from .reaction import (
 )
 from .lifecycle import add_constraint, bind_problem, compose
 from .backends import (
+    UNDETERMINED_UNIT,
     CompiledProblem,
     EnsembleResult,
     IncompleteResult,
     SensitivityResult,
     SimulationResult,
+    StateOutputSemantics,
     backend_capability,
     cle_capability,
     compile,
@@ -347,12 +392,24 @@ from .real_joint_omics import (
     inject_real_joint_omics_constraints,
 )
 from .pathway_real_omics_examples import (
+    # Corrected Anopheles gambiae (NCBI taxon 7165) names.
+    ANOPHELES_CONTEXT_ID,
+    ANOPHELES_ORGANISM,
+    ANOPHELES_ORGANISM_REF,
+    ANOPHELES_RESPONSE_SCALE,
+    ANOPHELES_SIGMA,
+    ANOPHELES_TAXON_ID,
+    # Deprecated compatibility aliases for the old (incorrect) Drosophila label.
     DROSOPHILA_CONTEXT_ID,
+    DROSOPHILA_RESPONSE_SCALE,
+    DROSOPHILA_SIGMA,
     HELA_CONTEXT_ID,
     PBMC_ADT_TARGETS,
     PBMC_CONTEXT_ID,
     PBMC_GENES,
     RealDemoCase,
+    anopheles_assembly,
+    anopheles_metabolome_case,
     cross_context_inputs,
     declared_latent_simulations,
     declared_metabolite_module,

@@ -20,6 +20,7 @@ from dataclasses import replace
 from typing import Any, NoReturn
 
 from .errors import ContractError, contract_error
+from .lifecycle_state import Action, LifecycleState, ensure_transition
 from .rates import RateDAG, RateNode
 from .specs import (
     ConstraintSpec,
@@ -500,6 +501,12 @@ def compose(
     intended to share a declaration.
     """
 
+    # Lifecycle precondition guard (constraint-system §3.5.1).  A ModelSpec does
+    # not encode whether it was already validated, so guard from the earliest
+    # state which permits composition; the guard is a pure precondition check and
+    # changes no signature, digest, or existing diagnostic below.
+    ensure_transition(LifecycleState.DECLARED, Action.COMPOSE)
+
     if on_conflict != "error":
         _fail("/on_conflict", "'error' (other conflict policies are not implemented)", on_conflict, code="E-CAP-001")
     sources = tuple(blocks)
@@ -595,6 +602,12 @@ def bind_problem(
     output_grid: Sequence[float],
 ) -> ProblemSpec:
     """Bind every problem-only field and validate both lifecycle levels."""
+
+    # Lifecycle precondition guard (constraint-system §3.5.1): a ModelSpec type
+    # does not record whether it was validated, so use the conservative
+    # MODEL_VALIDATED state from which binding is legal.  The guard does not
+    # change the validation reports or digests produced below.
+    ensure_transition(LifecycleState.MODEL_VALIDATED, Action.BIND_PROBLEM)
 
     model_report = validate_model(model)
     if not model_report.ok:

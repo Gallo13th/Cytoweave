@@ -11,17 +11,13 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-import math
 import numbers
 from typing import Any
 
 import numpy as np
 from scipy.integrate import solve_ivp
 
-from .backends import (
-    CompiledProblem,
-    IncompleteResult,
-    SimulationResult,
+from ._backend_contract import (
     _bound_theta,
     _diagnostic,
     _normalise_solver,
@@ -29,6 +25,8 @@ from .backends import (
     _runtime_environment,
     _validate_solver,
 )
+from ._numeric import float_or_none, representable_scalar_or_array, representable_float
+from .backends import CompiledProblem, IncompleteResult, SimulationResult
 from .errors import ContractError, DiagnosticStage, FrozenMap, ValidationReport, contract_error, freeze_value
 from .reaction import reaction_drift
 from .specs import FieldInitial, ProblemSpec, validate_problem
@@ -88,7 +86,12 @@ def _grid(problem: ProblemSpec) -> tuple[np.ndarray, str, np.ndarray]:
     declaration = problem.initial.grid
     if not isinstance(declaration, Mapping):
         raise contract_error("E-SPACE-001", "/initial/grid", "{'coordinates': 1-D cell centres, 'unit': length unit}", declaration, stage="compile")
-    coordinates = np.asarray(declaration.get("coordinates"), dtype=float)
+    raw_coordinates = declaration.get("coordinates")
+    # A float-unrepresentable cell centre (e.g. 10**400) must be reported here;
+    # NaN/Inf keep the existing finite-grid diagnostic below.
+    if not np.all(representable_scalar_or_array(raw_coordinates, allow_non_finite=True)):
+        raise contract_error("E-SPACE-001", "/initial/grid/coordinates", "at least three finite 1-D cell centres", raw_coordinates, stage="compile")
+    coordinates = np.asarray(raw_coordinates, dtype=float)
     unit = declaration.get("unit")
     if coordinates.ndim != 1 or len(coordinates) < 3 or not np.all(np.isfinite(coordinates)):
         raise contract_error("E-SPACE-001", "/initial/grid/coordinates", "at least three finite 1-D cell centres", coordinates, stage="compile")
@@ -103,16 +106,29 @@ def _grid(problem: ProblemSpec) -> tuple[np.ndarray, str, np.ndarray]:
 
 def _field(problem: ProblemSpec, values: Any) -> np.ndarray:
     order = problem.model.state_order
+    expected = (len(_grid(problem)[0]), len(order))
+    # A float-unrepresentable field value (e.g. 10**400) must be reported here;
+    # NaN/Inf keep the existing E-SPACE-001 finite-field diagnostic below.
     if isinstance(values, Mapping):
         try:
-            array = np.stack([np.asarray(values[ref], dtype=float) for ref in order], axis=-1)
-        except (KeyError, ValueError) as exc:
+            raw_columns = [values[ref] for ref in order]
+        except KeyError as exc:
+            raise contract_error("E-SCHEMA-001", "/field", "one space vector per declared state", values, stage="run") from exc
+        if not all(
+            np.all(representable_scalar_or_array(column, allow_non_finite=True))
+            for column in raw_columns
+        ):
+            raise contract_error("E-SPACE-001", "/field", f"a finite field with shape {expected}", values, stage="run")
+        try:
+            array = np.stack([np.asarray(column, dtype=float) for column in raw_columns], axis=-1)
+        except ValueError as exc:
             raise contract_error("E-SCHEMA-001", "/field", "one space vector per declared state", values, stage="run") from exc
     else:
+        if not np.all(representable_scalar_or_array(values, allow_non_finite=True)):
+            raise contract_error("E-SPACE-001", "/field", f"a finite field with shape {expected}", values, stage="run")
         array = np.asarray(values, dtype=float)
         if array.ndim == 1 and len(order) == 1:
             array = array[:, None]
-    expected = (len(_grid(problem)[0]), len(order))
     if array.shape != expected or not np.all(np.isfinite(array)):
         raise contract_error("E-SPACE-001", "/field", f"a finite field with shape {expected}", array.shape, stage="run")
     return array
@@ -130,16 +146,29 @@ def _boundary(problem: ProblemSpec) -> Mapping[str, Any]:
 
 def _diffusion(problem: ProblemSpec) -> np.ndarray:
     declared = _boundary(problem).get("diffusion")
+    order = problem.model.state_order
+    # A float-unrepresentable diffusivity (e.g. 10**400) must be reported at
+    # E-UNIT-002 instead of leaking ``float()``/``np.asarray(dtype=float)``.
     if isinstance(declared, numbers.Real) and not isinstance(declared, bool):
-        values = np.full(len(problem.model.state_order), float(declared))
+        if not np.all(representable_scalar_or_array(declared, allow_non_finite=True)):
+            raise contract_error("E-UNIT-002", "/boundary/diffusion", "finite positive spatial diffusivities in length^2/time", declared, stage="compile")
+        values = np.full(len(order), float(declared))
     elif isinstance(declared, Mapping):
         try:
-            values = np.asarray([declared[ref] for ref in problem.model.state_order], dtype=float)
-        except (KeyError, TypeError, ValueError) as exc:
+            raw_values = [declared[ref] for ref in order]
+        except KeyError as exc:
+            raise contract_error("E-REF-001", "/boundary/diffusion", "one positive diffusivity per state", declared, stage="compile") from exc
+        if not np.all(representable_scalar_or_array(raw_values, allow_non_finite=True)):
+            raise contract_error("E-UNIT-002", "/boundary/diffusion", "finite positive spatial diffusivities in length^2/time", declared, stage="compile")
+        try:
+            values = np.asarray(raw_values, dtype=float)
+        except (TypeError, ValueError) as exc:
             raise contract_error("E-REF-001", "/boundary/diffusion", "one positive diffusivity per state", declared, stage="compile") from exc
     else:
+        if not np.all(representable_scalar_or_array(declared, allow_non_finite=True)):
+            raise contract_error("E-UNIT-002", "/boundary/diffusion", "finite positive spatial diffusivities in length^2/time", declared, stage="compile")
         values = np.asarray(declared, dtype=float)
-    if values.shape != (len(problem.model.state_order),) or not np.all(np.isfinite(values)) or np.any(values <= 0):
+    if values.shape != (len(order),) or not np.all(np.isfinite(values)) or np.any(values <= 0):
         raise contract_error("E-UNIT-002", "/boundary/diffusion", "finite positive spatial diffusivities in length^2/time", declared, stage="compile")
     return values
 
@@ -160,14 +189,17 @@ def _check_condition(condition: Any, path: str) -> None:
     kind = condition["kind"]
     if kind in {"dirichlet", "neumann"}:
         value = condition.get("value")
-        if isinstance(value, bool) or not isinstance(value, numbers.Real) or not math.isfinite(float(value)):
+        if representable_float(value) is None:
             raise contract_error("E-SCHEMA-001", path + "/value", "one finite scalar boundary value per state in this slice", value, stage="compile")
     if kind == "robin":
+        robin_coefficients: dict[str, float] = {}
         for key in ("h", "external"):
             value = condition.get(key)
-            if isinstance(value, bool) or not isinstance(value, numbers.Real) or not math.isfinite(float(value)):
+            number = representable_float(value)
+            if number is None:
                 raise contract_error("E-SCHEMA-001", path + "/" + key, "a finite scalar Robin coefficient/external value", value, stage="compile")
-        if condition["h"] < 0:
+            robin_coefficients[key] = number
+        if robin_coefficients["h"] < 0:
             raise contract_error("E-NUM-001", path + "/h", "a nonnegative Robin transfer coefficient", condition["h"], stage="compile")
 
 
@@ -272,6 +304,19 @@ def _evaluate(compiled: CompiledProblem, values: Any, time: float) -> FieldEvalu
     return FieldEvaluation(rate, reaction, fluxes, residual)
 
 
+def _runtime_time(t: Any) -> float:
+    """Convert one user-supplied evaluation time through the legacy ``float()`` whitelist.
+
+    ``float(10**400)`` raises ``OverflowError``; report it as the same
+    ``E-NUM-001`` diagnostic the reaction core uses for ``/t``.
+    """
+
+    number = float_or_none(t)
+    if number is None:
+        raise contract_error("E-NUM-001", "/t", "a finite real scalar", t, stage="run")
+    return number
+
+
 def field_evolution(
     compiled: CompiledProblem,
     field: Any,
@@ -289,7 +334,7 @@ def field_evolution(
     if boundary is not None and boundary != compiled.problem.boundary:
         raise contract_error("E-REF-001", "/boundary", "the exact compiled boundary", boundary, stage="run")
     _runtime_environment(compiled, theta, None, None)
-    time = compiled.problem.time_span[0] if t is None else float(t)
+    time = compiled.problem.time_span[0] if t is None else _runtime_time(t)
     result = np.array(_evaluate(compiled, field, time).rate, copy=True)
     result.setflags(write=False)
     return result
@@ -302,7 +347,7 @@ def boundary_residual(compiled: CompiledProblem, field: Any, t: float | None = N
     have a paired-periodic mass balance, not an invented zero outer flux.
     """
 
-    time = compiled.problem.time_span[0] if t is None else float(t)
+    time = compiled.problem.time_span[0] if t is None else _runtime_time(t)
     result = np.array(_evaluate(compiled, field, time).mass_balance_residual, copy=True)
     result.setflags(write=False)
     return result

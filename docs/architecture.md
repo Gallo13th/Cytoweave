@@ -27,8 +27,7 @@
 
 ```text
 src/
-├── cytoweave/          # 唯一实现，公共 API 由 __init__.py 显式导出
-└── aivc/               # 向后兼容别名：from cytoweave import *
+└── cytoweave/          # 唯一实现，公共 API 由 __init__.py 显式导出
 tests/                  # 单元/性质/回归测试 + 固定真实数据夹具
 notebooks/              # 16 个带执行输出的可执行实例
 docs/                   # 设计规范、教材数学骨架、审计记录、发布与数据文档
@@ -38,7 +37,7 @@ tools/
 └── build_notebooks.py  # Notebook 生成与 --check 校验
 ```
 
-`src/aivc` 仅为早期示例保留导入兼容，不含第二套实现；新代码统一使用 `import cytoweave as cw`。
+全部代码统一使用 `import cytoweave as cw`；历史 `aivc` 兼容别名已在 2026-12 清理轮移除，不提供第二套实现。
 
 ## 3. 模块职责
 
@@ -106,6 +105,53 @@ tools/
 
 `examples.py`、`stage_c_examples.py`、`stage_d_examples.py`、`pathway_e1_examples.py`、`pathway_e2_examples.py`、`pathway_e3_examples.py`、`transcriptome_examples.py`、`intensity_examples.py`、`pathway_real_omics_examples.py`、`real_joint_omics.py` 仅构造声明与演示对象，不隐藏门禁，也不把合成假设伪装成真实数据结论。
 
+部分示例辅助函数（如 `load_mad1_snapshot()`、`pbmc_reactome_module()`、Rhea 演示入口等）默认从源码树的 `tests/fixtures/` 读取固定夹具，因此只在仓库检出中可用。wheel 与 sdist 只分发库本体、不包含夹具；从安装产物调用这些辅助函数时须显式传入夹具路径，或改为在仓库检出内运行。
+
+### 3.8 交换、身份、声明门与缓存
+
+| 模块 | 职责 |
+|---|---|
+| `identity.py` | 验证后声明的 `semantic-v1` 语义身份投影；原始 `model_digest`/`problem_digest` 不变，语义摘要不作运行或缓存键 |
+| `serialization.py` | 严格三字段 v1 信封：`RateDAG`、`ModelSpec`、`ProblemSpec` 的编解码；重复键、未知字段、非有限数、非 NFC 与超安全整数一律拒绝 |
+| `claims.py` | `ClaimGateReport` / `validate_claims`：声明级 allow/limit/evidence-gap 报告；缺失证据不得通过，编译成功不算证据 |
+| `cache.py` | opt-in 显式目录的内容寻址编译缓存；严格读入、不执行载荷、无全局默认目录 |
+| `lifecycle_state.py` | 集中生命周期转移表与前置守卫；不改公共签名、摘要或科学门禁 |
+
+### 3.10 内部共享模块与依赖方向
+
+以下模块不是公共 API，只服务于包内复用；它们按“无依赖 → 基础 → 模型 → 后端 → 观测/适配”的方向被引用，避免把私有助手散落在业务模块或形成环：
+
+| 模块 | 职责 |
+|---|---|
+| `_numeric.py` | 标量/数组的有限性与可表示性检查、只读数组复制；数值入口的统一边界 |
+| `_jsonptr.py` | RFC 6901 JSON Pointer 转义与路径拼接；诊断路径的唯一实现 |
+| `_backend_contract.py` | 单位类别分类、求解器选项校验、状态/结果投影的共享后端合同；`backends`、`analysis`、`dae`、`spatial` 不再互相导入私有名 |
+| `_omics_checks.py` | 计数/强度观测共用的尺度、缺失原因、轴归约、缓存似然核对；概率模型仍留在各模态模块 |
+| `_omics_report.py` | 组学约束 bundle 的 `constraint_ids`/`report` 公共 mixin |
+| `_hashing.py` | 文件 SHA-256 与 provenance 文本读取的共享实现 |
+
+依赖边界由 `tests/test_public_surface.py`（公共面）与 CI 的 `verify_formalization.py`（内部导入/遗留垫片检查）共同保护。
+
+### 3.9 AIVC 数据接入流水线
+
+AIVC 数据不直接进入模型矩阵；统一路径为：
+
+```text
+数据文件 → 来源/语义校验 → ObservationSpec → ObservationKernel
+        → DataBinding → 条件似然或统计约束 → Claim Gate
+        → 仅在能力与证据足够时进入 simulate / fit / identify
+```
+
+| 数据 | 观测核 / 入口 | 关键限制 |
+|---|---|---|
+| scRNA-seq / UMI 计数 | F0 原始计数观测核 | 只收原始整数 UMI；不收 log-normalized、batch-corrected 或 latent 值；捕获效率与尺度不可识别 |
+| 蛋白组 / 代谢组强度 | F1 连续强度观测核（对数正态 + 检测限左删失） | 相对强度不等于绝对浓度；静态浓度不推出通量；分析物映射须版本化 |
+| 空间组学 | 空间观测算子 | 须声明坐标单位、几何/支持域、掩膜、采样尺度与边界；空间相关不自动等于扩散 |
+| 时间序列 / 伪时序 | 物理时间轴或排序坐标 | 伪时序只记录算法/版本/方向/根节点，不能估计真实速率、时滞或周期 |
+| Perturb-seq / 药物 | 干预映射（channel/parameter/structure） | 只有标签的干预不授权机制外推；敲低不等于删除全部相关反应 |
+
+绑定后先做观测级 `log_prob`/统计约束与 `validate_*`，再由各适配器的声明门禁判定 `simulation_ready`、`fit_ready`、`identify_ready`；观测绑定成功不代表可模拟、可拟合或可识别。字段级要求以[数据语义边界](design/data-boundaries.md)为准。
+
 ## 4. 门禁与“拒绝”发生在哪里
 
 - **编译期**：单位、量纲、定义域或后端能力不匹配 → `ContractError` 或带 `COMPILED_WITH_WARNINGS` 的报告；不会静默降级。
@@ -117,7 +163,9 @@ tools/
 
 | 架构部分 | 权威规范 |
 |---|---|
-| 声明层、编译链、函数契约 | [constraint-system.md](design/constraint-system.md) |
+| 声明层、编译链、数学定义 | [constraint-system.md](design/constraint-system.md) |
+| 函数命名、分类、输入/输出、边界条件、错误与副作用 | [function-design-rules.md](design/function-design-rules.md) |
+| 类型、不变量、生命周期、序列化 | [data-structure-spec.md](design/data-structure-spec.md) |
 | 数据语义、观测/干预、可识别性 | [data-boundaries.md](design/data-boundaries.md) |
 | 通路模块、端口、联合观测 | [stage-e-pathway-integration.md](design/stage-e-pathway-integration.md) |
 | 原始计数观测核 | [stage-f0-transcriptome-integration.md](design/stage-f0-transcriptome-integration.md) |

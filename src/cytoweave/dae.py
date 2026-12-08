@@ -17,10 +17,7 @@ import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.optimize import root
 
-from .backends import (
-    CompiledProblem,
-    IncompleteResult,
-    SimulationResult,
+from ._backend_contract import (
     _bound_theta,
     _diagnostic,
     _incomplete,
@@ -29,6 +26,7 @@ from .backends import (
     _runtime_environment,
     _validate_solver,
 )
+from .backends import CompiledProblem, IncompleteResult, SimulationResult
 from .errors import ContractError, DiagnosticStage, ValidationReport, contract_error
 from .rates import RateDAG, evaluate as evaluate_rate, jacobian as rate_jacobian
 from .reaction import state_change_matrix
@@ -300,7 +298,7 @@ def _branch_continuation(
         scale = max(1.0, float(np.linalg.norm(candidate, ord=np.inf)))
         if float(np.linalg.norm(candidate - alternative, ord=np.inf)) > max(10.0 * tolerance, 1e-9) * scale:
             raise contract_error(
-                "E-STATE-001", "/algebraic_solve", "one unambiguous algebraic branch",
+                "E-BRANCH-001", "/algebraic_solve", "one unambiguous algebraic branch",
                 {"continuation": candidate.tolist(), "previous_start": alternative.tolist()},
                 stage="run",
                 remedy="Multiple algebraic roots are indistinguishable near the continuation path.",

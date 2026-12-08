@@ -16,6 +16,7 @@ from typing import Any, NoReturn
 
 import numpy as np
 
+from ._numeric import representable_float
 from .errors import ContractError, FrozenMap, TestStatus, freeze_value, contract_error
 from .rates import evaluate as evaluate_rate
 from .specs import (
@@ -167,9 +168,10 @@ class ObjectiveReport:
 
 
 def _positive_finite(value: Any, path: str) -> float:
-    if isinstance(value, bool) or not isinstance(value, numbers.Real) or not math.isfinite(float(value)) or value <= 0:
+    number = representable_float(value)
+    if number is None or number <= 0:
         _fail(path, "a finite positive number", value, code="E-NUM-001", stage="model")
-    return float(value)
+    return number
 
 
 def _constructor(
@@ -590,13 +592,37 @@ def _propensities(compiled: Any, model: ModelSpec, x: np.ndarray, time: float, r
     return np.asarray(values, dtype=float)
 
 
+def _tolerance_number(value: Any) -> float:
+    """Convert one tolerance side, keeping its historical ``float()`` whitelist.
+
+    Tolerance declarations historically accepted any ``float()``-convertible
+    scalar, not only ``numbers.Real``; that parsing rule is preserved.  A
+    representable real goes through the shared boundary exactly once so a huge
+    integer is rejected with the declared tolerance diagnostic instead of
+    leaking ``OverflowError``.
+    """
+
+    number = representable_float(value)
+    if number is not None:
+        return number
+    if isinstance(value, (bool, numbers.Real)):
+        raise ValueError("tolerances must be finite and non-negative")
+    try:
+        number = float(value)
+    except (OverflowError, ValueError, TypeError):
+        raise ValueError("tolerances must be finite and non-negative") from None
+    if not math.isfinite(number):
+        raise ValueError("tolerances must be finite and non-negative")
+    return number
+
+
 def _tolerance(value: Any) -> tuple[float, float]:
     if isinstance(value, Mapping):
-        atol = float(value.get("atol", value.get("absolute", 0.0)))
-        rtol = float(value.get("rtol", value.get("relative", 0.0)))
+        atol = _tolerance_number(value.get("atol", value.get("absolute", 0.0)))
+        rtol = _tolerance_number(value.get("rtol", value.get("relative", 0.0)))
     else:
-        atol, rtol = float(value), 0.0
-    if not math.isfinite(atol) or not math.isfinite(rtol) or atol < 0 or rtol < 0:
+        atol, rtol = _tolerance_number(value), 0.0
+    if atol < 0 or rtol < 0:
         raise ValueError("tolerances must be finite and non-negative")
     return atol, rtol
 
@@ -1042,11 +1068,13 @@ def _regularizer_terms(regularizers: Any) -> dict[str, float]:
         elif hasattr(declaration, "value"):
             value = declaration.value
             weight = getattr(declaration, "weight", 1.0)
-        if any(isinstance(item, bool) or not isinstance(item, numbers.Real) or not math.isfinite(float(item)) for item in (value, weight)):
+        value_number = representable_float(value)
+        weight_number = representable_float(weight)
+        if value_number is None or weight_number is None:
             _fail(f"/regularizers/{name}", "finite numeric value and weight", declaration, code="E-NUM-001")
-        if weight < 0:
+        if weight_number < 0:
             _fail(f"/regularizers/{name}", "a non-negative regularizer weight", weight)
-        terms[name] = float(weight) * float(value)
+        terms[name] = weight_number * value_number
     return terms
 
 

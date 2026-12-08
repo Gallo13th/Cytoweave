@@ -22,6 +22,22 @@ from typing import Any
 import numpy as np
 from scipy.integrate import solve_ivp
 
+from ._backend_contract import (
+    _bound_theta,
+    _diagnostic,
+    _domain_kind,
+    _finite_float,
+    _incomplete,
+    _mapped_unit_kind as _shared_mapped_unit_kind,
+    _normalise_solver,
+    _result_fields,
+    _runtime_environment,
+    _state_domain_error,
+    _state_vector,
+    _time_varying_input,
+    _validate_solver,
+)
+from ._numeric import float_or_none, readonly_array
 from .errors import (
     ContractError,
     Diagnostic,
@@ -34,12 +50,11 @@ from .errors import (
 )
 from .specs import (
     binding_value_in_declared_unit,
-    normalized_parameter_bindings,
     ApproximationPolicy,
+    ApproximationRecord,
     BackendCapability,
     Capability,
     HistoryInitial,
-    ParameterSpec,
     ProblemSpec,
     ReactionSpec,
     RegulationSpec,
@@ -52,7 +67,6 @@ from .units import UnitParseError, compatible, parse_unit
 
 BACKEND_VERSION = "1.0.0"
 _SUPPORTED_BACKENDS = frozenset({"ODE", "DDE", "DAE", "RD_PDE", "SSA", "CLE"})
-_ODE_METHODS = frozenset({"RK45", "RK23", "DOP853", "Radau", "BDF", "LSODA"})
 
 
 def _reaction_core() -> Any:
@@ -187,6 +201,213 @@ def cle_capability() -> BackendCapability:
 capability_for = backend_capability
 
 
+# Explicit per-state output semantics.  The representation vocabulary is a
+# small fixed table rather than a guess from strings: a count state, a
+# same-scale continuous extension, a volume-scaled continuous state, and the
+# field/DAE projections each have their own name.  ``UNDETERMINED_UNIT`` is the
+# only unit reported for a volume-scaled state whose record does not declare an
+# output unit, so the declared count unit is never silently reused.
+UNDETERMINED_UNIT = "undetermined"
+
+_COUNT_REPRESENTATION = "count"
+_CONTINUOUS_REPRESENTATION = "continuous_state"
+_SCALED_REPRESENTATION = "scaled_continuous"
+_CONCENTRATION_REPRESENTATION = "concentration"
+_SPATIAL_REPRESENTATION = "spatial_field"
+_DAE_REPRESENTATION = "dae_continuous_state"
+
+_BACKEND_REPRESENTATIONS = {
+    "SSA": _COUNT_REPRESENTATION,
+    "ODE": _CONTINUOUS_REPRESENTATION,
+    "DDE": _CONTINUOUS_REPRESENTATION,
+    "CLE": _CONTINUOUS_REPRESENTATION,
+    "DAE": _DAE_REPRESENTATION,
+    "RD_PDE": _SPATIAL_REPRESENTATION,
+}
+
+# Discrete integer domains become their continuous extent under an ODE/CLE
+# projection; declarations that are already continuous are kept verbatim.
+_CONTINUOUS_DOMAINS = {
+    "nonnegative_integer": "nonnegative_real",
+    "integer": "real",
+}
+
+
+@dataclass(frozen=True)
+class StateOutputSemantics:
+    """Declared meaning of one result state axis entry.
+
+    ``representation``, ``unit``, ``validity_domain`` and ``mapping`` describe
+    what the computed numbers are, not merely what was declared.  An
+    ``IncompleteResult`` carries exactly the same projection as a successful
+    ``SimulationResult`` for the same compiled problem.
+    """
+
+    state_id: str
+    representation: str
+    unit: str
+    unit_determined: bool
+    validity_domain: str
+    continuation: str
+    approximation_ids: tuple[str, ...] = ()
+    mapping: str | None = None
+    volume: float | None = None
+    exact: bool = False
+    jump_semantics: str = "none"
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "approximation_ids", tuple(self.approximation_ids))
+
+
+def _continuous_domain(domain: Any) -> str:
+    if not isinstance(domain, str) or not domain:
+        return "declared_domain"
+    return _CONTINUOUS_DOMAINS.get(_domain_kind(domain), domain)
+
+
+def _mapped_unit_kind(declared_unit: Any, target_unit: Any) -> str | None:
+    """Backend adapter for the shared declared-output-unit classification."""
+
+    return _shared_mapped_unit_kind(declared_unit, target_unit)
+
+
+def _jump_semantics(problem: ProblemSpec, backend: str) -> str:
+    if not problem.scheduled_events:
+        return "none"
+    if backend == "SSA":
+        return "exact_count_jumps"
+    return "deterministic_event_jumps"
+
+
+def _output_semantics(
+    problem: ProblemSpec, backend: str, approximations: Sequence[Any],
+) -> tuple[StateOutputSemantics, ...]:
+    """Project each state axis to an explicit result representation.
+
+    The projection is derived only from the declared ``VariableSpec`` and the
+    problem's ``ApproximationRecord`` fields.  It never infers a concentration
+    or density unit from a positive real number: a record that applies
+    ``x = X/Omega`` must declare the mapped unit, otherwise the reported unit is
+    the explicit ``UNDETERMINED_UNIT`` marker.
+
+    The derived ``approximation_ids`` label is sorted by ID so that two
+    semantically equal problems whose approximation records are merely permuted
+    expose the same label; the declaration tuple itself is not reordered.
+    """
+
+    model = problem.model
+    variables = {item.id: item for item in model.variables}
+    scaled_records = tuple(
+        record for record in approximations
+        if isinstance(record, ApproximationRecord) and record.volume is not None
+    )
+    # Only this derived display tuple is canonicalised.  Everything else below
+    # (volumes, mappings, declaration order) keeps the declared sequence.
+    derived_approximation_ids = tuple(sorted(
+        record.id for record in scaled_records if isinstance(record.id, str)
+    ))
+    volume = float(scaled_records[0].volume) if scaled_records else None
+    if backend == "SSA":
+        volume = None  # exact count process: no volume scaling may be applied
+    base = _BACKEND_REPRESENTATIONS.get(backend, _CONTINUOUS_REPRESENTATION)
+    mapping_text: str | None = None
+    declared_targets: dict[str, str] = {}
+    if volume is not None:
+        for record in scaled_records:
+            scaling = record.scaling if isinstance(record.scaling, Mapping) else None
+            if mapping_text is None and isinstance(scaling, Mapping):
+                candidate = scaling.get("state")
+                if isinstance(candidate, str) and candidate.strip():
+                    mapping_text = candidate
+            units = record.units if isinstance(record.units, Mapping) else {}
+            for ref, expression in units.items():
+                if isinstance(ref, str) and isinstance(expression, str) and ref not in declared_targets:
+                    declared_targets[ref] = expression
+        if mapping_text is None:
+            mapping_text = "x=X/Omega"
+
+    semantics: list[StateOutputSemantics] = []
+    for state_id in model.state_order:
+        variable = variables[state_id]
+        declared_unit = variable.unit
+        declared_domain = variable.domain
+        if backend == "SSA":
+            semantics.append(StateOutputSemantics(
+                state_id=state_id,
+                representation=_COUNT_REPRESENTATION,
+                unit=declared_unit,
+                unit_determined=True,
+                validity_domain=declared_domain if isinstance(declared_domain, str) else "declared_domain",
+                continuation="exact",
+                exact=True,
+                jump_semantics="exact_count_jumps" if problem.scheduled_events else "none",
+            ))
+            continue
+        if volume is None:
+            continuation = (
+                "spatial_finite_volume_extension" if backend == "RD_PDE"
+                else "continuous_extension"
+            )
+            semantics.append(StateOutputSemantics(
+                state_id=state_id,
+                representation=base,
+                unit=declared_unit,
+                unit_determined=True,
+                validity_domain=_continuous_domain(declared_domain),
+                continuation=continuation,
+                jump_semantics=_jump_semantics(problem, backend),
+            ))
+            continue
+        target_unit = declared_targets.get(state_id)
+        if target_unit is None:
+            representation = _SCALED_REPRESENTATION
+            unit = UNDETERMINED_UNIT
+            unit_determined = False
+        else:
+            kind = _mapped_unit_kind(declared_unit, target_unit)
+            representation = (
+                _CONCENTRATION_REPRESENTATION if kind == "concentration" else _SCALED_REPRESENTATION
+            )
+            unit = target_unit
+            unit_determined = True
+        semantics.append(StateOutputSemantics(
+            state_id=state_id,
+            representation=representation,
+            unit=unit,
+            unit_determined=unit_determined,
+            validity_domain=_continuous_domain(declared_domain),
+            continuation="volume_scaled_extension",
+            approximation_ids=derived_approximation_ids,
+            mapping=mapping_text,
+            volume=volume,
+            jump_semantics=_jump_semantics(problem, backend),
+        ))
+    return tuple(semantics)
+
+
+def _semantics_warnings_for_semantics(
+    semantics: Sequence[StateOutputSemantics],
+) -> tuple[Diagnostic, ...]:
+    """Explicitly report every scaled state whose mapped output unit is unknown."""
+
+    diagnostics: list[Diagnostic] = []
+    for index, item in enumerate(semantics):
+        if item.unit_determined:
+            continue
+        diagnostics.append(_diagnostic(
+            "W-MAP-001", f"/output_semantics/{index}/unit",
+            "a declared output unit for a volume-scaled state",
+            {"state": item.state_id, "mapping": item.mapping,
+             "approximation_ids": item.approximation_ids},
+            stage=DiagnosticStage.COMPILE, severity=Severity.WARNING,
+            remedy=(
+                "Declare ApproximationRecord.units (e.g. {'X': 'molecule/L'}). "
+                "The reported unit is explicitly 'undetermined', not the declared count unit."
+            ),
+        ))
+    return tuple(diagnostics)
+
+
 @dataclass(frozen=True)
 class CompiledProblem:
     """An immutable, fully bound and backend-specific simulation recipe."""
@@ -204,12 +425,14 @@ class CompiledProblem:
     output_grid: tuple[float, ...]
     event_plan: tuple[Any, ...]
     approximations: tuple[Any, ...]
+    output_semantics: tuple[StateOutputSemantics, ...]
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "solver", freeze_value(self.solver))
         object.__setattr__(self, "output_grid", tuple(self.output_grid))
         object.__setattr__(self, "event_plan", tuple(self.event_plan))
         object.__setattr__(self, "approximations", tuple(self.approximations))
+        object.__setattr__(self, "output_semantics", tuple(self.output_semantics))
 
     @property
     def scheduled_events(self) -> tuple[Any, ...]:
@@ -249,6 +472,7 @@ class _ResultBase:
     state_axis: tuple[str, ...]
     units: tuple[str, ...]
     validity_domain: tuple[str, ...]
+    output_semantics: tuple[StateOutputSemantics, ...]
     event_log: tuple[Any, ...]
     diagnostics: tuple[Diagnostic, ...]
     rng_metadata: Mapping[str, Any]
@@ -260,14 +484,45 @@ class _ResultBase:
     compiled_digest: str
 
     def __post_init__(self) -> None:
-        object.__setattr__(self, "time", _readonly(self.time, np.float64))
-        object.__setattr__(self, "states", _readonly(self.states, None))
+        object.__setattr__(self, "time", readonly_array(self.time, np.float64))
+        object.__setattr__(self, "states", readonly_array(self.states, None))
         object.__setattr__(self, "axes", tuple(self.axes))
         object.__setattr__(self, "state_axis", tuple(self.state_axis))
         object.__setattr__(self, "units", tuple(self.units))
         object.__setattr__(self, "validity_domain", tuple(self.validity_domain))
+        semantics = tuple(self.output_semantics)
+        object.__setattr__(self, "output_semantics", semantics)
+        expected = len(self.state_axis)
+        if len(semantics) != expected:
+            raise contract_error(
+                "E-SCHEMA-001", "/output_semantics",
+                f"one semantics record per state axis entry ({expected})", len(semantics), stage="run",
+            )
+        if tuple(item.unit for item in semantics) != tuple(self.units):
+            raise contract_error(
+                "E-SCHEMA-001", "/units",
+                "units projected from the per-state output semantics", self.units, stage="run",
+            )
+        if tuple(item.validity_domain for item in semantics) != tuple(self.validity_domain):
+            raise contract_error(
+                "E-SCHEMA-001", "/validity_domain",
+                "validity domains projected from the per-state output semantics",
+                self.validity_domain, stage="run",
+            )
         object.__setattr__(self, "event_log", tuple(freeze_value(item) for item in self.event_log))
-        object.__setattr__(self, "diagnostics", tuple(self.diagnostics))
+        # Undetermined mapped units are an explicit part of the result, never a
+        # silent reuse of the declared count label.  Failure diagnostics of an
+        # IncompleteResult are preserved verbatim and in order; a semantic
+        # warning is appended only when the same (code, stage, path) is not
+        # already present, so re-constructing a result (e.g. dataclasses.replace)
+        # cannot accumulate duplicates.
+        existing = tuple(self.diagnostics)
+        seen = {(item.code, item.stage, item.path) for item in existing}
+        appended = tuple(
+            warning for warning in _semantics_warnings_for_semantics(semantics)
+            if (warning.code, warning.stage, warning.path) not in seen
+        )
+        object.__setattr__(self, "diagnostics", existing + appended)
         object.__setattr__(self, "rng_metadata", freeze_value(self.rng_metadata))
         object.__setattr__(self, "solver", freeze_value(self.solver))
 
@@ -304,7 +559,7 @@ class SensitivityResult(_ResultBase):
 
     def __post_init__(self) -> None:
         super().__post_init__()
-        object.__setattr__(self, "sensitivities", _readonly(self.sensitivities, np.float64))
+        object.__setattr__(self, "sensitivities", readonly_array(self.sensitivities, np.float64))
         object.__setattr__(self, "parameter_axis", tuple(self.parameter_axis))
         object.__setattr__(self, "sensitivity_axes", tuple(self.sensitivity_axes))
         object.__setattr__(self, "sensitivity_units", tuple(self.sensitivity_units))
@@ -346,143 +601,6 @@ class IncompleteResult(_ResultBase):
     reason: str
 
 
-def _readonly(values: Any, dtype: Any) -> np.ndarray:
-    array = np.array(values, dtype=dtype, copy=True)
-    array.setflags(write=False)
-    return array
-
-
-def _diagnostic(
-    code: str, path: str, expected: Any, actual: Any, *,
-    stage: DiagnosticStage | str = DiagnosticStage.COMPILE,
-    severity: Severity = Severity.ERROR,
-    remedy: str = "",
-) -> Diagnostic:
-    return Diagnostic(
-        code=code, severity=severity, stage=stage, path=path,
-        object_ref=None, expected=expected, actual=actual,
-        blocking_scope=stage if severity is Severity.ERROR else None,
-        claim_ids=(), remedy=remedy,
-    )
-
-
-def _default_solver(name: str, problem: ProblemSpec) -> dict[str, Any]:
-    if name in {"ODE", "DDE", "DAE", "RD_PDE"}:
-        return {"method": "RK45", "rtol": 1e-7, "atol": 1e-9, "max_step": None}
-    if name == "SSA":
-        return {"method": "direct", "max_steps": 1_000_000}
-    t0, t1 = problem.time_span
-    return {
-        "method": "euler_maruyama", "dt": (t1 - t0) / 1000.0,
-        "max_steps": 1_000_000, "rtol": None, "atol": None,
-    }
-
-
-def _normalise_solver(name: str, problem: ProblemSpec, solver: Any) -> dict[str, Any]:
-    if solver is None:
-        return _default_solver(name, problem)
-    if isinstance(solver, str):
-        solver = {"method": solver}
-    if not isinstance(solver, Mapping):
-        raise contract_error(
-            "E-SCHEMA-001", "/solver", "a solver name or immutable option mapping", solver,
-            stage="compile",
-        )
-    result = _default_solver(name, problem)
-    result.update(dict(solver))
-    if name == "SSA" and result["method"] in {"direct", "DIRECT"}:
-        result["method"] = "direct"
-    if name == "CLE" and result["method"] in {"euler_maruyama", "Euler-Maruyama", "EM"}:
-        result["method"] = "euler_maruyama"
-    return result
-
-
-def _validate_solver(name: str, solver: Mapping[str, Any]) -> list[Diagnostic]:
-    errors: list[Diagnostic] = []
-    continuous = name in {"ODE", "DDE", "DAE", "RD_PDE"}
-    allowed = {
-        "ODE": {"method", "rtol", "atol", "max_step"},
-        "DDE": {"method", "rtol", "atol", "max_step"},
-        "DAE": {"method", "rtol", "atol", "max_step"},
-        "RD_PDE": {"method", "rtol", "atol", "max_step"},
-        "SSA": {"method", "max_steps"},
-        "CLE": {"method", "dt", "max_steps", "rtol", "atol"},
-    }[name]
-    for key in sorted(set(solver) - allowed):
-        errors.append(_diagnostic("E-CAP-001", f"/solver/{key}", "a supported explicit option", key))
-    method = solver.get("method")
-    valid_method = method in _ODE_METHODS if continuous else method == ("direct" if name == "SSA" else "euler_maruyama")
-    if not valid_method:
-        errors.append(_diagnostic("E-CAP-001", "/solver/method", "a method native to the selected backend", method))
-    if continuous:
-        for key in ("rtol", "atol"):
-            value = solver.get(key)
-            if isinstance(value, bool) or not isinstance(value, numbers.Real) or not math.isfinite(float(value)) or value <= 0:
-                errors.append(_diagnostic("E-NUM-001", f"/solver/{key}", "a finite positive tolerance", value))
-        max_step = solver.get("max_step")
-        if max_step is not None and (
-            isinstance(max_step, bool) or not isinstance(max_step, numbers.Real)
-            or not math.isfinite(float(max_step)) or max_step <= 0
-        ):
-            errors.append(_diagnostic("E-NUM-001", "/solver/max_step", "None or a finite positive step", max_step))
-    else:
-        max_steps = solver.get("max_steps")
-        if isinstance(max_steps, bool) or not isinstance(max_steps, numbers.Integral) or max_steps <= 0:
-            errors.append(_diagnostic("E-NUM-001", "/solver/max_steps", "a positive integer", max_steps))
-    if name == "CLE":
-        dt = solver.get("dt")
-        if isinstance(dt, bool) or not isinstance(dt, numbers.Real) or not math.isfinite(float(dt)) or dt <= 0:
-            errors.append(_diagnostic("E-NUM-001", "/solver/dt", "a finite positive fixed step", dt))
-        # Recorded for provenance/reproducibility; fixed-step EM is not adaptive.
-        for key in ("rtol", "atol"):
-            value = solver.get(key)
-            if value is not None and (
-                isinstance(value, bool) or not isinstance(value, numbers.Real)
-                or not math.isfinite(float(value)) or value <= 0
-            ):
-                errors.append(_diagnostic("E-NUM-001", f"/solver/{key}", "None or a finite positive recorded tolerance", value))
-    return errors
-
-
-def _domain_kind(domain: str) -> str:
-    compact = domain.strip().lower().replace(" ", "").replace("_", "")
-    compact = compact.replace("{", "").replace("}", "").replace("\\", "")
-    if compact in {"nonnegativeinteger", "z>=0", "z0", "z0+", "nonnegativeint", "moleculecount"}:
-        return "nonnegative_integer"
-    if compact in {"integer", "z"}:
-        return "integer"
-    if compact in {"nonnegative", "nonnegativereal", "r>=0", "r0", "r0+"}:
-        return "nonnegative_real"
-    if compact in {"positive", "positivereal", "r>0"}:
-        return "positive"
-    if compact in {"unitinterval", "[0,1]", "probability", "proportion"}:
-        return "unit_interval"
-    return "other"
-
-
-def _state_domain_error(model: Any, x: np.ndarray, *, discrete: bool) -> str | None:
-    for index, variable_id in enumerate(model.state_order):
-        variable = next(item for item in model.variables if item.id == variable_id)
-        value = float(x[index])
-        if not math.isfinite(value):
-            return f"{variable_id} is not finite: {value!r}"
-        kind = _domain_kind(variable.domain)
-        bad = False
-        if kind == "nonnegative_integer":
-            bad = value < 0 or (discrete and not value.is_integer())
-        elif kind == "integer":
-            bad = discrete and not value.is_integer()
-        elif kind == "nonnegative_real":
-            bad = value < 0
-        elif kind == "positive":
-            bad = value <= 0
-        elif kind == "unit_interval":
-            bad = not 0.0 <= value <= 1.0
-        if bad:
-            return f"{variable_id}={value!r} violates {variable.domain} (discrete={discrete})"
-    return None
-
-
 def _delay_values(problem: ProblemSpec) -> tuple[float, ...]:
     delays: list[float] = []
     for index, channel in enumerate(problem.model.channels):
@@ -492,9 +610,10 @@ def _delay_values(problem: ProblemSpec) -> tuple[float, ...]:
         if delay is None:
             delays.append(0.0)
             continue
-        if isinstance(delay, bool) or not isinstance(delay, numbers.Real) or not math.isfinite(float(delay)) or delay < 0:
+        if not _finite_float(delay) or delay < 0:
             raise contract_error(
-                "E-TIME-002", f"/model/channels/{index}/delay", "a finite nonnegative fixed delay",
+                "E-TIME-002", f"/model/channels/{index}/delay",
+                "a finite nonnegative fixed delay representable as float",
                 delay, stage="compile",
             )
         delays.append(float(delay))
@@ -516,7 +635,7 @@ def _history_array(problem: ProblemSpec) -> np.ndarray:
     try:
         start, end = float(phi["start"]), float(phi["end"])
         values = phi["values"]
-    except (KeyError, TypeError, ValueError) as exc:
+    except (KeyError, TypeError, ValueError, OverflowError) as exc:
         raise contract_error(
             "E-SCHEMA-001", "/initial/phi", "finite start/end and explicit state values", phi,
             stage="compile",
@@ -561,10 +680,6 @@ def _initial_array(problem: ProblemSpec) -> np.ndarray:
     return np.asarray(values, dtype=float)
 
 
-def _bound_theta(problem: ProblemSpec) -> dict[str, Any]:
-    return normalized_parameter_bindings(problem)
-
-
 def _volume(problem: ProblemSpec) -> float | None:
     volumes = [item.volume for item in problem.approximations if item.volume is not None]
     if not volumes:
@@ -587,18 +702,6 @@ def _dag_nodes(problem: ProblemSpec) -> list[Any]:
         if isinstance(channel, ReactionSpec) and hasattr(channel.rate_dag, "nodes"):
             nodes.extend(channel.rate_dag.nodes)
     return nodes
-
-
-def _time_varying_input(value: Any) -> bool:
-    if callable(value):
-        return True
-    if isinstance(value, Mapping):
-        if any(key in value for key in ("times", "time", "values", "interpolant", "schedule", "kind")):
-            return value.get("kind", "time_varying") != "constant"
-        return any(_time_varying_input(item) for item in value.values())
-    if isinstance(value, Sequence) and not isinstance(value, (str, bytes, bytearray)):
-        return True
-    return not isinstance(value, numbers.Real) or isinstance(value, bool)
 
 
 def _grid_on_step(problem: ProblemSpec, dt: float) -> bool:
@@ -629,12 +732,30 @@ def validate_compilation(problem: ProblemSpec, backend: Any, solver: Any = None)
         return ValidationReport(tuple(diagnostics))
     if not isinstance(problem, ProblemSpec) or not base.ok:
         return ValidationReport(tuple(diagnostics))
-    if name == "DAE":
-        from .dae import validate_dae_compilation
-        return validate_dae_compilation(problem, solver)
-    if name == "RD_PDE":
-        from .spatial import validate_rd_compilation
-        return validate_rd_compilation(problem, solver)
+    if name in {"DAE", "RD_PDE"}:
+        if name == "DAE":
+            from .dae import validate_dae_compilation
+            delegated = validate_dae_compilation(problem, solver)
+        else:
+            from .spatial import validate_rd_compilation
+            delegated = validate_rd_compilation(problem, solver)
+        # Neither backend applies the Omega state mapping, so a record that
+        # declares one is contradictory and must not yield a compiled artifact.
+        scaling_errors = tuple(
+            _diagnostic(
+                "E-APPROX-001", f"/approximations/{index}/volume",
+                f"no volume/state mapping on the {name} backend", approximation.volume,
+                remedy=(
+                    "Declare the mapping only for ODE/CLE/DDE, which evaluate "
+                    "x=X/Omega, or drop the volume record."
+                ),
+            )
+            for index, approximation in enumerate(problem.approximations)
+            if isinstance(approximation, ApproximationRecord) and approximation.volume is not None
+        )
+        if scaling_errors:
+            return delegated.merge(ValidationReport(scaling_errors))
+        return delegated
 
     try:
         solver_values = _normalise_solver(name, problem, solver)
@@ -689,18 +810,6 @@ def validate_compilation(problem: ProblemSpec, backend: Any, solver: Any = None)
                 "a parseable propensity unit compatible with 1/time", unit, remedy=str(exc),
             ))
 
-    valid_volumes: list[float] = []
-    for index, approximation in enumerate(problem.approximations):
-        if approximation.volume is None:
-            continue
-        value = approximation.volume
-        if isinstance(value, bool) or not isinstance(value, numbers.Real) or not math.isfinite(float(value)) or value <= 0:
-            diagnostics.append(_diagnostic("E-APPROX-001", f"/approximations/{index}/volume", "a finite positive Omega", value))
-        else:
-            valid_volumes.append(float(value))
-    if valid_volumes and any(item != valid_volumes[0] for item in valid_volumes[1:]):
-        diagnostics.append(_diagnostic("E-APPROX-001", "/approximations", "one consistent positive volume", valid_volumes))
-
     if name == "SSA":
         if problem.approximations:
             diagnostics.append(_diagnostic(
@@ -734,7 +843,7 @@ def validate_compilation(problem: ProblemSpec, backend: Any, solver: Any = None)
 
     if name == "CLE":
         dt = solver_values.get("dt")
-        if isinstance(dt, numbers.Real) and not isinstance(dt, bool) and math.isfinite(float(dt)) and dt > 0:
+        if _finite_float(dt) and dt > 0:
             if not _grid_on_step(problem, float(dt)):
                 diagnostics.append(_diagnostic(
                     "E-TIME-002", "/output_grid",
@@ -742,10 +851,11 @@ def validate_compilation(problem: ProblemSpec, backend: Any, solver: Any = None)
                     remedy="Choose a compatible fixed dt; no silent interpolation or partial event step is used.",
                 ))
 
-    if diagnostics:
+    # Warnings alone must not skip the core/initial propensity check, which is
+    # what proves a problem can actually be evaluated by the reaction core.
+    if any(item.severity is Severity.ERROR for item in diagnostics):
         return ValidationReport(tuple(diagnostics))
 
-    # Validate the actual core and initial propensity evaluation, not just schema.
     try:
         core = _reaction_core()
         x0 = _initial_array(problem)
@@ -784,6 +894,7 @@ def compile(problem: ProblemSpec, backend: Any, solver: Any = None, precision: s
     assert name in _SUPPORTED_BACKENDS
     capability = backend_capability(name)
     solver_values = freeze_value(_normalise_solver(name, problem, solver))
+    approximations = tuple(problem.approximations)
     # Re-read immutable problem fields only after validation has completely passed.
     return CompiledProblem(
         problem=problem, backend=name, version=BACKEND_VERSION,
@@ -791,7 +902,8 @@ def compile(problem: ProblemSpec, backend: Any, solver: Any = None, precision: s
         capability_fingerprint=stable_digest(capability),
         model_digest=problem.model_digest, problem_digest=problem.problem_digest,
         parent_digest=problem.parent_digest, output_grid=tuple(float(item) for item in problem.output_grid),
-        event_plan=tuple(problem.scheduled_events), approximations=tuple(problem.approximations),
+        event_plan=tuple(problem.scheduled_events), approximations=approximations,
+        output_semantics=_output_semantics(problem, name, approximations),
     )
 
 
@@ -804,60 +916,17 @@ def _compiled(compiled: Any) -> CompiledProblem:
     return compiled
 
 
-def _state_vector(compiled: CompiledProblem, x: Any, *, discrete: bool = False) -> np.ndarray:
-    array = np.asarray(x, dtype=float)
-    expected = (len(compiled.problem.model.state_order),)
-    if array.shape != expected:
-        raise contract_error("E-SCHEMA-001", "/x", f"shape {expected} in fixed state order", array.shape, stage="run")
-    error = _state_domain_error(compiled.problem.model, array, discrete=discrete)
-    if error is not None:
-        raise contract_error("E-STATE-001", "/x", "a finite state inside every declared domain", error, stage="run")
-    return array
+def _runtime_time(t: Any) -> float:
+    """Convert one user-supplied evaluation time through the legacy ``float()`` whitelist.
 
+    ``float(10**400)`` raises ``OverflowError``; a runtime evaluator must report
+    that as the same ``E-NUM-001`` diagnostic the reaction core uses for ``/t``.
+    """
 
-def _same_mapping(left: Any, right: Mapping[str, Any]) -> bool:
-    if not isinstance(left, Mapping) or set(left) != set(right):
-        return False
-    for key in left:
-        a, b = left[key], right[key]
-        if isinstance(a, Mapping) and "value" in a:
-            a = a["value"]
-        try:
-            if not bool(np.array_equal(np.asarray(a), np.asarray(b))):
-                return False
-        except (TypeError, ValueError):
-            if a != b:
-                return False
-    return True
-
-
-def _normalized_theta(problem: ProblemSpec, theta: Mapping[str, Any]) -> dict[str, Any]:
-    parameters = {
-        item.id: item for item in problem.model.parameters if isinstance(item, ParameterSpec)
-    }
-    result: dict[str, Any] = {}
-    for name, binding in theta.items():
-        parameter = parameters.get(name)
-        result[name] = (
-            binding_value_in_declared_unit(parameter, binding) if parameter is not None else binding
-        )
-    return result
-
-
-def _runtime_environment(
-    compiled: CompiledProblem, theta: Any, context: Any, u: Any,
-) -> tuple[dict[str, Any], Any, Any]:
-    bound = _bound_theta(compiled.problem)
-    if theta is not None and not _same_mapping(_normalized_theta(compiled.problem, theta), bound):
-        raise contract_error(
-            "E-REF-001", "/theta", "the exact read-only parameter bindings in CompiledProblem", theta,
-            stage="run", remedy="Derive and compile a new ProblemSpec for a parameter scan or intervention.",
-        )
-    if context is not None and context != compiled.problem.context:
-        raise contract_error("E-CONTEXT-001", "/context", "the compiled context", context, stage="run")
-    if u is not None and u != compiled.problem.inputs:
-        raise contract_error("E-REF-001", "/u", "the compiled inputs", u, stage="run")
-    return bound, compiled.problem.context, compiled.problem.inputs
+    number = float_or_none(t)
+    if number is None:
+        raise contract_error("E-NUM-001", "/t", "a finite real scalar", t, stage="run")
+    return number
 
 
 def _core_drift(
@@ -900,7 +969,7 @@ def drift(
     compiled = _compiled(compiled)
     state = _state_vector(compiled, x)
     theta_value, context_value, u_value = _runtime_environment(compiled, theta, context, u)
-    return _core_drift(compiled, state, float(t), theta_value, context_value, u_value)
+    return _core_drift(compiled, state, _runtime_time(t), theta_value, context_value, u_value)
 
 
 def noise_matrix(
@@ -910,7 +979,7 @@ def noise_matrix(
     compiled = _compiled(compiled)
     state = _state_vector(compiled, x)
     theta_value, context_value, u_value = _runtime_environment(compiled, theta, context, u)
-    return _core_noise(compiled, state, float(t), theta_value, context_value, u_value)
+    return _core_noise(compiled, state, _runtime_time(t), theta_value, context_value, u_value)
 
 
 def diffusion(
@@ -933,7 +1002,7 @@ def drift_jacobian(
     omega = _volume(compiled.problem)
     core_x = state if omega is None else omega * state
     jacobian_a = np.asarray(_reaction_core().propensity_jacobian(
-        compiled.problem.model, core_x, theta_value, float(t),
+        compiled.problem.model, core_x, theta_value, _runtime_time(t),
         context=context_value, u=u_value, continuous=True,
     ), dtype=float)
     matrix = np.asarray(_reaction_core().state_change_matrix(compiled.problem.model), dtype=float)
@@ -1061,33 +1130,8 @@ def _apply_events(
     return state, parameters, log, frozenset(consumed)
 
 
-def _result_fields(compiled: CompiledProblem, rng_metadata: Mapping[str, Any]) -> dict[str, Any]:
-    model = compiled.problem.model
-    variables = {item.id: item for item in model.variables}
-    ordered = tuple(variables[item] for item in model.state_order)
-    return {
-        "time_axis": "time", "state_axis": tuple(model.state_order),
-        "units": tuple(item.unit for item in ordered),
-        "validity_domain": tuple(item.domain for item in ordered),
-        "backend": compiled.backend, "solver": compiled.solver, "precision": compiled.precision,
-        "model_digest": compiled.model_digest, "problem_digest": compiled.problem_digest,
-        "compiled_digest": compiled.digest, "rng_metadata": rng_metadata,
-    }
-
-
 def _dtype(compiled: CompiledProblem) -> Any:
     return np.float64 if compiled.precision == "float64" else np.float32
-
-
-def _incomplete(
-    compiled: CompiledProblem, time: Sequence[float], states: Any, event_log: Sequence[Any],
-    diagnostics: Sequence[Diagnostic], rng_metadata: Mapping[str, Any], reason: str,
-) -> IncompleteResult:
-    return IncompleteResult(
-        kind="incomplete", time=np.asarray(time), states=np.asarray(states),
-        axes=("time", "state"), event_log=tuple(event_log), diagnostics=tuple(diagnostics),
-        reason=reason, **_result_fields(compiled, rng_metadata),
-    )
 
 
 def _simulate_ode(compiled: CompiledProblem, rng: np.random.Generator, metadata: Mapping[str, Any]) -> SimulationResult | IncompleteResult:
@@ -1377,10 +1421,10 @@ def _simulate_ode_sensitivities(
             compiled, (), np.empty((0, state_count)), (), exc.report.diagnostics, metadata, str(exc),
         )
 
-    variables = {item.id: item for item in problem.model.variables}
     parameters = {item.id: item for item in problem.model.parameters}
+    state_units = {item.state_id: item.unit for item in compiled.output_semantics}
     sensitivity_units = tuple(
-        f"({variables[state].unit})/({parameters[parameter].unit})"
+        f"({state_units[state]})/({parameters[parameter].unit})"
         for state in problem.model.state_order for parameter in parameter_order
     )
     return SensitivityResult(
@@ -1692,7 +1736,8 @@ def simulate(
 
 __all__ = [
     "BACKEND_VERSION", "BackendCapability", "CompiledProblem", "EnsembleResult",
-    "IncompleteResult", "SensitivityResult", "SimulationResult", "backend_capability", "capability_for",
+    "IncompleteResult", "SensitivityResult", "SimulationResult", "StateOutputSemantics",
+    "UNDETERMINED_UNIT", "backend_capability", "capability_for",
     "cle_capability", "compile", "compile_problem", "dde_capability", "diffusion", "drift",
     "drift_jacobian", "noise_matrix", "ode_capability", "simulate", "ssa_capability",
     "validate_compilation",

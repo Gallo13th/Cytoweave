@@ -11,13 +11,15 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from dataclasses import fields, is_dataclass
+from functools import partial
 import math
 import numbers
-from typing import Any, NoReturn
+from typing import Any
 
 import numpy as np
 
-from .errors import ContractError, FrozenMap, contract_error
+from .errors import ContractError, FrozenMap, contract_fail
+from .lifecycle_state import Action, LifecycleState, ensure_transition
 from .rates import RateDAG, constant, scale
 from .specs import (
     DAEInitial,
@@ -45,24 +47,7 @@ _TARGET_ONLY_KINDS = frozenset({"target_only", "entity", "gene", "protein", "tra
 _REACTION_TARGET_KINDS = frozenset({"reaction", "channel", "reaction_channel"})
 
 
-def _fail(
-    code: str,
-    path: str,
-    expected: Any,
-    actual: Any,
-    *,
-    stage: str = "compile",
-    remedy: str = "",
-) -> NoReturn:
-    raise contract_error(
-        code,
-        path,
-        expected,
-        actual,
-        stage=stage,
-        blocking_scope=stage,
-        remedy=remedy,
-    )
+_fail = partial(contract_fail, stage="compile")
 
 
 def _plain(value: Any) -> Any:
@@ -210,6 +195,12 @@ def apply_structural_intervention(model: ModelSpec, directive: InterventionDirec
 
     if not isinstance(model, ModelSpec):
         _fail("E-SCHEMA-001", "/model", "ModelSpec", type(model).__name__)
+    # Lifecycle precondition guard (constraint-system §3.5.1): structure
+    # directives act on model declarations before binding.  A ModelSpec type
+    # does not record its validation state, so use the conservative
+    # MODEL_VALIDATED state; the guard changes neither the returned digests nor
+    # the diagnostics below.
+    ensure_transition(LifecycleState.MODEL_VALIDATED, Action.APPLY_STRUCTURE)
     targets = _targets(directive)
     if directive.stage is not DirectiveStage.STRUCTURE:
         _fail("E-INT-001", "/directive/stage", "structure before problem binding", directive.stage)
@@ -371,6 +362,12 @@ def apply_problem_override(problem: ProblemSpec, directive: InterventionDirectiv
 
     if not isinstance(problem, ProblemSpec):
         _fail("E-SCHEMA-001", "/problem", "ProblemSpec", type(problem).__name__, stage="problem")
+    # Lifecycle precondition guard (constraint-system §3.5.1): overrides act on a
+    # bound ProblemSpec before compilation.  The ProblemSpec type does not
+    # distinguish BOUND from OVERRIDE_APPLIED, so guard from the conservative
+    # BOUND state (repeated overrides stay legal through the table's
+    # OVERRIDE_APPLIED self-loop).  No digest or diagnostic semantics change.
+    ensure_transition(LifecycleState.BOUND, Action.APPLY_OVERRIDE)
     _targets(directive)
     if directive.stage is not DirectiveStage.OVERRIDE:
         _fail(

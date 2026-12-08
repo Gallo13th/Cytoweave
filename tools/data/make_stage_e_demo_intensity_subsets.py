@@ -3,7 +3,10 @@
 Sources (fixed, mirrored under ``local-data/stage_f1_sources/``):
 
 * PRIDE PXD006847 MaxQuant ``proteinGroups`` LFQ intensities (HeLa);
-* PLOS Biology 2024 supplementary LC-MS metabolite peak areas (Drosophila embryos).
+* PLOS Biology 2024 supplementary LC-MS metabolite peak areas from *Anopheles
+  gambiae* embryos (Itoe et al. 2024, malaria vector, NCBI taxon 7165).
+  This is NOT Drosophila; the fixed Rhea/UniProt structural evidence used by
+  other stages is independently Drosophila melanogaster (taxon 7227).
 
 Written fixtures:
 

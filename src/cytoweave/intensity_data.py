@@ -33,7 +33,6 @@ from .data import (
     _array,
     _fail,
     _read_npz,
-    _readonly,
     _text_scalar,
     _validate_claims,
     _validate_coordinates,
@@ -41,6 +40,8 @@ from .data import (
     _validate_latent_decoder,
     _validate_time,
 )
+from ._numeric import readonly_array
+from ._omics_checks import observation_readiness, validate_missing_reasons, validate_observed_variables
 from .errors import ContractError, FrozenMap, ValidationReport
 from .observation import DataBinding
 from .specs import stable_digest
@@ -75,8 +76,8 @@ class IntensityDataset:
     readiness: DataReadinessReport
 
     def __post_init__(self) -> None:
-        object.__setattr__(self, "values", _readonly(self.values, np.float64))
-        object.__setattr__(self, "missing_mask", _readonly(self.missing_mask, bool))
+        object.__setattr__(self, "values", readonly_array(self.values, np.float64))
+        object.__setattr__(self, "missing_mask", readonly_array(self.missing_mask, bool))
         object.__setattr__(self, "axes", tuple(self.axes))
         object.__setattr__(self, "state_refs", tuple(self.state_refs))
         object.__setattr__(self, "missing_reasons", tuple(self.missing_reasons))
@@ -150,46 +151,22 @@ def _validate_intensities(
     axes = tuple(str(item) for item in raw_axes.tolist())
     if any(not axis or axis.strip() != axis for axis in axes) or len(set(axes)) != len(axes):
         _fail("E-SCHEMA-001", "/axes", "unique, non-empty, trimmed axis names", axes)
-    return _readonly(values, np.float64), _readonly(missing, bool), axes
+    return readonly_array(values, np.float64), readonly_array(missing, bool), axes
 
 
-def _validate_missing_reasons(
-    arrays: Mapping[str, np.ndarray], missing: np.ndarray,
-) -> tuple[str, ...]:
-    if "missing_reason" not in arrays:
-        if np.any(missing):
-            _fail("E-SCHEMA-001", "/missing_reason", "a reason for every explicitly masked element", "missing")
-        return ()
-    raw = arrays["missing_reason"]
-    if raw.dtype.kind != "U" or not (raw.ndim == 0 or raw.shape == missing.shape):
-        _fail(
-            "E-SCHEMA-001", "/missing_reason",
-            "a scalar Unicode reason or a Unicode array with missing_mask shape",
-            {"shape": raw.shape, "dtype": raw.dtype.str},
-        )
-    if raw.ndim == 0:
-        reason = str(raw.item()).strip()
-        if np.any(missing) and not reason:
-            _fail("E-SCHEMA-001", "/missing_reason", "a non-empty reason for masked elements", reason)
-        return (reason,) if reason and np.any(missing) else ()
-    reasons = raw[missing]
-    if reasons.size and any(not str(item).strip() for item in reasons.tolist()):
-        _fail("E-SCHEMA-001", "/missing_reason", "a non-empty reason at every masked element", "empty reason")
-    return tuple(dict.fromkeys(str(item).strip() for item in reasons.tolist()))
+def _intensity_variable_is_invalid(variable: Mapping[str, Any]) -> bool:
+    return variable.get("data_type") not in {"float", "real"}
 
 
 def _validate_observed_variables(binding: DataBinding, semantics: str) -> None:
-    if semantics not in INTENSITY_SEMANTICS:
-        _fail("E-OBS-001", "/semantics", f"one of {sorted(INTENSITY_SEMANTICS)}", semantics)
-    for index, variable in enumerate(binding.observation_spec.observed_variables):
-        if variable.get("data_type") not in {"float", "real"}:
-            _fail("E-OBS-001", f"/observed_variables/{index}", "continuous float intensities", variable)
-        if variable.get("semantics") != semantics:
-            _fail(
-                "E-REF-001", f"/observed_variables/{index}/semantics", semantics,
-                variable.get("semantics"),
-                remedy="The NPZ semantics and observation metadata must describe the same intensity variable.",
-            )
+    validate_observed_variables(
+        binding, semantics,
+        allowed_semantics=INTENSITY_SEMANTICS,
+        rejects_variable=_intensity_variable_is_invalid,
+        variable_expected="continuous float intensities",
+        semantics_remedy="The NPZ semantics and observation metadata must describe the same intensity variable.",
+        fail=_fail,
+    )
 
 
 def _validate_censoring(
@@ -286,7 +263,7 @@ def load_intensity_data(binding: DataBinding, path: str | os.PathLike[str]) -> I
     if len(binding.kernel.state_refs) > 1 and coordinates["state_ref"] != binding.kernel.state_refs:
         _fail("E-REF-001", "/coordinate__state_ref", binding.kernel.state_refs, coordinates["state_ref"])
 
-    reasons = _validate_missing_reasons(arrays, missing)
+    reasons = validate_missing_reasons(arrays, missing, fail=_fail)
     detection_limit = binding.kernel.operator_ref.get("detection_limit")
     raw_reason = arrays.get("missing_reason")
     reason_array = raw_reason if raw_reason is not None and raw_reason.shape == missing.shape else None
@@ -297,14 +274,10 @@ def load_intensity_data(binding: DataBinding, path: str | os.PathLike[str]) -> I
     _validate_latent_decoder(binding)
 
     spec = binding.observation_spec
-    readiness = DataReadinessReport(
-        observation_binding_ready=True,
-        simulation_ready=False,
-        fit_ready=False,
-        identify_ready=False,
+    readiness = observation_readiness(
+        DataReadinessReport,
         time_kind=time["kind"],
         n_time_slices=n_slices,
-        scope="observation_binding_only",
         disabled_claims=_DISABLED_CLAIMS,
     )
     return IntensityDataset(

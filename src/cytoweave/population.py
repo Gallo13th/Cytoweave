@@ -13,13 +13,8 @@ from typing import Any
 
 import numpy as np
 
+from ._numeric import readonly_array
 from .errors import FrozenMap, contract_error, freeze_value
-
-
-def _readonly(values: Any, dtype: Any = np.float64) -> np.ndarray:
-    array = np.array(values, dtype=dtype, copy=True)
-    array.setflags(write=False)
-    return array
 
 
 @dataclass(frozen=True)
@@ -45,7 +40,7 @@ class PopulationKernel:
 
     def __post_init__(self) -> None:
         for name in ("support", "integration_weights", "birth_rate", "death_rate", "division_kernel", "local_net_source"):
-            object.__setattr__(self, name, _readonly(getattr(self, name)))
+            object.__setattr__(self, name, readonly_array(getattr(self, name)))
         object.__setattr__(self, "metadata", FrozenMap(self.metadata or {}))
         n = len(self.support)
         if n == 0 or self.support.ndim != 1 or not np.all(np.isfinite(self.support)):
@@ -65,7 +60,7 @@ class PopulationKernel:
 
     @property
     def daughters_per_division(self) -> np.ndarray:
-        result = _readonly(self.division_kernel @ self.integration_weights)
+        result = readonly_array(self.division_kernel @ self.integration_weights)
         return result
 
 
@@ -81,7 +76,7 @@ class PopulationDensity:
 
     def __post_init__(self) -> None:
         for name in ("values", "support", "integration_weights"):
-            object.__setattr__(self, name, _readonly(getattr(self, name)))
+            object.__setattr__(self, name, readonly_array(getattr(self, name)))
         object.__setattr__(self, "metadata", FrozenMap(self.metadata or {}))
         if self.values.shape != self.support.shape or self.integration_weights.shape != self.support.shape:
             raise contract_error("E-SCHEMA-001", "/density", "matching value, support and weight axes", {"values": self.values.shape, "support": self.support.shape, "weights": self.integration_weights.shape}, stage="run")
@@ -129,7 +124,7 @@ def nonlocal_adjoint_apply(test_function: Any, kernel: PopulationKernel) -> np.n
     phi = _vector(test_function, kernel, "/test_function", nonnegative=False)
     daughter_test = np.sum(kernel.division_kernel * kernel.integration_weights[None, :] * phi[None, :], axis=1)
     result = kernel.birth_rate * (daughter_test - phi) - kernel.death_rate * phi + kernel.local_net_source * phi
-    result = _readonly(result)
+    result = readonly_array(result)
     return result
 
 

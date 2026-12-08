@@ -22,6 +22,7 @@ from dataclasses import dataclass
 import math
 from typing import Any
 
+from ._omics_report import ConstraintIdMixin, ReportMixin
 from .constraints import ConstraintReport, ObjectiveReport, objective
 from .data import CountDataset
 from .errors import FrozenMap, contract_error
@@ -88,7 +89,7 @@ class RealOmicsModalityInput:
 
 
 @dataclass(frozen=True)
-class RealJointOmicsBundle:
+class RealJointOmicsBundle(ConstraintIdMixin):
     """A joint problem plus independent per-modality constraint bundles."""
 
     source_problem: ProblemSpec
@@ -106,13 +107,9 @@ class RealJointOmicsBundle:
     def modality_order(self) -> tuple[str, ...]:
         return tuple(self.summary["modality_order"])
 
-    @property
-    def constraint_ids(self) -> tuple[str, ...]:
-        return tuple(self.summary["added_constraint_ids"])
-
 
 @dataclass(frozen=True)
-class RealJointOmicsEvaluation:
+class RealJointOmicsEvaluation(ReportMixin):
     """Joint objective with separate modality reports and likelihood records."""
 
     constraint_report: ConstraintReport
@@ -127,10 +124,6 @@ class RealJointOmicsEvaluation:
         object.__setattr__(
             self, "summary", self.summary if isinstance(self.summary, FrozenMap) else FrozenMap(self.summary),
         )
-
-    @property
-    def report(self) -> ConstraintReport:
-        return self.constraint_report
 
 
 def _context_provenance(item: RealOmicsModalityInput) -> None:

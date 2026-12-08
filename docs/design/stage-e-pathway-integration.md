@@ -1,7 +1,7 @@
 # Cytoweave Stage E：单位化、可插拔通路整合规范
 
 > 版本：v0.6
-> 状态：**E0–E3 `IMPLEMENTED`**。E0／E1 已支持同一模块的多实例化（`instance_id` 命名空间、实例级端口引用、约束处置、需求评估与证书重验）；E2 已实现 Reactome 固定 release／快照摘要适配、版本化实体映射、独立动力学覆盖与冲突报告；E3 已在同一合成 E1 潜在系统上实现转录组、蛋白组和代谢组的独立观测、单位校准、联合约束与条件似然聚合。真实记录只能经由 `PathwayModuleSpec` 进入 E1，真实组学尚未接入；联合观测仍不自动开启 `simulate / fit / identify` 门禁。
+> 状态：**E0–E3 `IMPLEMENTED`**。E0／E1 已支持同一模块的多实例化（`instance_id` 命名空间、实例级端口引用、约束处置、需求评估与证书重验）；E2 已实现 Reactome 固定 release／快照摘要适配、版本化实体映射、独立动力学覆盖与冲突报告；E3 已在同一合成 E1 潜在系统上实现转录组、蛋白组和代谢组的独立观测、单位校准、联合约束与条件似然聚合。真实记录只能经由 `PathwayModuleSpec` 进入 E1；真实组学观测接入的演示与观测核已分别实现（见 [Stage E 真实组学演示](stage-e-real-omics-demo.md) 与 [Stage F1 强度观测核](stage-f1-intensity-observation.md)），但真实参数拟合、绝对定量与唯一动力学识别仍未开启；联合观测仍不自动开启 `simulate / fit / identify` 门禁。
 > 上游规范：[AIVC 可组装约束系统：数学形式化与函数设计](constraint-system.md#design-composition)；[AIVC 数据语义边界与可机器检查约束](data-boundaries.md)。  
 > 数学优先级：反应通道、生成元、守恒、量纲和近似前提优先；数据库名称、通路名称和软件便捷性其次。
 
@@ -714,7 +714,7 @@ E0 的合成契约测试已覆盖模块 schema、端口类型、单所有者、�
 
 实现位于 `src/cytoweave/pathway_omics.py`，合成实例位于 `src/cytoweave/pathway_e3_examples.py`，验收位于 `tests/test_pathway_e3.py`。可执行可视化实例见 [E3 三模态联合观测 Notebook](../../notebooks/stage_e3_joint_omics.ipynb)，其中展示三模态校准、九项统计残差、条件似然分解以及缺预测和时间角色门禁。`ObservationCalibration` 用 `molecule/mM` 响应显式连接连续浓度和计数均值；未经校准的 `mM` 模拟输入会被现有单位门禁拒绝。`JointOmicsConstraintBundle` 只追加约束，不改状态轴或反应通道；`JointOmicsEvaluation` 分别保存三个 `LogProb`，再把它们与统计 SOFT 项聚合为一个完全分解的 `ObjectiveReport`。
 
-当前仅实现合成原始计数路线，尚未实现真实蛋白强度、代谢相对强度或通量观测核。单快照和伪时序 FPE 约束保持 `NOT_TESTABLE`；仪器响应、绝对分子数、绝对速率和唯一动力学仍不可识别，`simulate_ready / fit_ready / identify_ready / soft_differentiable_fit_ready` 均未开启。
+当前 E3 合成路线仍只使用计数观测；真实蛋白组强度与代谢相对强度的观测核已在 Stage F1 实现（`lognormal_intensity_kernel`），真实记录的同细胞联合只作声明级演示，通量观测核仍未实现。单快照和伪时序 FPE 约束保持 `NOT_TESTABLE`；仪器响应、绝对分子数、绝对速率和唯一动力学仍不可识别，`simulate_ready / fit_ready / identify_ready / soft_differentiable_fit_ready` 均未开启。
 
 真实通路和真实组学只有在上述合成契约通过后才进入；真实数据存储与模型运行按项目约定使用远端数据环境，本地仍保留轻量契约测试。
 

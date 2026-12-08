@@ -22,6 +22,7 @@ from typing import Any, NoReturn
 
 import numpy as np
 
+from ._jsonptr import pointer_token as _pointer_token
 from .errors import ContractError, contract_error
 
 
@@ -73,10 +74,6 @@ def _fail(
         blocking_scope="run" if stage == "run" else "model",
         remedy=remedy,
     )
-
-
-def _pointer_token(value: str) -> str:
-    return value.replace("~", "~0").replace("/", "~1")
 
 
 def _identifier(value: Any, path: str) -> str:
@@ -287,15 +284,59 @@ class RateNode:
         }
 
     @classmethod
-    def from_dict(cls, data: Mapping[str, Any]) -> "RateNode":
+    def _from_trusted_record(cls, record: Mapping[str, Any]) -> "RateNode":
+        """Build one node from an already-admitted field record.
+
+        This is the single construction path shared by the strict serializer
+        (:func:`cytoweave.serialization._decode_node`, whose record has
+        already passed the strict tree prechecks) and the deprecated lenient
+        ``RateNode.from_dict(..., strict=False)`` escape hatch.  The
+        serializer must call this instead of :meth:`from_dict`, otherwise
+        strict decoding would recurse; the lenient node reader must call it
+        instead of :meth:`from_dict` too, otherwise the escape hatch would
+        silently become strict.
+
+        The record is *trusted* only with respect to strict-JSON concerns
+        (field whitelist, NFC keys/strings, safe integers, non-finite
+        numbers, ``__type__``); those prechecks belong to the caller that
+        decides how strict the record must be.  Every :class:`RateNode`
+        semantic invariant still runs in ``__post_init__`` and reports paths
+        relative to the node root (``/id``, ``/params/...``).
+        """
+
         return cls(
-            id=data["id"],
-            op=data["op"],
-            params=data.get("params", {}),
-            dependencies=tuple(data.get("dependencies", ())),
-            unit=data.get("unit"),
-            metadata=data.get("metadata", {}),
+            id=record["id"],
+            op=record["op"],
+            params=record.get("params", {}),
+            dependencies=tuple(record.get("dependencies", ())),
+            unit=record.get("unit"),
+            metadata=record.get("metadata", {}),
         )
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any], *, strict: bool = True) -> "RateNode":
+        """Decode one pure-data node mapping through the shared strict reader.
+
+        The default is strict: the same field whitelist, required-field,
+        NFC string/key, JSON-safe integer, finite-float and reflective
+        ``__type__`` checks used by the ``RateDAG`` payload reader run here,
+        with JSON-Pointer paths relative to this node root (``/typo``,
+        ``/params/value``).  A node nested in a DAG therefore reports the
+        identical diagnostics prefixed with ``/nodes/<index>``.  Only the
+        node itself is validated -- DAG structure (unique IDs, dependencies,
+        output) is not invented or resolved.
+
+        ``strict=False`` is a temporary deprecation escape hatch reproducing
+        the pre-2026-12 behaviour (unknown fields are dropped and no strict
+        scalar checks run).  It must not be used for new payloads.
+        """
+
+        if strict:
+            # Local import keeps the rates<->serialization dependency acyclic.
+            from .serialization import _decode_node, _strict_tree
+
+            return _decode_node(_strict_tree(data, ""), "")
+        return cls._from_trusted_record(data)
 
 
 def _require_arity(node: RateNode, arity: int) -> None:
@@ -388,20 +429,46 @@ class RateDAG:
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> "RateDAG":
-        if data.get("kind", "RateDAG") != "RateDAG":
-            _fail("E-SERIAL-001", "/kind", "RateDAG", data.get("kind"))
-        return cls(
-            nodes=tuple(RateNode.from_dict(node) for node in data["nodes"]),
-            output=data["output"],
-            metadata=data.get("metadata", {}),
-        )
+        """Decode a pure-data DAG mapping through the shared strict validator.
+
+        ``from_dict`` and :meth:`from_json` share one strict payload
+        validator (:mod:`cytoweave.serialization`): unknown DAG/node fields,
+        non-NFC strings and keys, integers outside the JSON safe range,
+        non-finite floats and reflective ``__type__`` keys are rejected with
+        the same error code and JSON-Pointer path as the text entry points,
+        instead of being silently dropped.  Records emitted by
+        :meth:`to_dict` (including the legacy optional ``kind`` field and
+        tuples in place of JSON arrays) still round-trip.
+
+        The former lenient ``strict=False`` mapping reader has been retired:
+        every mapping is validated strictly, and passing a ``strict``
+        keyword is a :class:`TypeError`.
+        """
+
+        # Local import keeps the rates<->serialization dependency acyclic.
+        from .serialization import decode_rate_dag_payload
+
+        return decode_rate_dag_payload(data)
 
     def to_json(self) -> str:
         return json.dumps(self.to_dict(), ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
 
     @classmethod
     def from_json(cls, text: str) -> "RateDAG":
-        return cls.from_dict(json.loads(text))
+        """Decode legacy bare DAG text through the shared strict reader.
+
+        Backward compatible for valid bare records emitted by
+        :meth:`to_json`; duplicate keys, ``NaN``/``Infinity``, unknown
+        fields, non-NFC strings and unsafe integers now raise
+        :class:`ContractError` instead of being silently accepted or
+        dropped.  The v1 exchange envelope lives in
+        :mod:`cytoweave.serialization`.
+        """
+
+        # Local import keeps the rates<->serialization dependency acyclic.
+        from .serialization import decode_rate_dag_text
+
+        return decode_rate_dag_text(text)
 
     @property
     def digest(self) -> str:

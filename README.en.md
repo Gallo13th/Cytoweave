@@ -33,7 +33,7 @@ cd Cytoweave
 python -m pip install -e ".[notebooks]"
 ```
 
-For the core library alone (without notebook dependencies), `python -m pip install -e .` suffices; the only runtime dependencies are NumPy and SciPy.
+For the core library alone (without notebook dependencies), `python -m pip install -e .` suffices; the only runtime dependencies are NumPy and SciPy. The wheel ships the library only and does not include the fixed `tests/fixtures/` snapshots; example helpers that rely on default fixture paths must run inside a repository checkout or receive an explicit fixture path.
 
 ## Quick start
 
@@ -62,23 +62,25 @@ Start at [`docs/index.md`](docs/index.md). The authoritative design documents ar
 | [Architecture and module map](docs/architecture.md) | Compilation pipeline, package layout, module responsibilities, gates, and error contracts |
 | [AIVC research overview](docs/design/aivc-overview.md) | Research goals, system boundaries, and technical approach |
 | [Composable constraint system: mathematics and function design](docs/design/constraint-system.md) | Core mathematical objects, function contracts, acceptance gates, and issue crosswalk |
+| [Function design rules](docs/design/function-design-rules.md) | Naming, function-contract classes, inputs/outputs, boundary conditions, errors, and side effects |
+| [Data structure specification](docs/design/data-structure-spec.md) | Types, invariants, lifecycle, serialization, and implementation differences |
 | [Data semantic boundaries](docs/design/data-boundaries.md) | Omics modalities, observation/intervention semantics, identifiability, and rejection rules |
 | [Stage E pathway integration](docs/design/stage-e-pathway-integration.md) | Modules, contexts, ports, source adaptation, and joint observation |
 | [Stage F0 transcriptome](docs/design/stage-f0-transcriptome-integration.md) | Fixed 10x snapshots, raw-count semantics, capture thinning, and scale non-identifiability |
 | [Stage F1 intensity kernels](docs/design/stage-f1-intensity-observation.md) | Lognormal instrument response, left-censoring, and relative-intensity boundaries |
 | [Stage E real-omics demo](docs/design/stage-e-real-omics-demo.md) | Real Reactome modules, real observation binding, and cross-context rejection |
 | [Textbook mathematics (Ch. 1–3)](docs/reference/textbook-math-ch01-03.md), [(Ch. 4–6 and appendices)](docs/reference/textbook-math-ch04-06-appendix.md) | Derived mathematical skeleton of the reference textbook (not a verbatim transcription) |
-| [Data sources and licenses](docs/data-sources.md) | Fixture provenance, licenses, reproduction, and copyright policy |
-| [Release checklist](docs/release.md) / [Roadmap](docs/roadmap.md) | Engineering release gates, scientific boundaries, and historical plan |
-| [Audit records](docs/audit/) | Mathematical foundation, software contract, transcription, and five-stage review records |
+| [Data sources and licenses](docs/data-sources.md) | Fixture provenance, licenses, reproduction, and data-ingestion order |
+| [Roadmap and capability status](docs/roadmap.md) | Current capabilities, closed gates, the G4 decision gate, and next directions |
+| [Milestones and status log](docs/history.md) | 2026-12 audit and repair rounds, authoritative documents, and closed/deferred items |
+| [Audit records](docs/audit/formalization-audit-2026-12.md) | Formalization audit report, mathematical foundations, independent derivations, and software contracts |
 
 ## Package layout
 
 | Path | Responsibility |
 |---|---|
 | `src/cytoweave/` | Sole implementation: specifications, reaction mathematics, backends, constraints, observations, inference, Stage E/F, and real-omics adapters |
-| `src/aivc/` | Backward-compatible import alias for `cytoweave`, not a separate implementation |
-| `tests/` | 465 unit/property/regression tests and deterministic real-data fixtures |
+| `tests/` | 1000+ unit/property/regression tests and deterministic real-data fixtures |
 | `notebooks/` | 16 executable examples with saved outputs |
 | `docs/` | Design documents, textbook mathematics, audit records, and release and data documentation |
 | `tools/` | Data pipeline, notebook builder, and verification scripts |
@@ -105,7 +107,7 @@ New code should use `import cytoweave as cw`. The full module map is in the [arc
 | F0 | [Real transcriptome ingestion](notebooks/stage_f0_real_transcriptome.ipynb) | Fixed 10x snapshot, raw UMI panel, observation binding, and closed gates |
 | F1 | [Real intensity kernels](notebooks/stage_f1_real_intensity.ipynb) | Real proteome/metabolome intensity panels, instrument response, and detection-limit censoring |
 | E demo | [Real omics in Stage E](notebooks/stage_e_real_omics_demo.ipynb) | Real Reactome modules, same-cell joint observation, and cross-context rejection |
-| Stage 3 | [Real metabolome time series and Rhea pathways](notebooks/real_metabolome_time_series.ipynb) | Rhea reactions, Drosophila enzyme evidence, automatic stoichiometry, and observation equations |
+| Stage 3 | [Real metabolome time series and Rhea pathways](notebooks/real_metabolome_time_series.ipynb) | *Anopheles gambiae* real metabolome, independent *Drosophila melanogaster* Rhea structural evidence, automatic stoichiometry, and observation equations |
 
 ## Toolchain
 
@@ -166,12 +168,12 @@ The pipeline safely unpacks only declared 10x archive members, rebuilds fixtures
 
 ## Scientific boundaries
 
-- Real omics data enter the **observation layer only**: F0 uses a fixed 10x Genomics PBMC 1k (v3, CC BY 4.0) raw-UMI subset; F1 uses PRIDE PXD006847 MaxQuant LFQ intensities (EBI Terms of Use) and PLOS Biology 2024 LC-MS metabolite peak areas (CC BY 4.0). These data do not constitute real-cell fitting, absolute molecule numbers, absolute concentrations, absolute rates, or unique kinetic conclusions.
-- The real part of E2 is limited to **fixed-release, fixed-digest Reactome minimal snapshot structure**; kinetic overlays are separately registered synthetic assumptions, and database records never supply rates or parameters. Rhea adaptation likewise provides only fixed reaction structure, ChEBI mappings, and UniProt enzyme evidence; the three exact Drosophila enzyme annotations are unreviewed (TrEMBL) and must not be called measured kinetics.
+- Real omics data enter the **observation layer only**: F0 uses a fixed 10x Genomics PBMC 1k (v3, CC BY 4.0) raw-UMI subset; F1 uses PRIDE PXD006847 MaxQuant LFQ intensities (EBI Terms of Use) and PLOS Biology 2024 LC-MS metabolite peak areas (CC BY 4.0; the source is a **dsGFP-control sample of *Anopheles gambiae* embryos**, NCBI taxon 7165). These data do not constitute real-cell fitting, absolute molecule numbers, absolute concentrations, absolute rates, or unique kinetic conclusions.
+- The real part of E2 is limited to **fixed-release, fixed-digest Reactome minimal snapshot structure**; kinetic overlays are separately registered synthetic assumptions, and database records never supply rates or parameters. Rhea adaptation likewise provides only fixed reaction structure, ChEBI mappings, and UniProt enzyme evidence; the three exact *Drosophila melanogaster* (taxon 7227) enzyme annotations are unreviewed (TrEMBL) and must not be called measured kinetics. That fruit-fly evidence is **independent of the mosquito data**: it is not *Anopheles* experimental evidence and does not constitute same-species validation. Binding the *Anopheles* metabolome to the *Drosophila* Rhea slice is rejected cross-taxon (taxon 7165 ≠ 7227) with `E-CONTEXT-001`; the integration decision is `NO_GO`, and only observation-layer analysis is retained.
 - Pathway assembly and constraint injection only construct or evaluate specifications and never enable `simulate / fit / identify`; when time, calibration, boundary, or mechanistic evidence is missing, the corresponding claims remain rejected or `NOT_TESTABLE`.
 - Raw-count likelihoods and `SOFT` statistical residuals are evaluated separately; the same conditional likelihood must not enter an objective twice, and observation binding must not rewrite reaction structure.
 - Capture efficiency, instrument response factors, log-scale noise and detection limits, kinetic overlays, and initial values are declared inputs rather than parameters identified from the same dataset. Single-slice panels provide no physical time derivatives, rates, or individual trajectories; relative intensity is not absolute concentration, protein abundance is not activity, and static metabolite concentration is not flux.
-- The three real datasets in the Stage E demo come from **distinct biological contexts** (human PBMC, human HeLa, Drosophila embryo): only same-cell, same-context PBMC transcriptome and surface-protein counts may be joined; cross-context joins are rejected with `E-CONTEXT-001`.
+- The three real datasets in the Stage E demo come from **distinct biological contexts** (human PBMC, human HeLa, *Anopheles gambiae* embryo): only same-cell, same-context PBMC transcriptome and surface-protein counts may be joined; cross-context joins are rejected with `E-CONTEXT-001`.
 - The reference textbook (雷锦志, *Systems Biology: Modeling, Analysis, and Simulation*, Shanghai Scientific & Technical Publishers, 2010) is cited as the source of mathematical objects and formulas; verbatim page transcriptions and the issue registry are not redistributed for copyright reasons.
 
 ## Citation and license

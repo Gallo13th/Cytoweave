@@ -17,11 +17,16 @@ import numpy as np
 
 import cytoweave as cw
 from cytoweave.pathway_real_omics_examples import (
+    ANOPHELES_CONTEXT_ID,
+    ANOPHELES_ORGANISM,
+    ANOPHELES_TAXON_ID,
     DROSOPHILA_CONTEXT_ID,
     HELA_CONTEXT_ID,
     PBMC_ADT_TARGETS,
     PBMC_CONTEXT_ID,
     PBMC_GENES,
+    anopheles_assembly,
+    anopheles_metabolome_case,
     cross_context_inputs,
     declared_latent_simulations,
     declared_metabolite_module,
@@ -95,7 +100,7 @@ class ModuleTests(RealDemoCase):
         self.assertEqual(module.validation["kinetics"].split(";")[0], "declared hypotheses only")
 
     def test_assemblies_pass_every_stage_e_check(self):
-        for assembly in (pbmc_assembly(), hela_assembly(), drosophila_assembly()):
+        for assembly in (pbmc_assembly(), hela_assembly(), anopheles_assembly()):
             statuses = {check.check_id: check.status.value for check in assembly.report.checks}
             self.assertEqual(set(statuses.values()), {"PASS"}, statuses)
             self.assertTrue(assembly.report.readiness["model_ready"])
@@ -304,20 +309,46 @@ class HelaProteomeTests(RealDemoCase):
         self.assertTrue(np.all(observed >= limit))
 
 
-class DrosophilaMetabolomeTests(RealDemoCase):
+class AnophelesMetabolomeTests(RealDemoCase):
     def test_relative_intensity_binds_without_censoring(self):
-        case = drosophila_metabolome_case(self.workdir)
+        case = anopheles_metabolome_case(self.workdir)
         dataset = case.datasets["metabolomics"]
 
-        self.assertEqual(case.context_id, DROSOPHILA_CONTEXT_ID)
+        self.assertEqual(case.context_id, ANOPHELES_CONTEXT_ID)
         self.assertEqual(dataset.axes, ("sample", "analyte"))
         self.assertEqual(dataset.shape, (6, 1))
         self.assertEqual(dataset.semantics, "metabolite_relative_intensity")
         self.assertEqual(dataset.n_missing, 0)
         self.assertIsNone(case.inputs[0].binding.kernel.operator_ref["detection_limit"])
 
+    def test_data_organism_is_anopheles_gambiae_not_drosophila(self):
+        self.assertEqual(ANOPHELES_ORGANISM, "Anopheles gambiae")
+        self.assertEqual(ANOPHELES_TAXON_ID, 7165)
+        self.assertEqual(ANOPHELES_CONTEXT_ID, "anopheles-gambiae-embryo-plos-biology-3002960")
+        case = anopheles_metabolome_case(self.workdir)
+        # The assembly is a declared metabolite module, not Drosophila structure.
+        self.assertNotIn("drosophila", case.context_id)
+
+    def test_deprecated_drosophila_aliases_delegate_with_a_warning(self):
+        import warnings
+
+        self.assertEqual(DROSOPHILA_CONTEXT_ID, ANOPHELES_CONTEXT_ID)
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            old_assembly = drosophila_assembly()
+            old_case = drosophila_metabolome_case(self.workdir)
+        self.assertTrue(
+            any(issubclass(item.category, DeprecationWarning) for item in caught),
+            [item.category for item in caught],
+        )
+        self.assertEqual(old_case.context_id, ANOPHELES_CONTEXT_ID)
+        self.assertEqual(
+            old_assembly.model.state_order,
+            anopheles_assembly().model.state_order,
+        )
+
     def test_flux_claim_stays_non_identifiable(self):
-        case = drosophila_metabolome_case(self.workdir)
+        case = anopheles_metabolome_case(self.workdir)
         claims = case.inputs[0].binding.observation_spec.identifiability["nonidentifiable_claims"]
 
         self.assertIn("flux_from_static_concentration", claims)

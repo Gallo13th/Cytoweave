@@ -18,6 +18,7 @@ from typing import Any, NoReturn
 import numpy as np
 from scipy.special import gammaln, log_ndtr
 
+from ._numeric import float_or_none, readonly_array, representable_scalar_or_array, representable_float
 from .errors import ContractError, FrozenMap, contract_error, freeze_value
 from .specs import (
     ModelSpec,
@@ -93,12 +94,6 @@ def _normalized_equal(left: Any, right: Any) -> bool:
         return _plain(left) == _plain(right)
 
 
-def _readonly(value: Any, dtype: Any) -> np.ndarray:
-    array = np.array(value, dtype=dtype, copy=True)
-    array.setflags(write=False)
-    return array
-
-
 def _kernel_digest(kernel: ObservationKernel) -> str:
     return stable_digest(kernel)
 
@@ -131,8 +126,8 @@ class ObservationSample:
     observation_context: Mapping[str, Any]
 
     def __post_init__(self) -> None:
-        object.__setattr__(self, "values", _readonly(self.values, np.int64))
-        object.__setattr__(self, "missing_mask", _readonly(self.missing_mask, bool))
+        object.__setattr__(self, "values", readonly_array(self.values, np.int64))
+        object.__setattr__(self, "missing_mask", readonly_array(self.missing_mask, bool))
         object.__setattr__(self, "axes", tuple(self.axes))
         object.__setattr__(self, "state_refs", tuple(self.state_refs))
         for name in (
@@ -177,8 +172,8 @@ class LogProb:
     evidence: Mapping[str, Any] = FrozenMap()
 
     def __post_init__(self) -> None:
-        object.__setattr__(self, "values", _readonly(self.values, float))
-        object.__setattr__(self, "missing_mask", _readonly(self.missing_mask, bool))
+        object.__setattr__(self, "values", readonly_array(self.values, float))
+        object.__setattr__(self, "missing_mask", readonly_array(self.missing_mask, bool))
         object.__setattr__(self, "axes", tuple(self.axes))
         object.__setattr__(self, "group_indices", tuple(freeze_value(self.group_indices)))
         object.__setattr__(self, "simulation_summary", FrozenMap(_plain(self.simulation_summary)))
@@ -332,9 +327,9 @@ def _normalize_positive(value: Any, path: str) -> float | FrozenMap:
         return FrozenMap(value)
     if isinstance(value, np.generic):
         value = value.item()
-    if isinstance(value, bool) or not isinstance(value, numbers.Real) or not math.isfinite(float(value)):
+    number = representable_float(value)
+    if number is None:
         _fail("E-NUM-001", path, "a finite positive number or parameter reference", value, stage="model")
-    number = float(value)
     if number <= 0.0:
         _fail("E-NUM-001", path, "a strictly positive number", number, stage="model")
     return number
@@ -381,9 +376,9 @@ def _normalize_q(q: Any) -> float | FrozenMap:
         return FrozenMap(q)
     if isinstance(q, np.generic):
         q = q.item()
-    if isinstance(q, bool) or not isinstance(q, numbers.Real) or not math.isfinite(float(q)):
+    value = representable_float(q)
+    if value is None:
         _fail("E-OBS-002", "/q", "a finite real probability or parameter reference", q, stage="model")
-    value = float(q)
     if not 0.0 < value <= 1.0:
         _fail("E-OBS-002", "/q", "0 < q <= 1", value, stage="model")
     return value
@@ -611,9 +606,10 @@ def _mean_count_kernel(
 
 
 def _positive_scale(value: Any, path: str) -> float:
-    if isinstance(value, bool) or not isinstance(value, numbers.Real) or not math.isfinite(float(value)) or value <= 0:
+    number = representable_float(value)
+    if number is None or number <= 0:
         raise ValueError(f"{path} must be finite and positive")
-    return float(value)
+    return number
 
 
 def poisson_count_kernel(
@@ -962,11 +958,8 @@ def _resolved_positive(declaration: Any, context: Any, path: str, expected_unit:
         raw = _parameter_in_unit(parameters, name, expected_unit, f"/observation_context/parameters/{name}")
     else:
         raw = declaration
-    try:
-        value = float(raw)
-    except (TypeError, ValueError) as exc:
-        _fail("E-NUM-001", path, "a finite positive scalar", raw, remedy=str(exc))
-    if not math.isfinite(value) or value <= 0.0:
+    value = float_or_none(raw)
+    if value is None or value <= 0.0:
         _fail("E-NUM-001", path, "a finite positive scalar", raw)
     return value
 
@@ -1026,8 +1019,8 @@ class IntensitySample:
     observation_context: Mapping[str, Any]
 
     def __post_init__(self) -> None:
-        object.__setattr__(self, "values", _readonly(self.values, float))
-        object.__setattr__(self, "missing_mask", _readonly(self.missing_mask, bool))
+        object.__setattr__(self, "values", readonly_array(self.values, float))
+        object.__setattr__(self, "missing_mask", readonly_array(self.missing_mask, bool))
         object.__setattr__(self, "axes", tuple(self.axes))
         object.__setattr__(self, "state_refs", tuple(self.state_refs))
         object.__setattr__(self, "missing_reasons", tuple(self.missing_reasons))
@@ -1118,6 +1111,11 @@ def validate_intensity_observation(
     detection limit, which acts as a sentinel and never enters the density.
     """
 
+    # Report float-unrepresentable intensities (e.g. 10**400) instead of leaking
+    # ``np.asarray(..., dtype=float)``'s OverflowError.  NaN/Inf at observed
+    # elements keep their existing E-OBS-001 finite-intensity diagnostic below.
+    if not np.all(representable_scalar_or_array(values, allow_non_finite=True)):
+        _fail("E-NUM-001", "/observed_data/values", "intensities representable as finite floats", values)
     values = np.asarray(values, dtype=float)
     missing = np.asarray(missing, dtype=bool)
     if values.shape != missing.shape:
@@ -1306,7 +1304,13 @@ def _parameter_in_unit(parameters: Mapping[str, Any], name: str, expected_unit: 
         _fail("E-UNIT-001", path + "/unit", "a parseable explicit unit", unit, remedy=str(exc))
     if supplied.dimensions != expected.dimensions:
         _fail("E-UNIT-001", path + "/unit", expected_unit, unit)
-    return float(value) * supplied.conversion_factor_to(expected)
+    number = float_or_none(value)
+    if number is None:
+        # Preserve the caller's diagnostic: a NaN propagates into its existing
+        # finite/range check at the caller's own path and error code instead of
+        # leaking ``float(10**400)`` here (this helper has no policy).
+        return math.nan
+    return number * supplied.conversion_factor_to(expected)
 
 
 def _parameter_context(context: Any) -> Mapping[str, Any]:
@@ -1332,6 +1336,10 @@ def _resolved_q(kernel: ObservationKernel, context: Any, stacked_shape: tuple[in
         )
     else:
         raw = declaration
+    # A float-unrepresentable q (e.g. a 10**400 parameter binding) must be
+    # reported here; NaN/Inf keep the range diagnostic below.
+    if not np.all(representable_scalar_or_array(raw, allow_non_finite=True)):
+        _fail("E-OBS-002", "/q", "a numeric scalar or explicitly shaped probability array", raw)
     try:
         array = np.asarray(raw, dtype=float)
     except (TypeError, ValueError) as exc:
@@ -1417,8 +1425,8 @@ def observe(
         axes = ("state_ref",) + kernel.observed_axes
         coordinates = dict(_plain(view.coordinates))
         coordinates["state_ref"] = kernel.state_refs
-    values = _readonly(values, np.int64)
-    missing_mask = _readonly(np.zeros(values.shape, dtype=bool), bool)
+    values = readonly_array(values, np.int64)
+    missing_mask = readonly_array(np.zeros(values.shape, dtype=bool), bool)
     return ObservationSample(
         observation_id=kernel.id,
         values=values,

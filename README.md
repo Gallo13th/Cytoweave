@@ -33,7 +33,7 @@ cd Cytoweave
 python -m pip install -e ".[notebooks]"
 ```
 
-仅使用库本身（不运行 Notebook）时，执行 `python -m pip install -e .` 即可；运行时仅依赖 NumPy 与 SciPy。
+仅使用库本身（不运行 Notebook）时，执行 `python -m pip install -e .` 即可；运行时仅依赖 NumPy 与 SciPy。wheel 只分发库本体，不包含 `tests/fixtures/` 下的固定夹具；依赖默认夹具路径的示例辅助函数需要在仓库检出中运行，或显式传入夹具路径。
 
 ## 快速开始
 
@@ -62,23 +62,25 @@ print(result.states[-1])  # 趋近平稳值 k_birth / k_death = 4.0
 | [架构与模块地图](docs/architecture.md) | 编译链、包结构、模块职责、门禁与错误契约 |
 | [AIVC 研究总述](docs/design/aivc-overview.md) | 研究目标、系统边界与总体路线 |
 | [可组装约束系统：数学形式化与函数设计](docs/design/constraint-system.md) | 核心数学对象、函数契约、验收门槛、疑点双向追溯 |
+| [函数设计规则](docs/design/function-design-rules.md) | 命名、函数契约分类、输入/输出、边界条件、错误与副作用 |
+| [数据结构规范](docs/design/data-structure-spec.md) | 类型、不变量、生命周期、序列化与实现差异 |
 | [数据语义边界与可机器检查约束](docs/design/data-boundaries.md) | 组学模态、观测/干预语义、可识别性与拒绝条件 |
 | [Stage E：可插拔通路整合规范](docs/design/stage-e-pathway-integration.md) | 模块、情境、端口、来源适配与联合观测 |
 | [Stage F0：真实转录组接入规范](docs/design/stage-f0-transcriptome-integration.md) | 固定 10x 快照、原始计数语义、捕获 thinning、尺度不可识别性 |
 | [Stage F1：真实蛋白组与代谢组观测核规范](docs/design/stage-f1-intensity-observation.md) | 对数正态仪器响应、检测限左删失、相对强度与分析物映射边界 |
 | [Stage E 真实组学接入演示规范](docs/design/stage-e-real-omics-demo.md) | 真实 Reactome 模块组装、真实观测绑定、跨上下文拒绝 |
 | [教材数学骨架（第 1—3 章）](docs/reference/textbook-math-ch01-03.md)、[（第 4—6 章及附录）](docs/reference/textbook-math-ch04-06-appendix.md) | 参考教材的数学对象、公式前提与函数映射（派生整理，非原文转录） |
-| [数据来源与许可](docs/data-sources.md) | 真实数据夹具来源、许可证、复现方式与版权政策 |
-| [发布清单](docs/release.md) / [路线图](docs/roadmap.md) | 工程发布门槛、科学边界与历史开发计划 |
-| [审计记录](docs/audit/) | 数学基础、软件契约、转录与五阶段复审记录 |
+| [数据来源与许可](docs/data-sources.md) | 真实数据夹具来源、许可证、复现方式与数据接入顺序 |
+| [路线图与能力状态](docs/roadmap.md) | 当前能力、保持关闭的门禁、G4 决策门与下一阶段方向 |
+| [里程碑与状态记录](docs/history.md) | 2026-12 审计与修复轮次、当前权威文档与已关闭/延期项 |
+| [审计记录](docs/audit/formalization-audit-2026-12.md) | 形式化审计总报告、数学基础、独立推导与软件契约审计 |
 
 ## 包结构
 
 | 路径 | 职责 |
 |---|---|
 | `src/cytoweave/` | 唯一实现：规格、反应数学、后端、约束、观测、推断、Stage E/F 与真实组学适配 |
-| `src/aivc/` | `cytoweave` 的向后兼容导入别名，并非第二套实现 |
-| `tests/` | 465 个单元/性质/回归测试与固定真实数据夹具 |
+| `tests/` | 1000+ 项单元/性质/回归测试与固定真实数据夹具 |
 | `notebooks/` | 16 个含执行输出的可执行实例（教材定位与数值结果） |
 | `docs/` | 设计规范、教材数学骨架、审计记录、发布与数据文档 |
 | `tools/` | 数据管线、Notebook 构建、文档与安装验证脚本 |
@@ -105,7 +107,7 @@ print(result.states[-1])  # 趋近平稳值 k_birth / k_death = 4.0
 | F0 | [真实转录组接入](notebooks/stage_f0_real_transcriptome.ipynb) | 固定 10x 快照、原始 UMI 面板、观测绑定与关闭的门禁 |
 | F1 | [真实强度观测核](notebooks/stage_f1_real_intensity.ipynb) | 真实蛋白组/代谢组强度面板、仪器响应核、检测限删失与门禁 |
 | E 演示 | [真实组学接入 Stage E](notebooks/stage_e_real_omics_demo.ipynb) | 真实 Reactome 模块组装、同细胞联合观测、跨上下文拒绝 |
-| 阶段 3 | [真实代谢组时间序列与 Rhea 通路](notebooks/real_metabolome_time_series.ipynb) | Rhea 真实反应、果蝇酶证据、自动化学计量与观测方程、8 代谢物全景动态 |
+| 阶段 3 | [真实代谢组时间序列与 Rhea 通路](notebooks/real_metabolome_time_series.ipynb) | 按蚊（Anopheles gambiae）真实代谢组、独立果蝇（Drosophila melanogaster）Rhea 结构证据、自动化学计量与观测方程、8 代谢物全景动态 |
 
 ## 工具链
 
@@ -166,12 +168,12 @@ python3 -m venv "$HOME/aivc_data/pipeline-venv"
 
 ## 科学边界
 
-- 真实组学数据仅接入**观测层**：F0 采用固定的 10x Genomics PBMC 1k（v3，CC BY 4.0）原始 UMI 计数子集；F1 采用 PRIDE PXD006847 的 MaxQuant LFQ 蛋白强度（EBI Terms of Use）与 PLOS Biology 2024 的 LC-MS 代谢物峰面积（CC BY 4.0）。完整原始文件存放于本地数据环境，仓库仅保留确定性的真实数据子集。上述数据不构成真实细胞拟合，也不给出绝对分子数、绝对浓度、绝对速率或唯一动力学结论。
-- E2 的真实数据部分仅限**固定 release、固定字节摘要的 Reactome 最小快照结构**；动力学覆盖属于独立登记的合成假设，数据库记录不会自动提供速率或参数。Rhea 适配同样仅提供固定反应结构、ChEBI 映射与 UniProt 酶证据；当前三条精确到底物的果蝇酶注释均为 unreviewed (TrEMBL)，不得称为实验测得的动力学。
+- 真实组学数据仅接入**观测层**：F0 采用固定的 10x Genomics PBMC 1k（v3，CC BY 4.0）原始 UMI 计数子集；F1 采用 PRIDE PXD006847 的 MaxQuant LFQ 蛋白强度（EBI Terms of Use）与 PLOS Biology 2024 的 LC-MS 代谢物峰面积（CC BY 4.0；来源为 **Anopheles gambiae 按蚊胚胎的 dsGFP 对照样本**，NCBI taxon 7165）。完整原始文件存放于本地数据环境，仓库仅保留确定性的真实数据子集。上述数据不构成真实细胞拟合，也不给出绝对分子数、绝对浓度、绝对速率或唯一动力学结论。
+- E2 的真实数据部分仅限**固定 release、固定字节摘要的 Reactome 最小快照结构**；动力学覆盖属于独立登记的合成假设，数据库记录不会自动提供速率或参数。Rhea 适配同样仅提供固定反应结构、ChEBI 映射与 UniProt 酶证据；当前三条精确到底物的果蝇（**Drosophila melanogaster，taxon 7227**）酶注释均为 unreviewed (TrEMBL)，不得称为实验测得的动力学。该果蝇证据是**独立于按蚊数据**的结构来源，不是按蚊实验证据，也不构成同物种验证；把按蚊代谢组绑定到果蝇 Rhea 切片的集成路线因跨物种（taxon 7165 ≠ 7227）被 `E-CONTEXT-001` 拒绝，集成决策为 `NO_GO`，仅保留观测层分析。
 - 通路组装与约束注入仅生成或评估规格，不会自动开启 `simulate / fit / identify`；缺失时间、校准、边界或机制证据时，相应断言保持拒绝或 `NOT_TESTABLE`。新增的代谢组物理时间轴仅标记独立横截面样本的采样时刻，不将其连成个体轨迹。
 - 原始计数似然与 `SOFT` 统计残差分别计算，同一条件似然不得重复计入目标函数；观测或数据绑定不得改写反应结构。
 - 捕获效率、仪器响应因子、对数尺度噪声与检测限、动力学覆盖与初值均为声明值，不由同一份数据识别；单切片面板不提供物理时间导数、速率或个体轨迹；相对强度不声称绝对浓度，蛋白丰度不等于蛋白活性，静态代谢物浓度不给出通量。
-- Stage E 真实组学演示中的三份真实数据来自**互不重叠的生物学上下文**（人 PBMC、人 HeLa、果蝇胚胎）：仅同细胞、同上下文的 PBMC 转录组与表面蛋白计数允许联合；跨上下文联合会被 `E-CONTEXT-001` 拒绝。
+- Stage E 真实组学演示中的三份真实数据来自**互不重叠的生物学上下文**（人 PBMC、人 HeLa、按蚊（**Anopheles gambiae**）胚胎）：仅同细胞、同上下文的 PBMC 转录组与表面蛋白计数允许联合；跨上下文联合会被 `E-CONTEXT-001` 拒绝。
 - 参考教材（雷锦志《系统生物学：建模、分析、模拟》，上海科学技术出版社，2010）仅作为数学对象与公式的参考来源；受版权限制，逐页转录稿与疑点登记表不随本仓库分发。
 
 ## 引用与许可

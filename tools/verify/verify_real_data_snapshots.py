@@ -85,6 +85,18 @@ def main() -> None:
     assert time_rule["sample_ids"] == manifests["plos_biology_metabolome_time_subset"]["samples"]
     assert "not an individual trajectory" in time_rule["design"]
 
+    # Provenance: all three PLOS subsets are the Itoe et al. (2024) Anopheles
+    # gambiae embryo study (malaria vector, NCBI taxon 7165), not Drosophila.
+    for name in (
+        "plos_biology_metabolome_subset",
+        "stage_e_demo_metabolome_subset",
+        "plos_biology_metabolome_time_subset",
+    ):
+        manifest = manifests[name]
+        assert manifest["dataset_url"] == "https://doi.org/10.1371/journal.pbio.3002960", name
+        assert "AgTL2" in manifest["dataset_name"], (name, manifest["dataset_name"])
+        assert "Drosophila" not in manifest["dataset_name"], (name, manifest["dataset_name"])
+
     reactome_paths = sorted(FIXTURES.glob("reactome_*_release98.json"))
     assert len(reactome_paths) == 4
     for path in reactome_paths:
@@ -92,6 +104,9 @@ def main() -> None:
         snapshot = cw.load_reactome_snapshot(path, expected_release=98, expected_digest=digest)
         assert snapshot.records
 
+    # The Rhea slice is INDEPENDENT Drosophila melanogaster (taxon 7227)
+    # structural evidence.  It is not evidence that the PLOS observations are
+    # Drosophila; the two sources must never be bound across taxa.
     rhea_path = FIXTURES / "rhea_dme_metabolite_pathways" / "snapshot.json"
     rhea_digest = hashlib.sha256(rhea_path.read_bytes()).hexdigest()
     rhea = cw.load_rhea_snapshot(rhea_path, expected_release="2026_04", expected_digest=rhea_digest)

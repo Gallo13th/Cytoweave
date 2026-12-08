@@ -11,13 +11,14 @@ from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, replace
+from functools import partial
 import math
-import numbers
-from typing import Any, NoReturn
+from typing import Any
 
 import numpy as np
 
-from .errors import TestStatus, contract_error
+from ._numeric import float_or_none, representable_float
+from .errors import TestStatus, contract_fail
 from .pathway import (
     AssemblyPlan,
     AssemblyResult,
@@ -52,17 +53,7 @@ from .specs import (
 )
 
 
-def _fail(
-    code: str,
-    path: str,
-    expected: Any,
-    actual: Any,
-    *,
-    remedy: str = "",
-) -> NoReturn:
-    raise contract_error(
-        code, path, expected, actual, stage="compile", blocking_scope="compile", remedy=remedy,
-    )
+_fail = partial(contract_fail, stage="compile")
 
 
 def _q(module_id: str, local_id: str) -> str:
@@ -202,12 +193,13 @@ def _aliases(
             elif closure.mode in {ClosureMode.FIXED_PARAMETER, ClosureMode.FROZEN_STATE}:
                 declaration = closure.value_or_input_ref
                 value = declaration.get("value") if isinstance(declaration, Mapping) else declaration
-                if isinstance(value, bool) or not isinstance(value, numbers.Real) or not math.isfinite(float(value)):
+                number = representable_float(value)
+                if number is None:
                     _fail(
                         "E-NUM-001", "/closures/value_or_input_ref", "finite fixed numerical value",
                         declaration, remedy="Versioned parameter references require a later parameter-binding slice.",
                     )
-                closures[key] = _ClosureAlias("constant", float(value), closure.unit, closure.closure_id)
+                closures[key] = _ClosureAlias("constant", number, closure.unit, closure.closure_id)
             else:
                 _fail(
                     "E-CAP-001", "/closures/mode", "external_input, fixed_parameter, or frozen_state in E1",
@@ -450,12 +442,15 @@ def _validate_rate_environments(model: ModelSpec, declared_inputs: tuple[str, ..
 
 
 def _tolerance(value: Any) -> tuple[float, float]:
+    # This parser historically accepted anything ``float()`` accepts (including
+    # booleans and numeric strings); keep that whitelist and only intercept the
+    # unrepresentable/non-finite values that used to leak ``OverflowError``.
     if isinstance(value, Mapping):
-        atol = float(value.get("atol", value.get("absolute", 0.0)))
-        rtol = float(value.get("rtol", value.get("relative", 0.0)))
+        atol = float_or_none(value.get("atol", value.get("absolute", 0.0)))
+        rtol = float_or_none(value.get("rtol", value.get("relative", 0.0)))
     else:
-        atol, rtol = float(value), 0.0
-    if not math.isfinite(atol) or not math.isfinite(rtol) or atol < 0 or rtol < 0:
+        atol, rtol = float_or_none(value), 0.0
+    if atol is None or rtol is None or atol < 0 or rtol < 0:
         _fail("E-NUM-001", "/constraints/tolerance", "finite non-negative tolerances", value)
     return atol, rtol
 

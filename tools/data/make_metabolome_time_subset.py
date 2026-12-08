@@ -1,7 +1,9 @@
 """Build a physical-time metabolite fixture from the fixed PLOS source workbook.
 
-The selected columns are three cross-sectional dsGFP Rep 1 samples labelled
-6h, 24h and 38h. Values are copied verbatim. The time labels are physical hours,
+The source is Itoe et al. (2024), *Anopheles gambiae* embryos (malaria vector,
+NCBI taxon 7165); the data are NOT Drosophila.  The selected columns are three
+cross-sectional dsGFP control Rep 1 samples labelled 6h, 24h and 38h. Values are
+copied verbatim. The time labels are physical hours,
 but they do not make the samples one individual trajectory or identify dynamics.
 
 Run from the repository root:

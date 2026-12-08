@@ -10,7 +10,7 @@ from collections.abc import Hashable, Iterable, Iterator, Mapping
 from dataclasses import dataclass, fields, is_dataclass
 from enum import Enum
 from types import MappingProxyType
-from typing import Any
+from typing import Any, NoReturn
 
 
 class FrozenMap(Mapping[str, Any]):
@@ -156,6 +156,16 @@ class Diagnostic:
     remedy: str
 
     def __post_init__(self) -> None:
+        # Emissions resolve through the alias table before membership: a legacy
+        # spelling is accepted when its canonical target is registered, but
+        # ``self.code`` is never rewritten.  An unknown code is an emitter bug,
+        # so it fails loudly here instead of surfacing later in routing.
+        canonical = canonical_error_code(self.code) if isinstance(self.code, str) else self.code
+        if not isinstance(canonical, str) or canonical not in REGISTERED_ERROR_CODES:
+            raise ValueError(
+                f"unregistered diagnostic code {self.code!r}; define it in a versioned "
+                "error catalog (or add a legacy alias whose target is registered)"
+            )
         object.__setattr__(self, "severity", Severity(self.severity))
         object.__setattr__(self, "stage", DiagnosticStage(self.stage))
         if self.blocking_scope is not None:
@@ -268,6 +278,7 @@ class ErrorCatalog:
 BASE_ERROR_CODES = (
     "E-SCHEMA-001",
     "E-STATE-001",
+    "E-BRANCH-001",
     "E-UNIT-001",
     "E-UNIT-002",
     "E-TIME-001",
@@ -306,7 +317,71 @@ BASE_WARNING_CODES = (
     "W-STAT-001",
 )
 
-DEFAULT_ERROR_CATALOG = ErrorCatalog("1.0.0", BASE_ERROR_CODES + BASE_WARNING_CODES)
+#: Stage-G extension codes for un-fixed and conflicting gauge fixings.
+#: Defined here (not in :mod:`cytoweave.inference_contracts`) so that
+#: :mod:`cytoweave.errors` owns the registry without importing its consumers;
+#: the inference module re-exports the same tuple and catalog object.
+STAGE_G_ERROR_CODES = ("E-GAUGE-001", "E-GAUGE-002")
+
+#: Controlled-source extension codes for immutable pathway/kinetics evidence.
+#: ``E-SOURCE-004`` is the canonical code for unsatisfied entity mappings or
+#: mapping evidence; the historical multi-segment spelling
+#: ``E-ENTITY-MAP-001`` is registered as a legacy alias below.  Defined here
+#: and re-exported by :mod:`cytoweave.pathway_source`.
+SOURCE_ERROR_CODES = (
+    "E-SOURCE-001",
+    "E-SOURCE-002",
+    "E-SOURCE-003",
+    "E-SOURCE-004",
+    "E-KINETICS-001",
+)
+
+DEFAULT_ERROR_CATALOG = ErrorCatalog("1.1.0", BASE_ERROR_CODES + BASE_WARNING_CODES)
+"""Base error/warning catalog; ``1.1.0`` added ``E-BRANCH-001``."""
+
+INFERENCE_ERROR_CATALOG = ErrorCatalog(
+    "1.2.0", DEFAULT_ERROR_CATALOG.codes + STAGE_G_ERROR_CODES
+)
+"""Base catalog plus the Stage-G gauge codes (``1.2.0`` tracks base ``1.1.0``)."""
+
+SOURCE_ERROR_CATALOG = ErrorCatalog("1.1.0", SOURCE_ERROR_CODES)
+"""Controlled-source extension catalog; ``1.1.0`` added ``E-SOURCE-004``."""
+
+#: Legacy error-code aliases kept so already-published reports and notebooks
+#: remain readable.  Canonicalization exists for routing/reporting only:
+#: diagnostics keep their original emitted code, and no new emission of a
+#: legacy alias is allowed.  ``E-SOURCE-003`` is registered in the controlled
+#: source extension catalog (``pathway_source.SOURCE_ERROR_CATALOG``), not in
+#: the base catalog.
+LEGACY_ERROR_ALIASES: Mapping[str, str] = MappingProxyType(
+    {
+        "E-SOURCE-CONFLICT": "E-SOURCE-003",
+        "E-ENTITY-MAP-001": "E-SOURCE-004",
+    }
+)
+
+#: Every code a registered diagnostic may carry: the union of the versioned
+#: catalogs.  Warning codes are included because the base catalog carries both
+#: severities; there is no separate warning registry.  Dynamic codes resolve
+#: through :func:`canonical_error_code`, so legacy emissions are covered too.
+REGISTERED_ERROR_CODES: frozenset[str] = frozenset(
+    DEFAULT_ERROR_CATALOG.codes
+    + INFERENCE_ERROR_CATALOG.codes
+    + SOURCE_ERROR_CATALOG.codes
+)
+
+
+def canonical_error_code(code: str) -> str:
+    """Return the canonical code used for routing/reporting.
+
+    Both a legacy alias and its canonical spelling map to the canonical
+    code, so consumers can group reports without rewriting historical
+    diagnostics or published outputs.  Unknown codes are returned unchanged.
+    """
+
+    if not isinstance(code, str):
+        raise TypeError("error code must be a string")
+    return LEGACY_ERROR_ALIASES.get(code, code)
 
 
 def contract_error(
@@ -339,6 +414,38 @@ def contract_error(
     return ContractError(ValidationReport((diagnostic,)))
 
 
+def contract_fail(
+    code: str,
+    path: str,
+    expected: Any,
+    actual: Any,
+    *,
+    stage: DiagnosticStage | str,
+    remedy: str = "",
+    object_ref: Any = None,
+    claim_ids: Iterable[str] = (),
+) -> NoReturn:
+    """Raise a one-diagnostic :class:`ContractError` for ``stage``.
+
+    ``stage`` is required: callers bind their module's diagnostic stage once
+    (typically ``functools.partial(contract_fail, stage=...)``) and keep the
+    per-call signature unchanged.  ``blocking_scope`` is always the stage, so
+    a module needing another scope must keep using :func:`contract_error`.
+    """
+
+    raise contract_error(
+        code,
+        path,
+        expected,
+        actual,
+        stage=stage,
+        object_ref=object_ref,
+        blocking_scope=stage,
+        claim_ids=claim_ids,
+        remedy=remedy,
+    )
+
+
 __all__ = [
     "BASE_ERROR_CODES",
     "BASE_WARNING_CODES",
@@ -352,9 +459,17 @@ __all__ = [
     "DiagnosticStage",
     "ErrorCatalog",
     "FrozenMap",
+    "INFERENCE_ERROR_CATALOG",
+    "LEGACY_ERROR_ALIASES",
+    "REGISTERED_ERROR_CODES",
+    "SOURCE_ERROR_CATALOG",
+    "SOURCE_ERROR_CODES",
+    "STAGE_G_ERROR_CODES",
     "Severity",
     "TestStatus",
     "ValidationReport",
+    "canonical_error_code",
     "contract_error",
+    "contract_fail",
     "freeze_value",
 ]

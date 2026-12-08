@@ -2459,9 +2459,9 @@ def stage_e2_reactome_adapter() -> nbformat.NotebookNode:
                 snapshot, entity_map=incomplete_map.updated(entries=incomplete_map.entries[1:]),
             )
             for result, code in (
-                (version_conflict, "E-SOURCE-CONFLICT"),
+                (version_conflict, "E-SOURCE-003"),
                 (missing_kinetics, "E-KINETICS-001"),
-                (missing_mapping, "E-ENTITY-MAP-001"),
+                (missing_mapping, "E-SOURCE-004"),
             ):
                 assert result.module is None
                 assert not result.report.module_ready
@@ -3148,9 +3148,16 @@ def stage_e_real_omics_demo() -> nbformat.NotebookNode:
             模型，并通过支持计数与强度混合模态的联合观测路线评价。
 
             三个声明上下文彼此独立：人 PBMC（同细胞基因表达 + 表面蛋白 ADT 计数，**同上下文联合**）、
-            人 HeLa（PRIDE PXD006847 蛋白 LFQ 强度）、果蝇胚胎（PLOS Biology 代谢物峰面积）。
-            **跨上下文联合必须被拒绝**；所有响应因子、噪声、检测限与初值都是声明值，
-            `simulate / fit / identify` 保持关闭。示例链承接
+            人 HeLa（PRIDE PXD006847 蛋白 LFQ 强度）、按蚊胚胎（PLOS Biology 代谢物峰面积，**Anopheles gambiae**，
+            NCBI taxon 7165，dsGFP 对照样本）。**跨上下文联合必须被拒绝**；所有响应因子、噪声、检测限与初值都是声明值，
+            `simulate / fit / identify` 保持关闭。
+            **物种来源说明：** 该 PLOS Biology 代谢组来自按蚊胚胎，不是果蝇；本演示只把它绑定到声明的代谢物模块，
+            不绑定 Rhea/Reactome 的果蝇结构。Rhea/UniProt 的 *Drosophila melanogaster*（taxon 7227）证据是独立的跨物种
+            结构来源，不是本演示的验证。这里只有 dsGFP 对照样本，不含处理比较，因此不做处理效应分析。
+            **已保存执行输出（provenance）：** 本 Notebook 的已保存输出由修正前的旧运行产生，其中
+            `Drosophila states:` / `Drosophila:` 等打印标签是旧版错误物种标签；这些输出仅作运行 provenance
+            保留并已标记 superseded，物种以本 cell 的 **Anopheles gambiae** 声明为准，重新执行会显示修正后的标签。
+            示例链承接
             [F0 真实转录组](stage_f0_real_transcriptome.ipynb) 与 [F1 真实强度](stage_f1_real_intensity.ipynb)。
         """),
         code(SETUP),
@@ -3167,9 +3174,9 @@ def stage_e_real_omics_demo() -> nbformat.NotebookNode:
 
             pbmc = cw.pbmc_assembly()
             hela = cw.hela_assembly()
-            drosophila = cw.drosophila_assembly()
+            anopheles = cw.anopheles_assembly()
 
-            for assembly in (pbmc, hela, drosophila):
+            for assembly in (pbmc, hela, anopheles):
                 statuses = {check.check_id: check.status.value for check in assembly.report.checks}
                 assert set(statuses.values()) == {"PASS"}, statuses
                 assert assembly.report.readiness["model_ready"]
@@ -3179,7 +3186,7 @@ def stage_e_real_omics_demo() -> nbformat.NotebookNode:
 
             print("PBMC states:", pbmc.model.state_order)
             print("HeLa states:", hela.model.state_order)
-            print("Drosophila states:", drosophila.model.state_order)
+            print("Anopheles gambiae (declared metabolite module) states:", anopheles.model.state_order)
             print("PBMC checks:", {check.check_id: check.status.value for check in pbmc.report.checks})
         """),
         markdown(r"""
@@ -3239,14 +3246,16 @@ def stage_e_real_omics_demo() -> nbformat.NotebookNode:
             })
         """),
         markdown(r"""
-            ## 4. 真实强度模态：HeLa 蛋白组与果蝇代谢组
+            ## 4. 真实强度模态：HeLa 蛋白组与按蚊代谢组
 
             HeLa 上下文使用两个真实 Reactome 模块与真实 LFQ 强度（含真实的未定量删失）；
-            果蝇上下文使用声明的代谢物模块与真实峰面积（仅相对强度）。
+            按蚊（**Anopheles gambiae**）上下文使用声明的代谢物模块与真实峰面积（仅相对强度，dsGFP 对照）。
+            该代谢组不是果蝇数据；Rhea/UniProt 的果蝇（*Drosophila melanogaster*, taxon 7227）结构证据是独立的
+            跨物种来源，既不参与此处的观测绑定，也不作为本演示的验证。
         """),
         code("""
             hela_case = cw.hela_proteome_case(WORKDIR)
-            drosophila_case = cw.drosophila_metabolome_case(WORKDIR)
+            anopheles_case = cw.anopheles_metabolome_case(WORKDIR)
 
             hela_dataset = hela_case.datasets["proteomics"]
             assert hela_dataset.semantics == "protein_intensity"
@@ -3254,15 +3263,15 @@ def stage_e_real_omics_demo() -> nbformat.NotebookNode:
             assert hela_dataset.missing_reasons == ("below_detection_limit",)
             assert not hela_case.readiness["fit_ready"]
 
-            drosophila_dataset = drosophila_case.datasets["metabolomics"]
-            assert drosophila_dataset.semantics == "metabolite_relative_intensity"
-            assert drosophila_dataset.n_missing == 0
-            assert not drosophila_case.readiness["identify_ready"]
+            anopheles_dataset = anopheles_case.datasets["metabolomics"]
+            assert anopheles_dataset.semantics == "metabolite_relative_intensity"
+            assert anopheles_dataset.n_missing == 0
+            assert not anopheles_case.readiness["identify_ready"]
 
             print("HeLa:", hela_dataset.axes, hela_dataset.shape,
                   "| censored:", hela_dataset.n_missing, hela_dataset.missing_reasons)
-            print("Drosophila:", drosophila_dataset.axes, drosophila_dataset.shape,
-                  "| semantics:", drosophila_dataset.semantics)
+            print("Anopheles gambiae metabolome:", anopheles_dataset.axes, anopheles_dataset.shape,
+                  "| semantics:", anopheles_dataset.semantics)
         """),
         markdown(r"""
             ## 5. 跨上下文联合必须被拒绝
@@ -3325,8 +3334,11 @@ def real_metabolome_time_series() -> nbformat.NotebookNode:
             # 真实代谢组时间序列与 Rhea 通路：6h／24h／38h
 
             本 Notebook 使用 PLOS Biology 2024 补充材料 `10.1371/journal.pbio.3002960.s009` 的固定真实源表。
+            **来源物种是 Anopheles gambiae（按蚊，NCBI taxon 7165）的胚胎 dsGFP 对照样本，不是果蝇。**
             子集选取 8 个 `Level 1 ID` 代谢物与 `dsGFP Rep 1` 在 6、24、38 小时的三个**独立横截面样本**，
-            源峰面积逐项复制，不做归一化、插补或批次校正。另接入 Rhea 2026_04 真实反应结构与 UniProt 果蝇酶注释。
+            源峰面积逐项复制，不做归一化、插补或批次校正。另接入 Rhea 2026_04 真实反应结构与 UniProt 酶注释；
+            该 Rhea/UniProt 层属于 **Drosophila melanogaster（果蝇，taxon 7227）**，是**独立**的结构证据，
+            不是按蚊实验证据，也不构成同物种验证或机制映射。本子集只有 dsGFP 对照，不含处理比较，因此不做处理效应分析。
 
             这是阶段 3 的时间门禁与真实通路演示：物理时间坐标可以被显式记录，但不等于同一个体的纵向轨迹；
             真实反应结构也不自动提供速率、通量或唯一动力学。`simulate / fit / identify` 继续保持关闭。
@@ -3591,6 +3603,10 @@ def real_metabolome_time_series() -> nbformat.NotebookNode:
             许可页只剔除每次请求变化的 Cloudflare 挑战脚本，CC BY 4.0 正文缺失会阻断；该规则登记在来源记录中。
             绿色节点是实测且被该快照连接的代谢物，灰色文字是未测辅因子，橙色节点在当前选定快照中没有真实反应边。
             酶条目的审阅状态和证据代码原样保留；未审阅注释不等于实验测得的动力学参数。
+
+            **物种边界：** 这里的反应结构和酶注释都来自 *Drosophila melanogaster*（果蝇，taxon 7227），
+            与上面的 *Anopheles gambiae*（按蚊，taxon 7165）观测数据属于不同物种。该投影只用于展示独立的结构/证据层，
+            不把按蚊数据绑定到果蝇模型，不据此宣称同物种验证、机制映射或通路解释；跨物种绑定按 `E-CONTEXT-001` 拒绝。
         """),
         code(r"""
             RHEA_FIXTURE = ROOT / "tests" / "fixtures" / "rhea_dme_metabolite_pathways" / "snapshot.json"
@@ -3714,10 +3730,11 @@ def real_metabolome_time_series() -> nbformat.NotebookNode:
         markdown(r"""
             ## 6. 从真实反应自动渲染化学计量约束
 
-            上半部分直接显示 Rhea 源方程；下半部分由参与者两侧及系数计算实测节点的结构矩阵
+            上半部分直接显示 Rhea 源方程（**独立果蝇结构证据**）；下半部分由参与者两侧及系数计算实测节点的结构矩阵
             $S_{\mathrm{obs}}$，自动渲染 $\dot x_{\mathrm{obs}}=S_{\mathrm{obs}}v$。
             这些方程约束“若给反应独立速率，状态变化必须满足的化学计量关系”，但快照没有提供 $v(t)$、
-            米氏常数、初值或边界通量，所以这里不数值积分这些机制方程。观测层的 6h／24h 约束与 38h 留出保持不变。
+            米氏常数、初值或边界通量，所以这里不数值积分这些机制方程。该结构矩阵属于果蝇证据层，
+            不与按蚊观测数据绑定，也不构成跨物种机制映射。观测层的 6h／24h 约束与 38h 留出保持不变。
         """),
         code(r"""
             pathway_states = ("UMP", "UDP", "UTP", "UDP- glucose")
@@ -3853,6 +3870,9 @@ def real_metabolome_time_series() -> nbformat.NotebookNode:
             左图把 8 条观测层预测轨迹放在同一时间轴，散点为真实实验值；实线表示有本次 Rhea 边覆盖的代谢物，
             点线表示当前快照未连接的代谢物。中图展示完整的 `analyte × time` 预测矩阵并标记 Rhea 覆盖；
             右图把 38h 留出误差与 2 倍参考线放在一起。所有曲线仍只是观测层趋势，不是 Rhea 网络的时间积分。
+
+            标记中的 Rhea 覆盖是**独立果蝇（taxon 7227）结构注释**在按蚊（taxon 7165）同源分析物标签上的展示，
+            不代表物种匹配、机制映射或对按蚊观测的解释力；两组物种证据在 provenance 上保持分离。
         """),
         code(r"""
             colors = plt.get_cmap("tab10").colors
@@ -3924,11 +3944,15 @@ def real_metabolome_time_series() -> nbformat.NotebookNode:
             print("Held-out within 2x:", f"{int(np.sum(within_two_fold))}/{len(states)}")
         """),
         markdown(r"""
-            **回顾性结论：**Notebook 现已把原模型拓扑、3 条 Rhea 真实反应、果蝇酶证据、自动渲染的化学计量与观测约束，
-            以及 8 个代谢物的全景动力学放在同一证据链中。Rhea 边连接 UMP→UDP→UTP→UDP-glucose，其余 4 个代谢物没有被强行连边。
+            **回顾性结论（含 provenance 修正）：**Notebook 把按蚊（*Anopheles gambiae*, taxon 7165）观测数据与
+            独立果蝇（*Drosophila melanogaster*, taxon 7227）Rhea 结构证据分成两条 provenance 分别记录，
+            同时展示原模型拓扑、3 条 Rhea 真实反应、果蝇酶证据、自动渲染的化学计量与观测约束，
+            以及 8 个代谢物的全景观测层趋势。**这两类证据不是同物种证据链，也不构成互相验证。**
+            Rhea 边连接 UMP→UDP→UTP→UDP-glucose，其余 4 个代谢物没有被强行连边。
             每个趋势参数都能追溯到 6h、24h 的真实观测，38h 保留为独立诊断；只有 3／8 个分析物满足 2 倍误差标准，整体预测不能称为良好。
-            Rhea 提供结构而非速率；原拓扑中的生成／降解速率也没有数值绑定。观测层趋势校准不等于 Cytoweave 潜变量模型拟合，
-            不提供唯一机制、绝对速率或反应通量。三个时刻仍是独立横截面样本，核心案例与 Rhea 投影的 `simulate / fit / identify` 均继续关闭。
+            Rhea 提供结构而非速率；原拓扑中的生成／降解速率也没有数值绑定；按蚊观测数据没有被绑定到果蝇模型（跨物种绑定按 `E-CONTEXT-001` 拒绝）。
+            观测层趋势校准不等于 Cytoweave 潜变量模型拟合，不提供唯一机制、绝对速率或反应通量。
+            三个时刻仍是独立横截面样本，核心案例与 Rhea 投影的 `simulate / fit / identify` 均继续关闭。
         """),
     ]
     return notebook(cells)

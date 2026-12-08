@@ -18,11 +18,12 @@ from __future__ import annotations
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 import math
-import numbers
 from typing import Any, NoReturn
 
 import numpy as np
 
+from ._numeric import representable_float
+from ._omics_report import ConstraintIdMixin, ReportMixin
 from .constraints import ConstraintReport, ObjectiveReport, objective
 from .data import CountDataset
 from .errors import FrozenMap, contract_error
@@ -98,7 +99,8 @@ class ObservationCalibration(FrozenSpec):
                 code="E-REF-001",
             )
         for ref, value in self.response_scales.items():
-            if isinstance(value, bool) or not isinstance(value, numbers.Real) or not math.isfinite(float(value)) or value <= 0:
+            response_scale = representable_float(value)
+            if response_scale is None or response_scale <= 0:
                 _fail(f"/response_scales/{ref}", "a finite positive response scale", value, code="E-NUM-001")
         if not isinstance(self.evidence, Mapping) or not self.evidence:
             _fail("/evidence", "explicit calibration evidence and scope", self.evidence)
@@ -150,7 +152,7 @@ class OmicsModalityInput:
 
 
 @dataclass(frozen=True)
-class JointOmicsConstraintBundle:
+class JointOmicsConstraintBundle(ConstraintIdMixin):
     """A full joint problem plus independent per-modality evaluation bundles."""
 
     source_problem: ProblemSpec
@@ -168,13 +170,9 @@ class JointOmicsConstraintBundle:
     def modality_order(self) -> tuple[str, ...]:
         return tuple(self.summary["modality_order"])
 
-    @property
-    def constraint_ids(self) -> tuple[str, ...]:
-        return tuple(self.summary["added_constraint_ids"])
-
 
 @dataclass(frozen=True)
-class JointOmicsEvaluation:
+class JointOmicsEvaluation(ReportMixin):
     """Joint objective with separate modality reports and likelihood records."""
 
     constraint_report: ConstraintReport
@@ -187,10 +185,6 @@ class JointOmicsEvaluation:
         object.__setattr__(self, "modality_evaluations", FrozenMap(self.modality_evaluations))
         object.__setattr__(self, "likelihoods", FrozenMap(self.likelihoods))
         object.__setattr__(self, "summary", self.summary if isinstance(self.summary, FrozenMap) else FrozenMap(self.summary))
-
-    @property
-    def report(self) -> ConstraintReport:
-        return self.constraint_report
 
     @property
     def evaluation_digest(self) -> str:

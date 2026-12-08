@@ -11,6 +11,7 @@ repository. Runtime dependencies must already be available in that Python.
 from __future__ import annotations
 
 import argparse
+import importlib.util
 from pathlib import Path
 import sys
 
@@ -29,10 +30,25 @@ def main() -> None:
 
     import numpy as np
     import cytoweave as cw
+    from importlib.metadata import PackageNotFoundError, version
 
     module_path = Path(cw.__file__).resolve()
     if not module_path.is_relative_to(site):
         raise AssertionError(f"Cytoweave did not come from the install target: {module_path}")
+
+    # The retired ``aivc`` compatibility alias must not come back through a
+    # stale install: only ``cytoweave`` is a distributed package now.
+    if importlib.util.find_spec("aivc") is not None:
+        raise AssertionError("The retired aivc compatibility alias is still importable")
+
+    try:
+        installed_version = version("cytoweave")
+    except PackageNotFoundError as error:
+        raise AssertionError("Installed distribution metadata is missing") from error
+    if installed_version != cw.__version__:
+        raise AssertionError(
+            f"Distribution version {installed_version} != module version {cw.__version__}"
+        )
 
     problem = cw.birth_death_problem(k_birth=2.0, k_death=0.5, x0=1)
     result = cw.simulate(cw.compile(problem, "ODE"), rng=20261204)
@@ -45,7 +61,7 @@ def main() -> None:
 
     print(f"Installed module: {module_path}")
     print(f"Cytoweave: {cw.__version__}; NumPy: {np.__version__}")
-    print("Independent install import and ODE simulation: PASS")
+    print("Independent install import, metadata and ODE simulation: PASS")
 
 
 if __name__ == "__main__":

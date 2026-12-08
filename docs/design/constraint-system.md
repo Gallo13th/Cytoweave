@@ -4,6 +4,7 @@
 > 状态：实现规范；所有未实现内容必须显式标记为 `NOT_IMPLEMENTED`，不得将设计签名当作已实现 API。  
 > 方法优先级：雷锦志《系统生物学：建模、分析、模拟》的数学对象与公式优先，函数设计其次。  
 > 目标：把基因、蛋白、反应、调控、空间、群体、观测和干预组装为可编译、可模拟、可检验的约束系统，而不是把 AIVC 简化为“状态＋扰动→下一状态”的黑盒映射。
+> 配套规范：[函数设计规则](function-design-rules.md)（命名/契约/边界/错误/副作用）与[数据结构规范](data-structure-spec.md)（类型/不变量/生命周期/序列化）。本轮形式化审计的修订与残余风险见[形式化审计报告（2026-12）](../audit/formalization-audit-2026-12.md)。
 
 ---
 
@@ -36,27 +37,75 @@
 
 首版不追求“一个求解器吞下全部生物系统”，不直接把万维基因空间离散化为 CME/FPE 网格，也不默认所有调控都可由快照数据唯一识别。框架首先保证语义忠实、可组合、可拒绝错误模型，再逐步扩展近似与数值后端。
 
-## 0.4 实现权威记号与测度契约
+### 0.4 实现权威记号与测度契约
 
-以下记号在库 API 中具有唯一语义，章节材料中的同名符号必须映射到这些名字后才能编译：
+以下记号在库 API 与本仓库全部设计文档中具有唯一语义；章节材料、教材摘要与外部数据表在使用同名符号前，必须先按下表映射。记号冲突不是排版问题：同一条公式在不同文档中被读成不同过程，就会得到不同的可检验结论。
 
-| 记号 | 唯一语义 |
+### 0.4.1 全局注册符号
+
+| 记号 | 唯一语义 | 测度/单位 | 禁止用法 |
+|---|---|---|---|
+| `X` | 离散计数状态 | 计数测度；支持域 `Z_{>=0}` | 不得表示空间坐标、连续浓度或随机变量值 |
+| `x` | 连续状态/浓度 | Lebesgue 测度 | 不得表示计数 |
+| `C` | 浓度别名（`C = x`，仅数据/观测文档使用，且必须声明其与状态分量的观测算子） | 浓度单位 | 不得与约束集合 `\mathcal C` 或守恒矩阵 `C` 在同一节混用 |
+| `p_k(t)` | 离散概率质量 | 计数测度，`Σ_k p_k = 1` | 不得表示密度或参数 |
+| `p(x,t)` | 连续概率密度 | Lebesgue 测度，`∫p dx = 1` | 不得表示数密度 |
+| `n(x,t)` | 未归一化数密度，`N(t) = ∫n dx` | Lebesgue 测度 | 不得冒充概率密度，除非 `∫n = 1` 已声明 |
+| `ρ(x,t)` | 归一化密度 `ρ = n/N`，仅 `N > 0` | Lebesgue 测度 | 不得在 `N = 0` 或 `N` 未定义时使用 |
+| `Y` | 观测值 | 观测单位 | 不得当作真实状态 |
+| `Z` | 辅助/代数变量或潜表示（按上下文声明） | — | 不得与观测 `Y` 混用 |
+| `S` | 物种×通道计量矩阵 | 无量纲整数 | 不得表示物种标签（物种标签用 `E_i`） |
+| `G` | SDE 噪声振幅，形状 `[state, noise]` | `sqrt(state^2/time)` | 不得表示扩散矩阵或二次变差 |
+| `D_qv = GG^T` | 单位时间二次变差矩阵 | `state^2/time` | 不得用 `B` 表示，也不得与 `K_sp` 混名 |
+| `Σ` | 状态协方差 | `state^2` | 不得用 `σ` 表示；`σ` 仅作对数噪声尺度 |
+| `K_sp` | 空间扩散张量 | `length^2/time` | 不得用 `D` 表示 |
+| `V_m`、`E_rev` | 膜电位、反转电位 | mV | 不得用单个 `V` 表示体积 |
+| `Ω` | 系统体积/尺度参数 | 体积 | 不得表示空间区域 |
+| `\mathcal D` | 空间区域 | `length^dim` | 不得表示时延/历史 |
+| `t_phys`、`t_nd` | 有量纲、无量纲时间 | s / 1 | 正文 `t` 默认 `t_phys`；无量纲化必须声明 |
+| `\mathcal C` | 约束集合 | — | 不得与浓度别名 `C` 混淆 |
+| `\mathcal O` | 观测模型 | — | — |
+| `\mathcal I` | 干预集合 | — | — |
+| `\mathcal H` | 时延、历史与事件结构 | — | 不得表示空间区域 |
+| `\mathcal B` | 空间边界/初边值结构（不含区域本身） | — | 不得表示出生率 |
+| `\mathcal A` | 代数与守恒关系 | — | 组装计划另记 `\mathcal A_{asm}` |
+
+### 0.4.2 局部记号：允许复用，但必须声明
+
+教材原式必须保留原符号，不能为统一记号而改写来源。因此下表符号允许在不同章节承担不同语义，但同一节内只允许一种，且首次使用时必须写明“本节 `K` 指分裂核”之类的约定：
+
+| 记号 | 允许的局部语义（所在章节） |
 |---|---|
-| `X` | 离散计数状态，支持域通常为 `Z_{0}`；`p_k(t)` 是离散概率质量 |
-| `x` | 连续状态/浓度；`p(x,t)` 是连续概率密度 |
-| `n(x,t)` | 未归一化数密度，`N(t)=∫n dx` |
-| `Y` | 观测值，不是真实状态 |
-| `S` | 物种×通道计量矩阵 |
-| `G` | SDE 噪声振幅，形状 `[state, noise]` |
-| `D_qv=GG^T` | 单位时间二次变差矩阵；不得再用 `B` 表示它 |
-| `Σ` | 状态协方差 |
-| `K_sp` | 空间扩散张量；不得与 `D_qv` 混名 |
-| `V_m`、`E_rev` | 膜电位、反转电位 |
-| `𝒟` | 空间区域 |
-| `t_phys`、`t_nd` | 有量纲和无量纲时间 |
+| `n` | Hill 指数（§2.1，推荐 `h`）；化学计量产物系数 `n_{ji}`（§1.3）；Erlang 链指数（§10）——不得与数密度 `n(x,t)` 同节混用 |
+| `m` | 化学计量反应物系数 `m_{ji}`、总反应级数 `m_j`（§1.3–§1.4C）；门控概率 `m_α`（§1.2）；mRNA 必须写 `X_m`/`x_m`，不得写 `m`/`M` |
+| `M` | 通道数（§5.3、§8，推荐 `M_c`）；mRNA 计数不得使用 `M` |
+| `N` | 状态分量数（§5.3，推荐 `N_x`）；总群体量 `N(t)`（§1.4E）；类型计数 `N_k`（数据边界文档） |
+| `K` | Hill/米氏常数（§2.1，推荐 `K_H`）；分裂核（§2.4，推荐 `\mathcal K`）；τ 跳跃计数（§10，推荐 `K^{(τ)}_j`）；噪声轴长（§5.3，推荐 `K_w`） |
+| `b` | 漂移向量（§1.4D/§1.5）；母细胞出生率（§2.4，推荐 `λ_b`）；后端标识（§3.5，写 `backend`） |
+| `s` | 局部净增殖/死亡源（§1.4E/§2.4）；求解器（§3.5，写 `solver`） |
+| `g` | 代数约束残差（§2.5，推荐 `r_{alg}`）；边界右端（§2.3，推荐 `g_{bc}`）；年龄结构初值分布 `g(a)`（§2.2，须声明）；增殖源（仅数据边界文档，必须映射到 `s`） |
+| `c` | 速率常数（§1.3）；浓度（仅教材摘要，必须映射到 `x`）；细胞索引（观测文档，写 `cell`） |
+| `f` | 源汇/右端（§1.4D，按上下文）；随机数或密度（教材摘要，按上下文） |
+| `A` | 漂移 Jacobian `A(t)`（§1.6）；组装计划（§3.1，推荐 `\mathcal A_{asm}`）；放大因子（教材摘要，推荐 `A_{amp}`） |
+| `J` | 通量（§2.3，`J = -K_sp ∇u`）；目标函数（§3.3，推荐 `\mathcal J`） |
+| `a` | 年龄（§2.2 年龄结构）或单时滞线性化系数（§2.2），必须在同节声明；Hill 指数不得用 `a` |
+| `r` | 时滞个数（§2.2，`\tau_1,\ldots,\tau_r`）或空间坐标（数据边界文档）；不得与捕获率 `q` 混用 |
 
-所有公式 ID 使用 `(source_section, local_id, variant)`；原式、数学校正和实现公式分别标记 `SOURCE_VERBATIM`、`AUDITED_CORRECTION`、`ENGINEERING_FORM`，不得仅凭局部式号覆盖彼此。
+数据边界与 Stage 文档另有一张“本地别名→注册符号”映射表，见[数据边界 §0](data-boundaries.md#data-notation-map)。
 
+### 0.4.3 公式状态标签
+
+所有展示公式必须可判定来源状态；标签写在公式所在段落末尾或公式 ID 之后：
+
+- `SOURCE_VERBATIM`：教材/外部来源原式，保留原符号与前提，不得直接进入实现；
+- `AUDITED_CORRECTION`：经数学审计修正的公式，必须同时给出原式编号与修正理由；
+- `ENGINEERING_FORM`：本规范为实现定义的公式，必须给出定义域与验收方式。
+
+公式 ID 使用 `(source_section, local_id, variant)`。本文 §1–§7 中未特别标注来源的展示公式默认为 `ENGINEERING_FORM`；§10.4 对照表中来自教材的公式按教材章节标 `SOURCE_VERBATIM` 或 `AUDITED_CORRECTION`，并与[数学基础审计](../audit/foundations.md)的修正条目对应。未标注不等于“已核原页”。
+
+
+
+## 1. 实体、状态与反应核心
 
 ### 1.1 实体不是状态，调控不是动力学
 
@@ -80,7 +129,7 @@
 
 \[
 \mathcal M=(\mathcal X,\mathcal Z,\Theta,\mathcal U,\mathcal C,
-\mathcal R,\mathcal A,\mathcal D,\mathcal B,\mathcal O,\mathcal I,\mathcal K),
+\mathcal R,\mathcal A,\mathcal H,\mathcal B,\mathcal O,\mathcal I,\mathcal K),
 \]
 
 其中：
@@ -92,8 +141,8 @@
 - \(\mathcal C\)：实验或细胞上下文，不自动等同于动态状态；
 - \(\mathcal R\)：反应/跳变通道；
 - \(\mathcal A\)：代数与守恒关系；
-- \(\mathcal D\)：时延、历史与事件结构；
-- \(\mathcal B\)：空间区域及初边值结构；
+- \(\mathcal H\)：时延、历史与事件结构；
+- \(\mathcal B\)：空间边界与初边值结构（空间区域本身记 \(\mathcal D\)）；
 - \(\mathcal O\)：观测模型；
 - \(\mathcal I\)：干预集合；
 - \(\mathcal K\)：约束集合。
@@ -102,7 +151,7 @@
 
 \[
 X_i\in\mathbb Z_{\ge0},\qquad x_i\in\mathbb R_{\ge0},\qquad
-0\le m_\alpha\le1,\qquad \sum_xP(x,t)=1 .
+0\le m_\alpha\le1,\qquad \sum_k p_k(t)=1 .
 \]
 
 分子数与浓度不是仅换单位：前者是离散跳变状态，后者通常依赖体积 \(\Omega\) 的连续极限。任何跨层转换都必须携带体积与近似记录。
@@ -139,20 +188,21 @@ a_j(X)=c_jh_j(X),\qquad
 h_j(X)=\prod_i\binom{X_i}{m_{ji}},
 \]
 
-其中 \(c_j\) 是精确组合率的反应常数，\(h_j\) 是反应物组合数。大分子数下 \(\binom{X_i}{m}=X_i^m/m!+O(X_i^{m-1})\)，故幂律近似应写为
+其中 \(m_{ji},n_{ji}\in\mathbb Z_{\ge0}\)、\(c_j\ge0\)，\(c_j\) 是精确组合率的反应常数，\(h_j\) 是反应物组合数。
+组合数按组合多项式定义；其连续延拓只在 \(X\ge m-1\) 上保持非负，不能把非负性无条件外推到任意实数。大分子数下 \(\binom{X_i}{m}=X_i^m/m!+O(X_i^{m-1})\)，故幂律近似应写为
 \[
 a_j(X)\approx\widetilde c_j\prod_iX_i^{m_{ji}},\qquad
 \widetilde c_j=\frac{c_j}{\prod_i m_{ji}!}.
 \]
 若教材或外部模块在两层沿用同一常数名，接口必须记录其重新定义；不得把精确组合率的常数值原样搬到幂律。
 
-最一般的过程表示是随机积分
+对无完成时延、无历史依赖、且倾向只依赖当前状态的跳跃过程，随机积分表示
 
 \[
 X(t)=X(0)+\sum_j\nu_jY_j\!\left(\int_0^ta_j(X(s^-),s)\,ds\right),
 \]
 
-其中 \(Y_j\) 为独立单位速率泊松过程。这个表示是 SSA、CME 以及后续近似的共同来源。
+其中 \(Y_j\) 为独立单位速率泊松过程。这个表示是 SSA、CME 以及后续近似的共同来源。若存在完成时延、历史依赖或非局部事件，必须改用 §1.5 的历史/事件生成元，不能套用该表示。
 
 ### 1.4 由同一核心派生的尺度层级
 
@@ -161,9 +211,9 @@ X(t)=X(0)+\sum_j\nu_jY_j\!\left(\int_0^ta_j(X(s^-),s)\,ds\right),
 #### A. 化学主方程（CME）
 
 \[
-\partial_tP(X,t)=
+\partial_tp_X(t)=
 \sum_{j=1}^M\left[
- a_j(X-\nu_j)P(X-\nu_j,t)-a_j(X)P(X,t)
+ a_j(X-\nu_j)p_{X-\nu_j}(t)-a_j(X)p_X(t)
 \right],
 \]
 
@@ -241,7 +291,7 @@ c_j(\Omega)\propto\Omega^{1-m_j},
 \ne S a(\mathbb E[X]).
 \]
 
-因此 ODE 是极限/近似，不应被宣称为任意随机系统的精确均值方程。
+因此 ODE 是极限/近似，不应被宣称为任意随机系统的精确均值方程。上述均值关系还要求 \(\mathbb E|a_j(X)|<\infty\)、测试函数位于生成元定义域，并已声明 \(X\) 的连续延拓；离散 \(X\) 本身没有逐路径导数 \(dX/dt\)，第二式只表示浓度层的近似极限。
 
 <a id="design-fpe"></a>
 
@@ -261,7 +311,7 @@ c_j(\Omega)\propto\Omega^{1-m_j},
 \qquad N=\int n\,dx .
 \]
 
-其中 \(s\) 表示局部净增殖/死亡源，\(\mathcal Q\) 可表示分裂重分配、状态切换或非局部转移；没有这些过程时必须省略。若保守部分无净流出，则
+其中 \(s\) 表示局部净增殖/死亡源，\(\mathcal Q\) 可表示分裂重分配、状态切换或非局部转移；没有这些过程时必须省略。若保守部分无净流出（即 \(\int\mathcal F\rho\,dx=0\)），则
 
 \[
 \dot N=\int(sn+\mathcal Qn)\,dx .
@@ -274,7 +324,7 @@ c_j(\Omega)\propto\Omega^{1-m_j},
 -\rho\int(s\rho+\mathcal Q\rho)\,dx .
 \]
 
-末项表示生长/选择对归一化分布的反馈，不能遗漏。该闭式要求 \(N>0\)，且源项对 \(n\) 为线性、\(s\) 不依赖 \(n\) 或 \(N\)，\(\mathcal F,\mathcal Q\) 可直接作用于 \(\rho\)。对逻辑斯蒂生长等密度依赖源项或非线性分裂，不能使用上式，必须保留一般关系
+末项表示生长/选择对归一化分布的反馈，不能遗漏。该闭式要求 \(N>0\)，且源项对 \(n\) 为线性、\(s\) 不依赖 \(n\) 或 \(N\)，\(\mathcal F,\mathcal Q\) 可直接作用于 \(\rho\)。对源项非线性依赖 \(n\) 的局部逻辑斯蒂（如 \(s=r(1-n/K)\)）或非线性分裂，不能使用上式；但若 \(s=s(t)\) 只依赖总量 \(N\)（全局逻辑斯蒂），则 \(s\rho-\rho\int s\rho\equiv0\)，归一化闭式仍成立，必须保留一般关系
 
 \[
 \partial_t\rho=\frac{\partial_tn}{N}-\rho\frac{\dot N}{N},
@@ -321,11 +371,12 @@ x_\Omega=X_\Omega/\Omega,\qquad
 \Omega\,\operatorname{Cov}(x_\Omega(t))\longrightarrow\Sigma(t),
 \]
 
-其中 \(\Sigma\) 是有限且可由相应涨落方程预测的协方差极限。在线性噪声近似、参考轨迹的 Jacobian 为 \(A(t)\) 时，
+其中 \(\Sigma\) 是有限且可由相应涨落方程预测的协方差极限；\(D_x\) 为 §1.4C 的连续层扩散矩阵，协方差方程只能代入 \(D_x^{\ast}\)，不得把带 \(1/\Omega\) 的 \(D_x\) 直接代入。若系统存在线性守恒方向，\(A(t)\) 在该方向有零特征值，全空间 Lyapunov 解不唯一，必须在守恒切空间上求解并附加 \(C\Sigma=0\)；同时要求 \(A(t)\) 有界以保证解的存在唯一与涨落不发散。在线性噪声近似、参考轨迹的 Jacobian 为 \(A(t)\) 时，
 
 \[
 \dot\Sigma=A\Sigma+\Sigma A^\top+D_x^{\ast},
-\qquad D_x^{\ast}=S\operatorname{diag}(f(x^{(\mathrm{ODE})}))S^\top .
+\qquad D_x^{\ast}=S\operatorname{diag}(f(x^{(\mathrm{ODE})}))S^\top
+=\Omega\,D_x(x^{(\mathrm{ODE})}) .
 \]
 
 实际检验应比较随 \(\Omega\) 增大的均值偏差、涨落收缩和归一化协方差，而不是要求单条随机轨迹逐点逼近 ODE。比较须使用相同初始浓度 \(X_\Omega(0)/\Omega\to x_0\)、相容的初始协方差极限 \(\Sigma(0)\)、按体积映射后的参数、相同时间区间和预先声明的统计容差。
@@ -344,10 +395,12 @@ CLE/FPE 编译必须声明连续延拓和密度依赖缩放：
 \[
  b^I_i=b^S_i+\frac12\sum_{j,k}G_{jk}\partial_jG_{ik},
 \]
-并检查正则性、噪声轴和时间/坐标依赖；禁止传入无轴语义的黑盒 Jacobian。
+并检查正则性、噪声轴和时间/坐标依赖；禁止传入无轴语义的黑盒 Jacobian。若实现采用算子分裂（如 Strang 格式 \(\mathcal S(\Delta t)=\mathcal E_{\mathrm{flow}}(\Delta t/2)\mathcal E_{\mathrm{jump}}(\Delta t)\mathcal E_{\mathrm{flow}}(\Delta t/2)+O(\Delta t^3)\)），必须作为 `ENGINEERING_FORM` 单独声明，并报告分裂误差与步长收敛阶；不得把“生成元可加”直接当作数值分裂精度声明。
 
 
 <a id="design-regulation"></a>
+
+## 2. 调控、时延、空间与群体
 
 ### 2.1 调控函数与 UDE
 
@@ -376,17 +429,21 @@ f=f_{\mathrm{known}}+\mathcal P_{\mathrm{allowed}}\,r_\theta,
 ### 2.2 时延系统
 
 \[
-\dot x(t)=f\big(x(t),x(t-\tau_1),\ldots,x(t-\tau_q),\theta,u(t)\big),
+\dot x(t)=f\big(x(t),x(t-\tau_1),\ldots,x(t-\tau_r),\theta,u(t)\big),
 \qquad x(s)=\phi(s),\ s\in[-\tau_{\max},0].
 \]
 
-因此 DDE 的初值不是单个向量，而是历史函数 \(\phi\)。事件、时延变化和不连续历史必须由求解器能力声明显式处理。
+因此 DDE 的初值不是单个向量，而是历史函数 \(\phi\)。
+
+单时滞线性化约定：若 \(\dot x(t)=a\,x(t)+b\,x(t-\tau)\)，特征方程为 \(\lambda=a+be^{-\lambda\tau}\)；首个非零纯虚边界为 \(a=\omega\cot(\omega\tau)\)、\(b=-\omega/\sin(\omega\tau)\)，\(0<\omega\tau<\pi\)。若采用 \(\dot x=-Ax-Bx(t-\tau)\)，则对应 \(A=-\omega\cot(\omega\tau)\)、\(B=\omega/\sin(\omega\tau)\)，两种符号约定不得混用。
+
+年龄结构约化为 DDE 时，特征线解分两支：\(t\ge a\) 得 \(e^{-\gamma a}h(t-a)\)，\(t<a\) 得 \(e^{-\gamma t}g(a-t)\)，并在 \(t=a\) 处要求 \(h(0)=g(0)\)。若边界系数 \(\beta=0\)，不能由 \(g(0)/\beta\) 反推 \(N(0)\)。事件、时延变化和不连续历史必须由求解器能力声明显式处理。
 
 <a id="design-spatial"></a>
 
 ### 2.3 空间反应–扩散系统
 
-在空间区域 \(\Omega_s\) 上，使用空间扩散张量 \(K_{sp}\)：
+在空间区域 \(\mathcal D\) 上，使用空间扩散张量 \(K_{sp}\)：
 
 \[
 \partial_tu=\nabla\!\cdot(K_{sp}\nabla u)+R(u,\theta,t),
@@ -395,7 +452,7 @@ f=f_{\mathrm{known}}+\mathcal P_{\mathrm{allowed}}\,r_\theta,
 
 仅当 `K_sp` 为标量常系数时才简写为 `K_sp Δu`。随机过程中的 `D_qv=GGᵀ` 与空间 `K_sp` 永不混名。
 
-局部边界可写为 \(\mathcal B(u,\partial_\nu u)=g\)，支持 Dirichlet、Neumann 和 Robin；周期边界必须另用成对边界的迹与通量匹配表达，不能硬塞入单点局部算子。空间残差必须包含边界通量；仅在内部满足 PDE 不足以保证质量守恒。FPE 使用概率流边界，零概率流不总等价于 \(\partial_\nu\rho=0\)，因此 `boundary_residual` 需区分物质通量、概率流和周期配对类型。
+局部边界可写为 \(\mathcal B(u,\partial_\nu u)=g\)，支持 Dirichlet、Neumann 和 Robin；周期边界必须另用成对边界的迹与通量匹配表达，不能硬塞入单点局部算子。空间残差必须包含边界通量；仅在内部满足 PDE 不足以保证质量守恒。物质通量约定为 \(J=-K_{sp}\nabla u\)；在一维区间 \([0,L]\) 上积分收支为 \(M'=J(0)-J(L)+\int_0^L f\,dx\)，其中 \(M=\int_0^L u\,dx\)。若改用 \(J=+K_{sp}\nabla u\)，端点符号必须同步翻转，不得在同一报告中混用两种约定。FPE 使用概率流边界，零概率流不总等价于 \(\partial_\nu\rho=0\)，因此 `boundary_residual` 需区分物质通量、概率流和周期配对类型。
 
 <a id="design-population"></a>
 
@@ -408,9 +465,9 @@ f=f_{\mathrm{known}}+\mathcal P_{\mathrm{allowed}}\,r_\theta,
 +\text{迁入}-\text{迁出}+\text{分化净通量}.
 \]
 
-在密度层面，分裂通常不是简单的 \(+g\rho\)：母细胞消失、子细胞状态重分配需要非局部算子。只有净局部源近似成立时才可写成 \(s\rho\)。
+在密度层面，分裂通常不是简单的 \(+s\rho\)：母细胞消失、子细胞状态重分配需要非局部算子。只有净局部源近似成立时才可写成 \(s\rho\)；该写法默认把 \(s\) 当作局部净源，不包含母细胞损失与子细胞重分配。
 
-非局部生成元的子源按**父节点**加权：记积分权重为 \(w\)、母细胞出生率为 \(b\)、密度为 \(n\)、分裂核为 \(K\)，则子源为 \((w\,b\,n)\,K\)，其加权质量等于 \(\sum_i w_i b_i n_i\,(K w)_i\)。把权重乘在子节点上会破坏非均匀网格上的离散加权伴随恒等式 \(\langle\phi,Ln\rangle_w=\langle L^*\phi,n\rangle_w\)，该恒等式是分裂算子的验收条件。
+非局部生成元的子源按**父节点**加权：记积分权重为 \(w\)、母细胞出生率为 \(b\)、密度为 \(n\)、分裂核为 \(K\)，则子源为 \((w\,b\,n)\,K\)，其加权质量等于 \(\sum_i w_i b_i n_i\,(K w)_i\)。把权重乘在子节点上会破坏非均匀网格上的离散加权伴随恒等式 \(\langle\phi,Ln\rangle_w=\langle L^*\phi,n\rangle_w\)，该恒等式是分裂算子的验收条件。若要求加权质量等于母细胞质量，必须另行声明 \(\sum_j K_{ij}w_j=1\)（对子节点测度归一）；行随机核在非均匀网格上会漏质量，虽然伴随恒等式仍可能成立。
 
 <a id="design-algebraic"></a>
 
@@ -421,6 +478,8 @@ f=f_{\mathrm{known}}+\mathcal P_{\mathrm{allowed}}\,r_\theta,
 \[
 \dot x=f(x,z),\qquad 0=g(x,z).
 \]
+
+半显式 index-1 的可解性前提是 \(\det(\partial g/\partial z)\ne0\)（沿实现分支）。若该 Jacobian 奇异，可能出现隐藏约束或高指标，必须在编译期拒绝或显式降阶，不得按 index-1 直接求解。
 
 代数求解必须沿**连续分支**延拓：每一步以上一步解（及其线性预测器）为初值，不得每步从同一初始 \(z_0\) 重启；否则多根约束会在时间步之间静默跳根。当预测器起点与上一步解起点收敛到不同根时，分支不可判别，必须以 `E-STATE-001` 或 `NOT_TESTABLE` 终止，而不是静默切换。
 
@@ -523,10 +582,10 @@ DAE 初值还须满足 \(g(x_0,z_0)=0\) 及必要的隐藏约束和指标条件�
 编译前就具体后端和求解器执行
 
 \[
-\operatorname{Ready}(\mathcal P,b,s)=
+\operatorname{Ready}(\mathcal P,backend,solver)=
 \operatorname{SchemaOK}\land\operatorname{UnitsOK}\land
 \operatorname{DomainOK}\land\operatorname{InitialBoundaryOK}\land
-\operatorname{CapabilityOK}(b,s)\land\operatorname{HardConstraintsOK}.
+\operatorname{CapabilityOK}(backend,solver)\land\operatorname{HardConstraintsOK}.
 \]
 
 任何一项失败都返回带变量/通道/约束定位的 `ValidationReport`，不生成“勉强可跑”的模拟。软约束和数据缺失不必阻止前向模拟，但必须阻止相应的参数识别或科学结论声明；因此 `simulate_ready`、`fit_ready` 和 `identify_ready` 是三个不同的检查级别。
@@ -551,6 +610,8 @@ compose/validate ModelSpec
 
 `compile` 的能力检查和 `validate_claims` 必须在生成产物前完成。若断言依赖近似后端，必须由 `approximation_policy`（`forbid / allow_with_record / allow_and_block_claims`）明确授权；否则拒绝编译或阻断相应断言。
 
+
+## 4. 观测与干预
 
 ### 4.1 观测不是恒等映射
 
@@ -593,10 +654,12 @@ Y_g\mid X_g,\beta_g\sim\operatorname{Binomial}(X_g,\beta_g),
 
 ### 4.3 观测绑定与数据绑定分离
 
-`bind_observation_kernel(model, kernel) -> ModelSpec` 只注册无数据的观测内核；`attach_observation_data(problem, observation_spec) -> DataBinding/ProblemSpec` 才绑定数据集、样本设计和似然。数据绑定不得修改模型结构，且必须验证数据的状态语义、轴、单位、观测算子、模型摘要和似然与问题一致。Binomial thinning 仅接受整数潜状态与 `q∈[0,1]`；连续状态必须先经过显式观测映射。`target_only` 干预不能编译机制。
+`bind_observation(model, kernel_or_observation_spec) -> ModelSpec` 只注册无数据的观测内核（或解析完整 `ObservationSpec` 后取得同一内核）；`attach_observation_data(problem, observation_spec) -> DataBinding/ProblemSpec` 才绑定数据集、样本设计和似然。数据绑定不得修改模型结构，且必须验证数据的状态语义、轴、单位、观测算子、模型摘要和似然与问题一致。Binomial thinning 仅接受整数潜状态与 `q∈(0,1]`；`q=0` 视为未测量捕获，不得用于绝对分子数反演；连续状态必须先经过显式观测映射。`target_only` 干预不能编译机制。
 
 
 以下使用 Python 风格签名描述语义，不限定最终实现语言。本节是**建议契约**，不是已实现 API 的声明。
+
+## 5. 规格、接口与持久化
 
 ### 5.1 公共序列化前提与声明对象
 
@@ -735,9 +798,9 @@ history_generator_apply(model, phi, history, event_memory, ...) -> scalar
 nonlocal_generator_apply(model, phi, state, kernel, ...) -> state_rate
 nonlocal_adjoint_apply(model, distribution, kernel, ...) -> signed_measure_rate
 
-drift(compiled, x, theta, t, history=None, context=None) -> real[N]
-noise_matrix(compiled, x, theta, t, ...) -> real[N, K]
-diffusion(compiled, x, theta, t, ...) -> real[N, N]
+drift(compiled, x, t, *, history=None, theta=None, context=None, u=None) -> real[N]
+noise_matrix(compiled, x, t, *, theta=None, context=None, u=None) -> real[N, K]
+diffusion(compiled, x, t, *, theta=None, context=None, u=None) -> real[N, N]
 stratonovich_to_ito(drift, G, jacobian_G) -> drift_ito
 brownian_increment(dt, rng) -> scalar_dW
 algebraic_residual(compiled, x, z, theta, t, ...) -> algebraic_axes
@@ -783,7 +846,7 @@ identifiability_report(problem, data_spec, method="rank") -> IdentifiabilityRepo
 posterior_predictive_check(fit_result, checks) -> ValidationReport
 ```
 
-这些函数限用于支持的自治确定性问题或显式静止参数切片，输出根与残差、状态 Jacobian、谱与分类、分支与参数轴及收敛记录。初猜未找到的解不能反证唯一性；非双曲点或不支持的时延谱返回未决而非“稳定”。跨尺度报告包含统计误差与预注册容差；局部秩不能证明全局唯一；未收敛或无数据不能写通过。所有报告绑定数据和规格摘要。
+`history_generator_apply`、`validate_claims / ClaimGateReport`、`identifiability_report` 与交换信封 `encode/decode` 当前**未实现**（`NOT_IMPLEMENTED`），不得当作可调用 API；`cross_scale_check` 与 `fit` 内的局部可识别性诊断是已实现的近似入口。以下函数限用于支持的自治确定性问题或显式静止参数切片，输出根与残差、状态 Jacobian、谱与分类、分支与参数轴及收敛记录。初猜未找到的解不能反证唯一性；非双曲点或不支持的时延谱返回未决而非“稳定”。跨尺度报告包含统计误差与预注册容差；局部秩不能证明全局唯一；未收敛或无数据不能写通过。所有报告绑定数据和规格摘要。
 
 ### 5.6 持久化、缓存与随机重放
 
@@ -795,7 +858,7 @@ posterior_predictive_check(fit_result, checks) -> ValidationReport
 
 编译缓存键覆盖问题摘要、后端/求解器/算子指纹、精度、容差和数值设置。随机重放还记录 RNG 算法/版本/种子/子流、集合大小、平台及依赖版本。重放保证相同语义与预注册数值容差，不承诺跨硬件逐位相等。最低验收为 `decode(encode(spec))` 保持轴、单位、引用、事件顺序及规范摘要；更换绑定值改变问题/编译键而不改变模型摘要。
 
-### 5.8 实现阻塞契约：能力、错误与结果
+### 5.7 实现阻塞契约：能力、错误与结果
 
 后端能力必须机器可读，不使用“可选扩展/困难”等模糊值：
 
@@ -813,7 +876,7 @@ BackendCapability(
 
 函数返回语义必须分离：`state_change_matrix -> int[N,M]`（行=物种、列=通道）；`propensities -> real[M]`；`propensity_jacobian -> real[M,N]`；`drift_jacobian -> real[N,N]`。`noise_matrix -> G[N,K]`，`diffusion -> D_qv[N,N]`，并强制验证 `D_qv=GGᵀ`。`brownian_increment(dt,rng,K)` 返回带噪声轴的向量，记录 RNG 子流和 `Var=dt I_K`。
 
-错误目录必须版本化：`ErrorCatalog(version,codes[])`。规范代码至少包括 `E-CAP-001,E-EVENT-001,E-REF-001,E-NUM-001,E-CLAIM-001,E-NOTATION-001,E-UNIT-002,E-APPROX-001,E-STATE-001,E-SERIAL-001`；聚合键为 `(code,path,object_ref,claim_id)`，按阶段、路径、代码稳定排序。验证器对用户契约错误不抛异常；统一返回 `Result[T,ValidationReport]`。如提供 `raise_on_error=True`，构造/编译才抛 `ContractError`。`REJECTED` 不得生成 `CompiledProblem`；运行期部分结果必须是 `IncompleteResult`，不能伪装成 `SimulationResult`。
+错误目录必须版本化：`ErrorCatalog(version,codes[])`。错误码的**唯一权威目录**是[数据边界 §5.2](data-boundaries.md#52-硬错误码最小集合)；本节只列实现层必须发射的码，任何新增码必须先在该目录登记触发条件、拒绝内容与 `blocking_scope`：`E-CAP-001,E-EVENT-001,E-REF-001,E-NUM-001,E-CLAIM-001,E-NOTATION-001,E-UNIT-001,E-APPROX-001,E-STATE-001,E-SERIAL-001`；聚合键为 `(code,path,object_ref,claim_id)`，按阶段、路径、代码稳定排序。验证器对用户契约错误不抛异常，始终返回 `Result[T,ValidationReport]`；调用方需要异常时显式调用 `report.raise_on_error()` 或抛出 `ContractError(report)`，不通过隐藏参数改变默认语义。`REJECTED` 不得生成 `CompiledProblem`；运行期部分结果必须是 `IncompleteResult`，不能伪装成 `SimulationResult`。
 
 
 验证函数始终返回报告；构造、编译、模拟等值返回函数失败时统一抛出 `ContractError(report)`，不支持异常的绑定使用等价错误分支。诊断为
@@ -837,9 +900,9 @@ Diagnostic(
 | 函数 | 数学对象 | 默认处理 |
 |---|---|---|
 | `mass_action_channels` | \(a_j=c_jh_j\) | 构造合法计数通道，不从名称推断其他约束硬度 |
-| `linear_conservation(C)` 只有在所有跳变、连续漂移、扩散、源项、边界通量、计划事件和干预映射均保持 `C` 时才可标为 `HARD`；`CS=0` 只是反应部分的必要结构检查。正性只有在不变域证书或求解器保证存在时才可标为 `HARD`；概率归一还需支持域、测度、边界和质量平衡证书。 | \(CS=0,\ Cx=Cx_0\) | 同时检查跳变、连续贡献、边界和事件；通过后才有硬保证 |
+| `linear_conservation(C)` | \(CS=0,\ Cx=Cx_0\) | 同时检查跳变、连续贡献、边界和事件；通过后才有硬保证 |
 | `positivity` | \(x\ge0,\ a_j\ge0\) | 分别验证计数域和连续演化，不混淆二者 |
-| `probability_normalization` | \(\sum_xP=1\) 或 \(\int\rho=1\) | 仅归一化概率密度；群体质量另用源项平衡 |
+| `probability_normalization` | \(\sum_k p_k=1\) 或 \(\int\rho=1\) | 仅归一化概率密度；群体质量另用源项平衡 |
 | `ode_residual` | \(\dot x-b(x)=0\) | 软残差或求解器内部 |
 | `cme_residual` | CME 流入减流出 | 软残差/精确后端 |
 | `fpe_number_density_residual` | \(\partial_tn=\mathcal Fn+sn+\mathcal Qn\) | 未归一化数密度残差 |
@@ -853,20 +916,20 @@ Diagnostic(
 | `qualitative_fingerprint` | 稳定性、分岔、周期、阈值 | 默认测试 |
 | `cross_scale_limit` | CME/CLE/ODE 一致性 | 强制验证套件 |
 
-以上名称是构造器或评估器，不是硬度推断器。`ode_residual/cme_residual/fpe_number_density_residual/fpe_probability_residual` 只接受匹配的演化和测度；`algebraic_balance/steady_flux_balance/boundary_flux/history_consistency` 分别要求代数块、稳态假设、空间边界和历史。`moment_statistics/qualitative_fingerprint/cross_scale_limit` 返回带抽样或数值误差及适用前提的统计/测试记录。约束构造后的 `hardness` 固定，不从权重或函数名称反推。
+以上名称是构造器或评估器，不是硬度推断器。**硬度判定三原则**：(1) `linear_conservation(C)` 只有在所有跳变、连续漂移、扩散、源项、边界通量、计划事件和干预映射均保持 `C` 时才可标 `HARD`；`CS=0` 是仅含反应项系统的充要结构条件（\(\frac{d}{dt}Cx=CSf\)），但结构置零通道（`zero_channel`，\(a_j\equiv0\)）必须在判定前从 `S` 中剪除相应列，否则会误报不守恒；(2) `positivity` 只有在不变域证书或求解器保证存在时才可标 `HARD`；(3) `probability_normalization` 还需支持域、测度、边界与质量平衡证书。`ode_residual/cme_residual/fpe_number_density_residual/fpe_probability_residual` 只接受匹配的演化和测度；`algebraic_balance/steady_flux_balance/boundary_flux/history_consistency` 分别要求代数块、稳态假设、空间边界和历史。`moment_statistics/qualitative_fingerprint/cross_scale_limit` 返回带抽样或数值误差及适用前提的统计/测试记录。约束构造后的 `hardness` 固定，不从权重或函数名称反推。
 
 ---
 
 ## 7. 一个最小组装例：自抑制基因表达
 
-定义 mRNA 分子数 \(M\) 与蛋白分子数 \(P\)，四个反应通道：
+定义 mRNA 分子数 \(X_m\) 与蛋白分子数 \(X_p\)（均按 §0.4 的计数符号；本节不用 \(M\)，它与通道数冲突；也不用 \(P\)，它是概率符号），四个反应通道：
 
 \[
 \begin{aligned}
-R_1&:\varnothing\to M, &a_1&=k_mH_-(P),\\
-R_2&:M\to\varnothing, &a_2&=\gamma_mM,\\
-R_3&:\varnothing\to P, &a_3&=k_pM,\\
-R_4&:P\to\varnothing, &a_4&=\gamma_pP.
+R_1&:\varnothing\to X_m, &a_1&=k_mH_-(X_p;K^{(X)},h),\\
+R_2&:X_m\to\varnothing, &a_2&=\gamma_mX_m,\\
+R_3&:\varnothing\to X_p, &a_3&=k_pX_m,\\
+R_4&:X_p\to\varnothing, &a_4&=\gamma_pX_p.
 \end{aligned}
 \]
 
@@ -879,8 +942,8 @@ S=\begin{bmatrix}1&-1&0&0\\0&0&1&-1\end{bmatrix},
 以及浓度层 ODE 骨架
 
 \[
-\dot m=k_m^{(x)}H_-(p;K^{(x)})-\gamma_mm,\qquad
-\dot p=k_p^{(x)}m-\gamma_pp .
+\dot x_m=k_m^{(x)}H_-(x_p;K^{(x)},h)-\gamma_mx_m,\qquad
+\dot x_p=k_p^{(x)}x_m-\gamma_px_p,\qquad x_m=X_m/\Omega,\ x_p=X_p/\Omega .
 \]
 
 跨层参数不能原样照抄。若计数层使用 \(k_m^{(X)},K^{(X)}\)，本例要求
@@ -891,7 +954,7 @@ K^{(x)}=K^{(X)}/\Omega,\qquad
 k_p^{(x)}=k_p^{(X)},
 \]
 
-并有 \(H_-(\Omega p;\Omega K^{(x)})=H_-(p;K^{(x)})\)。编译器据此派生对应的 CLE/CME，而不是复用未映射的参数值。加入 UMI 观测只改变 \(\mathcal O\)，加入敲低只将 \(a_1\) 改为 \(\alpha a_1\)（\(0\le\alpha<1\)），二者都不改写反应核心。
+并有 \(H_-(\Omega x_p;\Omega K^{(x)},h)=H_-(x_p;K^{(x)},h)\)（\(h\) 为 Hill 指数，见 §0.4.2 的局部记号约定）。编译器据此派生对应的 CLE/CME，而不是复用未映射的参数值。加入 UMI 观测只改变 \(\mathcal O\)，加入敲低只将 \(a_1\) 改为 \(\alpha a_1\)（\(0\le\alpha<1\)），二者都不改写反应核心。
 
 这个例子应成为首个纵向测试：声明一次，分别编译 ODE、SSA、CLE；验证 SSA 的离散计数非负、均值/方差和 CLE 随体积增加的收敛。普通 CLE 不保证整数或严格非负，若采用边界反射、截断或变换，必须登记为新的近似并报告越界率，不能静默裁剪。干预后观测似然仍使用同一物理状态。
 
@@ -899,7 +962,7 @@ k_p^{(x)}=k_p^{(X)},
 
 ## 8. 后端能力与失败策略
 
-后端必须显式声明能力，而不是“尽力运行”：
+后端必须显式声明能力，而不是“尽力运行”。当前已实现并注册的后端只有 `ODE / DDE / DAE / RD_PDE / SSA / CLE`；`CME / FPE / SDE（通用）/ POP_DDE / hybrid` 为 `NOT_IMPLEMENTED`，编译请求会以 `E-CAP-001` 拒绝。下表的“是/可派生”描述设计能力矩阵，不等于当前代码已支持；`FPE` 与 `RD_PDE` 按 §5.7 分列，不合并：
 
 | 能力 | ODE | DDE | DAE | SDE/CLE | SSA | CME | FPE/PDE |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -1016,7 +1079,7 @@ k_p^{(x)}=k_p^{(X)},
 
 统一分层规则：**数学可容许域、守恒与定理前提是硬结构；方程由结构保持求解器实现时是硬结构，作为近似拟合残差时才是软约束。经验合理区间、参数先验、分布指纹、周期/振幅和拟合优度是软统计或测试；具体通路、疾病、物种与实验参数只能作为有作用域的模型模块。** 原书疑点必须产生警告或拒绝，不得通过“公式忠实”名义进入生产硬约束。
 
-## 10.5 疑点验证用例目录
+### 10.5 疑点验证用例目录
 
 <a id="aivc-planned-tests"></a>
 
@@ -1064,7 +1127,7 @@ k_p^{(x)}=k_p^{(X)},
 | <a id="pt-software-provenance"></a>`PT-SOFTWARE-PROVENANCE` | XPPAUT 图题和 run.csh 仅作来源证据保存；任何可执行修正版须另有版本、差异和运行记录。 | `validate_claims, persistence manifest` | `PLANNED` |
 | <a id="pt-bifurcation-label"></a>`PT-BIFURCATION-LABEL` | 分岔输出区分原书 HB/HP 标签与内部规范枚举；映射须显式，不能据标签误改分支类型。 | `bifurcation_scan` | `PLANNED` |
 
-## 10.6 85 条疑点的双向追溯表
+### 10.6 85 条疑点的双向追溯表
 
 <a id="aivc-issue-crosswalk"></a>
 

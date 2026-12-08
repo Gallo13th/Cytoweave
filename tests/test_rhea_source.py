@@ -83,7 +83,7 @@ class SnapshotTests(RheaCase):
             target.write_text(json.dumps(payload), encoding="utf-8")
             digest = hashlib.sha256(target.read_bytes()).hexdigest()
             self.assertCode(
-                "E-SOURCE-CONFLICT", cw.load_rhea_snapshot, target,
+                "E-SOURCE-003", cw.load_rhea_snapshot, target,
                 expected_release="2026_04", expected_digest=digest,
             )
 
@@ -104,26 +104,26 @@ class ProjectionTests(RheaCase):
 
     def test_duplicate_reactions_cannot_bypass_adapter(self):
         changed = replace(self.snapshot, records=(self.snapshot.records[0],) * 2)
-        self.assertCode("E-SOURCE-CONFLICT", cw.adapt_rhea_snapshot, changed, observed_analytes=ANALYTES)
+        self.assertCode("E-SOURCE-003", cw.adapt_rhea_snapshot, changed, observed_analytes=ANALYTES)
 
     def test_non_exact_mapping_is_rejected(self):
         first = self.snapshot.entity_map.entries[0]
         entries = (replace(first, relation="narrow"),) + self.snapshot.entity_map.entries[1:]
         self.assertCode(
-            "E-ENTITY-MAP-001", cw.adapt_rhea_snapshot, self.changed_map(entries), observed_analytes=ANALYTES,
+            "E-SOURCE-004", cw.adapt_rhea_snapshot, self.changed_map(entries), observed_analytes=ANALYTES,
         )
 
     def test_duplicate_mapping_is_rejected(self):
         first = self.snapshot.entity_map.entries[0]
         entries = self.snapshot.entity_map.entries + (first,)
         self.assertCode(
-            "E-ENTITY-MAP-001", cw.adapt_rhea_snapshot, self.changed_map(entries), observed_analytes=ANALYTES,
+            "E-SOURCE-004", cw.adapt_rhea_snapshot, self.changed_map(entries), observed_analytes=ANALYTES,
         )
 
     def test_missing_mapping_for_named_observed_participant_is_rejected(self):
         entries = tuple(item for item in self.snapshot.entity_map.entries if item.canonical_id != "UDP")
         self.assertCode(
-            "E-ENTITY-MAP-001", cw.adapt_rhea_snapshot, self.changed_map(entries), observed_analytes=ANALYTES,
+            "E-SOURCE-004", cw.adapt_rhea_snapshot, self.changed_map(entries), observed_analytes=ANALYTES,
         )
 
     def test_context_mismatch_is_rejected(self):

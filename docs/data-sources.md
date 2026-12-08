@@ -9,8 +9,8 @@
 | `pbmc_1k_v3_subset/` | 10x Genomics 1k PBMC v3 chemistry | CC BY 4.0 | `tools/data/make_pbmc_subset.py` |
 | `pbmc_1k_protein_v3_gex_subset/`、`pbmc_1k_protein_v3_adt_subset/` | 10x Genomics 1k PBMC with surface protein (CITE-seq) | CC BY 4.0 | `tools/data/make_citeseq_subsets.py` |
 | `pxd006847_proteome_subset/` | PRIDE PXD006847，MaxQuant LFQ 蛋白强度 | EBI Terms of Use | `tools/data/make_intensity_subsets.py` |
-| `plos_biology_metabolome_subset/` | PLOS Biology 2024（[doi:10.1371/journal.pbio.3002960](https://doi.org/10.1371/journal.pbio.3002960)），LC-MS 代谢物峰面积 | CC BY 4.0 | `tools/data/make_intensity_subsets.py` |
-| `plos_biology_metabolome_time_subset/` | 同上，6h / 24h / 38h 独立横截面切片 | CC BY 4.0 | `tools/data/make_metabolome_time_subset.py` |
+| `plos_biology_metabolome_subset/` | PLOS Biology 2024（[doi:10.1371/journal.pbio.3002960](https://doi.org/10.1371/journal.pbio.3002960)），**Anopheles gambiae（按蚊，NCBI taxon 7165）胚胎 dsGFP 对照**的 LC-MS 代谢物峰面积 | CC BY 4.0 | `tools/data/make_intensity_subsets.py` |
+| `plos_biology_metabolome_time_subset/` | 同上，6h / 24h / 38h 独立横截面切片（同一 `Anopheles gambiae` 胚胎 dsGFP 对照样本） | CC BY 4.0 | `tools/data/make_metabolome_time_subset.py` |
 | `stage_e_demo_proteome_subset/`、`stage_e_demo_metabolome_subset/` | 同上（PRIDE / PLOS） | 同上 | `tools/data/make_stage_e_demo_intensity_subsets.py` |
 | `reactome_*_release98.json` | Reactome release 98 结构快照 | CC0 1.0（数据内容） | `tools/data/make_reactome_snapshot.py` |
 | `rhea_dme_metabolite_pathways/` | Rhea 2026_04 反应结构、ChEBI 映射、UniProt 2026_04 果蝇酶记录 | CC BY 4.0 | `tools/data/make_rhea_snapshot.py` |
@@ -61,7 +61,9 @@ PYTHONPATH=src python tools/verify/verify_real_data_snapshots.py
 - 唯一动力学识别、反应通量或个体轨迹；
 - 跨生物学上下文的联合观测。
 
-跨生物学上下文（人 PBMC、人 HeLa、果蝇胚胎）的联合会被 `E-CONTEXT-001` 拒绝。具体断言见 [数据语义边界](design/data-boundaries.md) 与 [Stage E 真实组学演示](design/stage-e-real-omics-demo.md)。
+跨生物学上下文（人 PBMC、人 HeLa、**Anopheles gambiae 按蚊胚胎**）的联合会被 `E-CONTEXT-001` 拒绝。具体断言见 [数据语义边界](design/data-boundaries.md) 与 [Stage E 真实组学演示](design/stage-e-real-omics-demo.md)。
+
+物种来源必须显式区分：上述 PLOS Biology 代谢组夹具属于 **Anopheles gambiae（按蚊，taxon 7165）**；`rhea_dme_metabolite_pathways/` 中的 Rhea 反应结构与 UniProt 果蝇酶记录属于 ***Drosophila melanogaster*（taxon 7227）**，是独立的结构/证据来源，不是按蚊实验证据，也不构成同物种验证。跨物种绑定按 `E-CONTEXT-001` 拒绝，仅保留观测层分析。
 
 ## 4. 新增数据夹具规范
 
@@ -73,6 +75,21 @@ PYTHONPATH=src python tools/verify/verify_real_data_snapshots.py
 4. 只提交确定性的最小必要子集；完整来源文件存放在 `local-data/`，不得入库。
 5. 构造脚本置于 `tools/data/`，且能通过 `tools/verify/` 中的真实适配器复核。
 6. 若数据涉及个人可识别信息或受控访问（如 dbGaP、EGA），不得提交任何记录级数据。
+
+### 4.1 接入新数据的推荐顺序
+
+来源固定之后，数据接入按以下顺序推进；字段级要求与拒绝条件以[数据语义边界](design/data-boundaries.md)为准，模块与流水线见[架构文档](architecture.md#39-aivc-数据接入流水线)：
+
+1. 固定原始数据、release/DOI 与许可证，计算 SHA-256 并建立 `dataset_ref`；
+2. 清点轴、形状、单位与缺测掩码；
+3. 建立版本化的实体/分析物映射；
+4. 编写版本化 `ObservationSpec`，声明模态、观测变量、坐标、设计与 `intended_claims`；
+5. 声明 `ObservationKernel`：计数用原始 UMI 计数核，强度用对数正态 + 检测限左删失核；空间数据另需坐标、支持域与边界；
+6. 先做观测绑定并检查观测级就绪，用合成 latent state 对 `log_prob` 做单元测试；
+7. 再绑定真实数据；运行 `validate_model` / `validate_problem` / `validate_compilation` 与声明门禁（`validate_claims` / `ClaimGateReport`）；
+8. 先评估描述性分布目标；只有同时具备物理时间、充分观测设计、机制映射与后端能力时，才申请 `fit_ready` / `identify_ready`。
+
+不得把归一化表达、batch-corrected 值、latent embedding 或伪时序坐标直接送入原始计数似然；不得由空间相关直接断言扩散，也不得把相对强度或静态代谢物浓度表述为绝对量或通量。
 
 ## 5. 参考教材与版权材料
 

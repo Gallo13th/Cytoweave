@@ -11,16 +11,19 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
+from functools import partial
 import hashlib
 import io
 import os
 from pathlib import Path
-from typing import Any, NoReturn
+from typing import Any
 import zipfile
 
 import numpy as np
 
-from .errors import ContractError, FrozenMap, ValidationReport, contract_error
+from ._numeric import readonly_array
+from ._omics_checks import observation_readiness, validate_missing_reasons, validate_observed_variables
+from .errors import ContractError, FrozenMap, ValidationReport, contract_fail
 from .observation import DataBinding
 from .specs import stable_digest
 from .units import UnitParseError, compatible
@@ -77,30 +80,7 @@ _DISABLED_CLAIMS = (
 )
 
 
-def _fail(
-    code: str,
-    path: str,
-    expected: Any,
-    actual: Any,
-    *,
-    stage: str = "fit",
-    remedy: str = "",
-) -> NoReturn:
-    raise contract_error(
-        code,
-        path,
-        expected,
-        actual,
-        stage=stage,
-        blocking_scope=stage,
-        remedy=remedy,
-    )
-
-
-def _readonly(array: Any, dtype: Any) -> np.ndarray:
-    result = np.array(array, dtype=dtype, copy=True)
-    result.setflags(write=False)
-    return result
+_fail = partial(contract_fail, stage="fit")
 
 
 def _normalized_claim(value: Any) -> str:
@@ -177,8 +157,8 @@ class CountDataset:
     readiness: DataReadinessReport
 
     def __post_init__(self) -> None:
-        object.__setattr__(self, "values", _readonly(self.values, np.int64))
-        object.__setattr__(self, "missing_mask", _readonly(self.missing_mask, bool))
+        object.__setattr__(self, "values", readonly_array(self.values, np.int64))
+        object.__setattr__(self, "missing_mask", readonly_array(self.missing_mask, bool))
         object.__setattr__(self, "axes", tuple(self.axes))
         object.__setattr__(self, "state_refs", tuple(self.state_refs))
         object.__setattr__(self, "missing_reasons", tuple(self.missing_reasons))
@@ -237,7 +217,7 @@ def _validate_counts(arrays: Mapping[str, np.ndarray]) -> tuple[np.ndarray, np.n
         _fail("E-OBS-001", "/values", "a strict non-boolean integer dtype containing raw counts", raw.dtype.str)
     if np.any(raw < 0) or np.any(raw > np.iinfo(np.int64).max):
         _fail("E-OBS-001", "/values", "counts in [0, int64_max]", "negative or overflowing count")
-    values = _readonly(raw, np.int64)
+    values = readonly_array(raw, np.int64)
 
     missing = _array(arrays, "missing_mask")
     if not np.issubdtype(missing.dtype, np.bool_) or missing.shape != values.shape:
@@ -247,7 +227,7 @@ def _validate_counts(arrays: Mapping[str, np.ndarray]) -> tuple[np.ndarray, np.n
             {"dtype": "bool", "shape": values.shape},
             {"dtype": missing.dtype.str, "shape": missing.shape},
         )
-    missing = _readonly(missing, bool)
+    missing = readonly_array(missing, bool)
 
     raw_axes = _array(arrays, "axes")
     if raw_axes.ndim != 1 or raw_axes.dtype.kind != "U" or len(raw_axes) != values.ndim:
@@ -261,30 +241,6 @@ def _validate_counts(arrays: Mapping[str, np.ndarray]) -> tuple[np.ndarray, np.n
     if any(not axis or axis.strip() != axis for axis in axes) or len(set(axes)) != len(axes):
         _fail("E-SCHEMA-001", "/axes", "unique, non-empty, trimmed axis names", axes)
     return values, missing, axes
-
-
-def _validate_missing_reasons(arrays: Mapping[str, np.ndarray], missing: np.ndarray) -> tuple[str, ...]:
-    if "missing_reason" not in arrays:
-        if np.any(missing):
-            _fail("E-SCHEMA-001", "/missing_reason", "a reason for every explicitly masked element", "missing")
-        return ()
-    raw = arrays["missing_reason"]
-    if raw.dtype.kind != "U" or not (raw.ndim == 0 or raw.shape == missing.shape):
-        _fail(
-            "E-SCHEMA-001",
-            "/missing_reason",
-            "a scalar Unicode reason or a Unicode array with missing_mask shape",
-            {"shape": raw.shape, "dtype": raw.dtype.str},
-        )
-    if raw.ndim == 0:
-        reason = str(raw.item()).strip()
-        if np.any(missing) and not reason:
-            _fail("E-SCHEMA-001", "/missing_reason", "a non-empty reason for masked elements", reason)
-        return (reason,) if reason and np.any(missing) else ()
-    reasons = raw[missing]
-    if reasons.size and any(not str(item).strip() for item in reasons.tolist()):
-        _fail("E-SCHEMA-001", "/missing_reason", "a non-empty reason at every masked element", "empty reason")
-    return tuple(dict.fromkeys(str(item).strip() for item in reasons.tolist()))
 
 
 def _validate_coordinates(
@@ -314,21 +270,19 @@ def _validate_coordinates(
     return FrozenMap(coordinates)
 
 
+def _count_variable_is_invalid(variable: Mapping[str, Any]) -> bool:
+    return variable.get("data_type") != "integer" or variable.get("support") != "nonnegative_integer"
+
+
 def _validate_observed_variables(binding: DataBinding, semantics: str) -> None:
-    if semantics not in _COUNT_SEMANTICS:
-        _fail("E-OBS-001", "/semantics", f"one of {sorted(_COUNT_SEMANTICS)}", semantics)
-    variables = binding.observation_spec.observed_variables
-    for index, variable in enumerate(variables):
-        if variable.get("data_type") != "integer" or variable.get("support") != "nonnegative_integer":
-            _fail("E-OBS-001", f"/observed_variables/{index}", "raw nonnegative integer counts", variable)
-        if variable.get("semantics") != semantics:
-            _fail(
-                "E-REF-001",
-                f"/observed_variables/{index}/semantics",
-                semantics,
-                variable.get("semantics"),
-                remedy="The NPZ semantics and observation metadata must describe the same raw count variable.",
-            )
+    validate_observed_variables(
+        binding, semantics,
+        allowed_semantics=_COUNT_SEMANTICS,
+        rejects_variable=_count_variable_is_invalid,
+        variable_expected="raw nonnegative integer counts",
+        semantics_remedy="The NPZ semantics and observation metadata must describe the same raw count variable.",
+        fail=_fail,
+    )
 
 
 def _validate_design_and_coordinates(binding: DataBinding, axes: tuple[str, ...]) -> tuple[FrozenMap, FrozenMap]:
@@ -493,21 +447,17 @@ def load_count_data(binding: DataBinding, path: str | os.PathLike[str]) -> Count
     if len(binding.kernel.state_refs) > 1 and coordinates["state_ref"] != binding.kernel.state_refs:
         _fail("E-REF-001", "/coordinate__state_ref", binding.kernel.state_refs, coordinates["state_ref"])
 
-    reasons = _validate_missing_reasons(arrays, missing)
+    reasons = validate_missing_reasons(arrays, missing, fail=_fail)
     design, coordinate_declaration = _validate_design_and_coordinates(binding, axes)
     time, n_slices = _validate_time(binding, coordinates)
     _validate_claims(binding, time["kind"], n_slices)
     _validate_latent_decoder(binding)
 
     spec = binding.observation_spec
-    readiness = DataReadinessReport(
-        observation_binding_ready=True,
-        simulation_ready=False,
-        fit_ready=False,
-        identify_ready=False,
+    readiness = observation_readiness(
+        DataReadinessReport,
         time_kind=time["kind"],
         n_time_slices=n_slices,
-        scope="observation_binding_only",
         disabled_claims=_DISABLED_CLAIMS,
     )
     return CountDataset(

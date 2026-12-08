@@ -6,7 +6,9 @@ Inputs (fixed public sources, stored in the remote data environment and mirrored
 * PRIDE PXD006847 (Zhu et al. 2018) MaxQuant ``Vail_Prep_Vail_proteinGroups.txt``
   — LFQ intensities of HeLa samples at 10/40/140 cells.
 * PLOS Biology 2024 supplementary ``10.1371/journal.pbio.3002960.s009`` — LC-MS
-  metabolite peak areas.
+  metabolite peak areas from *Anopheles gambiae* embryos (Itoe et al. 2024,
+  malaria vector, NCBI taxon 7165).  This dataset is NOT Drosophila; the
+  independent Rhea/UniProt structural evidence is Drosophila (taxon 7227).
 
 Both subsets keep the source values verbatim: no normalization, no imputation,
 no batch correction.  Zeros in the MaxQuant LFQ columns are kept as ``0`` and

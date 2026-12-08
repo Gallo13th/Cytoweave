@@ -23,6 +23,7 @@ from typing import Any, NoReturn
 
 import numpy as np
 
+from ._hashing import require_text, sha256_file
 from .deterministic_npz import save_deterministic_npz
 from .errors import FrozenMap, contract_error
 from .specs import FrozenSpec, canonical_json, stable_digest
@@ -215,20 +216,6 @@ class RealTranscriptomePanel:
         )
 
 
-def _sha256(path: Path) -> str:
-    try:
-        return hashlib.sha256(path.read_bytes()).hexdigest()
-    except OSError as exc:
-        _fail("/snapshot", "readable snapshot files", str(path), code="E-REF-001", remedy=str(exc))
-
-
-def _require_text(mapping: Mapping[str, Any], key: str, path: str) -> str:
-    value = mapping.get(key)
-    if not isinstance(value, str) or not value.strip():
-        _fail(f"{path}/{key}", "a non-empty provenance string", value)
-    return value
-
-
 def _open_text(path: Path):
     try:
         return gzip.open(path, "rt", encoding="utf-8")
@@ -252,7 +239,7 @@ def load_10x_snapshot(
     if not root.is_dir():
         _fail("/snapshot", "an existing snapshot directory", str(root), code="E-REF-001")
 
-    digests = {name: _sha256(root / name) for name in _MATRIX_FILES}
+    digests = {name: sha256_file(root / name, fail=_fail) for name in _MATRIX_FILES}
     if expected_digests is not None:
         if set(expected_digests) != set(_MATRIX_FILES):
             _fail(
@@ -306,15 +293,15 @@ def load_10x_snapshot(
 
     dimensions = _matrix_dimensions(root / "matrix.mtx.gz")
     return TranscriptomeSnapshot(
-        snapshot_id=_require_text(manifest, "snapshot_id", "/snapshot.json"),
-        provider=_require_text(manifest, "provider", "/snapshot.json"),
-        dataset_name=_require_text(manifest, "dataset_name", "/snapshot.json"),
-        dataset_url=_require_text(manifest, "dataset_url", "/snapshot.json"),
-        license=_require_text(manifest, "license", "/snapshot.json"),
-        chemistry=_require_text(manifest, "chemistry", "/snapshot.json"),
-        cellranger_version=_require_text(manifest, "cellranger_version", "/snapshot.json"),
-        assembly=_require_text(manifest, "assembly", "/snapshot.json"),
-        feature_reference=_require_text(manifest, "feature_reference", "/snapshot.json"),
+        snapshot_id=require_text(manifest, "snapshot_id", "/snapshot.json", fail=_fail),
+        provider=require_text(manifest, "provider", "/snapshot.json", fail=_fail),
+        dataset_name=require_text(manifest, "dataset_name", "/snapshot.json", fail=_fail),
+        dataset_url=require_text(manifest, "dataset_url", "/snapshot.json", fail=_fail),
+        license=require_text(manifest, "license", "/snapshot.json", fail=_fail),
+        chemistry=require_text(manifest, "chemistry", "/snapshot.json", fail=_fail),
+        cellranger_version=require_text(manifest, "cellranger_version", "/snapshot.json", fail=_fail),
+        assembly=require_text(manifest, "assembly", "/snapshot.json", fail=_fail),
+        feature_reference=require_text(manifest, "feature_reference", "/snapshot.json", fail=_fail),
         file_digests=digests,
         dimensions=dimensions,
         subset_rule=dict(subset_rule),
@@ -351,9 +338,9 @@ def read_10x_matrix(directory: str | Path, snapshot: TranscriptomeSnapshot) -> T
 
     root = Path(directory)
     for name, digest in snapshot.file_digests.items():
-        if _sha256(root / name) != digest:
+        if sha256_file(root / name, fail=_fail) != digest:
             _fail(
-                f"/file_digests/{name}", digest, _sha256(root / name), code="E-REF-001",
+                f"/file_digests/{name}", digest, sha256_file(root / name, fail=_fail), code="E-REF-001",
                 remedy="The parsed bytes must be the verified snapshot bytes.",
             )
 

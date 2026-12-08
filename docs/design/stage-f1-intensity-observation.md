@@ -28,7 +28,7 @@ F1 只处理**连续强度**的真实蛋白组与代谢组观测：
 | 模态 | 来源 | 许可 | 量化方式 |
 |---|---|---|---|
 | 蛋白组 | PRIDE **PXD006847**（Zhu et al. 2018，HeLa 10/40/140 细胞纳升级蛋白质组），MaxQuant `Vail_Prep_Vail_proteinGroups.txt` | EBI Terms of Use | LFQ intensity；`0` 表示该样本未定量 |
-| 代谢组 | PLOS Biology 2024 补充材料 `10.1371/journal.pbio.3002960.s009`（LC-MS 峰面积） | CC BY 4.0 | 峰面积，仅相对强度 |
+| 代谢组 | PLOS Biology 2024 补充材料 `10.1371/journal.pbio.3002960.s009`（LC-MS 峰面积；**Anopheles gambiae 按蚊胚胎 dsGFP 对照，NCBI taxon 7165**） | CC BY 4.0 | 峰面积，仅相对强度 |
 
 完整来源文件存放在远端数据环境；本地只保留确定性真实子集夹具：
 
@@ -207,7 +207,7 @@ $\sigma$ 描述给定所声明潜状态的**有效对数残差**，不识别其�
 
 ### 4.4 强度观测核与数据加载
 
-- 核：`lognormal_intensity_kernel(id, state_refs, response_scale, sigma, observed_axes, observed_unit, response_unit, detection_limit)`，注册算子 `lognormal_intensity_response`、似然族 `lognormal`、支撑 `positive_real`。
+- 核：`lognormal_intensity_kernel(id, state_refs, response_scale, sigma, *, observed_axes=(), observed_unit="1", response_unit="1", detection_limit=None, state_domains=None, design_requirements=None)`，注册算子 `lognormal_intensity_response`、似然族 `lognormal`、支撑 `positive_real`。
 - 采样：`observe_intensity` 在独立 PCG64 流上生成正值强度，低于检测限时按声明掩码。
 - 条件似然：`log_prob` 对该核分派到对数正态密度与左删失贡献。
 - 加载：`load_intensity_data` 校验浮点类型、正值、掩码原因、检测限一致性与观测下界。
@@ -258,7 +258,7 @@ $\sigma$ 描述给定所声明潜状态的**有效对数残差**，不识别其�
 - 契约测试：`tests/test_intensity_omics.py`。
 - 可执行实例：`notebooks/stage_f1_real_intensity.ipynb`。
 
-验收覆盖：核参数校验、响应单位一致性、正值响应要求、采样确定性与删失、对数正态密度与删失似然的闭式对照、**混合缺失原因下每个删失贡献都计入**、删失占位必须为 NaN 或恰好等于检测限、无检测限声明删失被拒绝、等于检测限的观测被接受、显式空必禁列表被拒绝、摘要与清单强制核对、检测限不得声称模型识别、无检测限不得删失、源值逐项交叉校验、蛋白组成员与基因映射版本强制、语义—实体类型一致、五条适配器门禁、加载器对整数计数／低检测限观测／插补掩码／语义不符的拒绝、确定性重放，以及 `simulate_ready / fit_ready / identify_ready` 保持 `False`。
+验收覆盖：核参数校验、响应单位一致性、正值响应要求、采样确定性与删失、对数正态密度与删失似然的闭式对照、**混合缺失原因下每个删失贡献都计入**、删失占位必须为 NaN 或恰好等于检测限、无检测限声明删失被拒绝、等于检测限的观测被接受、显式空必禁列表被拒绝、摘要与清单强制核对、检测限不得声称模型识别、无检测限不得删失、源值逐项交叉校验、蛋白组成员与基因映射版本强制、语义—实体类型一致、五条适配器门禁、加载器对整数计数／低检测限观测／插补掩码／语义不符的拒绝、确定性重放，以及 数据层 `simulation_ready / fit_ready / identify_ready` 与 E1 `AssemblyReport.simulate_ready` 保持 `False`。
 
 ## 7. 与既有文档的关系
 
@@ -271,10 +271,12 @@ $\sigma$ 描述给定所声明潜状态的**有效对数残差**，不识别其�
 
 前述 `untimed` 规则仍是 Stage F1 原始单时间点面板及 `real_metabolome_case` 的契约。阶段 3 新增一个独立的、范围受限的物理时间入口 `real_metabolome_time_case`，不改变原始案例，也不放宽动态识别门禁：
 
+> **物种来源必须显式分离：** 该代谢组来自 **Anopheles gambiae（按蚊，NCBI taxon 7165）** 胚胎的 dsGFP 对照样本，不是果蝇；本子集只有 dsGFP 对照，不包含可比较的处理重复，因此不做处理效应分析。第 6／7 条中的 Rhea 2026_04 反应结构与 UniProt 酶记录属于 ***Drosophila melanogaster*（果蝇，taxon 7227）**，是**独立**的结构/证据来源，不是按蚊实验证据，也不构成同物种验证或机制映射；跨物种绑定按 `E-CONTEXT-001` 拒绝，仅保留观测层分析与独立结构展示。
+
 1. 固定夹具为 `tests/fixtures/plos_biology_metabolome_time_subset/`，由 `tools/data/make_metabolome_time_subset.py` 从同一 PLOS 固定工作簿生成。只选 8 个 Level 1 ID 代谢物和 `dsGFP Rep 1` 的 6h、24h、38h 三个独立横截面样本，源峰面积逐项复制。
 2. 清单的 `subset_rule.time` 必须显式声明 `kind=physical`、`values_ref=time`、单位 `h`、来源原点、数值时间、对应的源样本 ID 和横截面设计。NPZ 的 `time` 坐标必须有限且严格递增；重复时间点被拒绝，不能把重复样本静默折叠成时间轴。
 3. `ObservationSpec.design.source_sample_ids` 保留真实列名；三个时间点不被解释为同一胚胎或同一个体轨迹。物理时间仅使 `time_kind=physical`、`n_time_slices=3` 可机器读取。
 4. `intended_claims` 仍只允许 `distribution_fit`，全部模态必禁断言继续强制；`simulation_ready / fit_ready / identify_ready` 仍为 `False`。绝对速率、反应通量、绝对浓度、个体轨迹和唯一动力学均不因物理时间轴而获得授权。
-5. 可执行演示为 `notebooks/real_metabolome_time_series.ipynb`；契约测试为 `PhysicalTimeRealDataTests`；`tools/verify/verify_real_data_snapshots.py` 统一复核本地真实夹具和来源摘要声明。Notebook 直接从 16 条实际反应通道绘制 8 个独立生成／降解拓扑，不虚构代谢物间转化；从状态、通道、观测核和时间／留出设计自动渲染漂移、观测及评价方程。观测层现象学趋势为 `log I(t)=a+b*t`：每个分析物只用 6h／24h 两个真实峰面积求解参数，38h 完全留出验证。全景图联合展示 8 条轨迹、`(8,300)` 预测矩阵、`(8,3)` 实验矩阵及逐物 38h 倍数误差；约束节点的必然吻合不得作为预测性能证据。这是观测层趋势校准，不是潜变量或机制模型拟合，`b` 不得解释为绝对反应速率；实验点不连线，核心案例门禁不变。远端全量源文件的重新下载验证不属于本地离线核验的结论。
+5. 可执行演示为 `notebooks/real_metabolome_time_series.ipynb`；契约测试为 `PhysicalTimeRealDataTests`；`tools/verify/verify_real_data_snapshots.py` 统一复核本地真实夹具和来源摘要声明。Notebook 直接从 16 条实际反应通道绘制 8 个独立生成／降解拓扑，不虚构代谢物间转化；从状态、通道、观测核和时间／留出设计自动渲染漂移、观测及评价方程。观测层现象学趋势为 `log I(t)=a+b*t`：每个分析物只用 6h／24h 两个真实峰面积求解参数，38h 完全留出验证。全景图联合展示 8 条轨迹、`(8,300)` 预测矩阵、`(8,3)` 实验矩阵及逐物 38h 倍数误差；约束节点的必然吻合不得作为预测性能证据。这是观测层趋势校准，不是潜变量或机制模型拟合，`b` 不得解释为绝对反应速率；实验点不连线，核心案例门禁不变。Notebook 叙述必须把 **Anopheles gambiae 按蚊观测数据**与**独立果蝇（Drosophila melanogaster, taxon 7227）Rhea/UniProt 结构证据**分栏标注，不得写成同物种验证或机制映射；已保存的执行输出若来自修正前的旧运行，须就地标记为 superseded 并保留 provenance。远端全量源文件的重新下载验证不属于本地离线核验的结论。
 6. 真实通路结构由 `tests/fixtures/rhea_dme_metabolite_pathways/` 固定，构造脚本为 `tools/data/make_rhea_snapshot.py`，适配器为 `src/cytoweave/rhea_source.py`。Rhea 2026_04 与 UniProt 2026_04 均为 CC BY 4.0；快照保存 6 份来源文档、URL、检索日期和字节 SHA-256；许可页仅剔除每次请求变化的 Cloudflare 挑战脚本，并在来源记录中声明该规范化，CC BY 4.0 正文缺失时阻断。快照不包含 KEGG KGML 或 KEGG 派生反应图。当前只选择 RHEA:24401（UMP + ATP → UDP + ADP）、RHEA:25099（UDP + ATP → UTP + ADP）和 RHEA:19890（alpha-D-glucose 1-phosphate + UTP + H(+) → UDP-alpha-D-glucose + diphosphate），分别绑定果蝇 Cmpk/Q9VBI2、nmdyn-D6/Q9VY27 和 Ugp/Q9VSW2 的催化注释。三个 UniProt 条目均为 unreviewed (TrEMBL)，证据代码和 entry version 必须展示，不能表述为实测动力学。
 7. `adapt_rhea_snapshot` 只接受精确且一对一的 ChEBI→实测分析物映射，校验反应 ID 唯一、UniProt 主反应引用和果蝇 taxon 7227；缺失酶证据、非精确映射、上下文错配和来源摘要不一致均为阻断错误。输出只含结构、映射和证据，`structure_ready=True` 不代表可计算速率，`simulation_ready / fit_ready / identify_ready` 全部为 `False`。Notebook 从同一快照绘制真实通路、列出反应与酶证据，并自动计算实测节点的 `S_obs` 和 `dot(x_obs)=S_obs*v`；这些方程没有数值 `v(t)`，不得积分或宣称为已识别机制。UMP、UDP、UTP、UDP-glucose 有本次快照覆盖；GABA、β-Alanine、Xanthine、Valine 保持不连接，不据此断言生物体内不存在其他反应。

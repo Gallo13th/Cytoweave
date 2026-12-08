@@ -13,16 +13,17 @@ from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-import math
+from functools import partial
 import numbers
-from typing import Any, NoReturn
+from typing import Any
 
 import numpy as np
 from scipy.optimize import minimize
 
+from ._numeric import readonly_array, representable_scalar_or_array, representable_float
 from .backends import CompiledProblem, IncompleteResult, SensitivityResult, compile, simulate
 from .constraints import ConstraintReport, ObjectiveReport, evaluate_constraints, objective
-from .errors import ContractError, FrozenMap, TestStatus, ValidationReport, contract_error
+from .errors import ContractError, FrozenMap, TestStatus, ValidationReport, contract_fail
 from .observation import LogProb, log_prob, observe
 from .specs import (
     ObservationKernel,
@@ -37,30 +38,14 @@ _FIT_FAMILIES = frozenset({"poisson", "negative_binomial"})
 _PPC_STATISTICS = frozenset({"mean", "variance", "zero_proportion"})
 
 
-def _fail(
-    code: str,
-    path: str,
-    expected: Any,
-    actual: Any,
-    *,
-    stage: str = "fit",
-    remedy: str = "",
-) -> NoReturn:
-    raise contract_error(
-        code, path, expected, actual, stage=stage, blocking_scope=stage, remedy=remedy,
-    )
+_fail = partial(contract_fail, stage="fit")
 
 
 def _positive(value: Any, path: str) -> float:
-    if isinstance(value, bool) or not isinstance(value, numbers.Real) or not math.isfinite(float(value)) or value <= 0:
+    number = representable_float(value)
+    if number is None or number <= 0:
         _fail("E-NUM-001", path, "a finite positive number", value)
-    return float(value)
-
-
-def _readonly(value: Any, dtype: Any = None) -> np.ndarray:
-    array = np.array(value, dtype=dtype, copy=True)
-    array.setflags(write=False)
-    return array
+    return number
 
 
 @dataclass(frozen=True)
@@ -140,7 +125,7 @@ class PosteriorPredictiveReport:
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "checks", tuple(self.checks))
-        object.__setattr__(self, "replicates", _readonly(self.replicates, np.int64))
+        object.__setattr__(self, "replicates", readonly_array(self.replicates, np.int64))
         object.__setattr__(self, "rng_metadata", FrozenMap(self.rng_metadata))
 
     @property
@@ -198,7 +183,13 @@ def _validate_fit_data(problem: ProblemSpec, data: Any, kernel: ObservationKerne
     for field in ("values", "axes", "unit", "times"):
         if field not in data:
             _fail("E-SCHEMA-001", f"/data/{field}", "an explicit value", "missing")
-    times = np.asarray(data["times"], dtype=float)
+    # Report float-unrepresentable times (e.g. 10**400) at this path instead of
+    # leaking ``np.asarray(..., dtype=float)``'s OverflowError.  NaN/Inf keep the
+    # existing alignment diagnostic (E-TIME-002) below.
+    raw_times = data["times"]
+    if not np.all(representable_scalar_or_array(raw_times, allow_non_finite=True)):
+        _fail("E-NUM-001", "/data/times", "finite times representable as float", raw_times)
+    times = np.asarray(raw_times, dtype=float)
     expected = np.asarray(problem.output_grid, dtype=float)
     if times.shape != expected.shape or not np.array_equal(times, expected):
         _fail("E-TIME-002", "/data/times", "the exact compiled output grid", data["times"])
@@ -501,10 +492,10 @@ def posterior_predictive_check(fit_result: FitResult, checks: Mapping[str, Any])
     seed = checks.get("seed")
     if isinstance(seed, bool) or not isinstance(seed, numbers.Integral):
         _fail("E-NUM-001", "/checks/seed", "an explicit integer seed", seed)
-    alpha = checks.get("alpha")
-    if isinstance(alpha, bool) or not isinstance(alpha, numbers.Real) or not 0.0 < float(alpha) < 1.0:
-        _fail("E-NUM-001", "/checks/alpha", "a predictive level strictly between zero and one", alpha)
-    alpha = float(alpha)
+    raw_alpha = checks.get("alpha")
+    alpha = representable_float(raw_alpha)
+    if alpha is None or not 0.0 < alpha < 1.0:
+        _fail("E-NUM-001", "/checks/alpha", "a predictive level strictly between zero and one", raw_alpha)
     observed = np.asarray(fit_result.data["values"], dtype=np.int64)
     valid = ~np.asarray(fit_result.data.get("missing_mask", np.zeros(observed.shape, dtype=bool)), dtype=bool)
     root = np.random.SeedSequence(int(seed))
@@ -514,10 +505,11 @@ def posterior_predictive_check(fit_result: FitResult, checks: Mapping[str, Any])
         for child in children
     ]
     replicate_values = np.stack([sample.values for sample in samples], axis=0)
-    interval_level = checks.get("interval", 0.95)
-    if isinstance(interval_level, bool) or not isinstance(interval_level, numbers.Real) or not 0.0 < float(interval_level) < 1.0:
-        _fail("E-NUM-001", "/checks/interval", "a level strictly between zero and one", interval_level)
-    tail = (1.0 - float(interval_level)) / 2.0
+    raw_interval_level = checks.get("interval", 0.95)
+    interval_level = representable_float(raw_interval_level)
+    if interval_level is None or not 0.0 < interval_level < 1.0:
+        _fail("E-NUM-001", "/checks/interval", "a level strictly between zero and one", raw_interval_level)
+    tail = (1.0 - interval_level) / 2.0
     results = []
     for name in statistics:
         observed_value = _statistic(name, observed, valid)
