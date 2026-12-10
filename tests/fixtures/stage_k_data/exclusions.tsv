@@ -1,0 +1,6 @@
+scope	reason	residue	n_peptide_rows	n_sites	example_site_keys	rule
+peptide_row	empty_intensity_cell	Y	1	1	Q13480_Y659	An empty intensity cell is unknown missing data; it is never filled with zero, a pseudo-count or the table minimum.
+peptide_row	non_pY_residue_excluded	S	30	1	SYN0003_S33	The main measurement is a pTyr relative dataset: only Y site assignments enter the accepted site table; S/T rows are ledgered and never coerced into the pY matrix.
+peptide_row	nonpositive_intensity_no_reported_limit	Y	1	1	P28482_Y187	A nonpositive intensity without a declared limit is unknown missing data, not left censoring.
+peptide_row	unavailable_intensity_marker	Y	1	1	P00533_Y1172	An unavailable marker token is unknown missing data; it is never parsed as a number.
+peptide_row	zero_intensity_no_reported_limit	Y	2	2	P19174_Y783;P22681_Y674	A zero intensity cell without a declared, provenance-bearing detection limit is unknown missing data, not an observation and not censoring; it is never imputed.

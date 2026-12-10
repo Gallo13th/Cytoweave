@@ -33,6 +33,21 @@ class RheaCase(unittest.TestCase):
     def changed_map(self, entries):
         return replace(self.snapshot, entity_map=replace(self.snapshot.entity_map, entries=tuple(entries)))
 
+    def loaded_with(self, mutate):
+        """Load the pinned fixture after a deterministic JSON-level mutation."""
+
+        payload = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+        mutate(payload)
+        with tempfile.TemporaryDirectory(prefix="rhea-mutation-") as temporary:
+            target = Path(temporary) / FIXTURE.name
+            shutil.copytree(FIXTURE, target)
+            snapshot_path = target / "snapshot.json"
+            snapshot_path.write_text(json.dumps(payload), encoding="utf-8")
+            digest = hashlib.sha256(snapshot_path.read_bytes()).hexdigest()
+            return cw.load_rhea_snapshot(
+                snapshot_path, expected_release="2026_04", expected_digest=digest,
+            )
+
 
 class SnapshotTests(RheaCase):
     def test_fixed_sources_and_reaction_structure(self):
@@ -145,6 +160,143 @@ class ProjectionTests(RheaCase):
             records=(replace(first, enzymes=(enzyme,)),) + self.snapshot.records[1:],
         )
         self.assertCode("E-REF-001", cw.adapt_rhea_snapshot, changed, observed_analytes=ANALYTES)
+
+
+
+class DirectionAndMetadataTests(RheaCase):
+    """Stage H-1: Rhea direction resolution plus optional role/compartment/EC."""
+
+    def first_record(self, payload):
+        return payload["records"][0]
+
+    def test_legacy_fixture_keeps_declared_left_to_right_and_implicit_roles(self):
+        projection = cw.adapt_rhea_snapshot(self.snapshot, observed_analytes=ANALYTES)
+        self.assertEqual(
+            tuple(item.direction for item in projection.reactions),
+            ("left-to-right", "left-to-right", "left-to-right"),
+        )
+        self.assertTrue(all(item.direction_basis == "declared_direction" for item in projection.reactions))
+        self.assertEqual(
+            tuple(item.reaction_id for item in projection.direction_records),
+            ("RHEA:19890", "RHEA:24401", "RHEA:25099"),
+        )
+        self.assertEqual(projection.ec_numbers, ())
+        self.assertEqual(projection.compartments, ())
+        first_annotations = tuple(
+            item for item in projection.participant_annotations
+            if item.reaction_id == projection.reactions[0].reaction_id
+        )
+        self.assertTrue(first_annotations)
+        self.assertTrue(all(item.role in {"substrate", "product"} for item in first_annotations))
+        self.assertTrue(all(item.compartment == "" for item in first_annotations))
+
+    def test_right_to_left_directional_record_is_accepted(self):
+        def mutate(payload):
+            self.first_record(payload)["direction"] = "right-to-left"
+
+        snapshot = self.loaded_with(mutate)
+        reaction = snapshot.records[0]
+        self.assertEqual(reaction.direction, "right-to-left")
+        self.assertEqual(reaction.master_direction, "right-to-left")
+        self.assertEqual(reaction.direction_basis, "declared_direction")
+        projection = cw.adapt_rhea_snapshot(snapshot, observed_analytes=ANALYTES)
+        self.assertEqual(projection.direction_records[0].direction, "right-to-left")
+
+    def test_bidirectional_without_declared_chosen_direction_blocks(self):
+        def mutate(payload):
+            self.first_record(payload)["direction"] = "bidirectional"
+
+        self.assertCode("E-DIRECTION-001", self.loaded_with, mutate)
+
+    def test_bidirectional_with_chosen_direction_resolves_explicitly(self):
+        def mutate(payload):
+            self.first_record(payload)["direction"] = "bidirectional"
+            self.first_record(payload)["chosen_direction"] = "right-to-left"
+
+        snapshot = self.loaded_with(mutate)
+        reaction = snapshot.records[0]
+        self.assertEqual(reaction.direction, "right-to-left")
+        self.assertEqual(reaction.master_direction, "bidirectional")
+        self.assertEqual(reaction.direction_basis, "declared_chosen_direction")
+        projection = cw.adapt_rhea_snapshot(snapshot, observed_analytes=ANALYTES)
+        self.assertEqual(projection.direction_records[0].master_direction, "bidirectional")
+
+    def test_unknown_and_missing_directions_are_rejected(self):
+        def unsupported(payload):
+            self.first_record(payload)["direction"] = "clockwise"
+
+        def missing(payload):
+            self.first_record(payload).pop("direction")
+
+        self.assertCode("E-DIRECTION-001", self.loaded_with, unsupported)
+        self.assertCode("E-DIRECTION-001", self.loaded_with, missing)
+
+    def test_optional_role_compartment_and_ec_metadata_is_retained(self):
+        def mutate(payload):
+            record = self.first_record(payload)
+            record["reactants"][0]["role"] = "cofactor"
+            record["reactants"][1]["role"] = "substrate"
+            record["products"][0]["compartment"] = "cytosol"
+            record["compartment"] = "cytosol"
+            record["enzymes"][0]["ec_numbers"] = ["EC:2.7.7.64"]
+
+        snapshot = self.loaded_with(mutate)
+        reaction = snapshot.records[0]
+        self.assertEqual(reaction.reactants[0].role, "cofactor")
+        self.assertEqual(reaction.reactants[1].role, "substrate")
+        self.assertEqual(reaction.products[0].compartment, "cytosol")
+        self.assertEqual(reaction.compartment, "cytosol")
+        self.assertEqual(reaction.enzymes[0].ec_numbers, ("EC:2.7.7.64",))
+        projection = cw.adapt_rhea_snapshot(snapshot, observed_analytes=ANALYTES)
+        self.assertEqual(projection.ec_numbers, ("EC:2.7.7.64",))
+        self.assertEqual(projection.compartments, ("cytosol",))
+        roles = {
+            (item.side, item.chebi_id): item.role
+            for item in projection.participant_annotations
+            if item.reaction_id == reaction.reaction_id
+        }
+        self.assertEqual(roles[("reactant", "CHEBI:15378")], "cofactor")
+        self.assertEqual(roles[("reactant", "CHEBI:46398")], "substrate")
+        self.assertEqual(
+            next(
+                item for item in projection.participant_annotations
+                if item.reaction_id == reaction.reaction_id and item.side == "product"
+            ).compartment,
+            "cytosol",
+        )
+
+    def test_multi_compartment_participant_projection_is_rejected(self):
+        def mutate(payload):
+            record = self.first_record(payload)
+            record["reactants"][0]["compartment"] = "cytosol"
+            record["reactants"][1]["compartment"] = "mitochondrial matrix"
+
+        self.assertCode(
+            "E-COMPARTMENT-001", cw.adapt_rhea_snapshot,
+            self.loaded_with(mutate), observed_analytes=ANALYTES,
+        )
+
+    def test_multi_compartment_projection_across_reactions_is_rejected(self):
+        def mutate(payload):
+            payload["records"][0]["compartment"] = "cytosol"
+            payload["records"][1]["compartment"] = "mitochondrial matrix"
+
+        self.assertCode(
+            "E-COMPARTMENT-001", cw.adapt_rhea_snapshot,
+            self.loaded_with(mutate), observed_analytes=ANALYTES,
+        )
+
+    def test_malformed_ec_evidence_is_rejected(self):
+        def mutate(payload):
+            self.first_record(payload)["enzymes"][0]["ec_numbers"] = ["not-an-ec-number"]
+
+        self.assertCode("E-EVIDENCE-001", self.loaded_with, mutate)
+
+    def test_unknown_participant_role_is_rejected(self):
+        def mutate(payload):
+            self.first_record(payload)["reactants"][0]["role"] = "inhibitor"
+
+        self.assertCode("E-SCHEMA-001", self.loaded_with, mutate)
 
 
 if __name__ == "__main__":

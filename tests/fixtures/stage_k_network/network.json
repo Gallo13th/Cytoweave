@@ -1,0 +1,1505 @@
+{
+  "benchmarks": [
+    {
+      "benchmark_class": "recoverable",
+      "benchmark_id": "BK-RECOVERABLE",
+      "description": "Recoverable hidden feedback: the generating truth is K-M2 (ERK -| effective RAF) on the full panel; the panel must distinguish it from the no-feedback parent.",
+      "equivalence_kind": null,
+      "expected_verdict": "RECOVERED",
+      "hidden_edge_testable": true,
+      "observation_scale": 1.0,
+      "panel_id": "full",
+      "seed": 51001,
+      "truth_id": "K-M2",
+      "truth_kind": "structure"
+    },
+    {
+      "benchmark_class": "no_feedback",
+      "benchmark_id": "BK-NO-FEEDBACK",
+      "description": "No-feedback truth: K-M0 generates the panel on the full panel; the hidden edge is testable but absent, so the declared outcome is no positive claim.",
+      "equivalence_kind": null,
+      "expected_verdict": "ABSTAIN",
+      "hidden_edge_testable": true,
+      "observation_scale": 1.0,
+      "panel_id": "full",
+      "seed": 51002,
+      "truth_id": "K-M0",
+      "truth_kind": "structure"
+    },
+    {
+      "benchmark_class": "reverse_direction",
+      "benchmark_id": "BK-REVERSE-DIRECTION",
+      "description": "Reverse-direction control: RAF positively drives ERK, the reverse of the hidden E05 direction; a claim of E05 from this panel is a direction error, never a TP.",
+      "equivalence_kind": null,
+      "expected_verdict": "WRONG_DIRECTION",
+      "hidden_edge_testable": true,
+      "observation_scale": 1.0,
+      "panel_id": "full",
+      "seed": 51003,
+      "truth_id": "CTRL-REVERSE-DIRECTION",
+      "truth_kind": "control"
+    },
+    {
+      "benchmark_class": "wrong_sign",
+      "benchmark_id": "BK-WRONG-SIGN",
+      "description": "Wrong-sign control: ERK positively activates effective RAF, the same direction as E05 with the opposite sign; a negative-sign claim is a sign error, never a TP.",
+      "equivalence_kind": null,
+      "expected_verdict": "WRONG_SIGN",
+      "hidden_edge_testable": true,
+      "observation_scale": 1.0,
+      "panel_id": "full",
+      "seed": 51004,
+      "truth_id": "CTRL-WRONG-SIGN",
+      "truth_kind": "control"
+    },
+    {
+      "benchmark_class": "observation_equivalent",
+      "benchmark_id": "BK-EQUIVALENT-UNOBSERVED",
+      "description": "Observation-equivalent control: the terminal ERK sites are removed, so K-M2 and K-M0 predict identical retention panels and E05 is NOT_TESTABLE (N1).",
+      "equivalence_kind": "unobserved_target",
+      "expected_verdict": "ABSTAIN",
+      "hidden_edge_testable": false,
+      "observation_scale": 1.0,
+      "panel_id": "proximal",
+      "seed": 51005,
+      "truth_id": "K-M2",
+      "truth_kind": "structure"
+    },
+    {
+      "benchmark_class": "gauge_equivalent",
+      "benchmark_id": "BK-EQUIVALENT-GAUGE",
+      "description": "Gauge-equivalent representation of the recoverable panel with z -> 2*z and beta -> beta/2; predictions are unchanged and the claim must report the gauge equivalence class, not a physical calibration (N4-style control).",
+      "equivalence_kind": "gauge",
+      "expected_verdict": "RECOVERED",
+      "hidden_edge_testable": true,
+      "observation_scale": 2.0,
+      "panel_id": "full",
+      "seed": 51001,
+      "truth_id": "K-M2",
+      "truth_kind": "structure"
+    }
+  ],
+  "candidate_ids": [
+    "K-M0",
+    "K-M1",
+    "K-M2",
+    "K-M3",
+    "K-M4",
+    "K-M5",
+    "K-M6",
+    "K-M7"
+  ],
+  "candidate_structures": {
+    "K-M0": [
+      "K-M0"
+    ],
+    "K-M1": [
+      "K-M1"
+    ],
+    "K-M2": [
+      "K-M2"
+    ],
+    "K-M3": [
+      "K-M3"
+    ],
+    "K-M4": [
+      "K-M4"
+    ],
+    "K-M5": [
+      "K-M5"
+    ],
+    "K-M6": [
+      "K-M6"
+    ],
+    "K-M7": [
+      "K-M7.MEK",
+      "K-M7.TERM"
+    ]
+  },
+  "claim_scope": {
+    "absolute_concentrations": false,
+    "absolute_occupancy": false,
+    "absolute_rates": false,
+    "causal_direction_from_single_stimulus": false,
+    "flux": false,
+    "note": "Only within-panel relative log2 differences, relative changes between sampling times and candidate predictive support may be reported. Absolute concentrations, catalytic/degradation rates, fluxes, occupancy or stoichiometry are out of scope.",
+    "relative_only": true,
+    "single_cell_line_single_stimulus": true
+  },
+  "controls": [
+    {
+      "coefficient": 2.5,
+      "control_id": "CTRL-REVERSE-DIRECTION",
+      "description": "Reverse-direction control: effective RAF directly activates ERK, the reverse of the hidden E05 direction ERK -> RAF.  Never fitted as a candidate.",
+      "direction_semantics": "RAF -> ERK positive",
+      "expected_error": "WRONG_DIRECTION",
+      "feedback_state": "raf",
+      "fitted_as_candidate": false,
+      "kind": "activation_addition",
+      "target_state": "erk"
+    },
+    {
+      "coefficient": 50.0,
+      "control_id": "CTRL-WRONG-SIGN",
+      "description": "Wrong-sign control: ERK positively activates effective RAF, the same direction as the hidden E05 edge with the opposite sign.  Never fitted as a candidate.",
+      "direction_semantics": "ERK -> RAF positive",
+      "expected_error": "WRONG_SIGN",
+      "feedback_state": "erk",
+      "fitted_as_candidate": false,
+      "kind": "activation_multiplier",
+      "target_state": "raf"
+    }
+  ],
+  "design": {
+    "gauge_equivalence": "z -> c*z, beta -> beta/c leaves every prediction unchanged",
+    "replicate_batches": [
+      "batch_a",
+      "batch_a",
+      "batch_a",
+      "batch_b",
+      "batch_b",
+      "batch_b"
+    ],
+    "replicate_count": 6,
+    "replicate_holdout_indices": [
+      4,
+      5
+    ],
+    "sample_times_min": [
+      0.0,
+      1.0,
+      3.0,
+      5.0,
+      15.0
+    ],
+    "splits": [
+      "train",
+      "replicate_holdout",
+      "time_holdout"
+    ],
+    "time_holdout_time_min": 15.0,
+    "treated_times_min": [
+      1.0,
+      3.0,
+      5.0,
+      15.0
+    ]
+  },
+  "fixture_id": "stage_k_network",
+  "gauges": [
+    {
+      "family_id": "r",
+      "latent_scale": 1.0,
+      "reference_gain": 1.0,
+      "reference_site_id": "EGFR_Y1110"
+    },
+    {
+      "family_id": "shc",
+      "latent_scale": 1.0,
+      "reference_gain": 1.1,
+      "reference_site_id": "SHC1_Y427"
+    },
+    {
+      "family_id": "erk",
+      "latent_scale": 1.0,
+      "reference_gain": 1.0,
+      "reference_site_id": "MAPK1_Y187"
+    },
+    {
+      "family_id": "gab1",
+      "latent_scale": 1.0,
+      "reference_gain": 1.0,
+      "reference_site_id": "GAB1_Y659"
+    },
+    {
+      "family_id": "shp2",
+      "latent_scale": 1.0,
+      "reference_gain": 0.8,
+      "reference_site_id": "PTPN11_Y542"
+    },
+    {
+      "family_id": "cbl",
+      "latent_scale": 1.0,
+      "reference_gain": 1.1,
+      "reference_site_id": "CBL_Y674"
+    },
+    {
+      "family_id": "plc",
+      "latent_scale": 1.0,
+      "reference_gain": 0.7,
+      "reference_site_id": "PLCG1_Y783"
+    }
+  ],
+  "input": {
+    "dose_ng_ml": 160.0,
+    "ec50_ng_ml": 25.0,
+    "hill": 1.2,
+    "intervention": "egf_only"
+  },
+  "input_parameters": [
+    "ec50_ng_ml",
+    "hill"
+  ],
+  "negative_controls": [
+    {
+      "checks": [
+        "merged_observable_still_separates",
+        "full_panel_still_separates"
+      ],
+      "construction": "Merge the two ERK terminal member sites MAPK1 Y187 and MAPK3 Y204 into one composite terminal observable and force the discrimination check.",
+      "control_id": "N0",
+      "derived_from": "BK-RECOVERABLE",
+      "expected": "The merged terminal observable still separates the hidden-feedback truth from the no-feedback parent beyond the declared discrimination threshold."
+    },
+    {
+      "checks": [
+        "equivalent_predictions",
+        "abstention_required"
+      ],
+      "construction": "Remove the terminal ERK sites from the scored panel: the ERK -| RAF feedback then changes no observed pool, so it is observationally equivalent to no feedback.",
+      "control_id": "N1",
+      "derived_from": "BK-EQUIVALENT-UNOBSERVED",
+      "expected": "The hidden edge must be reported NOT_TESTABLE/ABSTAIN; no discovery may be forced."
+    }
+  ],
+  "observation_model": {
+    "absolute_concentrations": false,
+    "baseline_origin_zero": true,
+    "equation": "y = beta*(h(z(t)) - h(z(0))) + u + eps",
+    "flux_claims": false,
+    "layer_residual_offsets": {
+      "group_center": 0.045,
+      "paired_replicate": 0.0
+    },
+    "lower_censor_limit": 0.05,
+    "missing_rates": {
+      "auxiliary": 0.08,
+      "conditionally_required": 0.06,
+      "required": 0.04
+    },
+    "model_id": "cytoweave.stage_k.relative_normal_censored/v1",
+    "never_imputed": true,
+    "occupancy_claims": false,
+    "protein_adjusted": false,
+    "response_unit": "log2_ratio",
+    "sigma": 0.15,
+    "statuses": [
+      "observed",
+      "left_censored",
+      "right_censored",
+      "missing_unknown"
+    ],
+    "upper_saturation_limit": 1.1
+  },
+  "parameters": [
+    {
+      "description": "Activation rate of the activated EGFR receptor driven by egf.",
+      "lower": 0.001,
+      "name": "k_r",
+      "role": "shared_kinetic",
+      "structure_id": null,
+      "truth": 3.0,
+      "unit": "min^-1",
+      "upper": 10.0
+    },
+    {
+      "description": "Constant first-order deactivation rate of the activated EGFR receptor.",
+      "lower": 0.001,
+      "name": "d_r",
+      "role": "shared_kinetic",
+      "structure_id": null,
+      "truth": 1.0,
+      "unit": "min^-1",
+      "upper": 10.0
+    },
+    {
+      "description": "Activation rate of the SHC1 adaptor phospho-pool driven by r.",
+      "lower": 0.001,
+      "name": "k_shc",
+      "role": "shared_kinetic",
+      "structure_id": null,
+      "truth": 3.5,
+      "unit": "min^-1",
+      "upper": 10.0
+    },
+    {
+      "description": "Constant first-order deactivation rate of the SHC1 adaptor phospho-pool.",
+      "lower": 0.001,
+      "name": "d_shc",
+      "role": "shared_kinetic",
+      "structure_id": null,
+      "truth": 0.5,
+      "unit": "min^-1",
+      "upper": 10.0
+    },
+    {
+      "description": "Activation rate of the GRB2:SOS proximal recruitment driven by shc.",
+      "lower": 0.001,
+      "name": "k_sos",
+      "role": "shared_kinetic",
+      "structure_id": null,
+      "truth": 3.5,
+      "unit": "min^-1",
+      "upper": 10.0
+    },
+    {
+      "description": "Constant first-order deactivation rate of the GRB2:SOS proximal recruitment.",
+      "lower": 0.001,
+      "name": "d_sos",
+      "role": "shared_kinetic",
+      "structure_id": null,
+      "truth": 0.6,
+      "unit": "min^-1",
+      "upper": 10.0
+    },
+    {
+      "description": "Activation rate of the RAS-GTP effective pool driven by sos.",
+      "lower": 0.001,
+      "name": "k_ras",
+      "role": "shared_kinetic",
+      "structure_id": null,
+      "truth": 5.5,
+      "unit": "min^-1",
+      "upper": 10.0
+    },
+    {
+      "description": "Constant first-order deactivation rate of the RAS-GTP effective pool.",
+      "lower": 0.001,
+      "name": "d_ras",
+      "role": "shared_kinetic",
+      "structure_id": null,
+      "truth": 0.8,
+      "unit": "min^-1",
+      "upper": 10.0
+    },
+    {
+      "description": "Activation rate of the effective RAF pool driven by ras.",
+      "lower": 0.001,
+      "name": "k_raf",
+      "role": "shared_kinetic",
+      "structure_id": null,
+      "truth": 0.9,
+      "unit": "min^-1",
+      "upper": 10.0
+    },
+    {
+      "description": "Constant first-order deactivation rate of the effective RAF pool.",
+      "lower": 0.001,
+      "name": "d_raf",
+      "role": "shared_kinetic",
+      "structure_id": null,
+      "truth": 0.85,
+      "unit": "min^-1",
+      "upper": 10.0
+    },
+    {
+      "description": "Activation rate of the effective MEK pool driven by raf.",
+      "lower": 0.001,
+      "name": "k_mek",
+      "role": "shared_kinetic",
+      "structure_id": null,
+      "truth": 1.8,
+      "unit": "min^-1",
+      "upper": 10.0
+    },
+    {
+      "description": "Constant first-order deactivation rate of the effective MEK pool.",
+      "lower": 0.001,
+      "name": "d_mek",
+      "role": "shared_kinetic",
+      "structure_id": null,
+      "truth": 0.85,
+      "unit": "min^-1",
+      "upper": 10.0
+    },
+    {
+      "description": "Activation rate of the active ERK pool driven by mek.",
+      "lower": 0.001,
+      "name": "k_erk",
+      "role": "shared_kinetic",
+      "structure_id": null,
+      "truth": 1.4,
+      "unit": "min^-1",
+      "upper": 10.0
+    },
+    {
+      "description": "Constant first-order deactivation rate of the active ERK pool.",
+      "lower": 0.001,
+      "name": "d_erk",
+      "role": "shared_kinetic",
+      "structure_id": null,
+      "truth": 0.4,
+      "unit": "min^-1",
+      "upper": 10.0
+    },
+    {
+      "description": "Activation rate of the GAB1 scaffold phospho-pool driven by r.",
+      "lower": 0.001,
+      "name": "k_gab1",
+      "role": "shared_kinetic",
+      "structure_id": null,
+      "truth": 2.5,
+      "unit": "min^-1",
+      "upper": 10.0
+    },
+    {
+      "description": "Constant first-order deactivation rate of the GAB1 scaffold phospho-pool.",
+      "lower": 0.001,
+      "name": "d_gab1",
+      "role": "shared_kinetic",
+      "structure_id": null,
+      "truth": 1.0,
+      "unit": "min^-1",
+      "upper": 10.0
+    },
+    {
+      "description": "Activation rate of the SHP2 active pool driven by gab1.",
+      "lower": 0.001,
+      "name": "k_shp2",
+      "role": "shared_kinetic",
+      "structure_id": null,
+      "truth": 3.0,
+      "unit": "min^-1",
+      "upper": 10.0
+    },
+    {
+      "description": "Constant first-order deactivation rate of the SHP2 active pool.",
+      "lower": 0.001,
+      "name": "d_shp2",
+      "role": "shared_kinetic",
+      "structure_id": null,
+      "truth": 1.0,
+      "unit": "min^-1",
+      "upper": 10.0
+    },
+    {
+      "description": "Activation rate of the CBL recruitment pool driven by r.",
+      "lower": 0.001,
+      "name": "k_cbl",
+      "role": "shared_kinetic",
+      "structure_id": null,
+      "truth": 1.5,
+      "unit": "min^-1",
+      "upper": 10.0
+    },
+    {
+      "description": "Constant first-order deactivation rate of the CBL recruitment pool.",
+      "lower": 0.001,
+      "name": "d_cbl",
+      "role": "shared_kinetic",
+      "structure_id": null,
+      "truth": 0.8,
+      "unit": "min^-1",
+      "upper": 10.0
+    },
+    {
+      "description": "Activation rate of the PLCG1 branch pool driven by r.",
+      "lower": 0.001,
+      "name": "k_plc",
+      "role": "shared_kinetic",
+      "structure_id": null,
+      "truth": 3.0,
+      "unit": "min^-1",
+      "upper": 10.0
+    },
+    {
+      "description": "Constant first-order deactivation rate of the PLCG1 branch pool.",
+      "lower": 0.001,
+      "name": "d_plc",
+      "role": "shared_kinetic",
+      "structure_id": null,
+      "truth": 1.2,
+      "unit": "min^-1",
+      "upper": 10.0
+    },
+    {
+      "description": "Declared EGF half-maximal concentration of the bounded dose-response g(u).",
+      "lower": 1.0,
+      "name": "ec50_ng_ml",
+      "role": "input",
+      "structure_id": null,
+      "truth": 25.0,
+      "unit": "ng/mL",
+      "upper": 500.0
+    },
+    {
+      "description": "Declared Hill exponent of the bounded dose-response g(u).",
+      "lower": 0.5,
+      "name": "hill",
+      "role": "input",
+      "structure_id": null,
+      "truth": 1.2,
+      "unit": "1",
+      "upper": 4.0
+    },
+    {
+      "description": "K-M1 ERK negative feedback on GRB2:SOS recruitment: activation divided by 1+gamma_sos*ERK.  Dimensionless effective gain, not a physical rate.",
+      "lower": 0.0,
+      "name": "gamma_sos",
+      "role": "mechanism",
+      "structure_id": "K-M1",
+      "truth": 30.0,
+      "unit": "1",
+      "upper": 500.0
+    },
+    {
+      "description": "K-M2 ERK negative feedback on effective RAF activation: activation divided by 1+gamma_raf*ERK.  Dimensionless effective gain, not a physical rate.",
+      "lower": 0.0,
+      "name": "gamma_raf",
+      "role": "mechanism",
+      "structure_id": "K-M2",
+      "truth": 50.0,
+      "unit": "1",
+      "upper": 500.0
+    },
+    {
+      "description": "K-M3 stimulus-dependent receptor adaptation added to the receptor deactivation: d_r+lambda_adapt*g(u).",
+      "lower": 0.0,
+      "name": "lambda_adapt",
+      "role": "mechanism",
+      "structure_id": "K-M3",
+      "truth": 2.0,
+      "unit": "min^-1",
+      "upper": 50.0
+    },
+    {
+      "description": "K-M4 effective CBL-mediated receptor attenuation: deactivation d_r+gamma_cbl*CBL.",
+      "lower": 0.0,
+      "name": "gamma_cbl",
+      "role": "mechanism",
+      "structure_id": "K-M4",
+      "truth": 3.0,
+      "unit": "min^-1",
+      "upper": 500.0
+    },
+    {
+      "description": "K-M5 GAB1/SHP2 positive amplification of RAS activation: k_ras*SOS*(1+gamma_gab1*SHP2).",
+      "lower": 0.0,
+      "name": "gamma_gab1",
+      "role": "mechanism",
+      "structure_id": "K-M5",
+      "truth": 2.5,
+      "unit": "1",
+      "upper": 500.0
+    },
+    {
+      "description": "K-M6 RAS/PI3K-to-GAB1 positive recruitment feedback: GAB1 activation multiplied by 1+gamma_loop*RAS.",
+      "lower": 0.0,
+      "name": "gamma_loop",
+      "role": "mechanism",
+      "structure_id": "K-M6",
+      "truth": 3.0,
+      "unit": "1",
+      "upper": 500.0
+    },
+    {
+      "description": "K-M7.MEK ERK negative feedback on MEK activation: activation divided by 1+gamma_mek*ERK.",
+      "lower": 0.0,
+      "name": "gamma_mek",
+      "role": "mechanism",
+      "structure_id": "K-M7.MEK",
+      "truth": 20.0,
+      "unit": "1",
+      "upper": 500.0
+    },
+    {
+      "description": "K-M7.TERM effective terminal dephosphorylation: ERK deactivation d_erk+delta_terminal*ERK.",
+      "lower": 0.0,
+      "name": "delta_terminal",
+      "role": "mechanism",
+      "structure_id": "K-M7.TERM",
+      "truth": 3.0,
+      "unit": "min^-1",
+      "upper": 100.0
+    }
+  ],
+  "pools": [
+    {
+      "activation_parameter": "k_r",
+      "deactivation_parameter": "d_r",
+      "description": "Receptor activation driven by the bounded EGF dose-response; latent membrane/endosomal partitioning is not modelled and its pY proxy is not absolute activity.",
+      "latent": false,
+      "name": "activated EGFR receptor",
+      "observed_site_ids": [
+        "EGFR_Y1110",
+        "EGFR_Y1172"
+      ],
+      "role": "receptor",
+      "state_id": "r",
+      "upstream": "egf"
+    },
+    {
+      "activation_parameter": "k_shc",
+      "deactivation_parameter": "d_shc",
+      "description": "SHC1 adaptor activation; the pY proxy is not the GRB2:SOS recruitment amount.",
+      "latent": false,
+      "name": "SHC1 adaptor phospho-pool",
+      "observed_site_ids": [
+        "SHC1_Y427"
+      ],
+      "role": "adaptor",
+      "state_id": "shc",
+      "upstream": "r"
+    },
+    {
+      "activation_parameter": "k_sos",
+      "deactivation_parameter": "d_sos",
+      "description": "Latent GRB2:SOS recruitment pool; its inhibitory sites are not directly observed.",
+      "latent": true,
+      "name": "GRB2:SOS proximal recruitment",
+      "observed_site_ids": [],
+      "role": "sos_recruitment",
+      "state_id": "sos",
+      "upstream": "shc"
+    },
+    {
+      "activation_parameter": "k_ras",
+      "deactivation_parameter": "d_ras",
+      "description": "Latent RAS-GTP effective pool.",
+      "latent": true,
+      "name": "RAS-GTP effective pool",
+      "observed_site_ids": [],
+      "role": "ras_gtp",
+      "state_id": "ras",
+      "upstream": "sos"
+    },
+    {
+      "activation_parameter": "k_raf",
+      "deactivation_parameter": "d_raf",
+      "description": "Latent effective RAF pool; no RAF1 site is measured and no RAF isoform is claimed.",
+      "latent": true,
+      "name": "effective RAF pool",
+      "observed_site_ids": [],
+      "role": "raf_effective",
+      "state_id": "raf",
+      "upstream": "ras"
+    },
+    {
+      "activation_parameter": "k_mek",
+      "deactivation_parameter": "d_mek",
+      "description": "Latent effective MEK pool.",
+      "latent": true,
+      "name": "effective MEK pool",
+      "observed_site_ids": [],
+      "role": "mek_effective",
+      "state_id": "mek",
+      "upstream": "raf"
+    },
+    {
+      "activation_parameter": "k_erk",
+      "deactivation_parameter": "d_erk",
+      "description": "Terminal ERK active pool observed through two separate member pY sites.",
+      "latent": false,
+      "name": "active ERK pool",
+      "observed_site_ids": [
+        "MAPK1_Y187",
+        "MAPK3_Y204"
+      ],
+      "role": "erk_active",
+      "state_id": "erk",
+      "upstream": "mek"
+    },
+    {
+      "activation_parameter": "k_gab1",
+      "deactivation_parameter": "d_gab1",
+      "description": "GAB1 scaffold activation driven by the receptor.",
+      "latent": false,
+      "name": "GAB1 scaffold phospho-pool",
+      "observed_site_ids": [
+        "GAB1_Y659"
+      ],
+      "role": "gab1_scaffold",
+      "state_id": "gab1",
+      "upstream": "r"
+    },
+    {
+      "activation_parameter": "k_shp2",
+      "deactivation_parameter": "d_shp2",
+      "description": "SHP2 activation driven by GAB1.",
+      "latent": false,
+      "name": "SHP2 active pool",
+      "observed_site_ids": [
+        "PTPN11_Y542"
+      ],
+      "role": "shp2_active",
+      "state_id": "shp2",
+      "upstream": "gab1"
+    },
+    {
+      "activation_parameter": "k_cbl",
+      "deactivation_parameter": "d_cbl",
+      "description": "CBL recruitment driven by the receptor.",
+      "latent": false,
+      "name": "CBL recruitment pool",
+      "observed_site_ids": [
+        "CBL_Y674"
+      ],
+      "role": "cbl_recruitment",
+      "state_id": "cbl",
+      "upstream": "r"
+    },
+    {
+      "activation_parameter": "k_plc",
+      "deactivation_parameter": "d_plc",
+      "description": "Frozen auxiliary PLCG1 branch readout.",
+      "latent": false,
+      "name": "PLCG1 branch pool",
+      "observed_site_ids": [
+        "PLCG1_Y783"
+      ],
+      "role": "plcg1_branch",
+      "state_id": "plc",
+      "upstream": "r"
+    }
+  ],
+  "schema": "cytoweave.stage_k.network/v1",
+  "separability": {
+    "declared_equivalence_class": [
+      "K-M2",
+      "K-M7.MEK",
+      "K-M7.TERM"
+    ],
+    "equivalence_tolerance": 0.08,
+    "equivalent_mechanism_coefficients": {
+      "K-M7.MEK": {
+        "coefficient": 18.71,
+        "parameter": "gamma_mek"
+      },
+      "K-M7.TERM": {
+        "coefficient": 3.88,
+        "parameter": "delta_terminal"
+      }
+    },
+    "ledger": {
+      "K-M0": {
+        "candidate_id": "K-M0",
+        "equivalent_at_truth": false,
+        "in_declared_equivalence_class": false,
+        "max_abs_separation": 0.43382149525947833,
+        "reads_erk_feedback": false,
+        "structure_id": "K-M0"
+      },
+      "K-M1": {
+        "candidate_id": "K-M1",
+        "equivalent_at_truth": false,
+        "in_declared_equivalence_class": false,
+        "max_abs_separation": 0.4014754106440557,
+        "reads_erk_feedback": true,
+        "structure_id": "K-M1"
+      },
+      "K-M3": {
+        "candidate_id": "K-M3",
+        "equivalent_at_truth": false,
+        "in_declared_equivalence_class": false,
+        "max_abs_separation": 0.4336742546199409,
+        "reads_erk_feedback": false,
+        "structure_id": "K-M3"
+      },
+      "K-M4": {
+        "candidate_id": "K-M4",
+        "equivalent_at_truth": false,
+        "in_declared_equivalence_class": false,
+        "max_abs_separation": 0.43370052735843634,
+        "reads_erk_feedback": false,
+        "structure_id": "K-M4"
+      },
+      "K-M5": {
+        "candidate_id": "K-M5",
+        "equivalent_at_truth": false,
+        "in_declared_equivalence_class": false,
+        "max_abs_separation": 0.44064723399143546,
+        "reads_erk_feedback": false,
+        "structure_id": "K-M5"
+      },
+      "K-M6": {
+        "candidate_id": "K-M6",
+        "equivalent_at_truth": false,
+        "in_declared_equivalence_class": false,
+        "max_abs_separation": 0.44088654706265507,
+        "reads_erk_feedback": false,
+        "structure_id": "K-M6"
+      },
+      "K-M7.MEK": {
+        "candidate_id": "K-M7",
+        "equivalence_class_separation": 0.04205601366730388,
+        "equivalent_at_truth": true,
+        "equivalent_mechanism_coefficient": 18.71,
+        "equivalent_mechanism_parameter": "gamma_mek",
+        "in_declared_equivalence_class": true,
+        "max_abs_separation": 0.048025544858207814,
+        "reads_erk_feedback": true,
+        "structure_id": "K-M7.MEK"
+      },
+      "K-M7.TERM": {
+        "candidate_id": "K-M7",
+        "equivalence_class_separation": 0.03721920341121804,
+        "equivalent_at_truth": true,
+        "equivalent_mechanism_coefficient": 3.88,
+        "equivalent_mechanism_parameter": "delta_terminal",
+        "in_declared_equivalence_class": true,
+        "max_abs_separation": 0.07000992612933238,
+        "reads_erk_feedback": true,
+        "structure_id": "K-M7.TERM"
+      }
+    },
+    "recoverable_truth_structure": "K-M2"
+  },
+  "shared_kinetic_parameters": [
+    "k_r",
+    "d_r",
+    "k_shc",
+    "d_shc",
+    "k_sos",
+    "d_sos",
+    "k_ras",
+    "d_ras",
+    "k_raf",
+    "d_raf",
+    "k_mek",
+    "d_mek",
+    "k_erk",
+    "d_erk",
+    "k_gab1",
+    "d_gab1",
+    "k_shp2",
+    "d_shp2",
+    "k_cbl",
+    "d_cbl",
+    "k_plc",
+    "d_plc"
+  ],
+  "sites": [
+    {
+      "beta_fixed": true,
+      "beta_lower": 1.0,
+      "beta_truth": 1.0,
+      "beta_upper": 1.0,
+      "candidate_requirements": [],
+      "description": "Required receptor pY proxy and registered receptor gauge reference; cannot give membrane/endosomal fractions or absolute receptor activity.",
+      "gene_symbol": "EGFR",
+      "position": 1110,
+      "residue": "Y",
+      "role": "required",
+      "site_id": "EGFR_Y1110",
+      "state_id": "r",
+      "uniprot_accession": "P00533"
+    },
+    {
+      "beta_fixed": false,
+      "beta_lower": 0.2,
+      "beta_truth": 1.3,
+      "beta_upper": 5.0,
+      "candidate_requirements": [],
+      "description": "Independent receptor pY proxy; free relative response gain within the receptor family.",
+      "gene_symbol": "EGFR",
+      "position": 1172,
+      "residue": "Y",
+      "role": "required",
+      "site_id": "EGFR_Y1172",
+      "state_id": "r",
+      "uniprot_accession": "P00533"
+    },
+    {
+      "beta_fixed": true,
+      "beta_lower": 1.1,
+      "beta_truth": 1.1,
+      "beta_upper": 1.1,
+      "candidate_requirements": [],
+      "description": "Required proximal adaptor proxy and SHC family gauge reference; SHC1 phosphorylation is not the GRB2:SOS recruitment amount.",
+      "gene_symbol": "SHC1",
+      "position": 427,
+      "residue": "Y",
+      "role": "required",
+      "site_id": "SHC1_Y427",
+      "state_id": "shc",
+      "uniprot_accession": "P29353"
+    },
+    {
+      "beta_fixed": true,
+      "beta_lower": 1.0,
+      "beta_truth": 1.0,
+      "beta_upper": 1.0,
+      "candidate_requirements": [],
+      "description": "Required terminal ERK response proxy and ERK family gauge reference; one pY readout does not determine dual-site phosphorylation or catalytic activity.",
+      "gene_symbol": "MAPK1",
+      "position": 187,
+      "residue": "Y",
+      "role": "required",
+      "site_id": "MAPK1_Y187",
+      "state_id": "erk",
+      "uniprot_accession": "P28482"
+    },
+    {
+      "beta_fixed": false,
+      "beta_lower": 0.2,
+      "beta_truth": 1.2,
+      "beta_upper": 5.0,
+      "candidate_requirements": [],
+      "description": "Second ERK member kept as its own observation; free relative gain within the ERK family.",
+      "gene_symbol": "MAPK3",
+      "position": 204,
+      "residue": "Y",
+      "role": "required",
+      "site_id": "MAPK3_Y204",
+      "state_id": "erk",
+      "uniprot_accession": "P27361"
+    },
+    {
+      "beta_fixed": true,
+      "beta_lower": 1.0,
+      "beta_truth": 1.0,
+      "beta_upper": 1.0,
+      "candidate_requirements": [
+        "K-M5",
+        "K-M6"
+      ],
+      "description": "GAB1 scaffold proxy required by the GAB1/SHP2 candidates; one GAB1 site cannot prove dual-site docking, phosphatase activity or loop closure.",
+      "gene_symbol": "GAB1",
+      "position": 659,
+      "residue": "Y",
+      "role": "conditionally_required",
+      "site_id": "GAB1_Y659",
+      "state_id": "gab1",
+      "uniprot_accession": "Q13480"
+    },
+    {
+      "beta_fixed": true,
+      "beta_lower": 0.8,
+      "beta_truth": 0.8,
+      "beta_upper": 0.8,
+      "candidate_requirements": [
+        "K-M5",
+        "K-M6"
+      ],
+      "description": "SHP2 activation proxy required by the GAB1/SHP2 candidates.",
+      "gene_symbol": "PTPN11",
+      "position": 542,
+      "residue": "Y",
+      "role": "conditionally_required",
+      "site_id": "PTPN11_Y542",
+      "state_id": "shp2",
+      "uniprot_accession": "Q06124"
+    },
+    {
+      "beta_fixed": true,
+      "beta_lower": 1.1,
+      "beta_truth": 1.1,
+      "beta_upper": 1.1,
+      "candidate_requirements": [
+        "K-M4"
+      ],
+      "description": "CBL recruitment proxy required by the CBL candidate; it does not represent E3 activity, receptor ubiquitination or degradation.",
+      "gene_symbol": "CBL",
+      "position": 674,
+      "residue": "Y",
+      "role": "conditionally_required",
+      "site_id": "CBL_Y674",
+      "state_id": "cbl",
+      "uniprot_accession": "P22681"
+    },
+    {
+      "beta_fixed": true,
+      "beta_lower": 0.7,
+      "beta_truth": 0.7,
+      "beta_upper": 0.7,
+      "candidate_requirements": [],
+      "description": "Frozen auxiliary branch readout; consistency only, excluded from the main RAF feedback scoring.",
+      "gene_symbol": "PLCG1",
+      "position": 783,
+      "residue": "Y",
+      "role": "auxiliary",
+      "site_id": "PLCG1_Y783",
+      "state_id": "plc",
+      "uniprot_accession": "P19174"
+    }
+  ],
+  "solver": {
+    "atol": 1e-12,
+    "method": "DOP853",
+    "rtol": 1e-10
+  },
+  "state_ids": [
+    "r",
+    "shc",
+    "sos",
+    "ras",
+    "raf",
+    "mek",
+    "erk",
+    "gab1",
+    "shp2",
+    "cbl",
+    "plc"
+  ],
+  "structure_candidate": {
+    "K-M0": "K-M0",
+    "K-M1": "K-M1",
+    "K-M2": "K-M2",
+    "K-M3": "K-M3",
+    "K-M4": "K-M4",
+    "K-M5": "K-M5",
+    "K-M6": "K-M6",
+    "K-M7.MEK": "K-M7",
+    "K-M7.TERM": "K-M7"
+  },
+  "structure_ids": [
+    "K-M0",
+    "K-M1",
+    "K-M2",
+    "K-M3",
+    "K-M4",
+    "K-M5",
+    "K-M6",
+    "K-M7.MEK",
+    "K-M7.TERM"
+  ],
+  "structure_parent": {
+    "K-M0": null,
+    "K-M1": "K-M0",
+    "K-M2": "K-M0",
+    "K-M3": "K-M0",
+    "K-M4": "K-M0",
+    "K-M5": "K-M0",
+    "K-M6": "K-M5",
+    "K-M7.MEK": "K-M0",
+    "K-M7.TERM": "K-M0"
+  },
+  "structures": [
+    {
+      "added_terms": [],
+      "candidate_id": "K-M0",
+      "description": "Incomplete feedforward EGF->EGFR->SHC->SOS->RAS->RAF->MEK->ERK chain with shared constant first-order activation/deactivation and effective decay.",
+      "design_label": "feedforward_baseline",
+      "free_parameters": [
+        "k_r",
+        "d_r",
+        "k_shc",
+        "d_shc",
+        "k_sos",
+        "d_sos",
+        "k_ras",
+        "d_ras",
+        "k_raf",
+        "d_raf",
+        "k_mek",
+        "d_mek",
+        "k_erk",
+        "d_erk",
+        "k_gab1",
+        "d_gab1",
+        "k_shp2",
+        "d_shp2",
+        "k_cbl",
+        "d_cbl",
+        "k_plc",
+        "d_plc"
+      ],
+      "parent_structure_id": null,
+      "structure_id": "K-M0"
+    },
+    {
+      "added_terms": [
+        {
+          "coefficient_parameter": "gamma_sos",
+          "description": "GRB2:SOS recruitment activation is divided by 1+gamma_sos*ERK.",
+          "feedback_state": "erk",
+          "kind": "feedback_division",
+          "target_state": "sos",
+          "term_id": "erk_inhibits_sos_recruitment"
+        }
+      ],
+      "candidate_id": "K-M1",
+      "description": "ERK negative feedback lowering RAS drive through the latent GRB2:SOS recruitment pool; SOS is not directly measured, so this may be isomorphic to K-M2.",
+      "design_label": "erk_inhibits_sos",
+      "free_parameters": [
+        "k_r",
+        "d_r",
+        "k_shc",
+        "d_shc",
+        "k_sos",
+        "d_sos",
+        "k_ras",
+        "d_ras",
+        "k_raf",
+        "d_raf",
+        "k_mek",
+        "d_mek",
+        "k_erk",
+        "d_erk",
+        "k_gab1",
+        "d_gab1",
+        "k_shp2",
+        "d_shp2",
+        "k_cbl",
+        "d_cbl",
+        "k_plc",
+        "d_plc",
+        "gamma_sos"
+      ],
+      "parent_structure_id": "K-M0",
+      "structure_id": "K-M1"
+    },
+    {
+      "added_terms": [
+        {
+          "coefficient_parameter": "gamma_raf",
+          "description": "Effective RAF activation is divided by 1+gamma_raf*ERK.",
+          "feedback_state": "erk",
+          "kind": "feedback_division",
+          "target_state": "raf",
+          "term_id": "erk_inhibits_effective_raf"
+        }
+      ],
+      "candidate_id": "K-M2",
+      "description": "Projection of the hidden E05 molecular edge onto the effective RAF pool; RAF is not measured and no RAF1 site or isoform is claimed.",
+      "design_label": "erk_inhibits_effective_raf",
+      "free_parameters": [
+        "k_r",
+        "d_r",
+        "k_shc",
+        "d_shc",
+        "k_sos",
+        "d_sos",
+        "k_ras",
+        "d_ras",
+        "k_raf",
+        "d_raf",
+        "k_mek",
+        "d_mek",
+        "k_erk",
+        "d_erk",
+        "k_gab1",
+        "d_gab1",
+        "k_shp2",
+        "d_shp2",
+        "k_cbl",
+        "d_cbl",
+        "k_plc",
+        "d_plc",
+        "gamma_raf"
+      ],
+      "parent_structure_id": "K-M0",
+      "structure_id": "K-M2"
+    },
+    {
+      "added_terms": [
+        {
+          "coefficient_parameter": "lambda_adapt",
+          "description": "Receptor deactivation becomes d_r+lambda_adapt*g(u), a stimulus-dependent adaptation.",
+          "feedback_state": null,
+          "kind": "deactivation_addition",
+          "target_state": "r",
+          "term_id": "stimulus_dependent_receptor_adaptation"
+        }
+      ],
+      "candidate_id": "K-M3",
+      "description": "Stimulus-dependent receptor effective adaptation, interpretable as endocytosis or redistribution without claiming either.",
+      "design_label": "receptor_adaptation",
+      "free_parameters": [
+        "k_r",
+        "d_r",
+        "k_shc",
+        "d_shc",
+        "k_sos",
+        "d_sos",
+        "k_ras",
+        "d_ras",
+        "k_raf",
+        "d_raf",
+        "k_mek",
+        "d_mek",
+        "k_erk",
+        "d_erk",
+        "k_gab1",
+        "d_gab1",
+        "k_shp2",
+        "d_shp2",
+        "k_cbl",
+        "d_cbl",
+        "k_plc",
+        "d_plc",
+        "lambda_adapt"
+      ],
+      "parent_structure_id": "K-M0",
+      "structure_id": "K-M3"
+    },
+    {
+      "added_terms": [
+        {
+          "coefficient_parameter": "gamma_cbl",
+          "description": "Receptor deactivation becomes d_r+gamma_cbl*CBL, an effective CBL-mediated attenuation.",
+          "feedback_state": "cbl",
+          "kind": "deactivation_addition",
+          "target_state": "r",
+          "term_id": "cbl_attenuates_receptor"
+        }
+      ],
+      "candidate_id": "K-M4",
+      "description": "EGFR->CBL effective receptor attenuation covering CBL-mediated degradation hypotheses without claiming E3 activity or degradation from pY.",
+      "design_label": "cbl_receptor_attenuation",
+      "free_parameters": [
+        "k_r",
+        "d_r",
+        "k_shc",
+        "d_shc",
+        "k_sos",
+        "d_sos",
+        "k_ras",
+        "d_ras",
+        "k_raf",
+        "d_raf",
+        "k_mek",
+        "d_mek",
+        "k_erk",
+        "d_erk",
+        "k_gab1",
+        "d_gab1",
+        "k_shp2",
+        "d_shp2",
+        "k_cbl",
+        "d_cbl",
+        "k_plc",
+        "d_plc",
+        "gamma_cbl"
+      ],
+      "parent_structure_id": "K-M0",
+      "structure_id": "K-M4"
+    },
+    {
+      "added_terms": [
+        {
+          "coefficient_parameter": "gamma_gab1",
+          "description": "RAS activation is multiplied by 1+gamma_gab1*SHP2.",
+          "feedback_state": "shp2",
+          "kind": "activation_multiplier",
+          "target_state": "ras",
+          "term_id": "gab1_shp2_amplifies_ras"
+        }
+      ],
+      "candidate_id": "K-M5",
+      "description": "EGFR->GAB1->SHP2 positive amplification of RAS; scaffold and SHP2-mediated routes are not separated and the loop is not closed.",
+      "design_label": "gab1_shp2_positive_amplification",
+      "free_parameters": [
+        "k_r",
+        "d_r",
+        "k_shc",
+        "d_shc",
+        "k_sos",
+        "d_sos",
+        "k_ras",
+        "d_ras",
+        "k_raf",
+        "d_raf",
+        "k_mek",
+        "d_mek",
+        "k_erk",
+        "d_erk",
+        "k_gab1",
+        "d_gab1",
+        "k_shp2",
+        "d_shp2",
+        "k_cbl",
+        "d_cbl",
+        "k_plc",
+        "d_plc",
+        "gamma_gab1"
+      ],
+      "parent_structure_id": "K-M0",
+      "structure_id": "K-M5"
+    },
+    {
+      "added_terms": [
+        {
+          "coefficient_parameter": "gamma_gab1",
+          "description": "RAS activation is multiplied by 1+gamma_gab1*SHP2.",
+          "feedback_state": "shp2",
+          "kind": "activation_multiplier",
+          "target_state": "ras",
+          "term_id": "gab1_shp2_amplifies_ras"
+        },
+        {
+          "coefficient_parameter": "gamma_loop",
+          "description": "GAB1 activation is multiplied by 1+gamma_loop*RAS.",
+          "feedback_state": "ras",
+          "kind": "activation_multiplier",
+          "target_state": "gab1",
+          "term_id": "ras_pi3k_recruits_gab1"
+        }
+      ],
+      "candidate_id": "K-M6",
+      "description": "K-M5 plus a RAS/PI3K->GAB1 effective recruitment feedback; the closed loop is a hypothesis to evaluate and can be equivalent to feedforward without PI3K data.",
+      "design_label": "ras_pi3k_gab1_feedback_loop",
+      "free_parameters": [
+        "k_r",
+        "d_r",
+        "k_shc",
+        "d_shc",
+        "k_sos",
+        "d_sos",
+        "k_ras",
+        "d_ras",
+        "k_raf",
+        "d_raf",
+        "k_mek",
+        "d_mek",
+        "k_erk",
+        "d_erk",
+        "k_gab1",
+        "d_gab1",
+        "k_shp2",
+        "d_shp2",
+        "k_cbl",
+        "d_cbl",
+        "k_plc",
+        "d_plc",
+        "gamma_gab1",
+        "gamma_loop"
+      ],
+      "parent_structure_id": "K-M5",
+      "structure_id": "K-M6"
+    },
+    {
+      "added_terms": [
+        {
+          "coefficient_parameter": "gamma_mek",
+          "description": "MEK activation is divided by 1+gamma_mek*ERK.",
+          "feedback_state": "erk",
+          "kind": "feedback_division",
+          "target_state": "mek",
+          "term_id": "erk_inhibits_mek"
+        }
+      ],
+      "candidate_id": "K-M7",
+      "description": "K-M7 pre-registered alternative A: ERK negative feedback onto MEK, an alternative terminal-feedback structure fitted separately.",
+      "design_label": "erk_inhibits_mek",
+      "free_parameters": [
+        "k_r",
+        "d_r",
+        "k_shc",
+        "d_shc",
+        "k_sos",
+        "d_sos",
+        "k_ras",
+        "d_ras",
+        "k_raf",
+        "d_raf",
+        "k_mek",
+        "d_mek",
+        "k_erk",
+        "d_erk",
+        "k_gab1",
+        "d_gab1",
+        "k_shp2",
+        "d_shp2",
+        "k_cbl",
+        "d_cbl",
+        "k_plc",
+        "d_plc",
+        "gamma_mek"
+      ],
+      "parent_structure_id": "K-M0",
+      "structure_id": "K-M7.MEK"
+    },
+    {
+      "added_terms": [
+        {
+          "coefficient_parameter": "delta_terminal",
+          "description": "ERK deactivation becomes d_erk+delta_terminal*ERK, an effective terminal dephosphorylation.",
+          "feedback_state": null,
+          "kind": "deactivation_self",
+          "target_state": "erk",
+          "term_id": "effective_terminal_erk_dephosphorylation"
+        }
+      ],
+      "candidate_id": "K-M7",
+      "description": "K-M7 pre-registered alternative B: effective terminal ERK dephosphorylation, fitted separately from alternative A.",
+      "design_label": "terminal_erk_dephosphorylation",
+      "free_parameters": [
+        "k_r",
+        "d_r",
+        "k_shc",
+        "d_shc",
+        "k_sos",
+        "d_sos",
+        "k_ras",
+        "d_ras",
+        "k_raf",
+        "d_raf",
+        "k_mek",
+        "d_mek",
+        "k_erk",
+        "d_erk",
+        "k_gab1",
+        "d_gab1",
+        "k_shp2",
+        "d_shp2",
+        "k_cbl",
+        "d_cbl",
+        "k_plc",
+        "d_plc",
+        "delta_terminal"
+      ],
+      "parent_structure_id": "K-M0",
+      "structure_id": "K-M7.TERM"
+    }
+  ],
+  "units": {
+    "dose": "ng/mL",
+    "rate": "min^-1",
+    "response": "log2_ratio",
+    "state": "1",
+    "time": "min"
+  },
+  "validation_edges": {
+    "columns": [
+      "edge_id",
+      "record_id",
+      "source_entity",
+      "target_entity",
+      "direction",
+      "sign",
+      "effector_state",
+      "compartment",
+      "reactome_id",
+      "pmids",
+      "species",
+      "evidence_context",
+      "direct_effective",
+      "mapping_fold",
+      "scoring_role",
+      "visibility",
+      "stage_j_correspondence"
+    ],
+    "competitor_edge_ids": [
+      "E06",
+      "E07"
+    ],
+    "directed_record_count": 12,
+    "edge_ids": [
+      "E01",
+      "E02",
+      "E03",
+      "E04",
+      "E05",
+      "E06",
+      "E07",
+      "E08",
+      "E09"
+    ],
+    "hidden_edge_id": "E05",
+    "known_positive_edge_ids": [
+      "E08",
+      "E09"
+    ],
+    "reactome_release": "unlocked_pending_reviewer_lock",
+    "reactome_release_locked": false,
+    "schema": "cytoweave.stage_k.validation_edges/v1",
+    "skeleton_edge_ids": [
+      "E01",
+      "E02",
+      "E03",
+      "E04"
+    ],
+    "species": "Homo sapiens"
+  }
+}

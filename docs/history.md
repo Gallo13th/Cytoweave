@@ -16,6 +16,12 @@
 
 6. **清理轮（去冗余/解耦/文档瘦身）**：移除历史 `aivc` 兼容别名与 `RateDAG.from_dict(..., strict=False)` 有损路径；文档树删除五轮计划/过程报告/五阶段复审/转录与逐条发现（权威结论并入本页、[形式化审计](audit/formalization-audit-2026-12.md)与[路线图](roadmap.md)）；后端私有导入改为 `_backend_contract.py`，观测/组学重复校验与报告收敛到 `_omics_checks.py`/`_omics_report.py`，指针、只读数组、哈希与文本助手收敛到 `_jsonptr.py`/`_numeric.py`/`_hashing.py`；新增 `tests/test_public_surface.py` 冻结公共面与关键签名。
 
+7. **Stage H 轮（真实通路可执行化）**：H-1 增强 Reactome/Rhea 结构适配（方向、区室、调控/催化剂/角色证据与 exact map）；H-2 固定人类胞质 HK→GPI→PFK 结构夹具（Reactome CC0 1.0、Rhea/UniProt/ChEBI CC BY 4.0，调控边仅 citation-only evidence）；H-3a 独立 kinetic overlay schema/registry；H-3b 四状态 ODE 执行链路、显式 buffer/boundary 与精确 `LᵀN=0` 守恒证书；H-4 KEGG synthetic + local-only 适配器；H-5 离线 `tools/verify/verify_stage_h_demo.py`、17 个可执行 Notebook 中的 Stage H 实例、CI 离线门禁与本页/路线图状态。当前 `simulate_ready` 只对声明 synthetic overlay 开启，`fit_ready`/`identify_ready` 关闭，G4 仍为 `NO_GO`；残余风险为单位标签投影、声明合成动力学、固定 buffer、缺 PK/醛缩酶/中段与 NAD(H)、催化剂聚合未分辨。
+
+8. **Stage I 轮（机制发现与真实数据准入）**：I-1 合成隐藏反馈基准（M0–M3 真值、干预臂、左删失观测、固定夹具）；I-2 候选集发现引擎（有界多起点、NLL/AIC/BIC、边界 LRT、冻结 holdout、逐边证据）；I-3 G3 profile/局部观测信息/等价类与 N0/N1 拒答；I-4 G4 八项真实数据准入门与自制 complete/partial/tampered/cross-context 清单；I-5 仅仿真主动设计（嵌套 Monte Carlo/精确有限 MI、成本约束与零增益负对照）；I-6 离线 `tools/verify/verify_stage_i_demo.py`、18 个可执行 Notebook 中的 Stage I 实例、CI 离线门禁与本页/路线图状态。真实数据准入保持 `NO_GO`（PXD003660 为优先复审候选但缺外部定量锚与预注册），真实数据 `fit`/`identify`、真实实验执行与主动设计外推均保持关闭。
+9. **Stage J 轮（实测时间序列接入、机制恢复与数据准入）**：J-1 元数据案头复审（PXD003660 优先候选、八项固定 G4 阻断项、`decision=NO_GO`、`g4_evaluated=false`、不伪造 G4 报告）；J-2 只读盘点/规范表归一化/严格 Stage I 清单与五项 J 准入门（合成 bundle `GO`、缺回执与越界样本 `NO_GO`）；J-3 合成 MCF-10A EGF 面板（J-M0–J-M3 结构与固定夹具）；J-4 候选恢复/G3（合成 `J-M1` 支持、`gamma` profile 闭合、`J-M0/M2/M3` 无假阳性、`J-N0/J-N1/J-N4` 拒答）；J-5 仅仿真主动设计（EIG 排序/成本 Pareto/零增益负对照/排序稳定性）；J-6 离线 `tools/verify/verify_stage_j_demo.py`、19 个可执行 Notebook 中的 Stage J 实例、CI 离线门禁与本页/路线图状态。真实 PXD003660 准入保持 `NO_GO`（缺授权本地字节、外部定量锚与预注册），真实数据 `fit`/`identify`、真实实验执行与采购接口均保持关闭。
+10. **Stage K 轮（相对观测准入与机制发现）**：K-1 相对数据接收与确定性重建（样本键、肽段→位点聚合、缺失/删失语义、匹配 untreated 的相对基线、逐文件 SHA-256 与 `--check --synthetic` 字节复核）；K-2 相对准入闸门（八项 G4 原序检查 + `CALIBRATION=RELATIVE_ONLY` 四子项、合成 `GO`、缺回执 `NO_GO`、关闭的受控数值入口零调用）；K-3 不完整 EGFR 有效池网络、九个拟合结构、E01–E09 有向带符号边表与 E05 训练视图遮蔽/评估锁；K-4 合成回顾发现与评分（E05 以 `{K-M2, K-M7.MEK, K-M7.TERM}` 等价类 `RECOVERED`、对照/拒答、有向带符号评分卡与摘要重放）；K-6 离线 `tools/verify/verify_stage_k_demo.py`、20 个可执行 Notebook 中的 Stage K 实例、`.github/workflows/stage-k.yml` 离线作业与本页/路线图状态。K-5（仅仿真主动设计）为可选项、本发行版未实现；真实 EV2（PXD062515）准入保持 `NO_GO`（缺授权本地字节、逐输入线性证据与预注册），完整强度表与实测拟合产物仅 `local_only`。
+
 ## 2026-12 清理轮结果
 
 - 活动文档树从 42 份 Markdown 收敛到 26 份：删除五轮过程计划、执行日志、逐条发现、五阶段复审、转录审计与历史开发计划；保留并更新四份设计规范、形式化审计总报告、软件契约与数学基础报告、路线图/发布/来源/架构/入口与本页。
@@ -37,10 +43,27 @@
 python3 tools/verify/check_docs_links.py
 PYTHONPATH=src python3 tools/verify/verify_formalization.py
 python3 tools/verify/verify_audit_fixes.py
+PYTHONPATH=src python3 tools/verify/verify_stage_h_fixtures.py
+PYTHONPATH=src python3 tools/verify/verify_kegg_like_fixture.py
+PYTHONPATH=src python3 tools/verify/verify_stage_h_demo.py
+PYTHONPATH=src python3 tools/verify/verify_stage_i_admission.py
+PYTHONPATH=src python3 tools/verify/verify_stage_i_demo.py
+PYTHONPATH=src python3 tools/data/stage_j_acquire.py report --offline tests/fixtures/stage_j_catalog
+PYTHONPATH=src python3 tools/verify/verify_stage_j_recovery.py --synthetic-smoke
+PYTHONPATH=src python3 tools/verify/verify_stage_j_design.py --synthetic-smoke
+PYTHONPATH=src python3 tools/verify/verify_stage_j_demo.py --offline --check-no-go --synthetic-smoke
+PYTHONPATH=src python3 tools/data/stage_k_rebuild.py --check --synthetic
+PYTHONPATH=src python3 -m unittest discover -s tests -p 'test_stage_k_*.py'
+PYTHONPATH=src python3 tools/verify/verify_stage_k_recovery.py --synthetic-smoke
+PYTHONPATH=src python3 tools/verify/verify_stage_k_demo.py --offline --check-no-go --synthetic-smoke
 ```
 
 ## 保持关闭与已结案
 
+- **Stage H 保持关闭的科学主张（H-5 验收后仍关闭）**：人类 HK→GPI→PFK 切片只有声明 synthetic overlay 的确定性执行与结构守恒证书；实测动力学、真实通量、参数识别、完整糖酵解与总碳守恒、跨物种/跨情境绑定仍未开放。单位投影仅为标签投影，buffer 为固定参数，切片缺 PK/醛缩酶/中段与 NAD(H)，且 HK/PFK 催化剂为未分辨聚合。
+- **Stage I 保持关闭的科学主张（I-6 验收后仍关闭）**：机制恢复、可识别性与主动设计数值全部来自自制合成基准或仿真；真实数据 `simulate / fit / identify`、真实机制/因果方向、全局唯一性、真实实验执行与设备控制均未开放。真实数据准入仍 `NO_GO`，PXD003660 仅为优先复审候选（缺覆盖目标分析物范围的外部定量锚、预注册等必检项），主动设计只产生仿真计划。
+- **Stage J 保持关闭的科学主张（J-6 验收后仍关闭）**：J-4/J-5 数值全部来自自制合成面板或声明仿真；J-1 对 PXD003660 只做元数据案头复审（`NO_GO`、`g4_evaluated=false`），未取得授权本地字节，也未运行真实 G4、真实数据 `fit`/`identify`、机制恢复、主动设计外推、实验执行或采购。
+- **Stage K 保持关闭的科学主张（K-6 验收后仍关闭）**：K-1 重建、K-2 相对准入与 K-4 恢复/评分数值全部来自自制合成夹具与合成基准；K-2 的 `GO` 只对合成证据成立，K-4 的 E05 只以声明等价类 `{K-M2, K-M7.MEK, K-M7.TERM}` 判为 `RECOVERED`，不识别精确分子节点。真实 EV2（PRIDE PXD062515，数据集 CC0 1.0、论文 CC BY 4.0）的完整强度表、原始谱与实测拟合产物仅 `local_only`、不入库；缺授权本地字节、逐输入线性证据与预注册时真实准入保持 `NO_GO`（`g4_evaluated=false`），`fit_ready`/`identify_ready` 恒为 `false`，探索性路线只是声明参照响应尺度下的诊断，不是 `GO`、绝对标定或因果结论。
 - **G4 真实数据决策门保持 `NO_GO`（关闭）**：真实数据的 `simulate / fit / identify` 继续关闭；绝对分子数、绝对浓度、绝对速率、唯一动力学、反应通量与跨上下文联合仍为拒绝或 `NOT_TESTABLE`。工程验收与测试全绿不改变科学授权。
 - 已结案：五阶段复审的 8 项 P1 全部修复，回归测试保留在 `tests/test_review_regressions.py`；形式化审计发现的验证器崩溃、记号冲突与测度错误已修复并有机器检查。
 - 仍开放：缓存淘汰与跨进程锁策略；CME/FPE/POP_DDE 等模拟后端与通用交换标准；教材逐页转录的独立视觉核对（材料不随仓库分发）；`RateNode.from_dict(strict=False)` 节点级弃用逃逸的最终退役；历史错误码别名的读取期收尾（发射已切换为规范码）。

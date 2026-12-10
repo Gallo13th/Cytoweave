@@ -4,6 +4,22 @@ This adapter is intentionally narrower than :mod:`cytoweave.pathway_source`.
 It imports curated reaction participants, direction and stoichiometry together
 with enzyme annotations, but never constructs numerical rate laws.  A successful
 projection is therefore structure-ready, not simulation-, fit- or identify-ready.
+
+Stage-H (H-1) hardening adds, additively and without changing the exact-mapping
+contract:
+
+* directional resolution: ``left-to-right`` and ``right-to-left`` directional
+  records are accepted; a ``bidirectional``/``reversible`` master projection is
+  only accepted when the record declares ``chosen_direction`` (else
+  ``E-DIRECTION-001``), because the executable projection may not invent a
+  direction or a bidirectional mass-action law.
+* optional participant ``role`` (substrate/product/cofactor/currency/catalyst)
+  and ``compartment`` metadata, plus optional UniProt ``ec_numbers``.  EC and
+  enzyme annotations stay many-to-many evidence and are never collapsed into a
+  single enzyme.
+* compartment validation: conflicting participant compartments or a
+  multi-compartment executable projection raise ``E-COMPARTMENT-001``
+  (``E-EVIDENCE-001`` for malformed evidence metadata).
 """
 
 from __future__ import annotations
@@ -25,6 +41,16 @@ SCHEMA = "cytoweave.rhea.snapshot/v1"
 CHEBI_ID = re.compile(r"CHEBI:[1-9][0-9]*")
 RHEA_ID = re.compile(r"RHEA:[1-9][0-9]*")
 SHA256 = re.compile(r"[0-9a-f]{64}")
+EC_NUMBER = re.compile(r"(?:EC:)?[0-9]+(?:\.[0-9A-Za-z-]+)+")
+
+#: Directions that can be projected to one executable reaction equation.
+SUPPORTED_DIRECTIONS = frozenset({"left-to-right", "right-to-left"})
+
+#: Master-record direction spellings that require an explicit ``chosen_direction``.
+BIDIRECTIONAL_DIRECTIONS = frozenset({"bidirectional", "reversible"})
+
+#: Participant roles this adapter can retain as metadata (never as a rate law).
+PARTICIPANT_ROLES = frozenset({"substrate", "product", "cofactor", "currency", "catalyst"})
 
 
 _fail = partial(contract_fail, stage="compile")
@@ -46,6 +72,8 @@ class RheaParticipant(FrozenSpec):
     chebi_id: str
     name: str
     coefficient: int = 1
+    role: str = ""
+    compartment: str = ""
 
 
 @dataclass(frozen=True)
@@ -61,6 +89,7 @@ class RheaEnzymeEvidence(FrozenSpec):
     physiological_reaction_id: str | None
     evidence_codes: tuple[str, ...]
     source_url: str
+    ec_numbers: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -73,6 +102,31 @@ class RheaReaction(FrozenSpec):
     products: tuple[RheaParticipant, ...]
     enzymes: tuple[RheaEnzymeEvidence, ...]
     source_url: str
+    master_direction: str = "left-to-right"
+    direction_basis: str = "declared_direction"
+    compartment: str = ""
+
+
+@dataclass(frozen=True)
+class RheaDirectionRecord(FrozenSpec):
+    """One resolved direction and its provenance basis."""
+
+    reaction_id: str
+    master_id: str
+    master_direction: str
+    direction: str
+    direction_basis: str
+
+
+@dataclass(frozen=True)
+class RheaParticipantAnnotation(FrozenSpec):
+    """Optional participant role/compartment metadata, retained as evidence."""
+
+    reaction_id: str
+    chebi_id: str
+    side: str
+    role: str
+    compartment: str = ""
 
 
 @dataclass(frozen=True)
@@ -121,10 +175,36 @@ class RheaPathwayProjection(FrozenSpec):
     unmapped_analytes: tuple[str, ...]
     canonical_by_chebi: Mapping[str, str]
     readiness: Mapping[str, bool]
+    direction_records: tuple[RheaDirectionRecord, ...] = ()
+    participant_annotations: tuple[RheaParticipantAnnotation, ...] = ()
+    ec_numbers: tuple[str, ...] = ()
+    compartments: tuple[str, ...] = ()
 
     @property
     def projection_digest(self) -> str:
         return stable_digest(self)
+
+
+def _compartment_label(value: Any, path: str) -> str:
+    """Normalise an optional compartment label; ambiguity is E-COMPARTMENT-001."""
+
+    if value is None:
+        return ""
+    if isinstance(value, (list, tuple)):
+        if not value:
+            return ""
+        if len(value) != 1:
+            _fail("E-COMPARTMENT-001", path, "at most one named compartment", value)
+        value = value[0]
+    if isinstance(value, str):
+        label = value.strip()
+    elif isinstance(value, Mapping):
+        label = _text(value.get("displayName")) or _text(value.get("name"))
+    else:
+        _fail("E-COMPARTMENT-001", path, "named compartment or empty", value)
+    if not label:
+        _fail("E-COMPARTMENT-001", path, "named compartment or empty", value)
+    return label
 
 
 def _participant(value: Any, path: str) -> RheaParticipant:
@@ -136,8 +216,15 @@ def _participant(value: Any, path: str) -> RheaParticipant:
     name = _text(value.get("name"))
     if not name:
         _fail("E-SCHEMA-001", path + "/name", "non-empty participant name", value.get("name"))
+    role = _text(value.get("role"))
+    if role and role not in PARTICIPANT_ROLES:
+        _fail("E-SCHEMA-001", path + "/role", tuple(sorted(PARTICIPANT_ROLES)), role)
     return RheaParticipant(
-        _identifier(value.get("chebi_id"), CHEBI_ID, path + "/chebi_id"), name, coefficient,
+        _identifier(value.get("chebi_id"), CHEBI_ID, path + "/chebi_id"),
+        name,
+        coefficient,
+        role=role,
+        compartment=_compartment_label(value.get("compartment"), path + "/compartment"),
     )
 
 
@@ -161,6 +248,17 @@ def _enzyme(value: Any, path: str) -> RheaEnzymeEvidence:
     ):
         _fail("E-SCHEMA-001", path + "/evidence_codes", "non-empty evidence-code array", evidence_codes)
     physiological = value.get("physiological_reaction_id")
+    raw_ec = value.get("ec_numbers", [])
+    if raw_ec is None:
+        raw_ec = []
+    if not isinstance(raw_ec, (list, tuple)):
+        _fail("E-EVIDENCE-001", path + "/ec_numbers", "EC-number array", raw_ec)
+    ec_numbers = []
+    for index, entry in enumerate(raw_ec):
+        ec = _text(entry)
+        if not EC_NUMBER.fullmatch(ec):
+            _fail("E-EVIDENCE-001", f"{path}/ec_numbers/{index}", EC_NUMBER.pattern, entry)
+        ec_numbers.append(ec)
     return RheaEnzymeEvidence(
         **strings,
         entry_version=entry_version,
@@ -173,15 +271,48 @@ def _enzyme(value: Any, path: str) -> RheaEnzymeEvidence:
             if physiological is not None else None
         ),
         evidence_codes=tuple(evidence_codes),
+        ec_numbers=tuple(sorted(ec_numbers)),
     )
+
+
+def _direction_resolution(value: Mapping[str, Any], path: str) -> tuple[str, str, str]:
+    """Return ``(direction, master_direction, basis)`` or fail with E-DIRECTION-001."""
+
+    raw = value.get("direction")
+    declared = _text(raw)
+    chosen = _text(value.get("chosen_direction")) or _text(value.get("resolved_direction"))
+    if not declared:
+        _fail(
+            "E-DIRECTION-001", path + "/direction",
+            "explicit Rhea directional record (left-to-right or right-to-left) "
+            "or a bidirectional master with chosen_direction", raw,
+        )
+    if declared in BIDIRECTIONAL_DIRECTIONS:
+        if chosen not in SUPPORTED_DIRECTIONS:
+            _fail(
+                "E-DIRECTION-001", path + "/chosen_direction",
+                "declared chosen direction (left-to-right or right-to-left) for a "
+                "bidirectional Rhea projection", chosen or None,
+            )
+        return chosen, "bidirectional", "declared_chosen_direction"
+    if declared in SUPPORTED_DIRECTIONS:
+        if chosen and chosen != declared:
+            _fail(
+                "E-DIRECTION-001", path + "/chosen_direction",
+                "chosen_direction consistent with the directional Rhea record", chosen,
+            )
+        return declared, declared, "declared_direction"
+    _fail(
+        "E-DIRECTION-001", path + "/direction",
+        tuple(sorted(SUPPORTED_DIRECTIONS | BIDIRECTIONAL_DIRECTIONS)), raw,
+    )
+    raise AssertionError("unreachable")
 
 
 def _reaction(value: Any, path: str) -> RheaReaction:
     if not isinstance(value, Mapping):
         _fail("E-SCHEMA-001", path, "Rhea reaction object", value)
-    direction = value.get("direction")
-    if direction != "left-to-right":
-        _fail("E-CAP-001", path + "/direction", "explicit left-to-right projection", direction)
+    direction, master_direction, direction_basis = _direction_resolution(value, path)
     equation = _text(value.get("equation"))
     source_url = _text(value.get("source_url"))
     if not equation or not source_url.startswith("https://www.rhea-db.org/rhea/"):
@@ -204,6 +335,9 @@ def _reaction(value: Any, path: str) -> RheaReaction:
         products=sides["products"],
         enzymes=tuple(_enzyme(item, f"{path}/enzymes/{index}") for index, item in enumerate(enzymes)),
         source_url=source_url,
+        master_direction=master_direction,
+        direction_basis=direction_basis,
+        compartment=_compartment_label(value.get("compartment"), path + "/compartment"),
     )
 
 
@@ -330,11 +464,67 @@ def adapt_rhea_snapshot(
     reaction_ids = set()
     used_chebi = set()
     observed_set = set(observed)
+    direction_records: list[RheaDirectionRecord] = []
+    participant_annotations: list[RheaParticipantAnnotation] = []
+    declared_compartments: set[str] = set()
     for reaction in snapshot.records:
         base = f"/records/{reaction.reaction_id}"
         if reaction.reaction_id in reaction_ids:
             _fail("E-SOURCE-003", base, "unique directed reaction ID", reaction.reaction_id)
         reaction_ids.add(reaction.reaction_id)
+        if reaction.direction not in SUPPORTED_DIRECTIONS:
+            _fail(
+                "E-DIRECTION-001", base + "/direction",
+                tuple(sorted(SUPPORTED_DIRECTIONS)), reaction.direction,
+            )
+        if reaction.master_direction in BIDIRECTIONAL_DIRECTIONS:
+            if reaction.direction_basis != "declared_chosen_direction":
+                _fail(
+                    "E-DIRECTION-001", base + "/chosen_direction",
+                    "declared chosen direction for a bidirectional Rhea projection",
+                    reaction.direction_basis,
+                )
+        direction_records.append(RheaDirectionRecord(
+            reaction_id=reaction.reaction_id,
+            master_id=reaction.master_id,
+            master_direction=reaction.master_direction,
+            direction=reaction.direction,
+            direction_basis=reaction.direction_basis,
+        ))
+        reaction_compartments: set[str] = set()
+        if reaction.compartment:
+            reaction_compartments.add(reaction.compartment)
+            declared_compartments.add(reaction.compartment)
+        for side, participants in (("reactant", reaction.reactants), ("product", reaction.products)):
+            for participant in participants:
+                participant_annotations.append(RheaParticipantAnnotation(
+                    reaction_id=reaction.reaction_id,
+                    chebi_id=participant.chebi_id,
+                    side=side,
+                    role=participant.role or ("substrate" if side == "reactant" else "product"),
+                    compartment=participant.compartment,
+                ))
+                if participant.compartment:
+                    reaction_compartments.add(participant.compartment)
+                    declared_compartments.add(participant.compartment)
+        if len(reaction_compartments) > 1:
+            _fail(
+                "E-COMPARTMENT-001", base + "/participants",
+                "one compartment for an executable Rhea reaction",
+                tuple(sorted(reaction_compartments)),
+            )
+        if reaction.compartment and any(
+            participant.compartment and participant.compartment != reaction.compartment
+            for participant in reaction.reactants + reaction.products
+        ):
+            _fail(
+                "E-COMPARTMENT-001", base + "/compartment",
+                reaction.compartment,
+                tuple(sorted({
+                    participant.compartment for participant in reaction.reactants + reaction.products
+                    if participant.compartment and participant.compartment != reaction.compartment
+                })),
+            )
         if not reaction.enzymes:
             _fail("E-SOURCE-003", base + "/enzymes", "at least one UniProt enzyme annotation", ())
         for enzyme in reaction.enzymes:
@@ -369,6 +559,12 @@ def adapt_rhea_snapshot(
     unused = sorted(set(canonical_by_chebi) - used_chebi)
     if unused:
         _fail("E-SOURCE-004", "/entity_map/entries", "every map entry used by the snapshot", unused)
+    if len(declared_compartments) > 1:
+        _fail(
+            "E-COMPARTMENT-001", "/records",
+            "one compartment for the first executable Rhea projection",
+            tuple(sorted(declared_compartments)),
+        )
 
     mapped = tuple(item for item in observed if item in canonical_sources)
     unmapped = tuple(item for item in observed if item not in canonical_sources)
@@ -389,10 +585,21 @@ def adapt_rhea_snapshot(
             "fit_ready": False,
             "identify_ready": False,
         },
+        direction_records=tuple(sorted(direction_records, key=lambda item: item.reaction_id)),
+        participant_annotations=tuple(sorted(
+            participant_annotations,
+            key=lambda item: (item.reaction_id, item.side, item.chebi_id, item.role, item.compartment),
+        )),
+        ec_numbers=tuple(sorted({
+            ec for reaction in snapshot.records for enzyme in reaction.enzymes for ec in enzyme.ec_numbers
+        })),
+        compartments=tuple(sorted(declared_compartments)),
     )
 
 
 __all__ = [
-    "RheaEnzymeEvidence", "RheaEntityMapEntry", "RheaEntityMapSpec", "RheaParticipant",
-    "RheaPathwayProjection", "RheaReaction", "RheaSnapshot", "adapt_rhea_snapshot", "load_rhea_snapshot",
+    "BIDIRECTIONAL_DIRECTIONS", "EC_NUMBER", "PARTICIPANT_ROLES", "SUPPORTED_DIRECTIONS",
+    "RheaDirectionRecord", "RheaEnzymeEvidence", "RheaEntityMapEntry", "RheaEntityMapSpec",
+    "RheaParticipant", "RheaParticipantAnnotation", "RheaPathwayProjection", "RheaReaction",
+    "RheaSnapshot", "adapt_rhea_snapshot", "load_rhea_snapshot",
 ]

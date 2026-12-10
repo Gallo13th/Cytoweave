@@ -1,0 +1,126 @@
+{
+  "blockers": [
+    {
+      "blocker": "Synthetic fixture: no real evidence item is declared for BYTES_LICENSE.",
+      "check_id": "BYTES_LICENSE",
+      "remedy": "Synthetic fixture: BYTES_LICENSE is intentionally absent; the self-authored control must stay NO_GO and can never be used to claim a real G4 result.",
+      "source_ids": [
+        "synthetic_catalog_fixture"
+      ],
+      "status": "MISSING"
+    },
+    {
+      "blocker": "Synthetic fixture: no real evidence item is declared for CONTEXT_NO_STITCH.",
+      "check_id": "CONTEXT_NO_STITCH",
+      "remedy": "Synthetic fixture: CONTEXT_NO_STITCH is intentionally absent; the self-authored control must stay NO_GO and can never be used to claim a real G4 result.",
+      "source_ids": [
+        "synthetic_catalog_fixture"
+      ],
+      "status": "MISSING"
+    },
+    {
+      "blocker": "Synthetic fixture: no real evidence item is declared for TIME.",
+      "check_id": "TIME",
+      "remedy": "Synthetic fixture: TIME is intentionally absent; the self-authored control must stay NO_GO and can never be used to claim a real G4 result.",
+      "source_ids": [
+        "synthetic_catalog_fixture"
+      ],
+      "status": "MISSING"
+    },
+    {
+      "blocker": "Synthetic fixture: no real evidence item is declared for INTERVENTION.",
+      "check_id": "INTERVENTION",
+      "remedy": "Synthetic fixture: INTERVENTION is intentionally absent; the self-authored control must stay NO_GO and can never be used to claim a real G4 result.",
+      "source_ids": [
+        "synthetic_catalog_fixture"
+      ],
+      "status": "MISSING"
+    },
+    {
+      "blocker": "Synthetic fixture: no real evidence item is declared for REPLICATES.",
+      "check_id": "REPLICATES",
+      "remedy": "Synthetic fixture: REPLICATES is intentionally absent; the self-authored control must stay NO_GO and can never be used to claim a real G4 result.",
+      "source_ids": [
+        "synthetic_catalog_fixture"
+      ],
+      "status": "MISSING"
+    },
+    {
+      "blocker": "Synthetic fixture: no real evidence item is declared for CALIBRATION.",
+      "check_id": "CALIBRATION",
+      "remedy": "Synthetic fixture: CALIBRATION is intentionally absent; the self-authored control must stay NO_GO and can never be used to claim a real G4 result.",
+      "source_ids": [
+        "synthetic_catalog_fixture"
+      ],
+      "status": "MISSING"
+    },
+    {
+      "blocker": "Synthetic fixture: no real evidence item is declared for PREREGISTER.",
+      "check_id": "PREREGISTER",
+      "remedy": "Synthetic fixture: PREREGISTER is intentionally absent; the self-authored control must stay NO_GO and can never be used to claim a real G4 result.",
+      "source_ids": [
+        "synthetic_catalog_fixture"
+      ],
+      "status": "MISSING"
+    },
+    {
+      "blocker": "Synthetic fixture: no real evidence item is declared for EVIDENCE.",
+      "check_id": "EVIDENCE",
+      "remedy": "Synthetic fixture: EVIDENCE is intentionally absent; the self-authored control must stay NO_GO and can never be used to claim a real G4 result.",
+      "source_ids": [
+        "synthetic_catalog_fixture"
+      ],
+      "status": "MISSING"
+    }
+  ],
+  "catalog_date": "2026-12-10",
+  "decision": "NO_GO",
+  "g4_evaluated": false,
+  "g4_report_digest": null,
+  "notes": [
+    "Synthetic, self-authored fixture used only as a format and refusal control; it describes no real dataset.",
+    "It stays NO_GO with g4_evaluated=false and cannot be promoted to a real G4 decision by any flag."
+  ],
+  "priority_accession": "SYNTHETIC-J1-0001",
+  "request": {
+    "cell_context": "synthetic; no organism, cell line, archive or experiment",
+    "intended_claims": [
+      "schema_and_cli_contract_only"
+    ],
+    "question": "Synthetic only: does the schema expose no path to a fabricated G4 report and keep the desk review NO_GO?",
+    "request_id": "stage_j:request:synthetic_catalog_fixture:1.0.0",
+    "scenario": "Self-authored synthetic catalog fixture for the Stage J-1 desk-review schema and CLI",
+    "taxon_id": 1
+  },
+  "review_id": "stage_j:j1:synthetic-catalog:desk-review:2026-12-10",
+  "review_version": "1.0.0",
+  "reviewed_at": "2026-12-10",
+  "reviewer": "stage-j-maintainer",
+  "schema": "cytoweave.stage_j.catalog_review/v1",
+  "sources": [
+    {
+      "accession": "SYNTHETIC-J1-0001",
+      "data_doi": null,
+      "declared_bytes": [],
+      "notes": "Self-authored synthetic source used only to exercise the Stage J-1 desk-review schema and the acquisition CLI stop condition. It describes no organism, cell line, archive or experiment.",
+      "paper_doi": null,
+      "probes": [],
+      "provider": "SYNTHETIC",
+      "retrieved_at": "2026-12-10",
+      "reviewer": "stage-j-maintainer",
+      "source_id": "synthetic_catalog_fixture",
+      "source_url": "https://synthetic.invalid/stage-j/catalog-fixture",
+      "status": "synthetic",
+      "synthetic": true,
+      "terms": {
+        "license_name": "CC0 1.0 (self-authored synthetic fixture)",
+        "license_uri": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "notes": "This fixture and its content are self-authored and released under CC0 1.0; no third-party bytes or evidence are redistributed.",
+        "redistribution": "allowed",
+        "terms_status": "effective"
+      },
+      "version": "synthetic-catalog-fixture-1.0.0"
+    }
+  ],
+  "synthetic": true
+}

@@ -1,0 +1,425 @@
+{
+  "attribution": "Reactome data (CC0 1.0) via the Reactome Content Service; Rhea reaction structure (CC BY 4.0) and UniProtKB enzyme annotations (CC BY 4.0) with the license documents retained under source/; ChEBI identifiers (CC BY 4.0); PubMed/DOI citation metadata for the regulation evidence. Full upstream downloads are not redistributed.",
+  "claim_boundary": {
+    "concentrations_present": false,
+    "fluxes_present": false,
+    "kegg_payload_present": false,
+    "kinetic_values_present": false,
+    "kinetics_present": false,
+    "observational_payload_present": false,
+    "rates_present": false,
+    "statement": "This fixture set contains reaction structure, direction, entity identity, enzyme evidence and evidence-only regulation citations only. It contains no kinetic parameters, rates, fluxes, concentrations or observational measurements. A deterministic simulation requires an independent, versioned kinetic overlay (Stage H-3); its absence makes simulate_ready=false.",
+    "structure_only": true
+  },
+  "entity_identity": {
+    "canonical_pools": [
+      {
+        "canonical_id": "Glc",
+        "chebi_id": "CHEBI:4167",
+        "role": "state"
+      },
+      {
+        "canonical_id": "G6P",
+        "chebi_id": "CHEBI:58225",
+        "role": "state"
+      },
+      {
+        "canonical_id": "F6P",
+        "chebi_id": "CHEBI:57634",
+        "role": "state"
+      },
+      {
+        "canonical_id": "F16BP",
+        "chebi_id": "CHEBI:32966",
+        "role": "state"
+      },
+      {
+        "canonical_id": "ATP",
+        "chebi_id": "CHEBI:30616",
+        "role": "currency_buffer"
+      },
+      {
+        "canonical_id": "ADP",
+        "chebi_id": "CHEBI:456216",
+        "role": "currency_buffer"
+      },
+      {
+        "canonical_id": "AMP",
+        "chebi_id": "CHEBI:456215",
+        "role": "regulator"
+      },
+      {
+        "canonical_id": "Pi",
+        "chebi_id": "CHEBI:43474",
+        "role": "regulator"
+      }
+    ],
+    "cross_source_correspondence": [
+      {
+        "canonical_id": null,
+        "evidence": "Proton produced by HK/PFK; treated as a buffered species outside the reduced state vector and explicitly excluded from the mapped stoichiometric projection. No pH dynamics are claimed.",
+        "relation": "excluded_buffered",
+        "rhea_chebi_id": "CHEBI:15378"
+      },
+      {
+        "canonical_id": "G6P",
+        "evidence": "The Rhea HK reaction RHEA:17826 produces anomer-unspecified D-glucose 6-phosphate (CHEBI:61548), whereas the Reactome G6P entity and the GPI substrate are alpha-D-glucose 6-phosphate(2-) (CHEBI:58225). They are the same metabolite pool after rapid anomer equilibration but are NOT the same ChEBI entity; this correspondence is declared for equation cross-checking only and must not be used as an exact identity merge.",
+        "relation": "pool_equivalence_not_exact",
+        "rhea_chebi_id": "CHEBI:61548"
+      }
+    ],
+    "entity_map_version": "stage-h-human-glycolysis-entity-map-v1"
+  },
+  "files": {
+    "reactome_snapshot.json": {
+      "bytes": 61941,
+      "schema": "cytoweave.reactome.snapshot/v1",
+      "sha256": "d2c940710664ae80f64639062ac5fc722d5abbcd577bde1da8a4d291579b3be8"
+    },
+    "regulation_evidence.json": {
+      "bytes": 19901,
+      "schema": "cytoweave.stage_h.regulation_evidence/v1",
+      "sha256": "9b921dd3da7c48ad37e113e6155e759793d75876266dcd1aa1ef29085790dd1d"
+    },
+    "rhea_snapshot.json": {
+      "bytes": 28088,
+      "schema": "cytoweave.rhea.snapshot/v1",
+      "sha256": "f24681d71a37705413bd2c3f5ab2c5458068aa8272f508fe37026af187a730f4"
+    }
+  },
+  "fixture": {
+    "compartment": "cytosol",
+    "compartment_go_id": "GO:0005829",
+    "design_reference": "docs/design/stage-h-executable-pathways.md sections 2, 7 and 11",
+    "name": "stage_h_human_glycolysis",
+    "organism": "Homo sapiens",
+    "retrieved_at": "2026-12-09",
+    "slice_id": "stage_h_human_glycolysis_hk_to_pfk_cytosol_v1",
+    "taxon_id": 9606
+  },
+  "readiness": {
+    "fit_ready": false,
+    "g4_decision": "NO_GO",
+    "identify_ready": false,
+    "kinetic_overlay_required": true,
+    "simulate_ready": false,
+    "structure_ready": true
+  },
+  "schema": "cytoweave.stage_h.fixtures.manifest/v1",
+  "sources": {
+    "chebi": {
+      "documents": [],
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://www.ebi.ac.uk/chebi/aboutChebiForward.do"
+      },
+      "name": "ChEBI",
+      "release": "identifiers resolved through Reactome referenceEntity and Rhea RDF labels at retrieval time",
+      "retrieved_at": "2026-12-09",
+      "urls": [
+        "https://www.ebi.ac.uk/chebi/"
+      ]
+    },
+    "literature": {
+      "documents": [],
+      "license": {
+        "name": "citation metadata only; no article text is redistributed",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/"
+      },
+      "name": "PubMed and publisher DOI metadata",
+      "release": "citation metadata verified at curation time",
+      "retrieved_at": "2026-12-09",
+      "urls": [
+        "https://pubmed.ncbi.nlm.nih.gov/"
+      ]
+    },
+    "reactome": {
+      "documents": [
+        {
+          "bytes": 15553,
+          "path": "source/reactome_R-HSA-70171.json",
+          "sha256": "af36fe5852348784a59fb8eed035bc15695294813ca5d6ba9da9bb1e9880bd00",
+          "source": "Reactome",
+          "url": "https://reactome.org/ContentService/data/query/R-HSA-70171"
+        },
+        {
+          "bytes": 15669,
+          "path": "source/reactome_R-HSA-70420.json",
+          "sha256": "6745ae6b27374180b31ec00e57bdd8cce9d2f6196f027030a6fc68bc4193d740",
+          "source": "Reactome",
+          "url": "https://reactome.org/ContentService/data/query/R-HSA-70420"
+        },
+        {
+          "bytes": 15038,
+          "path": "source/reactome_R-HSA-70467.json",
+          "sha256": "5c1f39ccb3a3f9d119bfc0f2031291316d101b0212e8c0ac517069e9aca7019c",
+          "source": "Reactome",
+          "url": "https://reactome.org/ContentService/data/query/R-HSA-70467"
+        },
+        {
+          "bytes": 13174,
+          "path": "source/reactome_R-HSA-70471.json",
+          "sha256": "e899910ef088411f1d5cfec325f36b564db0d5f16ef45520bb5a706912eebd3b",
+          "source": "Reactome",
+          "url": "https://reactome.org/ContentService/data/query/R-HSA-70471"
+        },
+        {
+          "bytes": 11603,
+          "path": "source/reactome_R-HSA-70475.json",
+          "sha256": "939ae3d46d588d247a600076a7c3de14a1658602223146721e35081078e7a423",
+          "source": "Reactome",
+          "url": "https://reactome.org/ContentService/data/query/R-HSA-70475"
+        },
+        {
+          "bytes": 902,
+          "path": "source/reactome_catalyst_activity_70419.json",
+          "sha256": "7c23840381de7b17b96305da0e1b3fe7fd7cf188eef8317d23ba17ac2015f07f",
+          "source": "Reactome",
+          "url": "https://reactome.org/ContentService/data/query/70419"
+        },
+        {
+          "bytes": 1147,
+          "path": "source/reactome_catalyst_activity_70466.json",
+          "sha256": "7025ee66f6c924f9223a265a44b1a0a46f9fe7ffc6e4f88e4a4737477a2a7189",
+          "source": "Reactome",
+          "url": "https://reactome.org/ContentService/data/query/70466"
+        },
+        {
+          "bytes": 1383,
+          "path": "source/reactome_catalyst_activity_70470.json",
+          "sha256": "7b24e3e336d940c897c365b773aeb2513b6aae585e5c119dfee1a0278ce63831",
+          "source": "Reactome",
+          "url": "https://reactome.org/ContentService/data/query/70470"
+        },
+        {
+          "bytes": 2,
+          "path": "source/reactome_database_version.txt",
+          "sha256": "29db0c6782dbd5000559ef4d9e953e300e2b479eed26d887ef3f92b921c06a67",
+          "source": "Reactome",
+          "url": "https://reactome.org/ContentService/data/database/version"
+        },
+        {
+          "bytes": 4675,
+          "path": "source/reactome_participant_entities.json",
+          "sha256": "eaae4f9ff5269fa747687a1d185034e4eb488563cd2f33138d9edbbb4c6411f9",
+          "source": "Reactome",
+          "url": "https://reactome.org/ContentService/data/query/{stId} (minimal ChEBI projection)"
+        },
+        {
+          "bytes": 616,
+          "path": "source/reactome_regulation_R-HSA-71504.json",
+          "sha256": "25b61da3cc34d7dbe70b0c6ee6f26b0f3e67e9eaa4dd898470d22ff8d9db9e7f",
+          "source": "Reactome",
+          "url": "https://reactome.org/ContentService/data/query/R-HSA-71504"
+        },
+        {
+          "bytes": 506,
+          "path": "source/reactome_regulation_R-HSA-71505.json",
+          "sha256": "1b382287c62eec96ee475e8a59ca7dc0584e4a2ccee798e1a349c243fc54f654",
+          "source": "Reactome",
+          "url": "https://reactome.org/ContentService/data/query/R-HSA-71505"
+        },
+        {
+          "bytes": 627,
+          "path": "source/reactome_regulation_R-HSA-71506.json",
+          "sha256": "2fcf9fb7918d7ee87969b28c1818ccaa4f9c48c5854d1c23d98889d5336c7aa2",
+          "source": "Reactome",
+          "url": "https://reactome.org/ContentService/data/query/R-HSA-71506"
+        },
+        {
+          "bytes": 510,
+          "path": "source/reactome_regulation_R-HSA-71507.json",
+          "sha256": "862d883020d790593316ad8239f4c9af085d98a355d276172c6ca46034e0751a",
+          "source": "Reactome",
+          "url": "https://reactome.org/ContentService/data/query/R-HSA-71507"
+        },
+        {
+          "bytes": 507,
+          "path": "source/reactome_regulation_R-HSA-71508.json",
+          "sha256": "8745f99a03794d332e33716fcda89b09d6a1fd9e31f3ba6cd0c2a72b67fc3167",
+          "source": "Reactome",
+          "url": "https://reactome.org/ContentService/data/query/R-HSA-71508"
+        }
+      ],
+      "license": {
+        "name": "CC0 1.0",
+        "note": "Reactome data content is distributed under CC0 1.0; the selected-field projection is a minimal deterministic subset.",
+        "url": "https://reactome.org/license"
+      },
+      "name": "Reactome Content Service",
+      "release": "98",
+      "retrieved_at": "2026-12-09",
+      "urls": [
+        "https://reactome.org/ContentService/data/query/R-HSA-70420",
+        "https://reactome.org/ContentService/data/query/R-HSA-70467",
+        "https://reactome.org/ContentService/data/query/R-HSA-70471",
+        "https://reactome.org/ContentService/data/query/R-HSA-70475"
+      ],
+      "version_url": "https://reactome.org/ContentService/data/database/version"
+    },
+    "rhea": {
+      "documents": [
+        {
+          "bytes": 2463,
+          "path": "source/rhea_compound_references.json",
+          "sha256": "9d19b33382c388e8aa881541edc49304cc507f80451ae9b767dff25c432f984c",
+          "source": "Rhea",
+          "url": "https://sparql.rhea-db.org/sparql?query=PREFIX+rh%3A+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F%3E%0ASELECT+%3Fchebi+%3Fname%0AWHERE+%7B%0A++VALUES+%3Fchebi+%7B+%3Chttp%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FCHEBI_15378%3E+%3Chttp%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FCHEBI_30616%3E+%3Chttp%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FCHEBI_32966%3E+%3Chttp%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FCHEBI_4167%3E+%3Chttp%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FCHEBI_43474%3E+%3Chttp%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FCHEBI_456215%3E+%3Chttp%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FCHEBI_456216%3E+%3Chttp%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FCHEBI_57634%3E+%3Chttp%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FCHEBI_58225%3E+%3Chttp%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FCHEBI_61548%3E+%7D%0A++%3Fcompound+rh%3Achebi+%3Fchebi+%3B+rh%3Aname+%3Fname+.%0A%7D+ORDER+BY+%3Fchebi+%3Fname&format=application%2Fsparql-results%2Bjson"
+        },
+        {
+          "bytes": 7226,
+          "path": "source/rhea_directed_hierarchy.json",
+          "sha256": "b7aa9700d58ddd24fcd007a0b3a0d99b0c189fd3a704a1f0b8c3a12b3fafc480",
+          "source": "Rhea",
+          "url": "https://sparql.rhea-db.org/sparql?query=PREFIX+rh%3A+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0ASELECT+%3Freaction+%3Faccession+%3Fequation+%3Fstatus+%3Fbalanced+%3Ftransport+%3Fsubstrates+%3Fproducts%0A+++++++%28GROUP_CONCAT%28DISTINCT+%3Fsubclass%3B+separator%3D%22+%22%29+AS+%3Fsubclasses%29%0A+++++++%28GROUP_CONCAT%28DISTINCT+%3Fcitation%3B+separator%3D%22+%22%29+AS+%3Fcitations%29%0A+++++++%28GROUP_CONCAT%28DISTINCT+%3Fbidirectional%3B+separator%3D%22+%22%29+AS+%3Fbidirectionals%29%0AWHERE+%7B%0A++VALUES+%3Freaction+%7B+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F17826%3E+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F11817%3E+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F16110%3E+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F11818%3E+%7D%0A++%3Freaction+rh%3Aaccession+%3Faccession+%3B+rh%3Aequation+%3Fequation+.%0A++OPTIONAL+%7B+%3Freaction+rh%3Astatus+%3Fstatus+%7D%0A++OPTIONAL+%7B+%3Freaction+rh%3AisChemicallyBalanced+%3Fbalanced+%7D%0A++OPTIONAL+%7B+%3Freaction+rh%3AisTransport+%3Ftransport+%7D%0A++OPTIONAL+%7B+%3Freaction+rh%3Asubstrates+%3Fsubstrates+%7D%0A++OPTIONAL+%7B+%3Freaction+rh%3Aproducts+%3Fproducts+%7D%0A++OPTIONAL+%7B+%3Freaction+rdfs%3AsubClassOf+%3Fsubclass+%7D%0A++OPTIONAL+%7B+%3Freaction+rh%3Acitation+%3Fcitation+%7D%0A++OPTIONAL+%7B+%3Freaction+rh%3AbidirectionalReaction+%3Fbidirectional+%7D%0A%7D+GROUP+BY+%3Freaction+%3Faccession+%3Fequation+%3Fstatus+%3Fbalanced+%3Ftransport+%3Fsubstrates+%3Fproducts+ORDER+BY+%3Freaction&format=application%2Fsparql-results%2Bjson"
+        },
+        {
+          "bytes": 13500,
+          "path": "source/rhea_directed_reactions.json",
+          "sha256": "5ced82c055f08c068d8f7139879028eff4c14369168c6b40ed2dedc697a45a9a",
+          "source": "Rhea",
+          "url": "https://sparql.rhea-db.org/sparql?query=PREFIX+rh%3A+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F%3E%0ASELECT+%3Freaction+%3Faccession+%3Fequation+%3Frole+%3Fparticipant+%3Fcoefficient+%3Fcompound+%3Fchebi+%3Fname%0AWHERE+%7B%0A++VALUES+%3Freaction+%7B+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F17826%3E+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F11817%3E+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F16110%3E+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F11818%3E+%7D%0A++%3Freaction+rh%3Aaccession+%3Faccession+%3B+rh%3Aequation+%3Fequation+.%0A++%7B+%3Freaction+rh%3Asubstrates+%3Fside+.+BIND%28%22reactant%22+AS+%3Frole%29+%7D%0A++UNION%0A++%7B+%3Freaction+rh%3Aproducts+%3Fside+.+BIND%28%22product%22+AS+%3Frole%29+%7D%0A++%3Fside+rh%3Acontains+%3Fparticipant+.%0A++%3Fparticipant+rh%3Acompound+%3Fcompound+.%0A++OPTIONAL+%7B+%3Fparticipant+rh%3Acoefficient+%3Fcoefficient+%7D%0A++%3Fcompound+rh%3Achebi+%3Fchebi+%3B+rh%3Aname+%3Fname+.%0A%7D+ORDER+BY+%3Freaction+%3Frole+%3Fchebi&format=application%2Fsparql-results%2Bjson"
+        },
+        {
+          "bytes": 7994,
+          "path": "source/rhea_license.html",
+          "sha256": "6562a5f794e8f5174eb87583f6e202f1e70db4453cb02dc2d323dd11ca7c4e6f",
+          "source": "Rhea",
+          "url": "https://www.rhea-db.org/help/license-disclaimer"
+        },
+        {
+          "bytes": 9119,
+          "path": "source/rhea_master_hierarchy.json",
+          "sha256": "1146d9a9e0a714a623339887ccb0b6b34fd14f514ab6934fdb0c2f4a0f6a4c16",
+          "source": "Rhea",
+          "url": "https://sparql.rhea-db.org/sparql?query=PREFIX+rh%3A+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0ASELECT+%3Freaction+%3Faccession+%3Fequation+%3Fstatus+%3Fbalanced+%3Ftransport+%3Fsubstrates+%3Fproducts%0A+++++++%28GROUP_CONCAT%28DISTINCT+%3Fsubclass%3B+separator%3D%22+%22%29+AS+%3Fsubclasses%29%0A+++++++%28GROUP_CONCAT%28DISTINCT+%3Fcitation%3B+separator%3D%22+%22%29+AS+%3Fcitations%29%0A+++++++%28GROUP_CONCAT%28DISTINCT+%3Fbidirectional%3B+separator%3D%22+%22%29+AS+%3Fbidirectionals%29%0AWHERE+%7B%0A++VALUES+%3Freaction+%7B+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F11816%3E+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F11819%3E+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F16109%3E+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F16112%3E+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F17825%3E+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F17828%3E+%7D%0A++%3Freaction+rh%3Aaccession+%3Faccession+%3B+rh%3Aequation+%3Fequation+.%0A++OPTIONAL+%7B+%3Freaction+rh%3Astatus+%3Fstatus+%7D%0A++OPTIONAL+%7B+%3Freaction+rh%3AisChemicallyBalanced+%3Fbalanced+%7D%0A++OPTIONAL+%7B+%3Freaction+rh%3AisTransport+%3Ftransport+%7D%0A++OPTIONAL+%7B+%3Freaction+rh%3Asubstrates+%3Fsubstrates+%7D%0A++OPTIONAL+%7B+%3Freaction+rh%3Aproducts+%3Fproducts+%7D%0A++OPTIONAL+%7B+%3Freaction+rdfs%3AsubClassOf+%3Fsubclass+%7D%0A++OPTIONAL+%7B+%3Freaction+rh%3Acitation+%3Fcitation+%7D%0A++OPTIONAL+%7B+%3Freaction+rh%3AbidirectionalReaction+%3Fbidirectional+%7D%0A%7D+GROUP+BY+%3Freaction+%3Faccession+%3Fequation+%3Fstatus+%3Fbalanced+%3Ftransport+%3Fsubstrates+%3Fproducts+ORDER+BY+%3Freaction&format=application%2Fsparql-results%2Bjson"
+        },
+        {
+          "bytes": 7646,
+          "path": "source/rhea_void.html",
+          "sha256": "11fee207239e0f002dd05026e10d406bbd505c5b5f5f10b0ad0998d663db0f71",
+          "source": "Rhea",
+          "url": "https://sparql.rhea-db.org/.well-known/void"
+        }
+      ],
+      "license": {
+        "name": "CC BY 4.0",
+        "note": "Rhea reaction structure is distributed under CC BY 4.0; the license document is retained under source/.",
+        "url": "https://www.rhea-db.org/help/license-disclaimer"
+      },
+      "name": "Rhea",
+      "release": "2026_04",
+      "retrieved_at": "2026-12-09",
+      "urls": [
+        "https://sparql.rhea-db.org/.well-known/void",
+        "https://www.rhea-db.org/help/license-disclaimer",
+        "https://sparql.rhea-db.org/sparql"
+      ],
+      "version_url": "https://sparql.rhea-db.org/.well-known/void"
+    },
+    "uniprot": {
+      "documents": [
+        {
+          "bytes": 1654,
+          "path": "source/uniprot_P06744.json",
+          "sha256": "6eb870fecf36e6d752d8c179b0b37f43cc692d70b1f4643464cd4551902c0842",
+          "source": "UniProt",
+          "url": "https://rest.uniprot.org/uniprotkb/P06744.json"
+        },
+        {
+          "bytes": 1923,
+          "path": "source/uniprot_P08237.json",
+          "sha256": "759b1150173793f6d4c03b26869d806d2ecc69cd9764fc33e86a2934a8280191",
+          "source": "UniProt",
+          "url": "https://rest.uniprot.org/uniprotkb/P08237.json"
+        },
+        {
+          "bytes": 1857,
+          "path": "source/uniprot_P19367.json",
+          "sha256": "b05b6eca53a088f60f420020f3233b4174628a1f26d96700011b270530b80586",
+          "source": "UniProt",
+          "url": "https://rest.uniprot.org/uniprotkb/P19367.json"
+        },
+        {
+          "bytes": 1125,
+          "path": "source/uniprot_release_notes.txt",
+          "sha256": "764d77997cab2d053555fe859aabeb946bef4a93359c30681f560b84ed436e86",
+          "source": "UniProt",
+          "url": "https://ftp.uniprot.org/pub/databases/uniprot/current_release/relnotes.txt"
+        }
+      ],
+      "license": {
+        "name": "CC BY 4.0",
+        "url": "https://www.uniprot.org/help/license"
+      },
+      "name": "UniProtKB",
+      "release": "2026_04",
+      "retrieved_at": "2026-12-09",
+      "urls": [
+        "https://rest.uniprot.org/uniprotkb/P06744.json",
+        "https://rest.uniprot.org/uniprotkb/P08237.json",
+        "https://rest.uniprot.org/uniprotkb/P19367.json"
+      ],
+      "version_url": "https://ftp.uniprot.org/pub/databases/uniprot/current_release/relnotes.txt"
+    }
+  },
+  "structure": {
+    "pathway": {
+      "displayName": "Glycolysis",
+      "stId": "R-HSA-70171",
+      "stIdVersion": "R-HSA-70171.10"
+    },
+    "reactome_reactions": [
+      {
+        "direction": "left-to-right",
+        "stId": "R-HSA-70420",
+        "stIdVersion": "R-HSA-70420.7"
+      },
+      {
+        "direction": "left-to-right",
+        "stId": "R-HSA-70467",
+        "stIdVersion": "R-HSA-70467.8"
+      },
+      {
+        "direction": "left-to-right",
+        "stId": "R-HSA-70471",
+        "stIdVersion": "R-HSA-70471.6"
+      },
+      {
+        "direction": "left-to-right",
+        "stId": "R-HSA-70475",
+        "stIdVersion": "R-HSA-70475.6"
+      }
+    ],
+    "rhea_reactions": [
+      {
+        "bidirectional_id": "RHEA:11819",
+        "direction": "left-to-right",
+        "master_id": "RHEA:11816",
+        "reaction_id": "RHEA:11817",
+        "slice_role": "executable"
+      },
+      {
+        "bidirectional_id": "RHEA:11819",
+        "direction": "left-to-right",
+        "master_id": "RHEA:11816",
+        "reaction_id": "RHEA:11818",
+        "slice_role": "evidence_only"
+      },
+      {
+        "bidirectional_id": "RHEA:16112",
+        "direction": "left-to-right",
+        "master_id": "RHEA:16109",
+        "reaction_id": "RHEA:16110",
+        "slice_role": "executable"
+      },
+      {
+        "bidirectional_id": "RHEA:17828",
+        "direction": "left-to-right",
+        "master_id": "RHEA:17825",
+        "reaction_id": "RHEA:17826",
+        "slice_role": "executable"
+      }
+    ]
+  }
+}

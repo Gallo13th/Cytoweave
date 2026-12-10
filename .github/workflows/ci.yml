@@ -84,6 +84,41 @@ jobs:
           set -o pipefail
           PYTHONPATH=src python tools/verify/verify_formalization.py 2>&1 | tee validation-artifacts/formalization.txt
 
+      - name: Verify Stage H fixtures, KEGG-like fixture and executable demo (offline)
+        run: |
+          set -o pipefail
+          PYTHONPATH=src python tools/verify/verify_stage_h_fixtures.py 2>&1 | tee validation-artifacts/stage-h-fixtures.txt
+          PYTHONPATH=src python tools/verify/verify_kegg_like_fixture.py 2>&1 | tee validation-artifacts/kegg-like-fixture.txt
+          PYTHONPATH=src python tools/verify/verify_stage_h_demo.py --json validation-artifacts/stage-h-demo.json --markdown validation-artifacts/stage-h-demo.md 2>&1 | tee validation-artifacts/stage-h-demo.txt
+
+      - name: Verify Stage I G4 admission gate and synthetic discovery demo (offline)
+        run: |
+          set -o pipefail
+          PYTHONPATH=src python tools/verify/verify_stage_i_admission.py \
+            --json validation-artifacts/stage-i-admission.json 2>&1 \
+            | tee validation-artifacts/stage-i-admission.txt
+          PYTHONPATH=src python tools/verify/verify_stage_i_demo.py \
+            --json validation-artifacts/stage-i-demo.json \
+            --markdown validation-artifacts/stage-i-demo.md 2>&1 \
+            | tee validation-artifacts/stage-i-demo.txt
+
+      - name: Verify Stage J catalog review, J-4/J-5 verifiers and J-6 integration demo (offline)
+        run: |
+          set -o pipefail
+          PYTHONPATH=src python tools/data/stage_j_acquire.py report --offline tests/fixtures/stage_j_catalog \
+            2>&1 | tee validation-artifacts/stage-j-catalog.json
+          PYTHONPATH=src python tools/verify/verify_stage_j_recovery.py --synthetic-smoke \
+            --json validation-artifacts/stage-j-recovery.json 2>&1 \
+            | tee validation-artifacts/stage-j-recovery.txt
+          PYTHONPATH=src python tools/verify/verify_stage_j_design.py --synthetic-smoke \
+            --json validation-artifacts/stage-j-design.json \
+            --markdown validation-artifacts/stage-j-design.md 2>&1 \
+            | tee validation-artifacts/stage-j-design.txt
+          PYTHONPATH=src python tools/verify/verify_stage_j_demo.py --offline --check-no-go --synthetic-smoke \
+            --json validation-artifacts/stage-j-demo.json \
+            --markdown validation-artifacts/stage-j-demo.md 2>&1 \
+            | tee validation-artifacts/stage-j-demo.txt
+
       - name: Build wheel and verify metadata
         run: |
           set -o pipefail

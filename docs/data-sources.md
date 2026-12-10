@@ -14,6 +14,9 @@
 | `stage_e_demo_proteome_subset/`、`stage_e_demo_metabolome_subset/` | 同上（PRIDE / PLOS） | 同上 | `tools/data/make_stage_e_demo_intensity_subsets.py` |
 | `reactome_*_release98.json` | Reactome release 98 结构快照 | CC0 1.0（数据内容） | `tools/data/make_reactome_snapshot.py` |
 | `rhea_dme_metabolite_pathways/` | Rhea 2026_04 反应结构、ChEBI 映射、UniProt 2026_04 果蝇酶记录 | CC BY 4.0 | `tools/data/make_rhea_snapshot.py` |
+| `stage_h_human_glycolysis/` | Reactome release 98 人胞质 HK/GPI/PFK 结构快照；Rhea 2026_04 人反应方向与 UniProt 人酶证据（HK1/GPI/PFKM）；调控证据仅保留 PMID/DOI 元数据 | Reactome CC0 1.0；Rhea/UniProt/ChEBI CC BY 4.0 | `tools/data/make_stage_h_reactome_snapshot.py`、`tools/data/make_stage_h_rhea_snapshot.py` |
+| `kegg_like_cc0/` | 项目自写 synthetic KEGG-like fixture（不含真实 KEGG 数据） | CC0 1.0 | `tools/data/make_kegg_like_fixture.py` |
+| `stage_k_data/`、`stage_k_gate/`、`stage_k_network/` | **仅项目自写合成夹具**（不含真实强度字节）；真实参照为 PRIDE PXD062515（HeLa EGF 时间序列）的 Supplementary Dataset EV2 完整强度表；数据公开发表且许可允许使用，完整表因体积与仓库策略 **`local_only`、不入库**，使用时注明来源 | 合成夹具 CC0 1.0；真实 EV2 数据集 CC0 1.0，论文（Chang 等，*EMBO Journal* 2026）CC BY 4.0 | `tools/data/stage_k_rebuild.py`（合成 `--check --synthetic`；真实仅在授权本地路径 `--evidence` 下只读重建） |
 
 来源许可参考：
 
@@ -23,6 +26,7 @@
 - Rhea license disclaimer：<https://www.rhea-db.org/help/license-disclaimer>
 - UniProt license：<https://www.uniprot.org/help/license>
 - ChEBI license：<https://www.ebi.ac.uk/chebi/aboutChebiForward.do>
+- Creative Commons CC0 1.0：<https://creativecommons.org/publicdomain/zero/1.0/>；CC BY 4.0：<https://creativecommons.org/licenses/by/4.0/>
 
 第三方材料的完整归属声明见仓库根目录 [NOTICE](../NOTICE)。
 
@@ -61,7 +65,7 @@ PYTHONPATH=src python tools/verify/verify_real_data_snapshots.py
 - 唯一动力学识别、反应通量或个体轨迹；
 - 跨生物学上下文的联合观测。
 
-跨生物学上下文（人 PBMC、人 HeLa、**Anopheles gambiae 按蚊胚胎**）的联合会被 `E-CONTEXT-001` 拒绝。具体断言见 [数据语义边界](design/data-boundaries.md) 与 [Stage E 真实组学演示](design/stage-e-real-omics-demo.md)。
+跨生物学上下文（人 PBMC、人 HeLa、**Anopheles gambiae 按蚊胚胎**）的联合会被 `E-CONTEXT-001` 拒绝。 Stage K 的真实 EV2（PRIDE PXD062515）为公开发表数据（CC0/CC BY），完整表与实测产物因体积与仓库策略留在仓外 `local_only` 目录；真实准入在发行版未运行逐输入线性证据与预注册时保持 `NO_GO`，不产生绝对浓度/速率或因果结论。具体断言见 [数据语义边界](design/data-boundaries.md) 与 [Stage E 真实组学演示](design/stage-e-real-omics-demo.md)。
 
 物种来源必须显式区分：上述 PLOS Biology 代谢组夹具属于 **Anopheles gambiae（按蚊，taxon 7165）**；`rhea_dme_metabolite_pathways/` 中的 Rhea 反应结构与 UniProt 果蝇酶记录属于 ***Drosophila melanogaster*（taxon 7227）**，是独立的结构/证据来源，不是按蚊实验证据，也不构成同物种验证。跨物种绑定按 `E-CONTEXT-001` 拒绝，仅保留观测层分析。
 

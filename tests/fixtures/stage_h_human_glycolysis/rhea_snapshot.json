@@ -1,0 +1,610 @@
+{
+  "cross_source_correspondence": [
+    {
+      "canonical_id": null,
+      "evidence": "Proton produced by HK/PFK; treated as a buffered species outside the reduced state vector and explicitly excluded from the mapped stoichiometric projection. No pH dynamics are claimed.",
+      "relation": "excluded_buffered",
+      "rhea_chebi_id": "CHEBI:15378"
+    },
+    {
+      "canonical_id": "G6P",
+      "evidence": "The Rhea HK reaction RHEA:17826 produces anomer-unspecified D-glucose 6-phosphate (CHEBI:61548), whereas the Reactome G6P entity and the GPI substrate are alpha-D-glucose 6-phosphate(2-) (CHEBI:58225). They are the same metabolite pool after rapid anomer equilibration but are NOT the same ChEBI entity; this correspondence is declared for equation cross-checking only and must not be used as an exact identity merge.",
+      "relation": "pool_equivalence_not_exact",
+      "rhea_chebi_id": "CHEBI:61548"
+    }
+  ],
+  "entity_map": {
+    "entries": [
+      {
+        "canonical_id": "Glc",
+        "chebi_id": "CHEBI:4167",
+        "evidence": "Rhea RDF label 'D-glucose' for CHEBI:4167; the Reactome referenceEntity ChEBI identity is checked in reactome_snapshot.json participant_entities. The protonation state is part of the identity and is not silently merged with other forms.",
+        "relation": "exact",
+        "rhea_names": [
+          "D-glucose"
+        ],
+        "role": "state",
+        "usage": "substrate"
+      },
+      {
+        "canonical_id": "G6P",
+        "chebi_id": "CHEBI:58225",
+        "evidence": "Rhea RDF label 'alpha-D-glucose 6-phosphate' for CHEBI:58225; the Reactome referenceEntity ChEBI identity is checked in reactome_snapshot.json participant_entities. The protonation state is part of the identity and is not silently merged with other forms.",
+        "relation": "exact",
+        "rhea_names": [
+          "alpha-D-glucose 6-phosphate"
+        ],
+        "role": "state",
+        "usage": "intermediate"
+      },
+      {
+        "canonical_id": "F6P",
+        "chebi_id": "CHEBI:57634",
+        "evidence": "Rhea RDF label 'beta-D-fructose 6-phosphate' for CHEBI:57634; the Reactome referenceEntity ChEBI identity is checked in reactome_snapshot.json participant_entities. The protonation state is part of the identity and is not silently merged with other forms.",
+        "relation": "exact",
+        "rhea_names": [
+          "beta-D-fructose 6-phosphate"
+        ],
+        "role": "state",
+        "usage": "intermediate"
+      },
+      {
+        "canonical_id": "F16BP",
+        "chebi_id": "CHEBI:32966",
+        "evidence": "Rhea RDF label 'beta-D-fructose 1,6-bisphosphate' for CHEBI:32966; the Reactome referenceEntity ChEBI identity is checked in reactome_snapshot.json participant_entities. The protonation state is part of the identity and is not silently merged with other forms.",
+        "relation": "exact",
+        "rhea_names": [
+          "beta-D-fructose 1,6-bisphosphate"
+        ],
+        "role": "state",
+        "usage": "product / boundary sink"
+      },
+      {
+        "canonical_id": "ATP",
+        "chebi_id": "CHEBI:30616",
+        "evidence": "Rhea RDF label 'ATP' for CHEBI:30616; the Reactome referenceEntity ChEBI identity is checked in reactome_snapshot.json participant_entities. The protonation state is part of the identity and is not silently merged with other forms.",
+        "relation": "exact",
+        "rhea_names": [
+          "ATP"
+        ],
+        "role": "currency_buffer",
+        "usage": "phosphoryl donor"
+      },
+      {
+        "canonical_id": "ADP",
+        "chebi_id": "CHEBI:456216",
+        "evidence": "Rhea RDF label 'ADP' for CHEBI:456216; the Reactome referenceEntity ChEBI identity is checked in reactome_snapshot.json participant_entities. The protonation state is part of the identity and is not silently merged with other forms.",
+        "relation": "exact",
+        "rhea_names": [
+          "ADP"
+        ],
+        "role": "currency_buffer",
+        "usage": "phosphoryl acceptor"
+      },
+      {
+        "canonical_id": "AMP",
+        "chebi_id": "CHEBI:456215",
+        "evidence": "Rhea RDF label 'AMP' for CHEBI:456215; this pool is not a participant of the selected reactions. It is declared here only because the evidence-only regulation manifest refers to it; no reaction stoichiometry uses it, and no other protonation form may be substituted silently.",
+        "relation": "exact",
+        "rhea_names": [
+          "AMP"
+        ],
+        "role": "regulator",
+        "usage": "PFK allosteric regulator (evidence-only)"
+      },
+      {
+        "canonical_id": "Pi",
+        "chebi_id": "CHEBI:43474",
+        "evidence": "Rhea RDF label 'phosphate' for CHEBI:43474; this pool is not a participant of the selected reactions. It is declared here only because the evidence-only regulation manifest refers to it; no reaction stoichiometry uses it, and no other protonation form may be substituted silently.",
+        "relation": "exact",
+        "rhea_names": [
+          "phosphate"
+        ],
+        "role": "regulator",
+        "usage": "HK product-inhibition relief (evidence-only)"
+      }
+    ],
+    "map_version": "stage-h-human-glycolysis-entity-map-v1",
+    "source_release": "2026_04"
+  },
+  "license": "CC BY 4.0",
+  "license_urls": {
+    "ChEBI": "https://www.ebi.ac.uk/chebi/aboutChebiForward.do",
+    "Rhea": "https://www.rhea-db.org/help/license-disclaimer",
+    "UniProt": "https://www.uniprot.org/help/license"
+  },
+  "organism": "Homo sapiens",
+  "records": [
+    {
+      "bidirectional_equation": "alpha-D-glucose 6-phosphate <=> beta-D-fructose 6-phosphate",
+      "bidirectional_id": "RHEA:11819",
+      "citations": [
+        1730590,
+        2709006,
+        8417789,
+        13314642,
+        13538944,
+        13685918,
+        14189891,
+        14299604,
+        14551194,
+        14655001,
+        15290326,
+        39208883
+      ],
+      "cross_references": {
+        "reactome": [
+          {
+            "stId": "R-HSA-70471",
+            "stIdVersion": "R-HSA-70471.6"
+          }
+        ]
+      },
+      "direction": "left-to-right",
+      "direction_relative_to_master": "forward",
+      "enzymes": [
+        {
+          "accession": "P06744",
+          "catalyzed_reaction_id": "RHEA:11816",
+          "entry_version": 256,
+          "evidence_codes": [
+            "ECO:0000269"
+          ],
+          "gene": "GPI",
+          "organism": "Homo sapiens",
+          "physiological_reaction_id": "RHEA:11817",
+          "protein_name": "Glucose-6-phosphate isomerase",
+          "response_sha256": "1a4ae090809fe0fb4a91d14ef25df48073b5038c522af926a35dc42b379e473f",
+          "review_status": "UniProtKB reviewed (Swiss-Prot)",
+          "source_url": "https://rest.uniprot.org/uniprotkb/P06744.json",
+          "taxon_id": 9606
+        }
+      ],
+      "equation": "alpha-D-glucose 6-phosphate => beta-D-fructose 6-phosphate",
+      "evidence_scope": "Rhea directional structure plus UniProt human enzyme annotation; no kinetic, flux or concentration claim is inherited.",
+      "generic_parent_id": null,
+      "is_chemically_balanced": true,
+      "is_transport": false,
+      "master_equation": "alpha-D-glucose 6-phosphate = beta-D-fructose 6-phosphate",
+      "master_id": "RHEA:11816",
+      "participant_mapping": {
+        "CHEBI:57634": {
+          "canonical_id": "F6P",
+          "relation": "exact",
+          "role": "product"
+        },
+        "CHEBI:58225": {
+          "canonical_id": "G6P",
+          "relation": "exact",
+          "role": "reactant"
+        }
+      },
+      "products": [
+        {
+          "chebi_id": "CHEBI:57634",
+          "coefficient": 1,
+          "name": "beta-D-fructose 6-phosphate"
+        }
+      ],
+      "reactants": [
+        {
+          "chebi_id": "CHEBI:58225",
+          "coefficient": 1,
+          "name": "alpha-D-glucose 6-phosphate"
+        }
+      ],
+      "reaction_id": "RHEA:11817",
+      "role_in_slice": "glucose-6-phosphate isomerase (forward)",
+      "slice_role": "executable",
+      "source_url": "https://www.rhea-db.org/rhea/11817",
+      "species_context": {
+        "evidence": "UniProt P06744 (GPI) catalysed/physiological reaction annotation",
+        "organism": "Homo sapiens",
+        "taxon_id": 9606
+      },
+      "status": "approved"
+    },
+    {
+      "bidirectional_equation": "alpha-D-glucose 6-phosphate <=> beta-D-fructose 6-phosphate",
+      "bidirectional_id": "RHEA:11819",
+      "citations": [
+        1730590,
+        2709006,
+        8417789,
+        13314642,
+        13538944,
+        13685918,
+        14189891,
+        14299604,
+        14551194,
+        14655001,
+        15290326,
+        39208883
+      ],
+      "cross_references": {
+        "reactome": [
+          {
+            "stId": "R-HSA-70475",
+            "stIdVersion": "R-HSA-70475.6"
+          }
+        ]
+      },
+      "direction": "left-to-right",
+      "direction_relative_to_master": "reverse",
+      "enzymes": [
+        {
+          "accession": "P06744",
+          "catalyzed_reaction_id": "RHEA:11816",
+          "entry_version": 256,
+          "evidence_codes": [
+            "ECO:0000269"
+          ],
+          "gene": "GPI",
+          "organism": "Homo sapiens",
+          "physiological_reaction_id": "RHEA:11818",
+          "protein_name": "Glucose-6-phosphate isomerase",
+          "response_sha256": "1a4ae090809fe0fb4a91d14ef25df48073b5038c522af926a35dc42b379e473f",
+          "review_status": "UniProtKB reviewed (Swiss-Prot)",
+          "source_url": "https://rest.uniprot.org/uniprotkb/P06744.json",
+          "taxon_id": 9606
+        }
+      ],
+      "equation": "beta-D-fructose 6-phosphate => alpha-D-glucose 6-phosphate",
+      "evidence_scope": "Rhea directional structure plus UniProt human enzyme annotation; no kinetic, flux or concentration claim is inherited.",
+      "generic_parent_id": null,
+      "is_chemically_balanced": true,
+      "is_transport": false,
+      "master_equation": "alpha-D-glucose 6-phosphate = beta-D-fructose 6-phosphate",
+      "master_id": "RHEA:11816",
+      "participant_mapping": {
+        "CHEBI:57634": {
+          "canonical_id": "F6P",
+          "relation": "exact",
+          "role": "reactant"
+        },
+        "CHEBI:58225": {
+          "canonical_id": "G6P",
+          "relation": "exact",
+          "role": "product"
+        }
+      },
+      "products": [
+        {
+          "chebi_id": "CHEBI:58225",
+          "coefficient": 1,
+          "name": "alpha-D-glucose 6-phosphate"
+        }
+      ],
+      "reactants": [
+        {
+          "chebi_id": "CHEBI:57634",
+          "coefficient": 1,
+          "name": "beta-D-fructose 6-phosphate"
+        }
+      ],
+      "reaction_id": "RHEA:11818",
+      "role_in_slice": "glucose-6-phosphate isomerase (reverse direction cross-check)",
+      "slice_role": "evidence_only",
+      "source_url": "https://www.rhea-db.org/rhea/11818",
+      "species_context": {
+        "evidence": "UniProt P06744 (GPI) catalysed/physiological reaction annotation",
+        "organism": "Homo sapiens",
+        "taxon_id": 9606
+      },
+      "status": "approved"
+    },
+    {
+      "bidirectional_equation": "beta-D-fructose 6-phosphate + ATP <=> beta-D-fructose 1,6-bisphosphate + ADP + H(+)",
+      "bidirectional_id": "RHEA:16112",
+      "citations": [
+        4224472,
+        4237772,
+        4248230,
+        12981037,
+        23729568,
+        26205495
+      ],
+      "cross_references": {
+        "reactome": [
+          {
+            "stId": "R-HSA-70467",
+            "stIdVersion": "R-HSA-70467.8"
+          }
+        ]
+      },
+      "direction": "left-to-right",
+      "direction_relative_to_master": "forward",
+      "enzymes": [
+        {
+          "accession": "P08237",
+          "catalyzed_reaction_id": "RHEA:16109",
+          "entry_version": 255,
+          "evidence_codes": [
+            "ECO:0000255"
+          ],
+          "gene": "PFKM",
+          "organism": "Homo sapiens",
+          "physiological_reaction_id": "RHEA:16110",
+          "protein_name": "ATP-dependent 6-phosphofructokinase, muscle type",
+          "response_sha256": "a10d6afcc5c39e2764e1deae7c01a45fb1434e736970ce2b75ffbcdeea48de2c",
+          "review_status": "UniProtKB reviewed (Swiss-Prot)",
+          "source_url": "https://rest.uniprot.org/uniprotkb/P08237.json",
+          "taxon_id": 9606
+        }
+      ],
+      "equation": "beta-D-fructose 6-phosphate + ATP => beta-D-fructose 1,6-bisphosphate + ADP + H(+)",
+      "evidence_scope": "Rhea directional structure plus UniProt human enzyme annotation; no kinetic, flux or concentration claim is inherited.",
+      "generic_parent_id": null,
+      "is_chemically_balanced": true,
+      "is_transport": false,
+      "master_equation": "beta-D-fructose 6-phosphate + ATP = beta-D-fructose 1,6-bisphosphate + ADP + H(+)",
+      "master_id": "RHEA:16109",
+      "participant_mapping": {
+        "CHEBI:15378": {
+          "canonical_id": null,
+          "evidence": "Proton produced by HK/PFK; treated as a buffered species outside the reduced state vector and explicitly excluded from the mapped stoichiometric projection. No pH dynamics are claimed.",
+          "relation": "excluded_buffered",
+          "role": "product"
+        },
+        "CHEBI:30616": {
+          "canonical_id": "ATP",
+          "relation": "exact",
+          "role": "reactant"
+        },
+        "CHEBI:32966": {
+          "canonical_id": "F16BP",
+          "relation": "exact",
+          "role": "product"
+        },
+        "CHEBI:456216": {
+          "canonical_id": "ADP",
+          "relation": "exact",
+          "role": "product"
+        },
+        "CHEBI:57634": {
+          "canonical_id": "F6P",
+          "relation": "exact",
+          "role": "reactant"
+        }
+      },
+      "products": [
+        {
+          "chebi_id": "CHEBI:15378",
+          "coefficient": 1,
+          "name": "H(+)"
+        },
+        {
+          "chebi_id": "CHEBI:32966",
+          "coefficient": 1,
+          "name": "beta-D-fructose 1,6-bisphosphate"
+        },
+        {
+          "chebi_id": "CHEBI:456216",
+          "coefficient": 1,
+          "name": "ADP"
+        }
+      ],
+      "reactants": [
+        {
+          "chebi_id": "CHEBI:30616",
+          "coefficient": 1,
+          "name": "ATP"
+        },
+        {
+          "chebi_id": "CHEBI:57634",
+          "coefficient": 1,
+          "name": "beta-D-fructose 6-phosphate"
+        }
+      ],
+      "reaction_id": "RHEA:16110",
+      "role_in_slice": "phosphofructokinase (PFKM evidence; Reactome catalyst is an aggregate PFK tetramer)",
+      "slice_role": "executable",
+      "source_url": "https://www.rhea-db.org/rhea/16110",
+      "species_context": {
+        "evidence": "UniProt P08237 (PFKM) catalysed/physiological reaction annotation",
+        "organism": "Homo sapiens",
+        "taxon_id": 9606
+      },
+      "status": "approved"
+    },
+    {
+      "bidirectional_equation": "D-glucose + ATP <=> D-glucose 6-phosphate + ADP + H(+)",
+      "bidirectional_id": "RHEA:17828",
+      "citations": [
+        4312464,
+        7150605,
+        8392329,
+        17082186,
+        30641049
+      ],
+      "cross_references": {
+        "reactome": [
+          {
+            "stId": "R-HSA-70420",
+            "stIdVersion": "R-HSA-70420.7"
+          }
+        ]
+      },
+      "direction": "left-to-right",
+      "direction_relative_to_master": "forward",
+      "enzymes": [
+        {
+          "accession": "P19367",
+          "catalyzed_reaction_id": "RHEA:17825",
+          "entry_version": 264,
+          "evidence_codes": [
+            "ECO:0000250"
+          ],
+          "gene": "HK1",
+          "organism": "Homo sapiens",
+          "physiological_reaction_id": "RHEA:17826",
+          "protein_name": "Hexokinase-1",
+          "response_sha256": "985ee4021e3d7a3a56dcebd19203f18b29d12e059cbe3d203c6a96ece4c1f4f8",
+          "review_status": "UniProtKB reviewed (Swiss-Prot)",
+          "source_url": "https://rest.uniprot.org/uniprotkb/P19367.json",
+          "taxon_id": 9606
+        }
+      ],
+      "equation": "D-glucose + ATP => D-glucose 6-phosphate + ADP + H(+)",
+      "evidence_scope": "Rhea directional structure plus UniProt human enzyme annotation; no kinetic, flux or concentration claim is inherited.",
+      "generic_parent_id": "RHEA:22740",
+      "is_chemically_balanced": true,
+      "is_transport": false,
+      "master_equation": "D-glucose + ATP = D-glucose 6-phosphate + ADP + H(+)",
+      "master_id": "RHEA:17825",
+      "participant_mapping": {
+        "CHEBI:15378": {
+          "canonical_id": null,
+          "evidence": "Proton produced by HK/PFK; treated as a buffered species outside the reduced state vector and explicitly excluded from the mapped stoichiometric projection. No pH dynamics are claimed.",
+          "relation": "excluded_buffered",
+          "role": "product"
+        },
+        "CHEBI:30616": {
+          "canonical_id": "ATP",
+          "relation": "exact",
+          "role": "reactant"
+        },
+        "CHEBI:4167": {
+          "canonical_id": "Glc",
+          "relation": "exact",
+          "role": "reactant"
+        },
+        "CHEBI:456216": {
+          "canonical_id": "ADP",
+          "relation": "exact",
+          "role": "product"
+        },
+        "CHEBI:61548": {
+          "canonical_id": "G6P",
+          "evidence": "The Rhea HK reaction RHEA:17826 produces anomer-unspecified D-glucose 6-phosphate (CHEBI:61548), whereas the Reactome G6P entity and the GPI substrate are alpha-D-glucose 6-phosphate(2-) (CHEBI:58225). They are the same metabolite pool after rapid anomer equilibration but are NOT the same ChEBI entity; this correspondence is declared for equation cross-checking only and must not be used as an exact identity merge.",
+          "relation": "pool_equivalence_not_exact",
+          "role": "product"
+        }
+      },
+      "products": [
+        {
+          "chebi_id": "CHEBI:15378",
+          "coefficient": 1,
+          "name": "H(+)"
+        },
+        {
+          "chebi_id": "CHEBI:456216",
+          "coefficient": 1,
+          "name": "ADP"
+        },
+        {
+          "chebi_id": "CHEBI:61548",
+          "coefficient": 1,
+          "name": "D-glucose 6-phosphate"
+        }
+      ],
+      "reactants": [
+        {
+          "chebi_id": "CHEBI:30616",
+          "coefficient": 1,
+          "name": "ATP"
+        },
+        {
+          "chebi_id": "CHEBI:4167",
+          "coefficient": 1,
+          "name": "D-glucose"
+        }
+      ],
+      "reaction_id": "RHEA:17826",
+      "role_in_slice": "hexokinase (HK1 evidence; Reactome catalyst is an HK1/2/3/GCK/HKDC1 aggregate)",
+      "slice_role": "executable",
+      "source_url": "https://www.rhea-db.org/rhea/17826",
+      "species_context": {
+        "evidence": "UniProt P19367 (HK1) catalysed/physiological reaction annotation",
+        "organism": "Homo sapiens",
+        "taxon_id": 9606
+      },
+      "status": "approved"
+    }
+  ],
+  "release": "2026_04",
+  "release_urls": {
+    "Rhea": "https://sparql.rhea-db.org/.well-known/void",
+    "UniProt": "https://ftp.uniprot.org/pub/databases/uniprot/current_release/relnotes.txt"
+  },
+  "retrieved_at": "2026-12-09",
+  "schema": "cytoweave.rhea.snapshot/v1",
+  "scope": "Selected human (taxon 9606) Rhea directional reactions for the HK -> GPI -> PFK cytosol slice, their reversible masters/bidirectional records, exact ChEBI pool identities, and UniProt human enzyme evidence. Structure and evidence only; no kinetic parameters, rates, fluxes or concentrations.",
+  "slice": {
+    "evidence_only_reaction_ids": [
+      "RHEA:11818"
+    ],
+    "executable_reaction_ids": [
+      "RHEA:17826",
+      "RHEA:11817",
+      "RHEA:16110"
+    ],
+    "mapping_policy": "Only the eight canonical pools are exact entity identities. Rhea's anomer-unspecified HK product CHEBI:61548 is declared a pool-equivalence correspondence, never an exact identity; the buffered proton CHEBI:15378 is explicitly excluded from the mapped stoichiometry.",
+    "slice_id": "stage_h_human_glycolysis_hk_to_pfk_cytosol_v1"
+  },
+  "source_documents": {
+    "rhea_compound_references.json": {
+      "bytes": 2463,
+      "kind": "Rhea RDF compound labels for the canonical ChEBI identities",
+      "sha256": "9d19b33382c388e8aa881541edc49304cc507f80451ae9b767dff25c432f984c",
+      "url": "https://sparql.rhea-db.org/sparql?query=PREFIX+rh%3A+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F%3E%0ASELECT+%3Fchebi+%3Fname%0AWHERE+%7B%0A++VALUES+%3Fchebi+%7B+%3Chttp%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FCHEBI_15378%3E+%3Chttp%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FCHEBI_30616%3E+%3Chttp%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FCHEBI_32966%3E+%3Chttp%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FCHEBI_4167%3E+%3Chttp%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FCHEBI_43474%3E+%3Chttp%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FCHEBI_456215%3E+%3Chttp%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FCHEBI_456216%3E+%3Chttp%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FCHEBI_57634%3E+%3Chttp%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FCHEBI_58225%3E+%3Chttp%3A%2F%2Fpurl.obolibrary.org%2Fobo%2FCHEBI_61548%3E+%7D%0A++%3Fcompound+rh%3Achebi+%3Fchebi+%3B+rh%3Aname+%3Fname+.%0A%7D+ORDER+BY+%3Fchebi+%3Fname&format=application%2Fsparql-results%2Bjson"
+    },
+    "rhea_directed_hierarchy.json": {
+      "bytes": 7226,
+      "kind": "Rhea directed-reaction hierarchy, direction and citations",
+      "sha256": "b7aa9700d58ddd24fcd007a0b3a0d99b0c189fd3a704a1f0b8c3a12b3fafc480",
+      "url": "https://sparql.rhea-db.org/sparql?query=PREFIX+rh%3A+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0ASELECT+%3Freaction+%3Faccession+%3Fequation+%3Fstatus+%3Fbalanced+%3Ftransport+%3Fsubstrates+%3Fproducts%0A+++++++%28GROUP_CONCAT%28DISTINCT+%3Fsubclass%3B+separator%3D%22+%22%29+AS+%3Fsubclasses%29%0A+++++++%28GROUP_CONCAT%28DISTINCT+%3Fcitation%3B+separator%3D%22+%22%29+AS+%3Fcitations%29%0A+++++++%28GROUP_CONCAT%28DISTINCT+%3Fbidirectional%3B+separator%3D%22+%22%29+AS+%3Fbidirectionals%29%0AWHERE+%7B%0A++VALUES+%3Freaction+%7B+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F17826%3E+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F11817%3E+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F16110%3E+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F11818%3E+%7D%0A++%3Freaction+rh%3Aaccession+%3Faccession+%3B+rh%3Aequation+%3Fequation+.%0A++OPTIONAL+%7B+%3Freaction+rh%3Astatus+%3Fstatus+%7D%0A++OPTIONAL+%7B+%3Freaction+rh%3AisChemicallyBalanced+%3Fbalanced+%7D%0A++OPTIONAL+%7B+%3Freaction+rh%3AisTransport+%3Ftransport+%7D%0A++OPTIONAL+%7B+%3Freaction+rh%3Asubstrates+%3Fsubstrates+%7D%0A++OPTIONAL+%7B+%3Freaction+rh%3Aproducts+%3Fproducts+%7D%0A++OPTIONAL+%7B+%3Freaction+rdfs%3AsubClassOf+%3Fsubclass+%7D%0A++OPTIONAL+%7B+%3Freaction+rh%3Acitation+%3Fcitation+%7D%0A++OPTIONAL+%7B+%3Freaction+rh%3AbidirectionalReaction+%3Fbidirectional+%7D%0A%7D+GROUP+BY+%3Freaction+%3Faccession+%3Fequation+%3Fstatus+%3Fbalanced+%3Ftransport+%3Fsubstrates+%3Fproducts+ORDER+BY+%3Freaction&format=application%2Fsparql-results%2Bjson"
+    },
+    "rhea_directed_reactions.json": {
+      "bytes": 13500,
+      "kind": "Rhea directed-reaction participants (ChEBI + coefficients)",
+      "sha256": "5ced82c055f08c068d8f7139879028eff4c14369168c6b40ed2dedc697a45a9a",
+      "url": "https://sparql.rhea-db.org/sparql?query=PREFIX+rh%3A+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F%3E%0ASELECT+%3Freaction+%3Faccession+%3Fequation+%3Frole+%3Fparticipant+%3Fcoefficient+%3Fcompound+%3Fchebi+%3Fname%0AWHERE+%7B%0A++VALUES+%3Freaction+%7B+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F17826%3E+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F11817%3E+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F16110%3E+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F11818%3E+%7D%0A++%3Freaction+rh%3Aaccession+%3Faccession+%3B+rh%3Aequation+%3Fequation+.%0A++%7B+%3Freaction+rh%3Asubstrates+%3Fside+.+BIND%28%22reactant%22+AS+%3Frole%29+%7D%0A++UNION%0A++%7B+%3Freaction+rh%3Aproducts+%3Fside+.+BIND%28%22product%22+AS+%3Frole%29+%7D%0A++%3Fside+rh%3Acontains+%3Fparticipant+.%0A++%3Fparticipant+rh%3Acompound+%3Fcompound+.%0A++OPTIONAL+%7B+%3Fparticipant+rh%3Acoefficient+%3Fcoefficient+%7D%0A++%3Fcompound+rh%3Achebi+%3Fchebi+%3B+rh%3Aname+%3Fname+.%0A%7D+ORDER+BY+%3Freaction+%3Frole+%3Fchebi&format=application%2Fsparql-results%2Bjson"
+    },
+    "rhea_license.html": {
+      "bytes": 7994,
+      "kind": "Rhea CC BY 4.0 license statement",
+      "normalization": "Remove at most one request-specific Cloudflare challenge script immediately before </body>; the CC BY 4.0 license text and all other bytes are retained.",
+      "sha256": "6562a5f794e8f5174eb87583f6e202f1e70db4453cb02dc2d323dd11ca7c4e6f",
+      "url": "https://www.rhea-db.org/help/license-disclaimer"
+    },
+    "rhea_master_hierarchy.json": {
+      "bytes": 9119,
+      "kind": "Rhea reversible-master and bidirectional-record metadata",
+      "sha256": "1146d9a9e0a714a623339887ccb0b6b34fd14f514ab6934fdb0c2f4a0f6a4c16",
+      "url": "https://sparql.rhea-db.org/sparql?query=PREFIX+rh%3A+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F%3E%0APREFIX+rdfs%3A+%3Chttp%3A%2F%2Fwww.w3.org%2F2000%2F01%2Frdf-schema%23%3E%0ASELECT+%3Freaction+%3Faccession+%3Fequation+%3Fstatus+%3Fbalanced+%3Ftransport+%3Fsubstrates+%3Fproducts%0A+++++++%28GROUP_CONCAT%28DISTINCT+%3Fsubclass%3B+separator%3D%22+%22%29+AS+%3Fsubclasses%29%0A+++++++%28GROUP_CONCAT%28DISTINCT+%3Fcitation%3B+separator%3D%22+%22%29+AS+%3Fcitations%29%0A+++++++%28GROUP_CONCAT%28DISTINCT+%3Fbidirectional%3B+separator%3D%22+%22%29+AS+%3Fbidirectionals%29%0AWHERE+%7B%0A++VALUES+%3Freaction+%7B+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F11816%3E+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F11819%3E+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F16109%3E+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F16112%3E+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F17825%3E+%3Chttp%3A%2F%2Frdf.rhea-db.org%2F17828%3E+%7D%0A++%3Freaction+rh%3Aaccession+%3Faccession+%3B+rh%3Aequation+%3Fequation+.%0A++OPTIONAL+%7B+%3Freaction+rh%3Astatus+%3Fstatus+%7D%0A++OPTIONAL+%7B+%3Freaction+rh%3AisChemicallyBalanced+%3Fbalanced+%7D%0A++OPTIONAL+%7B+%3Freaction+rh%3AisTransport+%3Ftransport+%7D%0A++OPTIONAL+%7B+%3Freaction+rh%3Asubstrates+%3Fsubstrates+%7D%0A++OPTIONAL+%7B+%3Freaction+rh%3Aproducts+%3Fproducts+%7D%0A++OPTIONAL+%7B+%3Freaction+rdfs%3AsubClassOf+%3Fsubclass+%7D%0A++OPTIONAL+%7B+%3Freaction+rh%3Acitation+%3Fcitation+%7D%0A++OPTIONAL+%7B+%3Freaction+rh%3AbidirectionalReaction+%3Fbidirectional+%7D%0A%7D+GROUP+BY+%3Freaction+%3Faccession+%3Fequation+%3Fstatus+%3Fbalanced+%3Ftransport+%3Fsubstrates+%3Fproducts+ORDER+BY+%3Freaction&format=application%2Fsparql-results%2Bjson"
+    },
+    "rhea_void.html": {
+      "bytes": 7646,
+      "kind": "Rhea release declaration (VOID description)",
+      "sha256": "11fee207239e0f002dd05026e10d406bbd505c5b5f5f10b0ad0998d663db0f71",
+      "url": "https://sparql.rhea-db.org/.well-known/void"
+    },
+    "uniprot_P06744.json": {
+      "bytes": 1654,
+      "kind": "projected UniProtKB reviewed human enzyme evidence (CC BY 4.0; raw response SHA-256 recorded inside the projection)",
+      "sha256": "6eb870fecf36e6d752d8c179b0b37f43cc692d70b1f4643464cd4551902c0842",
+      "url": "https://rest.uniprot.org/uniprotkb/P06744.json"
+    },
+    "uniprot_P08237.json": {
+      "bytes": 1923,
+      "kind": "projected UniProtKB reviewed human enzyme evidence (CC BY 4.0; raw response SHA-256 recorded inside the projection)",
+      "sha256": "759b1150173793f6d4c03b26869d806d2ecc69cd9764fc33e86a2934a8280191",
+      "url": "https://rest.uniprot.org/uniprotkb/P08237.json"
+    },
+    "uniprot_P19367.json": {
+      "bytes": 1857,
+      "kind": "projected UniProtKB reviewed human enzyme evidence (CC BY 4.0; raw response SHA-256 recorded inside the projection)",
+      "sha256": "b05b6eca53a088f60f420020f3233b4174628a1f26d96700011b270530b80586",
+      "url": "https://rest.uniprot.org/uniprotkb/P19367.json"
+    },
+    "uniprot_release_notes.txt": {
+      "bytes": 1125,
+      "kind": "UniProt release declaration",
+      "sha256": "764d77997cab2d053555fe859aabeb946bef4a93359c30681f560b84ed436e86",
+      "url": "https://ftp.uniprot.org/pub/databases/uniprot/current_release/relnotes.txt"
+    }
+  },
+  "taxon_id": 9606,
+  "uniprot_release": "2026_04"
+}

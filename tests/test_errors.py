@@ -52,11 +52,18 @@ class ErrorContractTests(unittest.TestCase):
         # NX-1: the base catalog gained E-BRANCH-001, the inference catalog
         # tracks that base and adds the gauge codes, and the source catalog
         # gains the canonical entity-mapping/evidence code.
-        self.assertEqual(SOURCE_ERROR_CATALOG.version, "1.1.0")
+        # H-1: the source catalog gained the Stage-H structure-validation codes.
+        self.assertEqual(SOURCE_ERROR_CATALOG.version, "1.4.0")
         self.assertEqual(INFERENCE_ERROR_CATALOG.version, "1.2.0")
         self.assertIn("E-BRANCH-001", DEFAULT_ERROR_CATALOG)
         self.assertIn("E-SOURCE-004", SOURCE_ERROR_CATALOG)
         self.assertIn("E-KINETICS-001", SOURCE_ERROR_CATALOG)
+        for code in (
+            "E-DIRECTION-001", "E-COMPARTMENT-001", "E-STOICH-001",
+            "E-REGULATION-001", "E-EVIDENCE-001",
+        ):
+            self.assertIn(code, SOURCE_ERROR_CATALOG)
+            self.assertIn(code, REGISTERED_ERROR_CODES)
         self.assertEqual(
             INFERENCE_ERROR_CATALOG.codes,
             DEFAULT_ERROR_CATALOG.codes + STAGE_G_ERROR_CODES,

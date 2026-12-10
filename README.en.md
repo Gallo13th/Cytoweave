@@ -19,8 +19,9 @@ It organizes genes, proteins, metabolites, reactions, regulation, observations, 
 - **Reaction-centered mathematics** — a single reaction core derives ODE / DDE / DAE / CLE / SSA / CME / FPE / PDE backends; rate expressions carry explicit discrete and continuous semantics.
 - **Constraint system** — `HARD` / `SOFT` / `TEST` constraints, structured residuals, and evidence reports; hard constraints cannot be silently softened.
 - **Observations and real omics** — raw counts (10x UMI), continuous intensities (LFQ / LC-MS), left-censoring at detection limits, versioned entity maps, and adapter-level gates.
-- **Pathway assembly** — Stage E0–E3 module declarations, assembly and decoupling, fixed Reactome snapshot adaptation, and multimodal joint observation.
+- **Pathway assembly** — Stage E0–E3 module declarations, assembly and decoupling, fixed Reactome snapshot adaptation, and multimodal joint observation; Stage H human HK→GPI→PFK executable slice with an independent synthetic kinetic overlay.
 - **Auditability** — source backlinks, audit regressions, fixed byte digests, deterministic fixtures, and executable notebooks with saved outputs.
+- **Mechanism discovery and data admission** — Stage I synthetic hidden-feedback benchmark, M0–M3 candidate discovery, G3 profile/local identifiability, the G4 real-data admission gate (currently `NO_GO`), and simulation-only active experimental design.
 - **Explicit refusal** — `simulate / fit / identify` are never enabled merely because data were attached; missing time, calibration, or mechanistic evidence results in rejection or `NOT_TESTABLE`.
 
 ## Installation
@@ -69,6 +70,10 @@ Start at [`docs/index.md`](docs/index.md). The authoritative design documents ar
 | [Stage F0 transcriptome](docs/design/stage-f0-transcriptome-integration.md) | Fixed 10x snapshots, raw-count semantics, capture thinning, and scale non-identifiability |
 | [Stage F1 intensity kernels](docs/design/stage-f1-intensity-observation.md) | Lognormal instrument response, left-censoring, and relative-intensity boundaries |
 | [Stage E real-omics demo](docs/design/stage-e-real-omics-demo.md) | Real Reactome modules, real observation binding, and cross-context rejection |
+| [Stage H executable pathways](docs/design/stage-h-executable-pathways.md) ([implementation note](docs/design/stage-h-implementation.md)) | Human HK→GPI→PFK fixed structure, independent declared-synthetic overlay, exact LᵀN certificate, and closed gates |
+| [Stage I mechanism discovery, data admission and active design](docs/design/stage-i-discovery-and-data-admission.md) ([implementation note](docs/design/stage-i-implementation.md)) | Synthetic hidden-feedback benchmark, M0–M3 candidate discovery, G3 profile/local identifiability, real-data G4 `NO_GO`, and simulation-only active design |
+| [Stage J measured time series, mechanism recovery and data admission](docs/design/stage-j-real-data-recovery.md) ([implementation note](docs/design/stage-j-implementation.md)) | PXD003660 metadata desk review `NO_GO`, J-2 normalization/admission gate, synthetic MCF-10A panel, J-4 candidate recovery/G3 and J-5 simulation-only design; real-data `fit`/`identify` closed |
+| [Stage K relative observation admission and mechanism discovery](docs/design/stage-k-relative-data-discovery.md) ([implementation note](docs/design/stage-k-implementation.md)) | PXD062515 synthetic relative rebuild, K-2 `CALIBRATION=RELATIVE_ONLY` relative admission `GO`/`NO_GO`, K-3 E05 training-view masking, K-4 synthetic equivalence-class recovery and directed + signed edge scoring; real EV2 stays `local_only` and `NO_GO`, absolute claims closed |
 | [Textbook mathematics (Ch. 1–3)](docs/reference/textbook-math-ch01-03.md), [(Ch. 4–6 and appendices)](docs/reference/textbook-math-ch04-06-appendix.md) | Derived mathematical skeleton of the reference textbook (not a verbatim transcription) |
 | [Data sources and licenses](docs/data-sources.md) | Fixture provenance, licenses, reproduction, and data-ingestion order |
 | [Roadmap and capability status](docs/roadmap.md) | Current capabilities, closed gates, the G4 decision gate, and next directions |
@@ -81,7 +86,7 @@ Start at [`docs/index.md`](docs/index.md). The authoritative design documents ar
 |---|---|
 | `src/cytoweave/` | Sole implementation: specifications, reaction mathematics, backends, constraints, observations, inference, Stage E/F, and real-omics adapters |
 | `tests/` | 1000+ unit/property/regression tests and deterministic real-data fixtures |
-| `notebooks/` | 16 executable examples with saved outputs |
+| `notebooks/` | 21 executable examples with saved outputs |
 | `docs/` | Design documents, textbook mathematics, audit records, and release and data documentation |
 | `tools/` | Data pipeline, notebook builder, and verification scripts |
 | `LICENSES/` | License texts for documentation and third-party material |
@@ -108,6 +113,11 @@ New code should use `import cytoweave as cw`. The full module map is in the [arc
 | F1 | [Real intensity kernels](notebooks/stage_f1_real_intensity.ipynb) | Real proteome/metabolome intensity panels, instrument response, and detection-limit censoring |
 | E demo | [Real omics in Stage E](notebooks/stage_e_real_omics_demo.ipynb) | Real Reactome modules, same-cell joint observation, and cross-context rejection |
 | Stage 3 | [Real metabolome time series and Rhea pathways](notebooks/real_metabolome_time_series.ipynb) | *Anopheles gambiae* real metabolome, independent *Drosophila melanogaster* Rhea structural evidence, automatic stoichiometry, and observation equations |
+| H | [Executable human pathway slice](notebooks/stage_h_executable_pathway.ipynb) | Fixed Reactome structure, declared synthetic overlay, four-state ODE, LᵀN certificate, boundary fluxes, and rejected cases |
+| I | [Synthetic mechanism discovery and data admission](notebooks/stage_i_mechanism_discovery.ipynb) | Synthetic M1 recovery, M0/M2/M3 negative controls, N0/N1 refusal, profile identifiability, simulation-only EIG ranking, and G4 synthetic GO / real-data NO_GO |
+| J | [Measured time series and mechanism recovery](notebooks/stage_j_real_data_recovery.ipynb) | PXD003660 metadata desk-review NO_GO, synthetic MCF-10A panel, J-4 candidate recovery / gamma profile, J-5 simulation-only EIG ranking, J-2 synthetic admission GO/NO_GO, and closed real `fit`/`identify` |
+| K | [Relative observation admission and mechanism discovery](notebooks/stage_k_relative_discovery.ipynb) | Synthetic K-1 relative rebuild, K-2 relative admission GO/NO_GO with a closed numeric entry, K-3 E05 training-view masking, K-4 synthetic equivalence-class recovery/controls/scorecard, and the real-EV2 local-only and exploratory-diagnostic boundary |
+| K | [PXD062515 real-data validation](notebooks/stage_k_real_data_validation.ipynb) | Real HeLa EGF pY data: train rep1–4 → held-out rep5–6, 15 min, and independent FeIMAC enrichment; replicate/time/cross-batch prediction metrics, temporal-program figures, and known EGFR→ERK mechanism retrospective with explicit relative-claim boundaries |
 
 ## Toolchain
 
@@ -119,6 +129,13 @@ Scripts in `tools/` provide reproducible development workflows and are not runti
 | [`tools/data/make_*.py`](tools/data/) | Build a single deterministic fixture from full sources (supports separate data and output roots) |
 | [`tools/verify/verify_real_data_snapshots.py`](tools/verify/verify_real_data_snapshots.py) | Verify every count, intensity, Reactome, and Rhea fixture through the production adapters |
 | [`tools/verify/verify_audit_fixes.py`](tools/verify/verify_audit_fixes.py) | Re-verify that mathematical-foundation and software-contract audit fixes continue to hold |
+| [`tools/verify/verify_stage_i_admission.py`](tools/verify/verify_stage_i_admission.py) | Verify the Stage I G4 admission gate: complete synthetic checklist `GO`, negative checklists `NO_GO`, pinned digests, and exit codes |
+| [`tools/verify/verify_stage_i_demo.py`](tools/verify/verify_stage_i_demo.py) | Re-run Stage I synthetic discovery/identifiability/design-only/admission offline, emit JSON+Markdown, and check replay determinism |
+| [`tools/data/stage_j_acquire.py`](tools/data/stage_j_acquire.py) | Stage J-1 controlled acquisition CLI: offline metadata desk review, explicit opt-in metadata `probe`, and authorized `import-local` byte/digest validation |
+| [`tools/verify/verify_stage_j_demo.py`](tools/verify/verify_stage_j_demo.py) | Re-run the whole Stage J J-1→J-5 chain offline (desk-review NO_GO, synthetic panel, recovery/profile, simulation-only design, synthetic gate), emit JSON+Markdown, and check boundaries and replay |
+| [`tools/data/stage_k_rebuild.py`](tools/data/stage_k_rebuild.py) | Stage K-1 relative rebuild CLI: offline synthetic fixture byte check (`--check --synthetic`) and read-only authorized local-EV2 ingestion with digest verification |
+| [`tools/verify/verify_stage_k_recovery.py`](tools/verify/verify_stage_k_recovery.py) | Verify Stage K-4 synthetic recovery/refusal/equivalence-class/scorecard/digest replay, the closed numeric entry, and the offline boundary |
+| [`tools/verify/verify_stage_k_demo.py`](tools/verify/verify_stage_k_demo.py) | Re-run the whole Stage K K-1→K-4 chain offline (synthetic rebuild, relative admission GO/NO_GO, E05 masking, synthetic equivalence-class recovery/scorecard), emit JSON+Markdown, and check boundaries and replay |
 | [`tools/verify/check_docs_links.py`](tools/verify/check_docs_links.py) | Validate relative documentation links, anchors, and stale path references |
 | [`tools/build_notebooks.py`](tools/build_notebooks.py) | Rebuild or validate executable notebooks (`--check` validates without clearing outputs) |
 | [`tools/verify/verify_install.py`](tools/verify/verify_install.py) | Import from an isolated install target and run an ODE simulation smoke test |
@@ -147,6 +164,27 @@ python tools/verify/verify_audit_fixes.py
 rm -rf .install-smoke
 python -m pip install --no-deps --target .install-smoke/site .
 (cd .install-smoke && python -I ../tools/verify/verify_install.py --site site)
+
+# Stage H: structural fixture, KEGG-like fixture, and executable demo (all offline)
+PYTHONPATH=src python tools/verify/verify_stage_h_fixtures.py
+PYTHONPATH=src python tools/verify/verify_kegg_like_fixture.py
+PYTHONPATH=src python tools/verify/verify_stage_h_demo.py
+
+# Stage I: G4 admission and synthetic mechanism-discovery demo (all offline)
+PYTHONPATH=src python tools/verify/verify_stage_i_admission.py
+PYTHONPATH=src python tools/verify/verify_stage_i_demo.py --json /tmp/stage-i-demo.json --markdown /tmp/stage-i-demo.md
+
+# Stage J: metadata desk review, J-4/J-5 verification, and J-6 integration demo (all offline)
+PYTHONPATH=src python tools/data/stage_j_acquire.py report --offline tests/fixtures/stage_j_catalog
+PYTHONPATH=src python tools/verify/verify_stage_j_recovery.py --synthetic-smoke
+PYTHONPATH=src python tools/verify/verify_stage_j_design.py --synthetic-smoke
+PYTHONPATH=src python tools/verify/verify_stage_j_demo.py --offline --check-no-go --synthetic-smoke --json /tmp/stage-j-demo.json --markdown /tmp/stage-j-demo.md
+
+# Stage K: relative rebuild, relative admission, synthetic discovery scoring, and the K-6 integration demo (all offline)
+PYTHONPATH=src python tools/data/stage_k_rebuild.py --check --synthetic
+PYTHONPATH=src python -m unittest discover -s tests -p 'test_stage_k_*.py'
+PYTHONPATH=src python tools/verify/verify_stage_k_recovery.py --synthetic-smoke
+PYTHONPATH=src python tools/verify/verify_stage_k_demo.py --offline --check-no-go --synthetic-smoke --json /tmp/stage-k-demo.json --markdown /tmp/stage-k-demo.md
 ```
 
 GitHub Actions runs the same checks on Python 3.11 / 3.12 / 3.13, builds a wheel to validate package metadata, and runs the install smoke test from outside the repository. The audit reference environment is **Python 3.12.2, NumPy 1.26.4, SciPy 1.15.3**; it reproduces the audit conclusions without replacing the cross-version CI matrix.
@@ -175,6 +213,9 @@ The pipeline safely unpacks only declared 10x archive members, rebuilds fixtures
 - Capture efficiency, instrument response factors, log-scale noise and detection limits, kinetic overlays, and initial values are declared inputs rather than parameters identified from the same dataset. Single-slice panels provide no physical time derivatives, rates, or individual trajectories; relative intensity is not absolute concentration, protein abundance is not activity, and static metabolite concentration is not flux.
 - The three real datasets in the Stage E demo come from **distinct biological contexts** (human PBMC, human HeLa, *Anopheles gambiae* embryo): only same-cell, same-context PBMC transcriptome and surface-protein counts may be joined; cross-context joins are rejected with `E-CONTEXT-001`.
 - The reference textbook (雷锦志, *Systems Biology: Modeling, Analysis, and Simulation*, Shanghai Scientific & Technical Publishers, 2010) is cited as the source of mathematical objects and formulas; verbatim page transcriptions and the issue registry are not redistributed for copyright reasons.
+- The Stage H human HK→GPI→PFK reaction structure comes from a fixed Reactome release 98 snapshot (CC0 1.0), while every executable parameter is a project-**declared synthetic** demonstration value — not a measurement, fit, or database kinetics. `simulate_ready` holds only for that declared overlay, `fit_ready` / `identify_ready` stay closed, and G4 remains `NO_GO`. The slice ends at an explicit F16BP boundary; it excludes PK, aldolase, the intermediate span, and NAD(H), and it claims neither complete glycolysis nor total-carbon conservation.
+- Stage I mechanism recovery, identifiability and active-design results are all **self-authored synthetic-benchmark or simulation** output, not real-data fitting, real mechanism recovery, or causal claims. Real-data admission stays `NO_GO`; PXD003660 is only a priority re-review candidate (missing an external quantitative anchor covering the target analytes, a pre-registration, and other required evidence), and the active design is used for simulation ranking only — it connects no device and executes no experiment.
+- Stage K relative admission, hidden-edge masking and synthetic retrospective discovery are likewise **self-authored synthetic fixtures and benchmarks only**: the K-1 synthetic fixture (CC0) rebuilds byte-for-byte, the K-2 relative `GO` holds only for synthetic evidence, and the K-4 E05 edge is `RECOVERED` only as the declared equivalence class `{K-M2, K-M7.MEK, K-M7.TERM}` without identifying the exact molecular node. The full real EV2 intensity table, raw spectra and measured fit products (PRIDE PXD062515; dataset CC0 1.0, article CC BY 4.0) remain `local_only` and are not committed; without authorized local bytes, per-input linearity evidence and a pre-registration, real admission stays `NO_GO` (`g4_evaluated=false`), `fit_ready`/`identify_ready` stay `false`, and the exploratory route is only a declared-reference response-scale diagnostic — never a `GO`, an absolute calibration, or a causal claim.
 
 ## Citation and license
 

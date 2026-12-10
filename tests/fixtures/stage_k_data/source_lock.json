@@ -1,0 +1,123 @@
+{
+  "contains_real_intensities": false,
+  "context": {
+    "cell_line": "SYNTHETIC",
+    "cross_study_stitching": false,
+    "dose_ng_per_ml": 160.0,
+    "enrichment_fraction": "pTyr",
+    "enrichment_method": "SYNTHETIC_R2HaPpY",
+    "stimulus": "EGF"
+  },
+  "data_files": [
+    {
+      "bytes": 998,
+      "path": "exclusions.tsv",
+      "role": "exclusion_ledger",
+      "schema": "cytoweave.stage_k.exclusion_ledger/v1",
+      "sha256": "0c031db84f2666140481c6ef82b165bbc2fe82763f98a0af73a0224d5d834db5"
+    },
+    {
+      "bytes": 64055,
+      "path": "normalized_panel.tsv",
+      "role": "normalized_relative_panel",
+      "schema": "cytoweave.stage_k.normalized_panel/v1",
+      "sha256": "626505bce4d5f6af243e9a2a5a13bb39505c32e95748013bb1c787dc4dad95aa"
+    },
+    {
+      "bytes": 34881,
+      "path": "qc_manifest.json",
+      "role": "qc_manifest",
+      "schema": "cytoweave.stage_k.qc_manifest/v1",
+      "sha256": "300a04457777620f332a156fcfae8a5ed00e78e8628e5aa54a304ef9c38acee0"
+    },
+    {
+      "bytes": 6091,
+      "path": "sample_map.tsv",
+      "role": "sample_map",
+      "schema": "cytoweave.stage_k.sample_map/v1",
+      "sha256": "6176a45ee4ff2a55c35f50997371cbeb97ed4f440a15fe5815b1a9512968d86e"
+    },
+    {
+      "bytes": 39615,
+      "path": "site_observations.tsv",
+      "role": "site_observations",
+      "schema": "cytoweave.stage_k.site_observations/v1",
+      "sha256": "edcfcf01026d49bb79b95cb39cae191cfa74d4411e0f36372b209f1ea4d97891"
+    }
+  ],
+  "dataset_sha256": "a0dc38075689e4ce611f34967078b80029021dfe8024a9f210202ad33b673bd6",
+  "evidence": {
+    "bytes": null,
+    "evidence_id": "stage_k_synthetic",
+    "file_name": null,
+    "kind": "synthetic",
+    "path": null,
+    "real_data": false,
+    "sha256": null,
+    "sheets": {
+      "peptides": "9 pept - EGF temporal R2HaPpY",
+      "sample_key": "sample key",
+      "sites_inventory": "9 sites - EGF temporal R2HaPpY"
+    }
+  },
+  "license": {
+    "acknowledged": true,
+    "id": "CC0-1.0",
+    "scope": "self-authored synthetic fixture",
+    "uri": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "local_only": true,
+  "lock_id": "stage_k_relative_v1",
+  "network_used": false,
+  "panel": {
+    "auxiliary_members": [
+      "P19174_Y783"
+    ],
+    "members": 9,
+    "required_members": [
+      "P00533_Y1110",
+      "P00533_Y1172",
+      "P29353_Y427",
+      "P28482_Y187",
+      "P27361_Y204",
+      "Q13480_Y659",
+      "Q06124_Y542",
+      "P22681_Y674"
+    ],
+    "schema": "cytoweave.stage_k.relative_panel/v1",
+    "sha256": "9be3bf3cad4e04ab43a4f9698c8a3f2102d838081a090a7801418efcc6c20105"
+  },
+  "parser": {
+    "id": "cytoweave.stage_k.ev2_parser/v1",
+    "network_used": false,
+    "version": "1.0.0"
+  },
+  "preprocessing": {
+    "aggregation_rule": "max_of_positive_peptide_intensities",
+    "baseline_strategy": "per_replicate_matched_untreated",
+    "claim_scope": "RELATIVE_ONLY",
+    "gauge_id": "cytoweave.stage_k.gauge/untreated_origin/v1",
+    "log2_unit": "log2_relative_intensity",
+    "normalization": "max_of_positive_peptide_intensities -> log2 -> subtract matched untreated log2 baseline. EV2 is already an author median-normalized relative intensity table: no second global median correction, no batch correction and no protein adjustment are applied.",
+    "protein_adjusted": false,
+    "second_normalization_applied": false
+  },
+  "real_data": false,
+  "schema": "cytoweave.stage_k.source_lock/v1",
+  "site_key": {
+    "enrichment_fraction": "pTyr",
+    "enrichment_method": "SYNTHETIC_R2HaPpY",
+    "format": "UniProt_accession + residue + position + enrichment_method",
+    "isoform_resolution": "not attempted beyond the EV2 accession",
+    "original_ref_recorded": true,
+    "position_numbering": "EV2 mod_position_in_protein (1-based on the UniProt canonical sequence supplied by the workbook); no mature-chain historical numbering is applied",
+    "reference_sequence_version": "as supplied by the pinned EV2 workbook revision (SHA-256 recorded above)"
+  },
+  "study": {
+    "description": "self-authored synthetic grid",
+    "doi": null,
+    "pmc": null,
+    "pride_url": null,
+    "study_id": "stage_k_synthetic"
+  }
+}

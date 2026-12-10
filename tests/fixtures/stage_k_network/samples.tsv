@@ -1,0 +1,31 @@
+sample_id	replicate_index	time_min	condition	batch_id	matching_mode	matched_untreated_sample_id	baseline_group	layer_offset	split
+sk.rep01.t00	0	0	untreated	batch_a	paired_replicate		paired_baseline	0	train
+sk.rep01.t01	0	1	egf_160ng_ml	batch_a	paired_replicate	sk.rep01.t00	paired_baseline	0	train
+sk.rep01.t03	0	3	egf_160ng_ml	batch_a	paired_replicate	sk.rep01.t00	paired_baseline	0	train
+sk.rep01.t05	0	5	egf_160ng_ml	batch_a	paired_replicate	sk.rep01.t00	paired_baseline	0	train
+sk.rep01.t15	0	15	egf_160ng_ml	batch_a	paired_replicate	sk.rep01.t00	paired_baseline	0	time_holdout
+sk.rep02.t00	1	0	untreated	batch_a	paired_replicate		paired_baseline	0	train
+sk.rep02.t01	1	1	egf_160ng_ml	batch_a	paired_replicate	sk.rep02.t00	paired_baseline	0	train
+sk.rep02.t03	1	3	egf_160ng_ml	batch_a	paired_replicate	sk.rep02.t00	paired_baseline	0	train
+sk.rep02.t05	1	5	egf_160ng_ml	batch_a	paired_replicate	sk.rep02.t00	paired_baseline	0	train
+sk.rep02.t15	1	15	egf_160ng_ml	batch_a	paired_replicate	sk.rep02.t00	paired_baseline	0	time_holdout
+sk.rep03.t00	2	0	untreated	batch_a	paired_replicate		paired_baseline	0	train
+sk.rep03.t01	2	1	egf_160ng_ml	batch_a	paired_replicate	sk.rep03.t00	paired_baseline	0	train
+sk.rep03.t03	2	3	egf_160ng_ml	batch_a	paired_replicate	sk.rep03.t00	paired_baseline	0	train
+sk.rep03.t05	2	5	egf_160ng_ml	batch_a	paired_replicate	sk.rep03.t00	paired_baseline	0	train
+sk.rep03.t15	2	15	egf_160ng_ml	batch_a	paired_replicate	sk.rep03.t00	paired_baseline	0	time_holdout
+sk.rep04.t00	3	0	untreated	batch_b	group_center		group_center_baseline	0.045	train
+sk.rep04.t01	3	1	egf_160ng_ml	batch_b	group_center	sk.rep04.t00	group_center_baseline	0.045	train
+sk.rep04.t03	3	3	egf_160ng_ml	batch_b	group_center	sk.rep04.t00	group_center_baseline	0.045	train
+sk.rep04.t05	3	5	egf_160ng_ml	batch_b	group_center	sk.rep04.t00	group_center_baseline	0.045	train
+sk.rep04.t15	3	15	egf_160ng_ml	batch_b	group_center	sk.rep04.t00	group_center_baseline	0.045	time_holdout
+sk.rep05.t00	4	0	untreated	batch_b	group_center		group_center_baseline	0.045	train
+sk.rep05.t01	4	1	egf_160ng_ml	batch_b	group_center	sk.rep05.t00	group_center_baseline	0.045	replicate_holdout
+sk.rep05.t03	4	3	egf_160ng_ml	batch_b	group_center	sk.rep05.t00	group_center_baseline	0.045	replicate_holdout
+sk.rep05.t05	4	5	egf_160ng_ml	batch_b	group_center	sk.rep05.t00	group_center_baseline	0.045	replicate_holdout
+sk.rep05.t15	4	15	egf_160ng_ml	batch_b	group_center	sk.rep05.t00	group_center_baseline	0.045	time_holdout
+sk.rep06.t00	5	0	untreated	batch_b	group_center		group_center_baseline	0.045	train
+sk.rep06.t01	5	1	egf_160ng_ml	batch_b	group_center	sk.rep06.t00	group_center_baseline	0.045	replicate_holdout
+sk.rep06.t03	5	3	egf_160ng_ml	batch_b	group_center	sk.rep06.t00	group_center_baseline	0.045	replicate_holdout
+sk.rep06.t05	5	5	egf_160ng_ml	batch_b	group_center	sk.rep06.t00	group_center_baseline	0.045	replicate_holdout
+sk.rep06.t15	5	15	egf_160ng_ml	batch_b	group_center	sk.rep06.t00	group_center_baseline	0.045	time_holdout

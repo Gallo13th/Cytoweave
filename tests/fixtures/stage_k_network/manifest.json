@@ -1,0 +1,210 @@
+{
+  "attribution": "Self-authored deterministic synthetic network and relative benchmark. No third-party data bytes, spectra, processed tables or reference edges are included or redistributed.",
+  "benchmark_ids": [
+    "BK-RECOVERABLE",
+    "BK-NO-FEEDBACK",
+    "BK-REVERSE-DIRECTION",
+    "BK-WRONG-SIGN",
+    "BK-EQUIVALENT-UNOBSERVED",
+    "BK-EQUIVALENT-GAUGE"
+  ],
+  "bindings": {
+    "README.md": "15ad3e7811599f49b865b1cc302d407a667d8202160a26d8ba28fe0258a7307d",
+    "network.json": "c5a87b936f8d0943c4c6329b836f0892dde159f9303970ac5aa15f3ba7d434d8",
+    "observations.tsv": "2ff8c075cb0efc0ccec5d015a9a57164b218b71ee1f0d9e69e41ced56ddcc10a",
+    "samples.tsv": "26004f9c848cf9ce99d2a7bfefc2c861d6270a233a0729e77e9d8b8f9ff53e43",
+    "training_view.json": "39b71c238ace1f4d0251105176bb92880e8e925dd21e4a1647074bba0d0a1b92",
+    "validation_edges.tsv": "61d32031dd77e200470066db2e8e2a093df2dce4e4ea848b7c0db794790c00bf"
+  },
+  "candidate_ids": [
+    "K-M0",
+    "K-M1",
+    "K-M2",
+    "K-M3",
+    "K-M4",
+    "K-M5",
+    "K-M6",
+    "K-M7"
+  ],
+  "claims": {
+    "absolute_concentrations": false,
+    "fit_evaluated": false,
+    "g4_evaluated": false,
+    "hidden_edge_truth_masked_in_training_view": true,
+    "identify_evaluated": false,
+    "note": "This fixture declares a synthetic network, relative observation model and benchmark truth; it is not a relative admission report, a fit result, a discovery or an absolute quantitative claim.",
+    "protein_adjusted": false,
+    "real_data": false,
+    "relative_admission_evaluated": false,
+    "relative_only": true,
+    "stage": "K-3 generator only"
+  },
+  "control_ids": [
+    "CTRL-REVERSE-DIRECTION",
+    "CTRL-WRONG-SIGN"
+  ],
+  "counts": {
+    "auxiliary_sites": 1,
+    "benchmarks": 6,
+    "candidates": 8,
+    "competitor_edges": 2,
+    "conditionally_required_sites": 3,
+    "controls": 2,
+    "edge_records": 12,
+    "edges": 9,
+    "files": 7,
+    "hidden_edges": 1,
+    "input_parameters": 2,
+    "k_m7_structures": 2,
+    "left_censored_rows": 28,
+    "mechanism_parameters": 8,
+    "missing_rows": 56,
+    "negative_controls": 2,
+    "observation_rows": 1248,
+    "observed_rows": 1123,
+    "parameters": 32,
+    "pools": 11,
+    "public_edges": 8,
+    "required_sites": 5,
+    "right_censored_rows": 41,
+    "samples": 30,
+    "shared_kinetic_parameters": 22,
+    "sites": 9,
+    "skeleton_edges": 4,
+    "structures": 9,
+    "treated_samples": 24,
+    "untreated_samples": 6
+  },
+  "created_at": "2026-12-10",
+  "data_provenance": "self_authored_synthetic",
+  "description": "Stage K-3 incomplete EGFR effective-pool network, relative pY observation model, frozen E01-E09 validation edge table with hidden E05 masking, and a deterministic synthetic relative benchmark with fixed seeds.",
+  "edge_ids": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09"
+  ],
+  "files": [
+    {
+      "bytes": 2883,
+      "path": "README.md",
+      "role": "documentation",
+      "schema": null,
+      "sha256": "15ad3e7811599f49b865b1cc302d407a667d8202160a26d8ba28fe0258a7307d"
+    },
+    {
+      "bytes": 41528,
+      "path": "network.json",
+      "role": "network_declaration",
+      "schema": "cytoweave.stage_k.network/v1",
+      "sha256": "c5a87b936f8d0943c4c6329b836f0892dde159f9303970ac5aa15f3ba7d434d8"
+    },
+    {
+      "bytes": 128889,
+      "path": "observations.tsv",
+      "role": "observations",
+      "schema": "cytoweave.stage_k.relative_panel/v1",
+      "sha256": "2ff8c075cb0efc0ccec5d015a9a57164b218b71ee1f0d9e69e41ced56ddcc10a"
+    },
+    {
+      "bytes": 3010,
+      "path": "samples.tsv",
+      "role": "samples",
+      "schema": "cytoweave.stage_k.samples/v1",
+      "sha256": "26004f9c848cf9ce99d2a7bfefc2c861d6270a233a0729e77e9d8b8f9ff53e43"
+    },
+    {
+      "bytes": 1262,
+      "path": "training_view.json",
+      "role": "training_view",
+      "schema": "cytoweave.stage_k.training_view/v1",
+      "sha256": "39b71c238ace1f4d0251105176bb92880e8e925dd21e4a1647074bba0d0a1b92"
+    },
+    {
+      "bytes": 4501,
+      "path": "validation_edges.tsv",
+      "role": "validation_edges",
+      "schema": "cytoweave.stage_k.validation_edges/v1",
+      "sha256": "61d32031dd77e200470066db2e8e2a093df2dce4e4ea848b7c0db794790c00bf"
+    }
+  ],
+  "fixture_id": "stage_k_network",
+  "fixture_version": "1.0.0",
+  "generating_structure": "K-M2",
+  "license": "CC0-1.0",
+  "license_uri": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "network_used": false,
+  "observation_layout": "cytoweave.stage_k.relative_panel/v1",
+  "observation_model": {
+    "layer_residual_offsets": {
+      "group_center": 0.045,
+      "paired_replicate": 0.0
+    },
+    "lower_censor_limit": 0.05,
+    "model_id": "cytoweave.stage_k.relative_normal_censored/v1",
+    "sigma": 0.15,
+    "upper_saturation_limit": 1.1
+  },
+  "real_data": false,
+  "root_seed": 90127,
+  "sample_layout": "cytoweave.stage_k.samples/v1",
+  "schema": "cytoweave.stage_k.network_fixture/v1",
+  "site_ids": [
+    "EGFR_Y1110",
+    "EGFR_Y1172",
+    "SHC1_Y427",
+    "MAPK1_Y187",
+    "MAPK3_Y204",
+    "GAB1_Y659",
+    "PTPN11_Y542",
+    "CBL_Y674",
+    "PLCG1_Y783"
+  ],
+  "solver": {
+    "atol": 1e-12,
+    "method": "DOP853",
+    "rtol": 1e-10
+  },
+  "state_ids": [
+    "r",
+    "shc",
+    "sos",
+    "ras",
+    "raf",
+    "mek",
+    "erk",
+    "gab1",
+    "shp2",
+    "cbl",
+    "plc"
+  ],
+  "structure_ids": [
+    "K-M0",
+    "K-M1",
+    "K-M2",
+    "K-M3",
+    "K-M4",
+    "K-M5",
+    "K-M6",
+    "K-M7.MEK",
+    "K-M7.TERM"
+  ],
+  "truths": {
+    "equivalence_tolerance": 0.08,
+    "hidden_truth_digest": "63ace176275c8cf7d4427ff74ed7eb93a236a7327bfb7e7ee6b2e1048e61dc21",
+    "public_candidates_digest": "d9d5b01cd87016ace1f0eb4b2426a49f82151cd4746ec159f5f89c5889f55256",
+    "public_evidence_digest": "81edded4f25e6ec30b17a30040816467e6ec6e4ed742d5bdcd2ad067dbbf4817",
+    "recoverable_equivalence_class": [
+      "K-M2",
+      "K-M7.MEK",
+      "K-M7.TERM"
+    ],
+    "recoverable_truth_structure": "K-M2",
+    "truth_parameter_digest": "8f76141066246eeeb601bb91948cd1445d6ed6060b87617afdbb814407bd03bb"
+  }
+}

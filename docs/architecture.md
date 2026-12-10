@@ -29,7 +29,7 @@
 src/
 └── cytoweave/          # 唯一实现，公共 API 由 __init__.py 显式导出
 tests/                  # 单元/性质/回归测试 + 固定真实数据夹具
-notebooks/              # 16 个带执行输出的可执行实例
+notebooks/              # 21 个带执行输出的可执行实例
 docs/                   # 设计规范、教材数学骨架、审计记录、发布与数据文档
 tools/
 ├── data/               # 真实数据下载/解包/夹具重建管线
@@ -116,6 +116,17 @@ tools/
 | `claims.py` | `ClaimGateReport` / `validate_claims`：声明级 allow/limit/evidence-gap 报告；缺失证据不得通过，编译成功不算证据 |
 | `cache.py` | opt-in 显式目录的内容寻址编译缓存；严格读入、不执行载荷、无全局默认目录 |
 | `lifecycle_state.py` | 集中生命周期转移表与前置守卫；不改公共签名、摘要或科学门禁 |
+
+### 3.10 Stage H–K：可执行通路、发现与相对观测层
+
+| 阶段 | 模块职责 | 关键边界 |
+|---|---|---|
+| Stage H | `stage_h_pathway.py` 把 Reactome/Rhea 结构、独立声明 overlay、固定 buffer/boundary 组装成可执行 ODE；`stage_h_overlay.py` 严格校验 overlay；`kegg_source.py` 提供 synthetic/local-only KEGG 结构适配 | 仅声明 overlay 的 `simulate_ready`；`fit_ready`/`identify_ready` 关闭 |
+| Stage I | `stage_i_benchmark.py` 合成隐藏反馈基准；`stage_i_discovery.py` 候选拟合与边判定；`stage_i_identifiability.py` profile/秩/等价类；`stage_i_admission.py` G4 八项准入；`stage_i_design.py` 仿真 EIG | 合成可发现、真实数据 G4 `NO_GO`；拒答优先 |
+| Stage J | `stage_j_catalog.py` 来源案头审查；`stage_j_adapter.py`/`stage_j_gate.py` 本地时序规范化与准入；`stage_j_model.py` MCF-10A 合成面板；`stage_j_recovery.py`/`stage_j_design.py` 候选比较与 EIG | 真实 MCF10A 数据 `NO_GO`；无校准不拟合 |
+| Stage K | `stage_k_data.py` PXD062515 相对数据接收；`stage_k_gate.py` `CALIBRATION=RELATIVE_ONLY` 门禁；`stage_k_model.py` EGFR→ERK 候选/边表/E05 遮蔽；`stage_k_recovery.py` 合成恢复与回顾评分 | 只允许相对动态；绝对浓度/速率/因果仍关闭；真实 EV2 仅本地探索 |
+
+这些模块的详细边界与验收见 [Stage H 设计](design/stage-h-executable-pathways.md)、[Stage I 设计](design/stage-i-discovery-and-data-admission.md)、[Stage J 设计](design/stage-j-real-data-recovery.md)、[Stage K 设计](design/stage-k-relative-data-discovery.md) 及对应实现说明。
 
 ### 3.10 内部共享模块与依赖方向
 

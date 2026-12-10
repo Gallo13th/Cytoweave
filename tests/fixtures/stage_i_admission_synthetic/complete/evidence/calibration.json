@@ -1,0 +1,115 @@
+{
+  "curves": [
+    {
+      "analyte_id": "A1",
+      "batch_id": "B1",
+      "calibration_id": "CAL-A1-B1-EXT",
+      "censoring_model": "left_censored_lognormal",
+      "concentration_range": [
+        0.1,
+        100.0
+      ],
+      "concentration_unit": "nM",
+      "fit_status": "resolved",
+      "kind": "external_curve",
+      "lod": 0.5,
+      "loq": 1.0,
+      "response_range": [
+        10.0,
+        100000.0
+      ],
+      "response_unit": "1",
+      "uncertainty": 0.08
+    },
+    {
+      "analyte_id": "A1",
+      "batch_id": "B2",
+      "calibration_id": "CAL-A1-B2-SPIKE",
+      "censoring_model": "left_censored_lognormal",
+      "concentration_range": [
+        0.1,
+        100.0
+      ],
+      "concentration_unit": "nM",
+      "fit_status": "resolved",
+      "kind": "spike_in",
+      "lod": 0.5,
+      "loq": 1.0,
+      "response_range": [
+        10.0,
+        90000.0
+      ],
+      "response_unit": "1",
+      "uncertainty": 0.08
+    },
+    {
+      "analyte_id": "A2",
+      "batch_id": "B1",
+      "calibration_id": "CAL-A2-B1-EXT",
+      "censoring_model": "left_censored_lognormal",
+      "concentration_range": [
+        0.1,
+        100.0
+      ],
+      "concentration_unit": "nM",
+      "fit_status": "resolved",
+      "kind": "external_curve",
+      "lod": 0.5,
+      "loq": 1.0,
+      "response_range": [
+        5.0,
+        80000.0
+      ],
+      "response_unit": "1",
+      "uncertainty": 0.08
+    },
+    {
+      "analyte_id": "A2",
+      "batch_id": "B2",
+      "calibration_id": "CAL-A2-B2-STD",
+      "censoring_model": "left_censored_lognormal",
+      "concentration_range": [
+        0.1,
+        100.0
+      ],
+      "concentration_unit": "nM",
+      "fit_status": "resolved",
+      "kind": "internal_standard",
+      "lod": 0.5,
+      "loq": 1.0,
+      "response_range": [
+        5.0,
+        90000.0
+      ],
+      "response_unit": "1",
+      "uncertainty": 0.08
+    }
+  ],
+  "observed": [
+    {
+      "analyte_id": "A1",
+      "batch_id": "B1",
+      "max": 90000.0,
+      "min": 50.0
+    },
+    {
+      "analyte_id": "A1",
+      "batch_id": "B2",
+      "max": 80000.0,
+      "min": 40.0
+    },
+    {
+      "analyte_id": "A2",
+      "batch_id": "B1",
+      "max": 60000.0,
+      "min": 20.0
+    },
+    {
+      "analyte_id": "A2",
+      "batch_id": "B2",
+      "max": 70000.0,
+      "min": 25.0
+    }
+  ],
+  "schema": "cytoweave.stage_i.calibration/v1"
+}

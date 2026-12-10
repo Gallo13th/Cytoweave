@@ -1,0 +1,7 @@
+source_id	canonical_id	relation	evidence
+SYN-C1	Glc	exact	project-authored synthetic exact map SYN-C1 -> Glc (no real KEGG record involved)
+SYN-C2	G6P	exact	project-authored synthetic exact map SYN-C2 -> G6P (no real KEGG record involved)
+SYN-C3	F6P	exact	project-authored synthetic exact map SYN-C3 -> F6P (no real KEGG record involved)
+SYN-C4	ATP	exact	project-authored synthetic exact map SYN-C4 -> ATP (no real KEGG record involved)
+SYN-C5	ADP	exact	project-authored synthetic exact map SYN-C5 -> ADP (no real KEGG record involved)
+SYN-C6	F16BP	exact	project-authored synthetic exact map SYN-C6 -> F16BP (no real KEGG record involved)

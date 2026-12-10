@@ -326,14 +326,30 @@ STAGE_G_ERROR_CODES = ("E-GAUGE-001", "E-GAUGE-002")
 #: Controlled-source extension codes for immutable pathway/kinetics evidence.
 #: ``E-SOURCE-004`` is the canonical code for unsatisfied entity mappings or
 #: mapping evidence; the historical multi-segment spelling
-#: ``E-ENTITY-MAP-001`` is registered as a legacy alias below.  Defined here
-#: and re-exported by :mod:`cytoweave.pathway_source`.
+#: ``E-ENTITY-MAP-001`` is registered as a legacy alias below.  The Stage-H
+#: structure-validation codes (``E-DIRECTION-001``, ``E-COMPARTMENT-001``,
+#: ``E-STOICH-001``, ``E-REGULATION-001``, ``E-EVIDENCE-001``) separate a
+#: rejected *executable* projection from evidence-only/excluded source records.
+#: ``E-OVERLAY-001`` is the Stage-H kinetic-overlay coverage/schema rejection
+#: code owned by :mod:`cytoweave.stage_h_overlay` (design §11.2).
+#: Defined here and re-exported by :mod:`cytoweave.pathway_source`.
 SOURCE_ERROR_CODES = (
     "E-SOURCE-001",
     "E-SOURCE-002",
     "E-SOURCE-003",
     "E-SOURCE-004",
     "E-KINETICS-001",
+    "E-DIRECTION-001",
+    "E-COMPARTMENT-001",
+    "E-STOICH-001",
+    "E-REGULATION-001",
+    "E-EVIDENCE-001",
+    # Registered as a source-extension member.  The catalog version is kept at
+    # the pinned 1.2.0 because tools/verify/verify_formalization.py and
+    # tests/test_errors.py pin that version and are outside this change set;
+    # integration must bump the catalog to 1.3.0 and update both pins together.
+    "E-OVERLAY-001",
+    "E-SPLIT-001",
 )
 
 DEFAULT_ERROR_CATALOG = ErrorCatalog("1.1.0", BASE_ERROR_CODES + BASE_WARNING_CODES)
@@ -344,8 +360,13 @@ INFERENCE_ERROR_CATALOG = ErrorCatalog(
 )
 """Base catalog plus the Stage-G gauge codes (``1.2.0`` tracks base ``1.1.0``)."""
 
-SOURCE_ERROR_CATALOG = ErrorCatalog("1.1.0", SOURCE_ERROR_CODES)
-"""Controlled-source extension catalog; ``1.1.0`` added ``E-SOURCE-004``."""
+SOURCE_ERROR_CATALOG = ErrorCatalog("1.4.0", SOURCE_ERROR_CODES)
+"""Controlled-source extension catalog.
+
+``1.1.0`` added ``E-SOURCE-004``; ``1.2.0`` added the Stage-H
+direction/compartment/stoichiometry/regulation/evidence structure codes;
+``1.3.0`` added ``E-OVERLAY-001``; ``1.4.0`` added ``E-SPLIT-001``.
+"""
 
 #: Legacy error-code aliases kept so already-published reports and notebooks
 #: remain readable.  Canonicalization exists for routing/reporting only:

@@ -1,0 +1,3 @@
+reaction_id	regulator_id	mechanism	evidence
+SYN-R1	SYN-C2	inhibition	project-authored synthetic evidence-only arc (product-like inhibition); kept as evidence, never converted into a rate law
+SYN-R3	SYN-C4	inhibition	project-authored synthetic evidence-only arc (substrate-like inhibition); kept as evidence, never converted into a rate law

@@ -1,0 +1,866 @@
+{
+  "evidence_digest": "62189a90365e6d8aa15806782e0735005cfe3d64cbfb7e43543489fe29e8b6b7",
+  "evidence_id": "stage-k-relative-evidence-001",
+  "linear_range_qc": {
+    "in_range_mask_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "out_of_range_ledger": [],
+    "sites": [
+      {
+        "input_range": [
+          -1.0,
+          5.0
+        ],
+        "levels": [
+          {
+            "log2_relative_input": -1.0,
+            "readings": [
+              -1.0,
+              -0.97
+            ]
+          },
+          {
+            "log2_relative_input": 0.0,
+            "readings": [
+              0.0,
+              0.03
+            ]
+          },
+          {
+            "log2_relative_input": 1.0,
+            "readings": [
+              1.0,
+              1.03
+            ]
+          },
+          {
+            "log2_relative_input": 2.0,
+            "readings": [
+              2.0,
+              2.03
+            ]
+          },
+          {
+            "log2_relative_input": 3.0,
+            "readings": [
+              3.0,
+              3.03
+            ]
+          },
+          {
+            "log2_relative_input": 4.0,
+            "readings": [
+              4.0,
+              4.03
+            ]
+          },
+          {
+            "log2_relative_input": 5.0,
+            "readings": [
+              5.0,
+              5.03
+            ]
+          }
+        ],
+        "proxy_ref": "synthetic:per-input-intensity-series",
+        "site_key": "EGFR_Y1110",
+        "source_kind": "per_input_intensity_series"
+      },
+      {
+        "input_range": [
+          -1.0,
+          5.0
+        ],
+        "levels": [
+          {
+            "log2_relative_input": -1.0,
+            "readings": [
+              -1.0,
+              -0.97
+            ]
+          },
+          {
+            "log2_relative_input": 0.0,
+            "readings": [
+              0.0,
+              0.03
+            ]
+          },
+          {
+            "log2_relative_input": 1.0,
+            "readings": [
+              1.0,
+              1.03
+            ]
+          },
+          {
+            "log2_relative_input": 2.0,
+            "readings": [
+              2.0,
+              2.03
+            ]
+          },
+          {
+            "log2_relative_input": 3.0,
+            "readings": [
+              3.0,
+              3.03
+            ]
+          },
+          {
+            "log2_relative_input": 4.0,
+            "readings": [
+              4.0,
+              4.03
+            ]
+          },
+          {
+            "log2_relative_input": 5.0,
+            "readings": [
+              5.0,
+              5.03
+            ]
+          }
+        ],
+        "proxy_ref": "synthetic:per-input-intensity-series",
+        "site_key": "EGFR_Y1172",
+        "source_kind": "per_input_intensity_series"
+      },
+      {
+        "input_range": [
+          -1.0,
+          5.0
+        ],
+        "levels": [
+          {
+            "log2_relative_input": -1.0,
+            "readings": [
+              -1.0,
+              -0.97
+            ]
+          },
+          {
+            "log2_relative_input": 0.0,
+            "readings": [
+              0.0,
+              0.03
+            ]
+          },
+          {
+            "log2_relative_input": 1.0,
+            "readings": [
+              1.0,
+              1.03
+            ]
+          },
+          {
+            "log2_relative_input": 2.0,
+            "readings": [
+              2.0,
+              2.03
+            ]
+          },
+          {
+            "log2_relative_input": 3.0,
+            "readings": [
+              3.0,
+              3.03
+            ]
+          },
+          {
+            "log2_relative_input": 4.0,
+            "readings": [
+              4.0,
+              4.03
+            ]
+          },
+          {
+            "log2_relative_input": 5.0,
+            "readings": [
+              5.0,
+              5.03
+            ]
+          }
+        ],
+        "proxy_ref": "synthetic:per-input-intensity-series",
+        "site_key": "SHC1_Y427",
+        "source_kind": "per_input_intensity_series"
+      },
+      {
+        "input_range": [
+          -1.0,
+          5.0
+        ],
+        "levels": [
+          {
+            "log2_relative_input": -1.0,
+            "readings": [
+              -1.0,
+              -0.97
+            ]
+          },
+          {
+            "log2_relative_input": 0.0,
+            "readings": [
+              0.0,
+              0.03
+            ]
+          },
+          {
+            "log2_relative_input": 1.0,
+            "readings": [
+              1.0,
+              1.03
+            ]
+          },
+          {
+            "log2_relative_input": 2.0,
+            "readings": [
+              2.0,
+              2.03
+            ]
+          },
+          {
+            "log2_relative_input": 3.0,
+            "readings": [
+              3.0,
+              3.03
+            ]
+          },
+          {
+            "log2_relative_input": 4.0,
+            "readings": [
+              4.0,
+              4.03
+            ]
+          },
+          {
+            "log2_relative_input": 5.0,
+            "readings": [
+              5.0,
+              5.03
+            ]
+          }
+        ],
+        "proxy_ref": "synthetic:per-input-intensity-series",
+        "site_key": "MAPK1_Y187",
+        "source_kind": "per_input_intensity_series"
+      },
+      {
+        "input_range": [
+          -1.0,
+          5.0
+        ],
+        "levels": [
+          {
+            "log2_relative_input": -1.0,
+            "readings": [
+              -1.0,
+              -0.97
+            ]
+          },
+          {
+            "log2_relative_input": 0.0,
+            "readings": [
+              0.0,
+              0.03
+            ]
+          },
+          {
+            "log2_relative_input": 1.0,
+            "readings": [
+              1.0,
+              1.03
+            ]
+          },
+          {
+            "log2_relative_input": 2.0,
+            "readings": [
+              2.0,
+              2.03
+            ]
+          },
+          {
+            "log2_relative_input": 3.0,
+            "readings": [
+              3.0,
+              3.03
+            ]
+          },
+          {
+            "log2_relative_input": 4.0,
+            "readings": [
+              4.0,
+              4.03
+            ]
+          },
+          {
+            "log2_relative_input": 5.0,
+            "readings": [
+              5.0,
+              5.03
+            ]
+          }
+        ],
+        "proxy_ref": "synthetic:per-input-intensity-series",
+        "site_key": "MAPK3_Y204",
+        "source_kind": "per_input_intensity_series"
+      },
+      {
+        "input_range": [
+          -1.0,
+          5.0
+        ],
+        "levels": [
+          {
+            "log2_relative_input": -1.0,
+            "readings": [
+              -1.0,
+              -0.97
+            ]
+          },
+          {
+            "log2_relative_input": 0.0,
+            "readings": [
+              0.0,
+              0.03
+            ]
+          },
+          {
+            "log2_relative_input": 1.0,
+            "readings": [
+              1.0,
+              1.03
+            ]
+          },
+          {
+            "log2_relative_input": 2.0,
+            "readings": [
+              2.0,
+              2.03
+            ]
+          },
+          {
+            "log2_relative_input": 3.0,
+            "readings": [
+              3.0,
+              3.03
+            ]
+          },
+          {
+            "log2_relative_input": 4.0,
+            "readings": [
+              4.0,
+              4.03
+            ]
+          },
+          {
+            "log2_relative_input": 5.0,
+            "readings": [
+              5.0,
+              5.03
+            ]
+          }
+        ],
+        "proxy_ref": "synthetic:per-input-intensity-series",
+        "site_key": "GAB1_Y659",
+        "source_kind": "per_input_intensity_series"
+      },
+      {
+        "input_range": [
+          -1.0,
+          5.0
+        ],
+        "levels": [
+          {
+            "log2_relative_input": -1.0,
+            "readings": [
+              -1.0,
+              -0.97
+            ]
+          },
+          {
+            "log2_relative_input": 0.0,
+            "readings": [
+              0.0,
+              0.03
+            ]
+          },
+          {
+            "log2_relative_input": 1.0,
+            "readings": [
+              1.0,
+              1.03
+            ]
+          },
+          {
+            "log2_relative_input": 2.0,
+            "readings": [
+              2.0,
+              2.03
+            ]
+          },
+          {
+            "log2_relative_input": 3.0,
+            "readings": [
+              3.0,
+              3.03
+            ]
+          },
+          {
+            "log2_relative_input": 4.0,
+            "readings": [
+              4.0,
+              4.03
+            ]
+          },
+          {
+            "log2_relative_input": 5.0,
+            "readings": [
+              5.0,
+              5.03
+            ]
+          }
+        ],
+        "proxy_ref": "synthetic:per-input-intensity-series",
+        "site_key": "PTPN11_Y542",
+        "source_kind": "per_input_intensity_series"
+      },
+      {
+        "input_range": [
+          -1.0,
+          5.0
+        ],
+        "levels": [
+          {
+            "log2_relative_input": -1.0,
+            "readings": [
+              -1.0,
+              -0.97
+            ]
+          },
+          {
+            "log2_relative_input": 0.0,
+            "readings": [
+              0.0,
+              0.03
+            ]
+          },
+          {
+            "log2_relative_input": 1.0,
+            "readings": [
+              1.0,
+              1.03
+            ]
+          },
+          {
+            "log2_relative_input": 2.0,
+            "readings": [
+              2.0,
+              2.03
+            ]
+          },
+          {
+            "log2_relative_input": 3.0,
+            "readings": [
+              3.0,
+              3.03
+            ]
+          },
+          {
+            "log2_relative_input": 4.0,
+            "readings": [
+              4.0,
+              4.03
+            ]
+          },
+          {
+            "log2_relative_input": 5.0,
+            "readings": [
+              5.0,
+              5.03
+            ]
+          }
+        ],
+        "proxy_ref": "synthetic:per-input-intensity-series",
+        "site_key": "CBL_Y674",
+        "source_kind": "per_input_intensity_series"
+      },
+      {
+        "input_range": [
+          -1.0,
+          5.0
+        ],
+        "levels": [
+          {
+            "log2_relative_input": -1.0,
+            "readings": [
+              -1.0,
+              -0.97
+            ]
+          },
+          {
+            "log2_relative_input": 0.0,
+            "readings": [
+              0.0,
+              0.03
+            ]
+          },
+          {
+            "log2_relative_input": 1.0,
+            "readings": [
+              1.0,
+              1.03
+            ]
+          },
+          {
+            "log2_relative_input": 2.0,
+            "readings": [
+              2.0,
+              2.03
+            ]
+          },
+          {
+            "log2_relative_input": 3.0,
+            "readings": [
+              3.0,
+              3.03
+            ]
+          },
+          {
+            "log2_relative_input": 4.0,
+            "readings": [
+              4.0,
+              4.03
+            ]
+          },
+          {
+            "log2_relative_input": 5.0,
+            "readings": [
+              5.0,
+              5.03
+            ]
+          }
+        ],
+        "proxy_ref": "synthetic:per-input-intensity-series",
+        "site_key": "PLCG1_Y783",
+        "source_kind": "per_input_intensity_series"
+      }
+    ],
+    "threshold_version": "cytoweave.stage_k.linear_range_qc/thresholds/v1"
+  },
+  "matched_untreated": {
+    "baseline_group_ids": [
+      "baseline_rep1",
+      "baseline_rep2",
+      "baseline_rep3",
+      "baseline_rep4",
+      "baseline_rep5",
+      "baseline_rep6"
+    ],
+    "control_raw_keys": [
+      "k1.t00.r1",
+      "k1.t00.r2",
+      "k1.t00.r3",
+      "k1.t00.r4",
+      "k1.t00.r5",
+      "k1.t00.r6"
+    ],
+    "matched_conditions": [
+      "study",
+      "cell_line",
+      "enrichment_method",
+      "replicate"
+    ],
+    "per_site": {
+      "CBL_Y674": {
+        "available_controls": 6,
+        "unmatched_treated": []
+      },
+      "EGFR_Y1110": {
+        "available_controls": 6,
+        "unmatched_treated": []
+      },
+      "EGFR_Y1172": {
+        "available_controls": 6,
+        "unmatched_treated": []
+      },
+      "GAB1_Y659": {
+        "available_controls": 6,
+        "unmatched_treated": []
+      },
+      "MAPK1_Y187": {
+        "available_controls": 6,
+        "unmatched_treated": []
+      },
+      "MAPK3_Y204": {
+        "available_controls": 6,
+        "unmatched_treated": []
+      },
+      "PLCG1_Y783": {
+        "available_controls": 5,
+        "unmatched_treated": [
+          "k1.t01.r1",
+          "k1.t03.r1",
+          "k1.t05.r1",
+          "k1.t15.r1"
+        ]
+      },
+      "PTPN11_Y542": {
+        "available_controls": 6,
+        "unmatched_treated": []
+      },
+      "SHC1_Y427": {
+        "available_controls": 6,
+        "unmatched_treated": []
+      }
+    },
+    "summary": {
+      "matched_cells": 207,
+      "required_sites_complete": true,
+      "unmatched_cells": 4
+    }
+  },
+  "normalization_protocol": {
+    "fold_fit_strategy": "train_fold_locked_reference",
+    "intensity_column": "intensity",
+    "intensity_unit": "author_relative_intensity",
+    "mapping_file_sha256": "9be3bf3cad4e04ab43a4f9698c8a3f2102d838081a090a7801418efcc6c20105",
+    "order": [
+      "max_of_positive_peptide_intensities",
+      "log2",
+      "matched_untreated_subtraction"
+    ],
+    "replay_output_sha256": "626505bce4d5f6af243e9a2a5a13bb39505c32e95748013bb1c787dc4dad95aa",
+    "second_normalization_applied": false,
+    "total_protein_strategy": "not_adjusted_declared_proxy",
+    "transform_version": "cytoweave.stage_k.normalization/matched_untreated/v1"
+  },
+  "provenance": "synthetic_fixture",
+  "replicate_structure": {
+    "cross_fold_dependencies": [
+      {
+        "basis": "time_holdout_shares_training_culture",
+        "block_id": "culture:culture_01",
+        "kind": "culture",
+        "samples": [
+          "k1.t00.r1",
+          "k1.t01.r1",
+          "k1.t03.r1",
+          "k1.t05.r1",
+          "k1.t15.r1"
+        ],
+        "spans": [
+          "time_holdout",
+          "train"
+        ]
+      },
+      {
+        "basis": "time_holdout_shares_training_culture",
+        "block_id": "culture:culture_02",
+        "kind": "culture",
+        "samples": [
+          "k1.t00.r2",
+          "k1.t01.r2",
+          "k1.t03.r2",
+          "k1.t05.r2",
+          "k1.t15.r2"
+        ],
+        "spans": [
+          "time_holdout",
+          "train"
+        ]
+      },
+      {
+        "basis": "time_holdout_shares_training_culture",
+        "block_id": "culture:culture_03",
+        "kind": "culture",
+        "samples": [
+          "k1.t00.r3",
+          "k1.t01.r3",
+          "k1.t03.r3",
+          "k1.t05.r3",
+          "k1.t15.r3"
+        ],
+        "spans": [
+          "time_holdout",
+          "train"
+        ]
+      },
+      {
+        "basis": "time_holdout_shares_training_culture",
+        "block_id": "culture:culture_04",
+        "kind": "culture",
+        "samples": [
+          "k1.t00.r4",
+          "k1.t01.r4",
+          "k1.t03.r4",
+          "k1.t05.r4",
+          "k1.t15.r4"
+        ],
+        "spans": [
+          "time_holdout",
+          "train"
+        ]
+      },
+      {
+        "basis": "paired_untreated_baseline_frozen_input",
+        "block_id": "culture:culture_05",
+        "kind": "culture",
+        "samples": [
+          "k1.t00.r5",
+          "k1.t01.r5",
+          "k1.t03.r5",
+          "k1.t05.r5",
+          "k1.t15.r5"
+        ],
+        "spans": [
+          "replicate_holdout",
+          "time_holdout",
+          "train"
+        ]
+      },
+      {
+        "basis": "paired_untreated_baseline_frozen_input",
+        "block_id": "culture:culture_06",
+        "kind": "culture",
+        "samples": [
+          "k1.t00.r6",
+          "k1.t01.r6",
+          "k1.t03.r6",
+          "k1.t05.r6",
+          "k1.t15.r6"
+        ],
+        "spans": [
+          "replicate_holdout",
+          "time_holdout",
+          "train"
+        ]
+      }
+    ],
+    "declared_technical_replicates": 0,
+    "raw_grid": {
+      "replicates": [
+        "rep1",
+        "rep2",
+        "rep3",
+        "rep4",
+        "rep5",
+        "rep6"
+      ],
+      "samples": 30,
+      "time_points_min": [
+        0,
+        1,
+        3,
+        5,
+        15
+      ]
+    },
+    "sample_to_batch": {
+      "k1.t00.r1": "batch_a",
+      "k1.t00.r2": "batch_a",
+      "k1.t00.r3": "batch_a",
+      "k1.t00.r4": "batch_b",
+      "k1.t00.r5": "batch_b",
+      "k1.t00.r6": "batch_b",
+      "k1.t01.r1": "batch_a",
+      "k1.t01.r2": "batch_a",
+      "k1.t01.r3": "batch_a",
+      "k1.t01.r4": "batch_b",
+      "k1.t01.r5": "batch_b",
+      "k1.t01.r6": "batch_b",
+      "k1.t03.r1": "batch_a",
+      "k1.t03.r2": "batch_a",
+      "k1.t03.r3": "batch_a",
+      "k1.t03.r4": "batch_b",
+      "k1.t03.r5": "batch_b",
+      "k1.t03.r6": "batch_b",
+      "k1.t05.r1": "batch_a",
+      "k1.t05.r2": "batch_a",
+      "k1.t05.r3": "batch_a",
+      "k1.t05.r4": "batch_b",
+      "k1.t05.r5": "batch_b",
+      "k1.t05.r6": "batch_b",
+      "k1.t15.r1": "batch_a",
+      "k1.t15.r2": "batch_a",
+      "k1.t15.r3": "batch_a",
+      "k1.t15.r4": "batch_b",
+      "k1.t15.r5": "batch_b",
+      "k1.t15.r6": "batch_b"
+    },
+    "sample_to_culture": {
+      "k1.t00.r1": "culture_01",
+      "k1.t00.r2": "culture_02",
+      "k1.t00.r3": "culture_03",
+      "k1.t00.r4": "culture_04",
+      "k1.t00.r5": "culture_05",
+      "k1.t00.r6": "culture_06",
+      "k1.t01.r1": "culture_01",
+      "k1.t01.r2": "culture_02",
+      "k1.t01.r3": "culture_03",
+      "k1.t01.r4": "culture_04",
+      "k1.t01.r5": "culture_05",
+      "k1.t01.r6": "culture_06",
+      "k1.t03.r1": "culture_01",
+      "k1.t03.r2": "culture_02",
+      "k1.t03.r3": "culture_03",
+      "k1.t03.r4": "culture_04",
+      "k1.t03.r5": "culture_05",
+      "k1.t03.r6": "culture_06",
+      "k1.t05.r1": "culture_01",
+      "k1.t05.r2": "culture_02",
+      "k1.t05.r3": "culture_03",
+      "k1.t05.r4": "culture_04",
+      "k1.t05.r5": "culture_05",
+      "k1.t05.r6": "culture_06",
+      "k1.t15.r1": "culture_01",
+      "k1.t15.r2": "culture_02",
+      "k1.t15.r3": "culture_03",
+      "k1.t15.r4": "culture_04",
+      "k1.t15.r5": "culture_05",
+      "k1.t15.r6": "culture_06"
+    },
+    "splits": {
+      "replicate_holdout": [
+        "k1.t01.r5",
+        "k1.t01.r6",
+        "k1.t03.r5",
+        "k1.t03.r6",
+        "k1.t05.r5",
+        "k1.t05.r6"
+      ],
+      "time_holdout": [
+        "k1.t15.r1",
+        "k1.t15.r2",
+        "k1.t15.r3",
+        "k1.t15.r4",
+        "k1.t15.r5",
+        "k1.t15.r6"
+      ],
+      "train": [
+        "k1.t00.r1",
+        "k1.t00.r2",
+        "k1.t00.r3",
+        "k1.t00.r4",
+        "k1.t00.r5",
+        "k1.t00.r6",
+        "k1.t01.r1",
+        "k1.t01.r2",
+        "k1.t01.r3",
+        "k1.t01.r4",
+        "k1.t03.r1",
+        "k1.t03.r2",
+        "k1.t03.r3",
+        "k1.t03.r4",
+        "k1.t05.r1",
+        "k1.t05.r2",
+        "k1.t05.r3",
+        "k1.t05.r4"
+      ]
+    },
+    "technical_groups": {}
+  },
+  "reviewed_at": "2026-12-01T11:00:00+08:00",
+  "reviewer": "maintainer:stage-k-2",
+  "schema": "cytoweave.stage_k.relative_evidence/v1"
+}

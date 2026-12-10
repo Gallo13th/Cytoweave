@@ -1,0 +1,143 @@
+{
+  "arm_ids": [
+    "vehicle",
+    "egf_0p4",
+    "egf_2",
+    "egf_20",
+    "egf_20_mek_inhibitor",
+    "egf_20_erk_inhibitor"
+  ],
+  "attribution": "Self-authored deterministic synthetic panel. No third-party data bytes, spectra, tables or reference curves are included or redistributed.",
+  "biological_block_ids": [
+    "block_1",
+    "block_2",
+    "block_3"
+  ],
+  "calibration": {
+    "file": "calibration.json",
+    "schema": "cytoweave.stage_j.synthetic_calibration/v1",
+    "sha256": "6c5f14093ad65d84eb0c051eadfc680c4eb812ddfd9967cab5de6bf8a4886d7f",
+    "synthetic": true
+  },
+  "candidates": [
+    "J-M0",
+    "J-M1",
+    "J-M2",
+    "J-M3"
+  ],
+  "claims": {
+    "fit_evaluated": false,
+    "g4_evaluated": false,
+    "identify_evaluated": false,
+    "note": "This fixture declares truth for a synthetic rehearsal; it is not an admission report, a fit result or an identification claim.",
+    "real_data": false,
+    "stage": "J-3 generator only"
+  },
+  "counts": {
+    "active_observables": 4,
+    "arms": 6,
+    "biological_blocks": 3,
+    "biological_replicates_per_arm_time": 3,
+    "censored_rows": 292,
+    "exact_rows": 883,
+    "files": 7,
+    "grids": 2,
+    "missing_rows": 49,
+    "observables": 8,
+    "rows": 1224,
+    "samples": 270,
+    "saturated_rows": 0,
+    "total_protein_observables": 4
+  },
+  "created_at": "2026-12-10",
+  "data_provenance": "self_authored_synthetic",
+  "description": "Stage J-3 deterministic synthetic MCF-10A-like EGF panel with fixed declared truth, separately declared second/minute grids, synthetic calibration and a frozen pre-registration.",
+  "files": [
+    {
+      "bytes": 2633,
+      "path": "README.md",
+      "role": "documentation",
+      "schema": null,
+      "sha256": "7d39693c523c4e68bf039b2d5ebe6704ffe1e0d997f0148c2c73b5eca42873f4"
+    },
+    {
+      "bytes": 15247,
+      "path": "calibration.json",
+      "role": "synthetic_calibration",
+      "schema": "cytoweave.stage_j.synthetic_calibration/v1",
+      "sha256": "6c5f14093ad65d84eb0c051eadfc680c4eb812ddfd9967cab5de6bf8a4886d7f"
+    },
+    {
+      "bytes": 13397,
+      "path": "design.json",
+      "role": "design_declaration",
+      "schema": "cytoweave.stage_j.synthetic_design/v1",
+      "sha256": "37850e04c719522a48a7cd2199352ec61edaf11402c975bfbf576723ef233dbf"
+    },
+    {
+      "bytes": 238349,
+      "path": "observations.tsv",
+      "role": "observations",
+      "schema": "cytoweave.stage_j.readings_long/v1",
+      "sha256": "cbc986946daa1c049b5452288339219b9f24589b62a13fb0234815a285dc9db4"
+    },
+    {
+      "bytes": 10184,
+      "path": "parameters.json",
+      "role": "parameter_declaration",
+      "schema": "cytoweave.stage_j.parameters/v1",
+      "sha256": "7b1e83b2638e5101f2c318c21874de839a2ea3c816fe59bd7bfed619c9a77747"
+    },
+    {
+      "bytes": 4144,
+      "path": "preregistration.json",
+      "role": "preregistration",
+      "schema": "cytoweave.stage_j.preregistration/v1",
+      "sha256": "3556aa63bad81d7b796b0962c08e797375bab2575965c323311b8fb3a44bc04f"
+    }
+  ],
+  "fixture_id": "stage_j_synthetic",
+  "fixture_version": "1.0.0",
+  "generating_mechanism": "J-M1",
+  "grid_ids": [
+    "seconds_80",
+    "minutes_12"
+  ],
+  "license": "CC0-1.0",
+  "license_uri": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "network_used": false,
+  "observation_layout": "cytoweave.stage_j.readings_long/v1",
+  "observation_model": {
+    "batch_log_offsets": {
+      "batch_1": 0.035,
+      "batch_2": -0.035
+    },
+    "model_id": "cytoweave.stage_j.observation/lognormal_censored/v1",
+    "sigma": 0.12
+  },
+  "preregistration": {
+    "file": "preregistration.json",
+    "schema": "cytoweave.stage_j.preregistration/v1",
+    "sha256": "3556aa63bad81d7b796b0962c08e797375bab2575965c323311b8fb3a44bc04f",
+    "target_fit_started_at": null
+  },
+  "real_data": false,
+  "root_seed": 72901,
+  "schema": "cytoweave.stage_j.synthetic_fixture/v1",
+  "solver": {
+    "atol": 1e-12,
+    "method": "DOP853",
+    "rtol": 1e-10
+  },
+  "state_ids": [
+    "r",
+    "A",
+    "B",
+    "C"
+  ],
+  "truth": {
+    "gamma": 1.6,
+    "mechanism_id": "J-M1",
+    "parameter_set_digest": "fac5bd92709a18df0407e0b7a6277e89147ba3675e4be43003a8829395170c46"
+  }
+}

@@ -1,0 +1,11 @@
+reaction_id	side	compound_id	role	coefficient
+SYN-R1	reactant	SYN-C1	substrate	1
+SYN-R1	reactant	SYN-C4	currency	1
+SYN-R1	product	SYN-C2	product	1
+SYN-R1	product	SYN-C5	currency	1
+SYN-R2	reactant	SYN-C2	substrate	1
+SYN-R2	product	SYN-C3	product	1
+SYN-R3	reactant	SYN-C3	substrate	1
+SYN-R3	reactant	SYN-C4	currency	1
+SYN-R3	product	SYN-C6	product	1
+SYN-R3	product	SYN-C5	currency	1

@@ -1,0 +1,14 @@
+{
+  "layer": "assay",
+  "records": [
+    {
+      "record_id": "ASSAY-1",
+      "source_class": "assay_protocol"
+    },
+    {
+      "record_id": "ASSAY-2",
+      "source_class": "calibration"
+    }
+  ],
+  "schema": "cytoweave.stage_i.evidence/v1"
+}

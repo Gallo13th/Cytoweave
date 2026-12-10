@@ -1,0 +1,71 @@
+{
+  "approval_digest": "81cb9ee19a13006aa2f5ae1cb6c7d45f8fd28e51ade18c0cd209b41980b31bfa",
+  "approved_at": "2026-12-01T10:00:00+08:00",
+  "approver": "maintainer:stage-k-2",
+  "candidate_ids": [
+    "K-M0",
+    "K-M1",
+    "K-M2",
+    "K-M3",
+    "K-M4",
+    "K-M5",
+    "K-M6",
+    "K-M7"
+  ],
+  "claim_scope": "RELATIVE_ONLY",
+  "data_binding": {
+    "dataset_sha256": "a0dc38075689e4ce611f34967078b80029021dfe8024a9f210202ad33b673bd6",
+    "normalized_panel_sha256": "626505bce4d5f6af243e9a2a5a13bb39505c32e95748013bb1c787dc4dad95aa",
+    "panel_sha256": "9be3bf3cad4e04ab43a4f9698c8a3f2102d838081a090a7801418efcc6c20105",
+    "sample_map_sha256": "6176a45ee4ff2a55c35f50997371cbeb97ed4f440a15fe5815b1a9512968d86e",
+    "source_lock_sha256": "c13b9dd0bb4abecb4cdaf6b796b8fd1a18fd57e834e726f7c5a181492ffb0dee"
+  },
+  "dataset_id": "stage_k_synthetic",
+  "interventions": [
+    {
+      "dose_unit": "ng/mL",
+      "dose_value": 160.0,
+      "intervention_id": "EGF-160ng-per-ml",
+      "kind": "input_event",
+      "role": "stimulation",
+      "target": "EGF"
+    }
+  ],
+  "license": {
+    "license_id": "CC0-1.0",
+    "license_uri": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "redistribution": "allowed",
+    "terms_status": "effective"
+  },
+  "panel_site_keys": [
+    "EGFR_Y1110",
+    "EGFR_Y1172",
+    "SHC1_Y427",
+    "MAPK1_Y187",
+    "MAPK3_Y204",
+    "GAB1_Y659",
+    "PTPN11_Y542",
+    "CBL_Y674",
+    "PLCG1_Y783"
+  ],
+  "question": "Within this single relative HeLa EGF time course, can the preregistered K-M0..K-M7 family discriminate an ERK-negative-feedback structure from feed-forward / adaptation alternatives using relative pY dynamics only?",
+  "request_digest": "d95790eeb272306fe75d45a2958300ee712a532c9d2f0ed4a63f85e405d204bd",
+  "request_id": "stage-k-relative-request-001",
+  "reviewed_at": "2026-12-01T09:00:00+08:00",
+  "reviewer": "maintainer:stage-k-2",
+  "schema": "cytoweave.stage_k.relative_request/v1",
+  "study_context": {
+    "cell_line": "SYNTHETIC",
+    "dose_ng_per_ml": 160.0,
+    "enrichment_method": "SYNTHETIC_R2HaPpY",
+    "stimulus": "EGF",
+    "study_id": "stage_k_synthetic"
+  },
+  "time_window": {
+    "end": 15.0,
+    "min_time_points": 5,
+    "origin": "stimulation_start",
+    "start": 0.0,
+    "unit": "min"
+  }
+}

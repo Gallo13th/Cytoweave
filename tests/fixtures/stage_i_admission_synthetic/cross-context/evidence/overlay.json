@@ -1,0 +1,21 @@
+{
+  "parameters": [
+    {
+      "parameter_id": "kAB",
+      "provenance": "fitted"
+    },
+    {
+      "parameter_id": "dA",
+      "provenance": "known"
+    },
+    {
+      "parameter_id": "gamma",
+      "provenance": "fixed_assumption"
+    },
+    {
+      "parameter_id": "qA",
+      "provenance": "external_measurement"
+    }
+  ],
+  "schema": "cytoweave.stage_i.overlay/v1"
+}

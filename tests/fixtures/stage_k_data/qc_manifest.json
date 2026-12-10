@@ -1,0 +1,1134 @@
+{
+  "aggregation": {
+    "missing_reasons": [
+      "empty_intensity_cell",
+      "mixed_censored_limits_no_single_limit",
+      "mixed_missing_reasons_no_limit",
+      "nonfinite_intensity_no_reported_limit",
+      "nonpositive_intensity_no_reported_limit",
+      "site_not_reported_for_sample",
+      "unavailable_intensity_marker",
+      "zero_intensity_no_reported_limit"
+    ],
+    "note": "Per sample and site key, the site intensity is the maximum positive peptide intensity. Multiple charge-state rows carrying the same intensity therefore never double-count; the ledger keeps peptide-row, positive-reading and distinct-intensity counts for traceability.",
+    "relative_statuses": [
+      "baseline_missing",
+      "censored_not_imputed",
+      "observed"
+    ],
+    "rule": "max_of_positive_peptide_intensities",
+    "source_rows_recorded": true,
+    "statuses": [
+      "left_censored",
+      "missing_unknown",
+      "observed",
+      "right_censored"
+    ],
+    "unavailable_markers": [
+      "-",
+      "n/a",
+      "na",
+      "nan",
+      "nd",
+      "none",
+      "null"
+    ]
+  },
+  "baseline": {
+    "cross_study_stitching": false,
+    "matched_on": [
+      "study",
+      "cell_line",
+      "enrichment_method",
+      "replicate"
+    ],
+    "origin_condition": "untreated",
+    "origin_time_min": 0,
+    "strategy": "per_replicate_matched_untreated"
+  },
+  "claim_scope": "RELATIVE_ONLY",
+  "claims": {
+    "absolute_concentration": false,
+    "claim_scope": "RELATIVE_ONLY",
+    "gauge_is_physical_calibration": false,
+    "network_used": false,
+    "note": "K-1 emits relative log2 panel observations only. It is not a G4 admission, a fit, an identification or a discovery claim; absolute kinetics, occupancy and flux remain out of scope.",
+    "occupancy_or_stoichiometry": false,
+    "protein_adjusted": false,
+    "real_data": false
+  },
+  "counts": {
+    "duplicate_charge_rows": 0,
+    "exclusion_rows": 5,
+    "panel_auxiliary_members": 1,
+    "panel_baseline_missing": 4,
+    "panel_cells": 270,
+    "panel_censored_not_imputed": 0,
+    "panel_members": 9,
+    "panel_missing_unknown": 6,
+    "panel_observed": 264,
+    "panel_relative_observed": 260,
+    "panel_required_members": 8,
+    "peptide_rows_accepted_pY": 389,
+    "peptide_rows_censored": 0,
+    "peptide_rows_excluded_non_pY": 30,
+    "peptide_rows_missing": 5,
+    "peptide_rows_observed": 384,
+    "peptide_rows_read": 419,
+    "replicates": 6,
+    "sample_key_ignored_rows": 4,
+    "samples": 30,
+    "site_observation_rows": 330,
+    "site_sample_cells": 330,
+    "site_sample_cells_censored": 0,
+    "site_sample_cells_missing_unknown": 6,
+    "site_sample_cells_observed": 324,
+    "time_points": 5,
+    "unique_non_pY_sites": 1,
+    "unique_sites_accepted_pY": 11,
+    "unique_sites_all_residues": 12
+  },
+  "evidence": {
+    "bytes": null,
+    "evidence_id": "stage_k_synthetic",
+    "file_name": null,
+    "kind": "synthetic",
+    "path": null,
+    "real_data": false,
+    "sha256": null,
+    "sheets": {
+      "peptides": "9 pept - EGF temporal R2HaPpY",
+      "sample_key": "sample key",
+      "sites_inventory": "9 sites - EGF temporal R2HaPpY"
+    }
+  },
+  "gauge": {
+    "edge": "shared_untreated_origin_per_replicate",
+    "gauge_id": "cytoweave.stage_k.gauge/untreated_origin/v1",
+    "origin": "matched_untreated_log2_center_zero",
+    "physical_calibration": false,
+    "semantics": "y[s,i] = a[s,i] - b[s,g(i)] with a = log2(intensity) and b = the matched untreated log2 intensity of the same replicate. The untreated origin is fixed at zero and only relative log ratios are defined; the gauge fixes scale up to a declared reference gain and is not a physical calibration, absolute concentration, occupancy, stoichiometry or flux.",
+    "unit": "log2_relative_intensity"
+  },
+  "linear_range_qc": {
+    "in_range_mask": null,
+    "note": "Dataset EV2 is an author-processed table with no per-input peptide intensity series, so K-1 cannot verify relative linearity or a response-scale gauge gain. The K-2 CALIBRATION/LINEAR_RANGE_QC sub-item must adjudicate this or return NO_GO; K-1 never pretends the panel is IN_RANGE.",
+    "per_input_series_available": false,
+    "required_by": "CALIBRATION/LINEAR_RANGE_QC",
+    "status": "NOT_EVALUATED_AT_K1"
+  },
+  "missingness": {
+    "by_sample": {
+      "k1.t00.r1": {
+        "missing_unknown": 1,
+        "observed": 10,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 1
+        }
+      },
+      "k1.t00.r2": {
+        "missing_unknown": 0,
+        "observed": 11,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 0
+        }
+      },
+      "k1.t00.r3": {
+        "missing_unknown": 0,
+        "observed": 11,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 0
+        }
+      },
+      "k1.t00.r4": {
+        "missing_unknown": 0,
+        "observed": 11,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 0
+        }
+      },
+      "k1.t00.r5": {
+        "missing_unknown": 0,
+        "observed": 11,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 0
+        }
+      },
+      "k1.t00.r6": {
+        "missing_unknown": 0,
+        "observed": 11,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 0
+        }
+      },
+      "k1.t01.r1": {
+        "missing_unknown": 0,
+        "observed": 11,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 0
+        }
+      },
+      "k1.t01.r2": {
+        "missing_unknown": 0,
+        "observed": 11,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 0
+        }
+      },
+      "k1.t01.r3": {
+        "missing_unknown": 1,
+        "observed": 10,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 1,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 0
+        }
+      },
+      "k1.t01.r4": {
+        "missing_unknown": 0,
+        "observed": 11,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 0
+        }
+      },
+      "k1.t01.r5": {
+        "missing_unknown": 0,
+        "observed": 11,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 0
+        }
+      },
+      "k1.t01.r6": {
+        "missing_unknown": 0,
+        "observed": 11,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 0
+        }
+      },
+      "k1.t03.r1": {
+        "missing_unknown": 0,
+        "observed": 11,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 0
+        }
+      },
+      "k1.t03.r2": {
+        "missing_unknown": 0,
+        "observed": 11,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 0
+        }
+      },
+      "k1.t03.r3": {
+        "missing_unknown": 0,
+        "observed": 11,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 0
+        }
+      },
+      "k1.t03.r4": {
+        "missing_unknown": 1,
+        "observed": 10,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 1,
+          "zero_intensity_no_reported_limit": 0
+        }
+      },
+      "k1.t03.r5": {
+        "missing_unknown": 0,
+        "observed": 11,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 0
+        }
+      },
+      "k1.t03.r6": {
+        "missing_unknown": 0,
+        "observed": 11,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 0
+        }
+      },
+      "k1.t05.r1": {
+        "missing_unknown": 0,
+        "observed": 11,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 0
+        }
+      },
+      "k1.t05.r2": {
+        "missing_unknown": 1,
+        "observed": 10,
+        "reasons": {
+          "empty_intensity_cell": 1,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 0
+        }
+      },
+      "k1.t05.r3": {
+        "missing_unknown": 0,
+        "observed": 11,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 0
+        }
+      },
+      "k1.t05.r4": {
+        "missing_unknown": 0,
+        "observed": 11,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 0
+        }
+      },
+      "k1.t05.r5": {
+        "missing_unknown": 0,
+        "observed": 11,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 0
+        }
+      },
+      "k1.t05.r6": {
+        "missing_unknown": 0,
+        "observed": 11,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 0
+        }
+      },
+      "k1.t15.r1": {
+        "missing_unknown": 0,
+        "observed": 11,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 0
+        }
+      },
+      "k1.t15.r2": {
+        "missing_unknown": 1,
+        "observed": 10,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 1,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 0
+        }
+      },
+      "k1.t15.r3": {
+        "missing_unknown": 0,
+        "observed": 11,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 0
+        }
+      },
+      "k1.t15.r4": {
+        "missing_unknown": 0,
+        "observed": 11,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 0
+        }
+      },
+      "k1.t15.r5": {
+        "missing_unknown": 1,
+        "observed": 10,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 1
+        }
+      },
+      "k1.t15.r6": {
+        "missing_unknown": 0,
+        "observed": 11,
+        "reasons": {
+          "empty_intensity_cell": 0,
+          "mixed_censored_limits_no_single_limit": 0,
+          "mixed_missing_reasons_no_limit": 0,
+          "nonfinite_intensity_no_reported_limit": 0,
+          "nonpositive_intensity_no_reported_limit": 0,
+          "site_not_reported_for_sample": 0,
+          "unavailable_intensity_marker": 0,
+          "zero_intensity_no_reported_limit": 0
+        }
+      }
+    },
+    "reason_counts": {
+      "empty_intensity_cell": 1,
+      "mixed_censored_limits_no_single_limit": 0,
+      "mixed_missing_reasons_no_limit": 0,
+      "nonfinite_intensity_no_reported_limit": 0,
+      "nonpositive_intensity_no_reported_limit": 1,
+      "site_not_reported_for_sample": 1,
+      "unavailable_intensity_marker": 1,
+      "zero_intensity_no_reported_limit": 2
+    },
+    "relative_missing_reason_counts": {
+      "empty_intensity_cell": 1,
+      "mixed_censored_limits_no_single_limit": 0,
+      "mixed_missing_reasons_no_limit": 0,
+      "nonfinite_intensity_no_reported_limit": 0,
+      "nonpositive_intensity_no_reported_limit": 1,
+      "site_not_reported_for_sample": 1,
+      "unavailable_intensity_marker": 1,
+      "zero_intensity_no_reported_limit": 6
+    },
+    "relative_status_counts": {
+      "baseline_missing": 4,
+      "censored_not_imputed": 0,
+      "missing_unknown": 6,
+      "observed": 260
+    },
+    "status_counts": {
+      "missing_unknown": 6,
+      "observed": 324
+    }
+  },
+  "normalization": {
+    "author_normalization_preserved": true,
+    "descriptive_log2_center_by_sample": {
+      "k1.t00.r1": {
+        "median_log2": 13.080194,
+        "n_observed": 10
+      },
+      "k1.t00.r2": {
+        "median_log2": 13.206099,
+        "n_observed": 11
+      },
+      "k1.t00.r3": {
+        "median_log2": 13.273213,
+        "n_observed": 11
+      },
+      "k1.t00.r4": {
+        "median_log2": 13.337343,
+        "n_observed": 11
+      },
+      "k1.t00.r5": {
+        "median_log2": 13.398744,
+        "n_observed": 11
+      },
+      "k1.t00.r6": {
+        "median_log2": 13.457637,
+        "n_observed": 11
+      },
+      "k1.t01.r1": {
+        "median_log2": 14.135709,
+        "n_observed": 11
+      },
+      "k1.t01.r2": {
+        "median_log2": 14.206099,
+        "n_observed": 11
+      },
+      "k1.t01.r3": {
+        "median_log2": 14.349214,
+        "n_observed": 10
+      },
+      "k1.t01.r4": {
+        "median_log2": 14.337343,
+        "n_observed": 11
+      },
+      "k1.t01.r5": {
+        "median_log2": 14.398744,
+        "n_observed": 11
+      },
+      "k1.t01.r6": {
+        "median_log2": 14.457637,
+        "n_observed": 11
+      },
+      "k1.t03.r1": {
+        "median_log2": 15.135709,
+        "n_observed": 11
+      },
+      "k1.t03.r2": {
+        "median_log2": 15.206099,
+        "n_observed": 11
+      },
+      "k1.t03.r3": {
+        "median_log2": 15.273213,
+        "n_observed": 11
+      },
+      "k1.t03.r4": {
+        "median_log2": 15.205826,
+        "n_observed": 10
+      },
+      "k1.t03.r5": {
+        "median_log2": 15.398744,
+        "n_observed": 11
+      },
+      "k1.t03.r6": {
+        "median_log2": 15.457637,
+        "n_observed": 11
+      },
+      "k1.t05.r1": {
+        "median_log2": 15.720672,
+        "n_observed": 11
+      },
+      "k1.t05.r2": {
+        "median_log2": 15.867063,
+        "n_observed": 10
+      },
+      "k1.t05.r3": {
+        "median_log2": 15.858175,
+        "n_observed": 11
+      },
+      "k1.t05.r4": {
+        "median_log2": 15.922306,
+        "n_observed": 11
+      },
+      "k1.t05.r5": {
+        "median_log2": 15.983706,
+        "n_observed": 11
+      },
+      "k1.t05.r6": {
+        "median_log2": 16.0426,
+        "n_observed": 11
+      },
+      "k1.t15.r1": {
+        "median_log2": 17.135709,
+        "n_observed": 11
+      },
+      "k1.t15.r2": {
+        "median_log2": 17.074581,
+        "n_observed": 10
+      },
+      "k1.t15.r3": {
+        "median_log2": 17.273213,
+        "n_observed": 11
+      },
+      "k1.t15.r4": {
+        "median_log2": 17.337343,
+        "n_observed": 11
+      },
+      "k1.t15.r5": {
+        "median_log2": 17.474745,
+        "n_observed": 10
+      },
+      "k1.t15.r6": {
+        "median_log2": 17.457637,
+        "n_observed": 11
+      }
+    },
+    "protocol": "max_of_positive_peptide_intensities -> log2 -> subtract matched untreated log2 baseline. EV2 is already an author median-normalized relative intensity table: no second global median correction, no batch correction and no protein adjustment are applied.",
+    "second_global_median_correction_applied": false
+  },
+  "panel": {
+    "auxiliary_members": 1,
+    "by_site_key": {
+      "P00533_Y1110": {
+        "baseline_missing": 0,
+        "cells": 30,
+        "censored_not_imputed": 0,
+        "conditions_below_minimum": [],
+        "gene": "EGFR",
+        "minimum_observations_met": true,
+        "minimum_observations_per_condition": 3,
+        "missing_unknown": 0,
+        "observed": 30,
+        "observed_by_time_min": {
+          "0": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "1": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "15": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "3": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "5": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          }
+        },
+        "observed_gene": "EGFR",
+        "panel_id": "K1-P01",
+        "relative_observed": 30,
+        "role": "required"
+      },
+      "P00533_Y1172": {
+        "baseline_missing": 0,
+        "cells": 30,
+        "censored_not_imputed": 0,
+        "conditions_below_minimum": [],
+        "gene": "EGFR",
+        "minimum_observations_met": true,
+        "minimum_observations_per_condition": 3,
+        "missing_unknown": 1,
+        "observed": 29,
+        "observed_by_time_min": {
+          "0": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "1": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "15": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "3": {
+            "missing_unknown": 1,
+            "observed": 5,
+            "relative_observed": 5
+          },
+          "5": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          }
+        },
+        "observed_gene": "EGFR",
+        "panel_id": "K1-P02",
+        "relative_observed": 29,
+        "role": "required"
+      },
+      "P19174_Y783": {
+        "baseline_missing": 4,
+        "cells": 30,
+        "censored_not_imputed": 0,
+        "conditions_below_minimum": [],
+        "gene": "PLCG1",
+        "minimum_observations_met": true,
+        "minimum_observations_per_condition": 3,
+        "missing_unknown": 1,
+        "observed": 29,
+        "observed_by_time_min": {
+          "0": {
+            "missing_unknown": 1,
+            "observed": 5,
+            "relative_observed": 5
+          },
+          "1": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 5
+          },
+          "15": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 5
+          },
+          "3": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 5
+          },
+          "5": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 5
+          }
+        },
+        "observed_gene": "PLCG1",
+        "panel_id": "K1-P09",
+        "relative_observed": 25,
+        "role": "auxiliary"
+      },
+      "P22681_Y674": {
+        "baseline_missing": 0,
+        "cells": 30,
+        "censored_not_imputed": 0,
+        "conditions_below_minimum": [],
+        "gene": "CBL",
+        "minimum_observations_met": true,
+        "minimum_observations_per_condition": 3,
+        "missing_unknown": 1,
+        "observed": 29,
+        "observed_by_time_min": {
+          "0": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "1": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "15": {
+            "missing_unknown": 1,
+            "observed": 5,
+            "relative_observed": 5
+          },
+          "3": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "5": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          }
+        },
+        "observed_gene": "CBL",
+        "panel_id": "K1-P08",
+        "relative_observed": 29,
+        "role": "required"
+      },
+      "P27361_Y204": {
+        "baseline_missing": 0,
+        "cells": 30,
+        "censored_not_imputed": 0,
+        "conditions_below_minimum": [],
+        "gene": "MAPK3",
+        "minimum_observations_met": true,
+        "minimum_observations_per_condition": 3,
+        "missing_unknown": 0,
+        "observed": 30,
+        "observed_by_time_min": {
+          "0": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "1": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "15": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "3": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "5": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          }
+        },
+        "observed_gene": "MAPK3",
+        "panel_id": "K1-P05",
+        "relative_observed": 30,
+        "role": "required"
+      },
+      "P28482_Y187": {
+        "baseline_missing": 0,
+        "cells": 30,
+        "censored_not_imputed": 0,
+        "conditions_below_minimum": [],
+        "gene": "MAPK1",
+        "minimum_observations_met": true,
+        "minimum_observations_per_condition": 3,
+        "missing_unknown": 1,
+        "observed": 29,
+        "observed_by_time_min": {
+          "0": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "1": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "15": {
+            "missing_unknown": 1,
+            "observed": 5,
+            "relative_observed": 5
+          },
+          "3": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "5": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          }
+        },
+        "observed_gene": "MAPK1",
+        "panel_id": "K1-P04",
+        "relative_observed": 29,
+        "role": "required"
+      },
+      "P29353_Y427": {
+        "baseline_missing": 0,
+        "cells": 30,
+        "censored_not_imputed": 0,
+        "conditions_below_minimum": [],
+        "gene": "SHC1",
+        "minimum_observations_met": true,
+        "minimum_observations_per_condition": 3,
+        "missing_unknown": 0,
+        "observed": 30,
+        "observed_by_time_min": {
+          "0": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "1": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "15": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "3": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "5": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          }
+        },
+        "observed_gene": "SHC1",
+        "panel_id": "K1-P03",
+        "relative_observed": 30,
+        "role": "required"
+      },
+      "Q06124_Y542": {
+        "baseline_missing": 0,
+        "cells": 30,
+        "censored_not_imputed": 0,
+        "conditions_below_minimum": [],
+        "gene": "PTPN11",
+        "minimum_observations_met": true,
+        "minimum_observations_per_condition": 3,
+        "missing_unknown": 1,
+        "observed": 29,
+        "observed_by_time_min": {
+          "0": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "1": {
+            "missing_unknown": 1,
+            "observed": 5,
+            "relative_observed": 5
+          },
+          "15": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "3": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "5": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          }
+        },
+        "observed_gene": "PTPN11",
+        "panel_id": "K1-P07",
+        "relative_observed": 29,
+        "role": "required"
+      },
+      "Q13480_Y659": {
+        "baseline_missing": 0,
+        "cells": 30,
+        "censored_not_imputed": 0,
+        "conditions_below_minimum": [],
+        "gene": "GAB1",
+        "minimum_observations_met": true,
+        "minimum_observations_per_condition": 3,
+        "missing_unknown": 1,
+        "observed": 29,
+        "observed_by_time_min": {
+          "0": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "1": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "15": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "3": {
+            "missing_unknown": 0,
+            "observed": 6,
+            "relative_observed": 6
+          },
+          "5": {
+            "missing_unknown": 1,
+            "observed": 5,
+            "relative_observed": 5
+          }
+        },
+        "observed_gene": "GAB1",
+        "panel_id": "K1-P06",
+        "relative_observed": 29,
+        "role": "required"
+      }
+    },
+    "members": 9,
+    "panel_id": "stage_k_relative_panel_v1",
+    "required_completeness": true,
+    "required_members": 8,
+    "required_sites_present": 8
+  },
+  "parser": {
+    "id": "cytoweave.stage_k.ev2_parser/v1",
+    "network_used": false,
+    "version": "1.0.0"
+  },
+  "protein_adjusted": false,
+  "samples": {
+    "baseline_strategy": "per_replicate_matched_untreated",
+    "count": 30,
+    "grid": {
+      "conditions": [
+        "untreated",
+        "EGF1min",
+        "EGF3min",
+        "EGF5min",
+        "EGF15min"
+      ],
+      "replicates": [
+        "rep1",
+        "rep2",
+        "rep3",
+        "rep4",
+        "rep5",
+        "rep6"
+      ],
+      "time_points_min": [
+        0,
+        1,
+        3,
+        5,
+        15
+      ]
+    },
+    "ignored_sample_key_rows": 4,
+    "policy_id": "stage_k_synthetic"
+  },
+  "schema": "cytoweave.stage_k.qc_manifest/v1",
+  "sensitivity": {
+    "feimac": {
+      "evaluated": false,
+      "independent_replicates": false,
+      "note": "FeIMAC (worksheet 8) is a sensitivity-only measurement; its samples overlap the R2HaPpY samples and are never counted as independent replicates.",
+      "used_in_main_dataset": false
+    }
+  }
+}

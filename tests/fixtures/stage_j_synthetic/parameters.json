@@ -1,0 +1,539 @@
+{
+  "candidate_descriptions": {
+    "J-M0": {
+      "description": "Feed-forward EGF->r->A->B->C chain with constant first-order deactivation.",
+      "stage_i_analogue": "M0"
+    },
+    "J-M1": {
+      "description": "Instantaneous ERK-activity negative feedback onto effective RAF activation.",
+      "stage_i_analogue": "M1"
+    },
+    "J-M2": {
+      "description": "EGF-opened receptor adaptation as an alternative upstream mechanism.",
+      "stage_i_analogue": "M2"
+    },
+    "J-M3": {
+      "description": "ERK self-limiting deactivation as an alternative downstream mechanism.",
+      "stage_i_analogue": "M3"
+    }
+  },
+  "candidate_free_parameters": {
+    "J-M0": [
+      "ku",
+      "dr",
+      "kA",
+      "dA",
+      "kB",
+      "dB",
+      "kC",
+      "dC"
+    ],
+    "J-M1": [
+      "ku",
+      "dr",
+      "kA",
+      "dA",
+      "kB",
+      "dB",
+      "kC",
+      "dC",
+      "gamma"
+    ],
+    "J-M2": [
+      "ku",
+      "dr",
+      "kA",
+      "dA",
+      "kB",
+      "dB",
+      "kC",
+      "dC",
+      "lambda"
+    ],
+    "J-M3": [
+      "ku",
+      "dr",
+      "kA",
+      "dA",
+      "kB",
+      "dB",
+      "kC",
+      "dC",
+      "delta"
+    ]
+  },
+  "candidate_parameter_bounds": {
+    "J-M0": [
+      [
+        "ku",
+        0.001,
+        0.5
+      ],
+      [
+        "dr",
+        0.001,
+        0.5
+      ],
+      [
+        "kA",
+        0.001,
+        1.0
+      ],
+      [
+        "dA",
+        0.001,
+        0.5
+      ],
+      [
+        "kB",
+        0.001,
+        1.0
+      ],
+      [
+        "dB",
+        0.001,
+        0.5
+      ],
+      [
+        "kC",
+        0.001,
+        1.0
+      ],
+      [
+        "dC",
+        0.001,
+        0.5
+      ]
+    ],
+    "J-M1": [
+      [
+        "ku",
+        0.001,
+        0.5
+      ],
+      [
+        "dr",
+        0.001,
+        0.5
+      ],
+      [
+        "kA",
+        0.001,
+        1.0
+      ],
+      [
+        "dA",
+        0.001,
+        0.5
+      ],
+      [
+        "kB",
+        0.001,
+        1.0
+      ],
+      [
+        "dB",
+        0.001,
+        0.5
+      ],
+      [
+        "kC",
+        0.001,
+        1.0
+      ],
+      [
+        "dC",
+        0.001,
+        0.5
+      ],
+      [
+        "gamma",
+        0.0,
+        20.0
+      ]
+    ],
+    "J-M2": [
+      [
+        "ku",
+        0.001,
+        0.5
+      ],
+      [
+        "dr",
+        0.001,
+        0.5
+      ],
+      [
+        "kA",
+        0.001,
+        1.0
+      ],
+      [
+        "dA",
+        0.001,
+        0.5
+      ],
+      [
+        "kB",
+        0.001,
+        1.0
+      ],
+      [
+        "dB",
+        0.001,
+        0.5
+      ],
+      [
+        "kC",
+        0.001,
+        1.0
+      ],
+      [
+        "dC",
+        0.001,
+        0.5
+      ],
+      [
+        "lambda",
+        0.0,
+        3.0
+      ]
+    ],
+    "J-M3": [
+      [
+        "ku",
+        0.001,
+        0.5
+      ],
+      [
+        "dr",
+        0.001,
+        0.5
+      ],
+      [
+        "kA",
+        0.001,
+        1.0
+      ],
+      [
+        "dA",
+        0.001,
+        0.5
+      ],
+      [
+        "kB",
+        0.001,
+        1.0
+      ],
+      [
+        "dB",
+        0.001,
+        0.5
+      ],
+      [
+        "kC",
+        0.001,
+        1.0
+      ],
+      [
+        "dC",
+        0.001,
+        0.5
+      ],
+      [
+        "delta",
+        0.0,
+        5.0
+      ]
+    ]
+  },
+  "generating_truth": {
+    "mechanism_id": "J-M1",
+    "parameter_set_digest": "fac5bd92709a18df0407e0b7a6277e89147ba3675e4be43003a8829395170c46"
+  },
+  "initial_states": {
+    "A": 0.0,
+    "B": 0.0,
+    "C": 0.0,
+    "r": 0.0
+  },
+  "input_parameters": [
+    "ec50_nM",
+    "hill"
+  ],
+  "intervention_efficacy": {
+    "q_ERK": {
+      "description": "Fraction of active ERK catalytic drive retained under ERK inhibition; applies to C_eff only, not to the pERK phospho-abundance readout.",
+      "lower": 0.0,
+      "unit": "1",
+      "upper": 1.0
+    },
+    "q_MEK": {
+      "description": "Fraction of the declared B->C catalytic drive retained under MEK inhibition.",
+      "lower": 0.0,
+      "unit": "1",
+      "upper": 1.0
+    }
+  },
+  "mechanism_parameters": {
+    "J-M0": [],
+    "J-M1": [
+      "gamma"
+    ],
+    "J-M2": [
+      "lambda"
+    ],
+    "J-M3": [
+      "delta"
+    ]
+  },
+  "mechanism_terms": {
+    "J-M0": [],
+    "J-M1": [
+      {
+        "coefficient_parameter": "gamma",
+        "description": "Effective RAF activation kA*r is divided by 1+gamma*C_eff.",
+        "kind": "activation_division",
+        "state_id": "A",
+        "term_id": "raf_activation_feedback_division"
+      }
+    ],
+    "J-M2": [
+      {
+        "coefficient_parameter": "lambda",
+        "description": "EGF-opened receptor adaptation adds lambda*g(u)*r to receptor deactivation.",
+        "kind": "deactivation_addition",
+        "state_id": "r",
+        "term_id": "receptor_adaptation_rate_add"
+      }
+    ],
+    "J-M3": [
+      {
+        "coefficient_parameter": "delta",
+        "description": "Effective ERK self-limitation adds delta*C*C to ERK deactivation.",
+        "kind": "deactivation_self",
+        "state_id": "C",
+        "term_id": "erk_self_limiting_deactivation"
+      }
+    ]
+  },
+  "parameter_set_id": "stage_j_mcf10a_egf_erk_v1",
+  "parameters": [
+    {
+      "description": "Receptor activation rate at unit dose-response, ku*g(u), applied to (1-r).",
+      "lower": 0.001,
+      "mechanism_id": null,
+      "name": "ku",
+      "role": "shared_kinetic",
+      "truth": 0.06,
+      "unit": "s^-1",
+      "upper": 0.5
+    },
+    {
+      "description": "Constant receptor deactivation rate; J-M2 adds lambda*g(u) to it.",
+      "lower": 0.001,
+      "mechanism_id": null,
+      "name": "dr",
+      "role": "shared_kinetic",
+      "truth": 0.04,
+      "unit": "s^-1",
+      "upper": 0.5
+    },
+    {
+      "description": "Effective RAF activation rate driven by r; J-M1 divides it by 1+gamma*C_eff.",
+      "lower": 0.001,
+      "mechanism_id": null,
+      "name": "kA",
+      "role": "shared_kinetic",
+      "truth": 0.1,
+      "unit": "s^-1",
+      "upper": 1.0
+    },
+    {
+      "description": "Constant active-RAF deactivation rate.",
+      "lower": 0.001,
+      "mechanism_id": null,
+      "name": "dA",
+      "role": "shared_kinetic",
+      "truth": 0.03,
+      "unit": "s^-1",
+      "upper": 0.5
+    },
+    {
+      "description": "MEK activation rate driven by A.",
+      "lower": 0.001,
+      "mechanism_id": null,
+      "name": "kB",
+      "role": "shared_kinetic",
+      "truth": 0.15,
+      "unit": "s^-1",
+      "upper": 1.0
+    },
+    {
+      "description": "Constant active-MEK deactivation rate.",
+      "lower": 0.001,
+      "mechanism_id": null,
+      "name": "dB",
+      "role": "shared_kinetic",
+      "truth": 0.04,
+      "unit": "s^-1",
+      "upper": 0.5
+    },
+    {
+      "description": "ERK activation rate driven by B, scaled by the MEK-inhibitor efficacy q_MEK.",
+      "lower": 0.001,
+      "mechanism_id": null,
+      "name": "kC",
+      "role": "shared_kinetic",
+      "truth": 0.2,
+      "unit": "s^-1",
+      "upper": 1.0
+    },
+    {
+      "description": "Constant active-ERK deactivation rate; J-M3 adds delta*C to it.",
+      "lower": 0.001,
+      "mechanism_id": null,
+      "name": "dC",
+      "role": "shared_kinetic",
+      "truth": 0.05,
+      "unit": "s^-1",
+      "upper": 0.5
+    },
+    {
+      "description": "Declared EGF half-maximal concentration of the bounded dose-response g(u).",
+      "lower": 0.05,
+      "mechanism_id": null,
+      "name": "ec50_nM",
+      "role": "input",
+      "truth": 1.5,
+      "unit": "nM",
+      "upper": 100.0
+    },
+    {
+      "description": "Declared Hill exponent of the bounded dose-response g(u).",
+      "lower": 0.5,
+      "mechanism_id": null,
+      "name": "hill",
+      "role": "input",
+      "truth": 2.0,
+      "unit": "1",
+      "upper": 4.0
+    },
+    {
+      "description": "J-M1 RAF negative-feedback coefficient: activation divided by 1+gamma*C_eff.",
+      "lower": 0.0,
+      "mechanism_id": "J-M1",
+      "name": "gamma",
+      "role": "mechanism",
+      "truth": 1.6,
+      "unit": "1",
+      "upper": 20.0
+    },
+    {
+      "description": "J-M2 EGF-opened receptor adaptation gain: deactivation dr+lambda*g(u).",
+      "lower": 0.0,
+      "mechanism_id": "J-M2",
+      "name": "lambda",
+      "role": "mechanism",
+      "truth": 0.3,
+      "unit": "s^-1",
+      "upper": 3.0
+    },
+    {
+      "description": "J-M3 ERK self-limiting coefficient: deactivation dC+delta*C.",
+      "lower": 0.0,
+      "mechanism_id": "J-M3",
+      "name": "delta",
+      "role": "mechanism",
+      "truth": 0.9,
+      "unit": "s^-1",
+      "upper": 5.0
+    }
+  ],
+  "rate_unit": "s^-1",
+  "reduction_rule": "gamma=0, lambda=0 or delta=0 reduces the candidate exactly to J-M0",
+  "schema": "cytoweave.stage_j.parameters/v1",
+  "shared_kinetic_parameters": [
+    "ku",
+    "dr",
+    "kA",
+    "dA",
+    "kB",
+    "dB",
+    "kC",
+    "dC"
+  ],
+  "state_ids": [
+    "r",
+    "A",
+    "B",
+    "C"
+  ],
+  "state_unit": "1",
+  "time_unit": "s",
+  "truth_sets": {
+    "J-M0": {
+      "mechanism_id": "J-M0",
+      "values": {
+        "dA": 0.03,
+        "dB": 0.04,
+        "dC": 0.05,
+        "dr": 0.04,
+        "ec50_nM": 1.5,
+        "hill": 2.0,
+        "kA": 0.1,
+        "kB": 0.15,
+        "kC": 0.2,
+        "ku": 0.06
+      }
+    },
+    "J-M1": {
+      "mechanism_id": "J-M1",
+      "values": {
+        "dA": 0.03,
+        "dB": 0.04,
+        "dC": 0.05,
+        "dr": 0.04,
+        "ec50_nM": 1.5,
+        "gamma": 1.6,
+        "hill": 2.0,
+        "kA": 0.1,
+        "kB": 0.15,
+        "kC": 0.2,
+        "ku": 0.06
+      }
+    },
+    "J-M2": {
+      "mechanism_id": "J-M2",
+      "values": {
+        "dA": 0.03,
+        "dB": 0.04,
+        "dC": 0.05,
+        "dr": 0.04,
+        "ec50_nM": 1.5,
+        "hill": 2.0,
+        "kA": 0.1,
+        "kB": 0.15,
+        "kC": 0.2,
+        "ku": 0.06,
+        "lambda": 0.3
+      }
+    },
+    "J-M3": {
+      "mechanism_id": "J-M3",
+      "values": {
+        "dA": 0.03,
+        "dB": 0.04,
+        "dC": 0.05,
+        "delta": 0.9,
+        "dr": 0.04,
+        "ec50_nM": 1.5,
+        "hill": 2.0,
+        "kA": 0.1,
+        "kB": 0.15,
+        "kC": 0.2,
+        "ku": 0.06
+      }
+    }
+  }
+}

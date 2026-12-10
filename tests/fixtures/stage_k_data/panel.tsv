@@ -1,0 +1,10 @@
+panel_id	gene	accession	residue	position	role	site_key	design_use	caveat
+K1-P01	EGFR	P00533	Y	1110	required	P00533_Y1110	required receptor pY proxy (independent site, one of two)	Neither EGFR site yields a membrane/endosomal fraction or absolute activity.
+K1-P02	EGFR	P00533	Y	1172	required	P00533_Y1172	required receptor pY proxy (independent site, one of two)	Neither EGFR site yields a membrane/endosomal fraction or absolute activity.
+K1-P03	SHC1	P29353	Y	427	required	P29353_Y427	required proximal adaptor pY proxy	SHC1 phosphorylation is not the GRB2:SOS recruitment amount.
+K1-P04	MAPK1	P28482	Y	187	required	P28482_Y187	required ERK terminal-response proxy (MAPK1 member)	A single pY readout does not determine dual-site phosphorylation or catalytic activity.
+K1-P05	MAPK3	P27361	Y	204	required	P27361_Y204	required ERK terminal-response proxy (MAPK3 member)	A single pY readout does not determine dual-site phosphorylation or catalytic activity.
+K1-P06	GAB1	Q13480	Y	659	required	Q13480_Y659	conditionally required GAB1/SHP2 candidate proxy	One GAB1 site and SHP2 phosphorylation do not prove dual-site docking or phosphatase activity.
+K1-P07	PTPN11	Q06124	Y	542	required	Q06124_Y542	conditionally required SHP2 candidate proxy	One SHP2 site does not prove phosphatase activity or positive-loop closure.
+K1-P08	CBL	P22681	Y	674	required	P22681_Y674	conditionally required CBL candidate proxy	Only constrains CBL-related relative response, not E3 activity, receptor ubiquitination or degradation.
+K1-P09	PLCG1	P19174	Y	783	auxiliary	P19174_Y783	frozen auxiliary proximal-branch readout	Excluded from the RAF feedback primary score; failure blocks only its dependent claims.

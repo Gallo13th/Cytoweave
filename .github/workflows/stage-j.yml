@@ -1,0 +1,108 @@
+name: Stage J
+
+on:
+  push:
+    paths:
+      - "src/cytoweave/stage_j_*.py"
+      - "src/cytoweave/__init__.py"
+      - "tools/data/stage_j_acquire.py"
+      - "tools/verify/verify_stage_j_*.py"
+      - "notebooks/stage_j_real_data_recovery.ipynb"
+      - "tests/fixtures/stage_j_*"
+      - "tests/test_stage_j_*.py"
+      - "docs/design/stage-j-*.md"
+      - ".github/workflows/stage-j.yml"
+  pull_request:
+    paths:
+      - "src/cytoweave/stage_j_*.py"
+      - "src/cytoweave/__init__.py"
+      - "tools/data/stage_j_acquire.py"
+      - "tools/verify/verify_stage_j_*.py"
+      - "notebooks/stage_j_real_data_recovery.ipynb"
+      - "tests/fixtures/stage_j_*"
+      - "tests/test_stage_j_*.py"
+      - "docs/design/stage-j-*.md"
+      - ".github/workflows/stage-j.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-stage-j:
+    name: Stage J offline validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install project and notebook dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ".[notebooks]"
+          mkdir -p validation-artifacts
+
+      - name: Run Stage J unit and regression tests
+        run: |
+          set -o pipefail
+          PYTHONPATH=src python -m unittest discover -s tests -p 'test_stage_j_*.py' 2>&1 \
+            | tee validation-artifacts/stage-j-unittest.txt
+
+      - name: Render the J-1 metadata-only catalog desk review (offline, NO_GO)
+        run: |
+          set -o pipefail
+          PYTHONPATH=src python tools/data/stage_j_acquire.py report --offline tests/fixtures/stage_j_catalog \
+            2>&1 | tee validation-artifacts/stage-j-catalog.json
+          PYTHONPATH=src python - <<'PY'
+          import json
+          payload = json.load(open("validation-artifacts/stage-j-catalog.json", encoding="utf-8"))
+          assert payload["decision"] == "NO_GO", payload["decision"]
+          assert payload["g4_evaluated"] is False, payload["g4_evaluated"]
+          assert len(payload["blocker_ids"]) == 8, payload["blocker_ids"]
+          print("Stage J-1 desk review: NO_GO / g4_evaluated=false / 8 blockers")
+          PY
+
+      - name: Verify Stage J-4 synthetic recovery and G3
+        run: |
+          set -o pipefail
+          PYTHONPATH=src python tools/verify/verify_stage_j_recovery.py --synthetic-smoke \
+            --json validation-artifacts/stage-j-recovery.json 2>&1 \
+            | tee validation-artifacts/stage-j-recovery.txt
+
+      - name: Verify Stage J-5 simulation-only design
+        run: |
+          set -o pipefail
+          PYTHONPATH=src python tools/verify/verify_stage_j_design.py --synthetic-smoke \
+            --json validation-artifacts/stage-j-design.json \
+            --markdown validation-artifacts/stage-j-design.md 2>&1 \
+            | tee validation-artifacts/stage-j-design.txt
+
+      - name: Verify Stage J-6 integration demo (offline, closed real-data path)
+        run: |
+          set -o pipefail
+          PYTHONPATH=src python tools/verify/verify_stage_j_demo.py --offline --check-no-go --synthetic-smoke \
+            --json validation-artifacts/stage-j-demo.json \
+            --markdown validation-artifacts/stage-j-demo.md 2>&1 \
+            | tee validation-artifacts/stage-j-demo.txt
+
+      - name: Validate the executed Stage J notebook
+        run: |
+          set -o pipefail
+          python tools/build_notebooks.py --check 2>&1 | tee validation-artifacts/stage-j-notebooks.txt
+
+      - name: Upload Stage J validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage-j-validation-report
+          path: validation-artifacts/
+          if-no-files-found: warn

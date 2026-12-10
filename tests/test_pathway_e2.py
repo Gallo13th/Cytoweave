@@ -87,7 +87,30 @@ class SnapshotAndValidAdaptationTests(ReactomeAdapterCase):
         self.assertTrue(first.report.module_ready)
         self.assertTrue(first.report.readiness["assembly_ready"])
         self.assertFalse(first.report.readiness["simulate_ready"])
-        self.assertEqual(first.report.conflicts, ())
+        # The legacy release-98 snapshot has no explicit ``direction`` field, so
+        # the implicit left-to-right projection is retained with a non-blocking
+        # E-DIRECTION-001 note; nothing else about the legacy path changes.
+        direction_notes = tuple(
+            item for item in first.report.conflicts if item.code == "E-DIRECTION-001"
+        )
+        self.assertEqual(len(direction_notes), 1)
+        self.assertFalse(direction_notes[0].blocking)
+        self.assertEqual(
+            direction_notes[0].resolution,
+            "legacy snapshot: implicit left-to-right projection retained",
+        )
+        self.assertEqual(first.report.blocking_conflicts, ())
+        self.assertEqual(first.report.catalyst_evidence, ())
+        self.assertEqual(first.report.regulation_evidence, ())
+        self.assertEqual(first.report.excluded_records, ())
+        self.assertEqual(first.report.records_excluded, 0)
+        self.assertEqual(
+            first.module.model.channels[0].evidence["direction"], "left-to-right",
+        )
+        self.assertEqual(
+            first.module.model.channels[0].evidence["direction_basis"],
+            "legacy_implicit_left_to_right",
+        )
         self.assertEqual(first.module.module_digest, second.module.module_digest)
         self.assertEqual(cw.canonical_json(first.module), cw.canonical_json(second.module))
         self.assertEqual(first.report.snapshot_digest, MAD1_SNAPSHOT_DIGEST)
@@ -231,11 +254,11 @@ class ConflictAndDeduplicationTests(ReactomeAdapterCase):
             ("example:second-MAD1-identity", "reactome:R-HSA-141433"),
         )
 
-    def test_unmapped_regulation_and_unknown_overlay_state_block(self):
+    def test_malformed_regulation_evidence_blocks_and_unknown_overlay_state_blocks(self):
         record = self.plain_record()
         record["regulatedBy"] = [{"stId": "R-HSA-REGULATION"}]
         regulation = self.adapt(self.snapshot_with_records((record,)))
-        self.assertBlockingConflict(regulation, "E-CAP-001")
+        self.assertBlockingConflict(regulation, "E-EVIDENCE-001")
 
         overlay = mad1_kinetic_overlay()
         ghost_dag = mass_action(
@@ -244,6 +267,353 @@ class ConflictAndDeduplicationTests(ReactomeAdapterCase):
         )
         ghost = self.adapt(overlays=(overlay.updated(rate_dag=ghost_dag),))
         self.assertBlockingConflict(ghost, "E-REF-001")
+
+
+class EvidenceOnlyAndExclusionTests(ReactomeAdapterCase):
+    """Stage H-1: catalyst/regulation evidence and the excluded-record ledger."""
+
+    def catalyst_activity(self, **changes):
+        payload = {
+            "dbId": 9000001,
+            "displayName": "MAD1L1 catalyst activity",
+            "schemaClass": "CatalystActivity",
+            "activity": {
+                "stId": "GO:0004340", "displayName": "glucokinase activity",
+                "schemaClass": "GO_MolecularFunction",
+            },
+            "physicalEntity": {
+                "stId": "R-HSA-141433", "stIdVersion": "R-HSA-141433.1",
+                "displayName": "MAD1L1 [cytosol]", "schemaClass": "EntityWithAccessionedSequence",
+            },
+            "activeUnit": [{"stId": "R-HSA-141433", "stIdVersion": "R-HSA-141433.1"}],
+            "literatureReference": [{"pubMedIdentifier": 11181178, "title": "Mad1 evidence"}],
+        }
+        payload.update(changes)
+        return payload
+
+    def regulation(self, schema_class="PositiveRegulation", **changes):
+        payload = {
+            "dbId": 9000002,
+            "displayName": "MAD1 regulation",
+            "schemaClass": schema_class,
+            "regulationType": "positive" if schema_class == "PositiveRegulation" else "negative",
+            "regulator": {
+                "stId": "R-HSA-141441", "stIdVersion": "R-HSA-141441.2",
+                "displayName": "Mad1:kinetochore complex [cytosol]", "schemaClass": "Complex",
+            },
+            "regulatedEntity": {"stId": "R-HSA-141409"},
+            "mechanism": "binding",
+            "literatureReference": [{"pubMedIdentifier": 11181178, "title": "Mad1 evidence"}],
+        }
+        payload.update(changes)
+        return payload
+
+    def excluded_clone(self, suffix, **changes):
+        record = self.plain_record()
+        record["stId"] = f"R-HSA-90000{suffix}"
+        record["stIdVersion"] = f"R-HSA-90000{suffix}.1"
+        record["displayName"] = f"excluded synthetic event {suffix}"
+        record.update(changes)
+        return record
+
+    def test_catalyst_and_regulation_are_evidence_only_and_never_rate_laws(self):
+        record = self.plain_record()
+        record["catalystActivity"] = [self.catalyst_activity()]
+        record["regulatedBy"] = [self.regulation()]
+        result = self.adapt(self.snapshot_with_records((record,)))
+        self.assertIsNotNone(result.module)
+        self.assertTrue(result.report.module_ready)
+
+        catalyst = result.report.catalyst_evidence
+        self.assertEqual(len(catalyst), 1)
+        self.assertEqual(catalyst[0].catalyst_id, "R-HSA-141433")
+        self.assertEqual(catalyst[0].catalyst_version, "R-HSA-141433.1")
+        self.assertEqual(catalyst[0].activity_id, "GO:0004340")
+        self.assertTrue(catalyst[0].evidence_only)
+        self.assertEqual(catalyst[0].source_path, "/records/R-HSA-141409/catalystActivity/0")
+
+        regulation = result.report.regulation_evidence
+        self.assertEqual(len(regulation), 1)
+        self.assertEqual(regulation[0].reaction_id, "R-HSA-141409")
+        self.assertEqual(regulation[0].regulator_id, "R-HSA-141441")
+        self.assertEqual(regulation[0].polarity, "positive")
+        self.assertEqual(regulation[0].mechanism, "binding")
+        self.assertTrue(regulation[0].evidence_only)
+
+        regulation_notes = tuple(
+            item for item in result.report.conflicts if item.code == "E-REGULATION-001"
+        )
+        self.assertEqual(len(regulation_notes), 1)
+        self.assertFalse(regulation_notes[0].blocking)
+        self.assertEqual(
+            regulation_notes[0].resolution,
+            "evidence_only_external_kinetic_overlay_required",
+        )
+        channel = result.module.model.channels[0]
+        self.assertEqual(channel.evidence["catalysts"], ("R-HSA-141433",))
+        self.assertEqual(channel.evidence["regulated_by"], ("R-HSA-141441",))
+        # No parameter/rate is derived from the regulation or catalyst record.
+        self.assertEqual([item.id for item in result.module.model.parameters], ["k_bind"])
+        self.assertEqual(
+            channel.rate_dag.digest,
+            adapt_mad1_example().module.model.channels[0].rate_dag.digest,
+        )
+
+    def test_negative_regulation_polarity_is_preserved_as_evidence(self):
+        record = self.plain_record()
+        record["regulatedBy"] = [self.regulation(schema_class="NegativeRegulation")]
+        result = self.adapt(self.snapshot_with_records((record,)))
+        self.assertIsNotNone(result.module)
+        self.assertEqual(result.report.regulation_evidence[0].polarity, "negative")
+
+    def test_incomplete_evidence_provenance_blocks(self):
+        record = self.plain_record()
+        record["catalystActivity"] = [{
+            "schemaClass": "CatalystActivity",
+            "physicalEntity": {"stId": "R-HSA-141433"},
+        }]
+        self.assertBlockingConflict(
+            self.adapt(self.snapshot_with_records((record,))), "E-EVIDENCE-001",
+        )
+        record = self.plain_record()
+        record["regulatedBy"] = [{"dbId": 1, "schemaClass": "PositiveRegulation"}]
+        self.assertBlockingConflict(
+            self.adapt(self.snapshot_with_records((record,))), "E-EVIDENCE-001",
+        )
+
+    def test_regulation_targeting_another_reaction_blocks(self):
+        record = self.plain_record()
+        record["regulatedBy"] = [
+            self.regulation(regulatedEntity={"stId": "R-HSA-OTHER-REACTION"}),
+        ]
+        self.assertBlockingConflict(
+            self.adapt(self.snapshot_with_records((record,))), "E-REGULATION-001",
+        )
+
+    def test_disease_inferred_black_box_and_transport_records_are_ledgered(self):
+        normal = self.plain_record()
+        records = (
+            normal,
+            self.excluded_clone(1, isInDisease=True),
+            self.excluded_clone(2, isInferred=True),
+            self.excluded_clone(3, schemaClass="BlackBoxEvent", category="omitted"),
+            self.excluded_clone(4, category="transport"),
+        )
+        result = self.adapt(self.snapshot_with_records(records))
+        self.assertIsNotNone(result.module)
+        self.assertTrue(result.report.module_ready)
+        self.assertEqual(result.report.records_read, 5)
+        self.assertEqual(result.report.records_adapted, 1)
+        self.assertEqual(result.report.records_excluded, 4)
+        self.assertEqual(
+            tuple(item.record_id for item in result.report.excluded_records),
+            ("R-HSA-900001", "R-HSA-900002", "R-HSA-900003", "R-HSA-900004"),
+        )
+        self.assertEqual(
+            tuple(item.reason_code for item in result.report.excluded_records),
+            ("disease_annotation", "inferred_annotation", "black_box_event", "transport_event"),
+        )
+        self.assertTrue(all(item.evidence_only for item in result.report.excluded_records))
+        evidence = result.module.evidence[0]
+        self.assertEqual(
+            evidence.metadata["excluded_records"],
+            tuple(
+                {"record": item.record_id, "reason": item.reason_code}
+                for item in result.report.excluded_records
+            ),
+        )
+
+    def test_excluded_record_cannot_be_forced_into_the_executable_structure(self):
+        normal = self.plain_record()
+        disease = self.excluded_clone(1, isInDisease=True)
+        overlay = mad1_kinetic_overlay().updated(reaction_id=disease["stId"])
+        result = self.adapt(
+            self.snapshot_with_records((normal, disease)),
+            overlays=(mad1_kinetic_overlay(), overlay),
+        )
+        self.assertBlockingConflict(result, "E-CAP-001")
+
+    def test_non_normal_category_is_excluded_only_with_a_reason(self):
+        normal = self.plain_record()
+        uncertain = self.excluded_clone(1, category="uncertain")
+        result = self.adapt(self.snapshot_with_records((normal, uncertain)))
+        self.assertIsNotNone(result.module)
+        self.assertEqual(result.report.excluded_records[0].reason_code, "non_normal_category")
+
+
+class DirectionCompartmentAndStoichiometryTests(ReactomeAdapterCase):
+    """Stage H-1: explicit direction, compartment and stoichiometry gates."""
+
+    def test_explicit_left_to_right_direction_removes_the_legacy_note(self):
+        record = self.plain_record()
+        record["direction"] = "left-to-right"
+        result = self.adapt(self.snapshot_with_records((record,)))
+        self.assertIsNotNone(result.module)
+        self.assertEqual(result.report.conflicts, ())
+        channel = result.module.model.channels[0]
+        self.assertEqual(channel.evidence["direction"], "left-to-right")
+        self.assertEqual(channel.evidence["direction_basis"], "explicit_source_field")
+
+    def test_explicit_right_to_left_swaps_projected_sides(self):
+        record = self.plain_record()
+        record["direction"] = "right-to-left"
+        result = self.adapt(self.snapshot_with_records((record,)))
+        self.assertIsNotNone(result.module)
+        self.assertEqual(result.report.blocking_conflicts, ())
+        channel = result.module.model.channels[0]
+        self.assertEqual(channel.reactants, {"R-HSA-141441": 1})
+        self.assertEqual(channel.products, {"R-HSA-141433": 1, "R-HSA-375305": 1})
+        self.assertEqual(channel.evidence["direction"], "right-to-left")
+
+    def test_unsupported_direction_blocks(self):
+        record = self.plain_record()
+        record["direction"] = "reversible"
+        self.assertBlockingConflict(
+            self.adapt(self.snapshot_with_records((record,))), "E-DIRECTION-001",
+        )
+
+    def test_multi_compartment_participant_projection_blocks(self):
+        record = self.plain_record()
+        record["input"][0]["compartment"] = [{"displayName": "cytosol"}]
+        record["input"][1]["compartment"] = [{"displayName": "plasma membrane"}]
+        self.assertBlockingConflict(
+            self.adapt(self.snapshot_with_records((record,))), "E-COMPARTMENT-001",
+        )
+
+    def test_participant_compartment_mismatch_with_reaction_blocks(self):
+        record = self.plain_record()
+        record["input"][0]["compartment"] = [{"displayName": "plasma membrane"}]
+        self.assertBlockingConflict(
+            self.adapt(self.snapshot_with_records((record,))), "E-COMPARTMENT-001",
+        )
+
+    def test_reaction_with_two_compartments_blocks(self):
+        record = self.plain_record()
+        record["compartment"].append({"displayName": "plasma membrane"})
+        self.assertBlockingConflict(
+            self.adapt(self.snapshot_with_records((record,))), "E-COMPARTMENT-001",
+        )
+
+    def test_explicit_integer_stoichiometry_is_honoured(self):
+        record = self.plain_record()
+        record["input"][0]["stoichiometry"] = 2
+        result = self.adapt(self.snapshot_with_records((record,)))
+        self.assertIsNotNone(result.module)
+        self.assertEqual(result.module.model.channels[0].reactants["R-HSA-141433"], 2)
+
+    def test_malformed_stoichiometry_blocks(self):
+        for malformed in (0, -1, 1.5, "2", True):
+            with self.subTest(stoichiometry=malformed):
+                record = self.plain_record()
+                record["input"][0]["stoichiometry"] = malformed
+                self.assertBlockingConflict(
+                    self.adapt(self.snapshot_with_records((record,))), "E-STOICH-001",
+                )
+
+
+
+class BufferedParticipantExtensionTests(ReactomeAdapterCase):
+    """Additive H-3b ``buffered_participants`` declaration of the E2 adapter."""
+
+    H_PLUS_ID = "R-ALL-999999"
+    H_PLUS_VERSION = "R-ALL-999999.1"
+
+    def record_with_proton(self, snapshot=None):
+        record = self.plain_record(snapshot)
+        record["output"].append({
+            "schemaClass": "SimpleEntity",
+            "className": "SmallMolecule",
+            "displayName": "H+ [cytosol]",
+            "name": "H+",
+            "stId": self.H_PLUS_ID,
+            "stIdVersion": self.H_PLUS_VERSION,
+        })
+        return record
+
+    def snapshot_with_proton(self):
+        return self.snapshot_with_records((self.record_with_proton(),))
+
+    def adapt_buffered(self, buffered, snapshot=None):
+        return adapt_reactome_snapshot(
+            self.snapshot_with_proton() if snapshot is None else snapshot,
+            module_id="mad1_kinetochore_binding",
+            module_version="1.0.0",
+            entity_map=mad1_entity_map(),
+            kinetic_overlays=(mad1_kinetic_overlay(),),
+            variable_unit="mM",
+            owner="mad1_binding_core",
+            buffered_participants=buffered,
+        )
+
+    def test_empty_default_preserves_the_previous_adaptation(self):
+        default = self.adapt()
+        explicit_empty = adapt_reactome_snapshot(
+            load_mad1_snapshot(),
+            module_id="mad1_kinetochore_binding",
+            module_version="1.0.0",
+            entity_map=mad1_entity_map(),
+            kinetic_overlays=(mad1_kinetic_overlay(),),
+            variable_unit="mM",
+            owner="mad1_binding_core",
+            buffered_participants={},
+        )
+        self.assertIsNotNone(default.module)
+        self.assertEqual(default.report.buffered_participants, ())
+        self.assertEqual(default.module.module_digest, explicit_empty.module.module_digest)
+        self.assertEqual(
+            cw.canonical_json(default.report), cw.canonical_json(explicit_empty.report),
+        )
+
+    def test_declared_buffered_participant_needs_no_entity_map_and_is_recorded(self):
+        result = self.adapt_buffered({self.H_PLUS_ID: "H+"})
+        self.assertIsNotNone(result.module)
+        self.assertEqual(result.report.blocking_conflicts, ())
+        model = result.module.model
+        # The buffered participant is neither an entity nor a dynamic variable.
+        self.assertNotIn(self.H_PLUS_ID, model.state_order)
+        self.assertNotIn(self.H_PLUS_ID, {entity.id for entity in model.entities})
+        self.assertNotIn(self.H_PLUS_ID, {variable.id for variable in model.variables})
+        # It is stripped from the projected stoichiometry, not from the ledger.
+        self.assertEqual(model.channels[0].products, {"R-HSA-141441": 1})
+        evidence = result.report.buffered_participants
+        self.assertEqual(len(evidence), 1)
+        self.assertEqual(evidence[0].participant_id, self.H_PLUS_ID)
+        self.assertEqual(evidence[0].label, "H+")
+        self.assertEqual(evidence[0].reaction_ids, ("R-HSA-141409",))
+        self.assertEqual(evidence[0].sides, ("output",))
+        self.assertEqual(evidence[0].source_versions, (self.H_PLUS_VERSION,))
+        self.assertTrue(evidence[0].evidence_only)
+        # The module evidence repeats the explicit closure decision.
+        metadata = result.module.evidence[0].metadata
+        self.assertEqual(
+            metadata["buffered_participants"][0]["participant"], self.H_PLUS_ID,
+        )
+        self.assertEqual(
+            result.module.validation["evidence_only_records"]["buffered_participants"], 1,
+        )
+        # The un-buffered projection still fails on the missing exact map entry.
+        without = self.adapt_buffered({}, self.snapshot_with_proton())
+        self.assertIsNone(without.module)
+        self.assertIn(
+            "E-SOURCE-004",
+            {item.code for item in without.report.blocking_conflicts},
+        )
+
+    def test_buffered_id_absent_from_records_is_a_bad_reference(self):
+        result = self.adapt_buffered({"R-ALL-000000": "unknown"})
+        self.assertIsNone(result.module)
+        self.assertIn(
+            "E-REF-001",
+            {item.code for item in result.report.blocking_conflicts},
+        )
+
+    def test_malformed_buffered_declaration_is_rejected(self):
+        self.assertContractCode(
+            "E-SCHEMA-001", self.adapt_buffered, ["not", "a", "mapping"],
+        )
+        self.assertContractCode(
+            "E-SCHEMA-001", self.adapt_buffered, {self.H_PLUS_ID: ""},
+        )
 
 
 if __name__ == "__main__":

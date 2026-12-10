@@ -1,0 +1,4 @@
+reaction_id	equation	direction	compartments	transport	pathway_ids	presence	ec_numbers	ko_ids	glycan_ids	drug_ids	enzyme_scope
+SYN-R1	SYN-C1 + SYN-C4 -> SYN-C2 + SYN-C5	left-to-right	cytosol	0	SYN-PW-01	present	2.7.1.1				evidence_only
+SYN-R2	SYN-C2 <=> SYN-C3	left-to-right	cytosol	0	SYN-PW-01	present	5.3.1.9				evidence_only
+SYN-R3	SYN-C3 + SYN-C4 -> SYN-C6 + SYN-C5	left-to-right	cytosol	0	SYN-PW-01	present	2.7.1.11				evidence_only

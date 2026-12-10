@@ -13,9 +13,13 @@
 | Stage E0–E3 | `IMPLEMENTED` | 模块/端口/情境校验、组装与解耦、Reactome 固定快照、三模态联合观测 |
 | Stage F0 / F1 | `IMPLEMENTED` | 原始 UMI 计数观测核与连续强度观测核（含检测限左删失） |
 | Stage E 真实组学演示 | `IMPLEMENTED` | 真实 Reactome 模块 + 真实观测绑定 + 跨上下文拒绝 |
+| Stage H 可执行通路切片 | `IMPLEMENTED` | 人类 HK→GPI→PFK 固定结构、独立 declared-synthetic overlay、精确 `LᵀN=0` 证书、显式 buffer/boundary；`fit_ready` / `identify_ready` 关闭、G4 `NO_GO` |
+| Stage I 机制发现与数据准入 | `IMPLEMENTED` | 合成隐藏反馈基准、M0–M3 候选发现、G3 profile/局部可识别性、G4 真实数据准入门（保持 `NO_GO`）与仅仿真主动设计；真实数据 `fit`/`identify` 关闭 |
+| Stage J 实测时间序列、机制恢复与数据准入 | `IMPLEMENTED` | J-1 元数据案头复审（PXD003660 `NO_GO`、`g4_evaluated=false`）、J-2 规范化/五项准入闸门、J-3 合成 MCF-10A 面板、J-4 合成候选恢复/G3、J-5 仅仿真主动设计；真实数据 `fit`/`identify` 与实验执行关闭 |
+| Stage K 相对观测准入与机制发现 | `IMPLEMENTED` | K-1 合成相对数据重建、K-2 `CALIBRATION=RELATIVE_ONLY` 相对准入（合成 `GO` / 缺回执 `NO_GO`）、K-3 E05 训练视图遮蔽与评估锁、K-4 合成等价类恢复/对照/评分卡、K-6 离线 demo；真实 EV2 保持 `local_only` 与 `NO_GO`，绝对主张、真实 `fit`/`identify` 与 K-5 主动设计关闭 |
 | 真实数据管线 | `IMPLEMENTED` | 四个公开来源的固定摘要下载、安全解包、确定性夹具重建与逐字节比较 |
 | 审计修复与解冻项 | `IMPLEMENTED` | 形式化审计修订；`semantic-v1` 双身份；`RateDAG`/声明 v1 严格信封；`ClaimGateReport`；opt-in 编译缓存；生命周期状态机；错误码运行期闭包 |
-| 工程验证 | `IMPLEMENTED` | 1000+ 项测试、16 个可执行 Notebook、Python 3.11–3.13 CI、文档链接检查、wheel 元数据与安装冒烟测试 |
+| 工程验证 | `IMPLEMENTED` | 2000+ 项测试、20 个可执行 Notebook、Python 3.11–3.13 CI、文档链接检查、wheel 元数据与安装冒烟测试 |
 
 “已实现”指代码、规范与测试三者一致；处于 `PLANNED` 状态的计划测试不会因已有结构而自动升级。
 
@@ -40,6 +44,32 @@
 - **G3 联合观测与可识别性**：在 E3 风格多模态目标上增加 gauge/尺度不可识别报告、SVD rank/null-space、profile likelihood、bootstrap 或条件区间、holdout，以及响应/捕获 nuisance 参数校准前后的对比。每个条件似然只能进入目标一次。
 - **G4 真实数据决策门（保持 `NO_GO`）**：真实拟合默认关闭；GO 必须同时满足固定字节与许可证、spike-in/内标/校准曲线、覆盖实际观测范围、同一生物上下文（含同一物种）、重复测量、预注册参数/阈值/holdout、结构与动力学证据分离、结果不依赖跨上下文拼接。任一条件缺失即 `NO_GO`，不降低门禁。
 - **G5 展示与发布**：新增通路摄取与受约束拟合两个可执行实例，展示结构、缓冲物种、守恒证书、合成拟合、profile/null-space、观测预测、holdout 与明确的 `NO_GO` 状态。
+
+### 3.1b Stage H：真实通路的可执行化（H-1 至 H-5 已实现）
+
+设计与验收说明见 [Stage H：真实通路的可执行化](design/stage-h-executable-pathways.md) 与 [Stage H 实现说明](design/stage-h-implementation.md)。首个切片是人类胞质 HK→GPI→PFK 连续入口模块：固定 Reactome release 98 结构、Rhea 方向交叉核验、独立 declared-synthetic kinetic overlay、显式 buffer/boundary，`simulate_ready` 只对声明 overlay 开启，`fit_ready / identify_ready` 关闭，G4 仍 `NO_GO`。
+
+已实现范围：H-1 结构适配增强、H-2 人类糖酵解固定夹具、H-3a overlay schema/registry、H-3b 四状态 ODE 执行与精确 `LᵀN=0` 守恒证书、H-4 KEGG synthetic/local-only 适配器、H-5 离线 demo/verify/Notebook/CI 集成。H-2 夹具使用 Reactome CC0 与 Rhea/UniProt/ChEBI CC BY 4.0，调控边为 citation-only evidence，不包含速率参数。
+
+仍然生效的残余风险：标量 ODE 单位仅为标签投影（数值缩放 1.0、参考浓度 1 mM）；全部动力学值是声明的 synthetic 演示值，非测量/拟合；ATP/ADP/AMP/Pi 为固定 buffer，仅适用声明短时尺度；切片缺 PK、醛缩酶与中段/NAD(H)，不是完整糖酵解；HK/PFK 催化剂为未分辨聚合。`fit_ready`/`identify_ready` 与 G4 真实数据决策门继续关闭。
+
+### 3.1c Stage I：机制发现、时间扰动数据准入与主动实验设计（I-1 至 I-6 已实现）
+
+设计与验收说明见 [Stage I 设计稿](design/stage-i-discovery-and-data-admission.md) 与 [Stage I 实现说明](design/stage-i-implementation.md)。已实现范围：合成隐藏反馈基准 M0–M3 与固定夹具、候选集发现引擎、G3 profile/局部观测信息/等价类、G4 八项真实数据准入门、仅仿真主动设计（EIG/成本/零增益负对照）、离线 demo/verify/Notebook/CI 集成。
+
+当前结论：合成 M1 真值可恢复 `C⊣A`，M0/M2/M3 不误报，N0/N1 拒答；`gamma` profile 可识别且区间闭合。真实数据准入保持 `NO_GO`：首选复审候选 PXD003660 缺少覆盖目标分析物范围的外部定量锚、预注册与样本级上下文证据，不能以“首选候选”替代 G4 必检项。主动设计仅用于仿真排序，不执行真实实验。真实数据拟合/识别、真实机制恢复、因果方向与全局唯一性声明继续关闭；合成结果不代替实测证据。
+
+### 3.1d Stage J：实测时间序列接入、机制恢复与数据准入（J-1 至 J-6 已实现）
+
+设计与验收说明见 [Stage J 设计稿](design/stage-j-real-data-recovery.md) 与 [Stage J 实现说明](design/stage-j-implementation.md)。已实现范围：J-1 元数据案头复审与受控接收 CLI、J-2 只读盘点/规范表归一化/严格 Stage I 清单与五项 J 准入门、J-3 合成 MCF-10A EGF 面板与 J-M0–J-M3 候选、J-4 合成候选恢复/G3（含真值与结构负对照）、J-5 仅仿真主动设计（EIG/成本/零增益/排序稳定性）、J-6 离线 demo/verify/Notebook/CI 集成。
+
+当前结论：PXD003660 为优先复审候选，但缺授权本地字节、覆盖目标分析物范围的外部定量锚、样本级上下文与预注册，J-1 案头复审保持 `NO_GO` 且 `g4_evaluated=false`；本仓库因此不运行真实 G4、不做真实数据 `fit`/`identify`。合成路线只在自制夹具上验证算法与拒答规则：`J-M1` 在登记候选内被支持、`gamma` profile 闭合、`J-M0/M2/M3` 无假阳性、`J-N0/J-N1/J-N4` 拒答；主动设计只产生条件仿真排序，不连接设备、不执行实验、不调用采购接口。真实数据路径默认 `local_only`，资产留在仓外 `CYTOWEAVE_STAGE_J_DATA`，只有逐授权本地包通过 `import-local` 字节/摘要校验后才进入复审。
+
+### 3.1e Stage K：相对观测准入与机制发现（K-1 至 K-4、K-6 已实现）
+
+设计与验收说明见 [Stage K 设计稿](design/stage-k-relative-data-discovery.md) 与 [Stage K 实现说明](design/stage-k-implementation.md)。已实现范围：K-1 相对数据接收与确定性重建（合成夹具、缺失/删失语义、匹配 untreated 的相对基线）、K-2 相对准入闸门（八项 G4 原序检查 + `CALIBRATION=RELATIVE_ONLY` 四子项、受控数值入口）、K-3 不完整 EGFR 有效池网络与 E01–E09 有向带符号边表（E05 训练视图遮蔽 + 评估锁）、K-4 合成回顾发现与评分（等价类恢复、对照/拒答、有向带符号评分卡与摘要重放）、K-6 离线 demo/verify/Notebook/CI 集成；K-5 仅仿真主动设计为可选项、本发行版未实现。
+
+当前结论：合成相对路线只在自制夹具上验证算法与拒答规则——K-2 合成证据相对 `GO`、缺回执 `NO_GO` 且数值入口零调用；K-4 E05 以声明等价类 `{K-M2, K-M7.MEK, K-M7.TERM}` 判为 `RECOVERED`、精确分子节点不虚构，无反馈/观测等价基准拒答、反方向/错号不计真阳性。真实 EV2（PRIDE PXD062515，数据集 CC0 1.0、论文 CC BY 4.0）完整强度表与实测拟合产物仅 `local_only`、不入库；缺授权本地字节、逐输入线性证据与预注册时真实准入保持 `NO_GO`（`g4_evaluated=false`），`fit_ready`/`identify_ready` 恒为 `false`，探索性路线只是声明参照响应尺度下的诊断，不是 `GO`、绝对标定或因果结论。
 
 ### 3.2 KEGG E4 结构扩展（synthetic + local-only）
 

@@ -1,0 +1,357 @@
+{
+  "blockers": [
+    {
+      "blocker": "Only archive identifiers, file names and nominal byte sizes are available; no file reachability, version lock or per-file license was verified, and the archive terms do not establish a redistribution right.",
+      "check_id": "BYTES_LICENSE",
+      "remedy": "A data steward must find a reachable PRIDE or MassIVE entry, lock the version and the effective terms, and record the actual bytes and SHA-256 for every raw, processed and re-analysed file before any byte is imported.",
+      "source_ids": [
+        "pxd003660"
+      ],
+      "status": "UNVERIFIED"
+    },
+    {
+      "blocker": "Only the project-level MCF-10A context is declared; no sample/channel table, culture batch record or arm x time x plex join is auditable, so the reviewed context cannot be fixed to taxon 9606 / CVCL_0598.",
+      "check_id": "CONTEXT_NO_STITCH",
+      "remedy": "The data provider must deliver a sample/channel and culture table; a reviewer must fix taxon 9606, CVCL_0598, culture and starvation state per row, and check collinearity and the exact molecular mapping.",
+      "source_ids": [
+        "pxd003660"
+      ],
+      "status": "MISSING"
+    },
+    {
+      "blocker": "The 0-80 s design is declared only at project level; no event, sampling, quench/lysis or processing clock is bound to individual samples.",
+      "check_id": "TIME",
+      "remedy": "Supply the EGF event, sampling, quench/lysis and post-processing logs, keep the original clock, its error and the event order, and mark what happens simultaneously at t=0.",
+      "source_ids": [
+        "pxd003660"
+      ],
+      "status": "MISSING"
+    },
+    {
+      "blocker": "Doses and inhibitor records are not bound to each arm and matched control, and targeted efficacy is unproven.",
+      "check_id": "INTERVENTION",
+      "remedy": "Supply per-arm dose, unit, vehicle, exposure, efficacy and off-target scope plus a locked sample-to-executable-operator map; keep the feedback request closed if no arm closes the loop.",
+      "source_ids": [
+        "pxd003660"
+      ],
+      "status": "UNVERIFIED"
+    },
+    {
+      "blocker": "The relationship among the visible R1-R3, fractionation, plex repeats and independent cultures is unproven.",
+      "check_id": "REPLICATES",
+      "remedy": "Submit culture/batch, collection, lysate, plex/channel, fractionation and injection maps; count independent biological blocks and check effective replication per arm x time, treating >=3 independent cultures per arm x time as the Stage I sufficiency guidance rather than technical layers.",
+      "source_ids": [
+        "pxd003660"
+      ],
+      "status": "UNVERIFIED"
+    },
+    {
+      "blocker": "The mixed reference is relative normalization only; no quantitative external anchor, response range, LOD/LOQ or uncertainty is bound to the reviewed analytes and batches.",
+      "check_id": "CALIBRATION",
+      "remedy": "Provide known-amount standards and response curves bound to each target analyte and batch, with concentration/response units, linear range, LOD/LOQ, error, matrix and channel correction, plus the original calibration records and recomputation script.",
+      "source_ids": [
+        "pxd003660"
+      ],
+      "status": "INADEQUATE"
+    },
+    {
+      "blocker": "No SHA-bound preregistration or sealed holdout exists for this real-data request.",
+      "check_id": "PREREGISTER",
+      "remedy": "The reviewer must freeze the section 4 registration and sample blocks, and the data steward must record the registration, review and runtime timestamps before any target fit or holdout unsealing.",
+      "source_ids": [
+        "pxd003660"
+      ],
+      "status": "MISSING"
+    },
+    {
+      "blocker": "No bound structure, kinetics and assay layer files or per-parameter provenance exist for the reviewed request.",
+      "check_id": "EVIDENCE",
+      "remedy": "Review the Reactome structure, the free/external/fixed parameter map and the measurement/calibration material separately; every assumption and fixed value needs a source and a sensitivity plan.",
+      "source_ids": [
+        "pxd003660"
+      ],
+      "status": "MISSING"
+    }
+  ],
+  "catalog_date": "2026-12-10",
+  "decision": "NO_GO",
+  "g4_evaluated": false,
+  "g4_report_digest": null,
+  "notes": [
+    "Desk review only: on 2026-12-10 project APIs, file listings, SOFT metadata, HEAD responses and publication methods were inspected. No raw or processed data bytes were downloaded, and no content or hash was verified.",
+    "No G4AdmissionReport was produced and no G4 check was executed. The eight blockers are desk-review items, not G4 PASS/FAIL/NOT_TESTABLE results; real_data_binding_ready, fit_ready, identify_ready and mechanism_claim_ready stay false.",
+    "A listed link or a HEAD 200 only confirms that a response was reachable at that time; it never confirms content, hash, calibration or license. Unknown items are not upgraded to evidence.",
+    "PXD003660 is the priority candidate. PXD044049, GSE50107 and ST003260 were reviewed for comparison and source-parsing practice only and were never stitched with PXD003660.",
+    "This fixture is metadata-only and self-authored: it stores no spectra, mzTab tables, RPPA tables or lipid tables, and it grants no third-party data rights."
+  ],
+  "priority_accession": "PXD003660",
+  "request": {
+    "cell_context": "Homo sapiens MCF-10A (CVCL_0598); serum-starved epithelial context",
+    "intended_claims": [
+      "fit_only_after_a_byte_pinned_g4_go",
+      "registered_candidate_erk_to_effective_raf_negative_feedback",
+      "refuse_when_not_testable"
+    ],
+    "question": "Within one reviewed MCF-10A context, can a registered candidate ERK-to-effective-RAF negative feedback be distinguished from receptor adaptation and ERK self-limitation using the reviewed perturbation time series?",
+    "request_id": "stage_j:request:mcf10a_egf_raf_erk_feedback:desk-v1",
+    "scenario": "Human MCF-10A EGF -> EGFR/RAS/RAF/MEK/ERK short-time response with a registered candidate ERK-to-effective-RAF negative feedback",
+    "taxon_id": 9606
+  },
+  "review_id": "stage_j:j1:pxd003660:desk-review:2026-12-10",
+  "review_version": "1.0.0",
+  "reviewed_at": "2026-12-10",
+  "reviewer": "stage-j-maintainer",
+  "schema": "cytoweave.stage_j.catalog_review/v1",
+  "sources": [
+    {
+      "accession": "PXD003660",
+      "data_doi": "10.6019/PXD003660",
+      "declared_bytes": [
+        {
+          "bytes": 272821,
+          "name": "E20R3.dat-pride.pride.mztab.gz",
+          "note": "Nominal size from the archive file listing; content and SHA-256 were not verified.",
+          "role": "generated_result"
+        },
+        {
+          "bytes": 710702641,
+          "name": "20141208_MCF10A_E0point4R1_ETP_TMT10.raw",
+          "note": "Nominal size from the archive file listing; content and SHA-256 were not verified.",
+          "role": "raw_spectra"
+        }
+      ],
+      "notes": "Human MCF-10A, serum-starved 24 h, 0-80 s at 10 s steps after EGF, project-recorded 8 EGF concentrations plus vanadate/Src-inhibitor controls; TMT10 phosphopeptide relative quantification with a 20 nM EGF / 60 s mixed reference. R1-R3 are visible at archive level, but per-arm/per-time independent n was not verified. The status is 'listed': file names and nominal sizes are listed while download reachability is unconfirmed.",
+      "paper_doi": "10.1073/pnas.1521288113",
+      "probes": [
+        {
+          "content_length_bytes": null,
+          "http_status": 200,
+          "method": "API_JSON",
+          "note": "Project metadata endpoint returned HTTP 200; only project-level metadata was read, never a data product.",
+          "probe_at": "2026-12-10T02:10:00Z",
+          "reachable": true,
+          "url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD003660"
+        },
+        {
+          "content_length_bytes": null,
+          "http_status": 200,
+          "method": "API_JSON",
+          "note": "File listing endpoint returned HTTP 200; declared file names and nominal sizes were recorded from the listing.",
+          "probe_at": "2026-12-10T02:11:00Z",
+          "reachable": true,
+          "url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD003660/files?pageSize=100"
+        },
+        {
+          "content_length_bytes": null,
+          "http_status": null,
+          "method": "HEAD",
+          "note": "The archive page and FTP/Aspera entries were listed, but the converted HTTPS HEAD requests were not confirmed reachable; no bytes were downloaded.",
+          "probe_at": "2026-12-10T02:15:00Z",
+          "reachable": false,
+          "url": "https://www.ebi.ac.uk/pride/archive/projects/PXD003660"
+        }
+      ],
+      "provider": "PRIDE",
+      "retrieved_at": "2026-12-10",
+      "reviewer": "stage-j-maintainer",
+      "source_id": "pxd003660",
+      "source_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD003660",
+      "status": "listed",
+      "synthetic": false,
+      "terms": {
+        "license_name": "EBI Terms of Use (PRIDE archive access terms)",
+        "license_uri": "https://www.ebi.ac.uk/about/terms-of-use",
+        "notes": "The PRIDE project API declares the EBI Terms of Use. Archive access is not a redistribution grant: permission for raw spectra, processed tables and re-analysed derivatives was not established. The MassIVE MSV000080800 mirror page is claimed to be CC0 1.0, but a mirror grants no rights over the PRIDE bytes and no mirror lock file or SHA-256 was verified.",
+        "redistribution": "unknown",
+        "terms_status": "effective"
+      },
+      "version": "pride-archive-entry-snapshot-2026-12-10"
+    },
+    {
+      "accession": "PXD044049",
+      "data_doi": null,
+      "declared_bytes": [],
+      "notes": "Human MCF10A, 1 ng/mL EGF time series 0-12 min plus a 4 min dose panel, and PTPN11/MEK/PI3K/RSK inhibitor panels at the 12 min EGF endpoint; TMT whole-proteome and phosphoproteome plus RAS activity and pERK ELISA, two plexes with four replicates per reported condition (independent cultures and exact time grid unverified). The scientific comparison is better than the second-scale window, but inhibitor endpoints are not an intervention time series; the project entry was absent, so the status is 'not_found'.",
+      "paper_doi": "10.1101/2023.08.03.551714",
+      "probes": [
+        {
+          "content_length_bytes": null,
+          "http_status": 404,
+          "method": "API_JSON",
+          "note": "Project API answered HTTP 404: the PRIDE project entry was not present.",
+          "probe_at": "2026-12-10T02:20:00Z",
+          "reachable": false,
+          "url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD044049"
+        },
+        {
+          "content_length_bytes": null,
+          "http_status": 200,
+          "method": "API_JSON",
+          "note": "File listing endpoint answered HTTP 200 with an empty file array; no downloadable processed table was confirmed.",
+          "probe_at": "2026-12-10T02:21:00Z",
+          "reachable": true,
+          "url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD044049/files?pageSize=100"
+        },
+        {
+          "content_length_bytes": null,
+          "http_status": 404,
+          "method": "API_JSON",
+          "note": "PX PROXI answered HTTP 404; no independent PROXI record was available.",
+          "probe_at": "2026-12-10T02:22:00Z",
+          "reachable": false,
+          "url": "https://proteomecentral.proteomexchange.org/api/proxi/v0.1/datasets/PXD044049"
+        },
+        {
+          "content_length_bytes": null,
+          "http_status": 200,
+          "method": "GET",
+          "note": "BioStudies literature index answered HTTP 200; an index response does not prove a downloadable dataset.",
+          "probe_at": "2026-12-10T02:24:00Z",
+          "reachable": true,
+          "url": "https://www.ebi.ac.uk/biostudies/europepmc/studies/S-EPMC10418157"
+        }
+      ],
+      "provider": "PRIDE",
+      "retrieved_at": "2026-12-10",
+      "reviewer": "stage-j-maintainer",
+      "source_id": "pxd044049",
+      "source_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD044049",
+      "status": "not_found",
+      "synthetic": false,
+      "terms": {
+        "license_name": "PRIDE archive access terms (project entry not found); publication license not reviewed",
+        "license_uri": null,
+        "notes": "No data DOI or project-level data license could be confirmed. The preprint method statement does not establish a redistribution right for spectra, processed tables or derived data.",
+        "redistribution": "unknown",
+        "terms_status": "unknown"
+      },
+      "version": "pride-api-empty-2026-12-10"
+    },
+    {
+      "accession": "GSE50107",
+      "data_doi": null,
+      "declared_bytes": [
+        {
+          "bytes": 1392640,
+          "name": "GSE50107_RAW.tar",
+          "note": "Nominal Content-Length from HEAD; content and SHA-256 were not verified.",
+          "role": "supplementary_archive"
+        }
+      ],
+      "notes": "Human BT-474; erlotinib, trastuzumab, pertuzumab five combinations plus control; SOFT/series report 180 experiment samples, usually three biological replicates, 18 h twice and 48 h once; complete grid and event records are unverified. Readout is RPPA protein and phosphoprotein with a pERK1/2 target entry; the lysate dilution series has no verified analyte-level concentration anchor. Context differs from MCF-10A, so this source is for source-parsing practice only and never enters the mechanism route without its own G4.",
+      "paper_doi": "10.1186/1752-0509-8-75",
+      "probes": [
+        {
+          "content_length_bytes": null,
+          "http_status": 200,
+          "method": "GET",
+          "note": "GEO SOFT metadata answered HTTP 200; sample titles and the pERK1/2 target entry were read.",
+          "probe_at": "2026-12-10T02:30:00Z",
+          "reachable": true,
+          "url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE50107&targ=all&form=text&view=brief"
+        },
+        {
+          "content_length_bytes": null,
+          "http_status": 200,
+          "method": "DIRECTORY_LISTING",
+          "note": "Supplementary directory was listed; no member bytes were downloaded.",
+          "probe_at": "2026-12-10T02:31:00Z",
+          "reachable": true,
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE50nnn/GSE50107/suppl/"
+        },
+        {
+          "content_length_bytes": 1392640,
+          "http_status": 200,
+          "method": "HEAD",
+          "note": "HEAD returned HTTP 200 with Content-Length 1,392,640 B; no bytes were downloaded or hashed.",
+          "probe_at": "2026-12-10T02:32:00Z",
+          "reachable": true,
+          "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE50nnn/GSE50107/suppl/GSE50107_RAW.tar"
+        }
+      ],
+      "provider": "GEO",
+      "retrieved_at": "2026-12-10",
+      "reviewer": "stage-j-maintainer",
+      "source_id": "gse50107",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE50107",
+      "status": "reachable",
+      "synthetic": false,
+      "terms": {
+        "license_name": "NCBI GEO public access (file and derivative terms not reviewed)",
+        "license_uri": null,
+        "notes": "Public GEO access does not establish a redistribution right for the supplementary archive or for derived RPPA tables; the terms and any publication license still need review.",
+        "redistribution": "unknown",
+        "terms_status": "unknown"
+      },
+      "version": "geo-soft-snapshot-2026-12-10"
+    },
+    {
+      "accession": "ST003260",
+      "data_doi": "10.21228/M8423Z",
+      "declared_bytes": [
+        {
+          "bytes": 8688880,
+          "name": "ST003260_Rawfiles.zip",
+          "note": "Nominal Content-Length from HEAD; bytes were not downloaded or hashed.",
+          "role": "raw_spectra"
+        }
+      ],
+      "notes": "Human MDA-MB-231; DMSO/RSL3 1 and 10 uM with and without ferrostatin-1 3 uM at 2/4/6/24 h, plus an iron complex 2 h arm; 72 samples with some conditions reported in triplicate (independent biological units unverified). LC-MS PE/PC lipid readout with a different kinetic readout class than the EGF/RAS/RAF/ERK scenario; per-lipid quantitative anchor and effective range were not established, so this source belongs to a separate scenario and its derived data may never be published without separate authorization.",
+      "paper_doi": null,
+      "probes": [
+        {
+          "content_length_bytes": null,
+          "http_status": 200,
+          "method": "API_JSON",
+          "note": "REST v1 study summary answered HTTP 200 (revision 1) and declared CC BY-NC-ND 4.0.",
+          "probe_at": "2026-12-10T02:40:00Z",
+          "reachable": true,
+          "url": "https://www.metabolomicsworkbench.org/rest/study/study_id/ST003260/summary"
+        },
+        {
+          "content_length_bytes": null,
+          "http_status": 200,
+          "method": "GET",
+          "note": "Study/condition metadata page answered HTTP 200; sample conditions were read as metadata only.",
+          "probe_at": "2026-12-10T02:41:00Z",
+          "reachable": true,
+          "url": "https://www.metabolomicsworkbench.org/data/DRCCMetadata.php?Mode=Study&StudyID=ST003260"
+        },
+        {
+          "content_length_bytes": null,
+          "http_status": 200,
+          "method": "HEAD",
+          "note": "Download listing page answered HTTP 200; the declared Rawfiles.zip size was recorded from the listing.",
+          "probe_at": "2026-12-10T02:42:00Z",
+          "reachable": true,
+          "url": "https://www.metabolomicsworkbench.org/data/DRCCStudySummary.php?Mode=SetupRawDataDownload&StudyID=ST003260"
+        },
+        {
+          "content_length_bytes": 8688880,
+          "http_status": 200,
+          "method": "HEAD",
+          "note": "HEAD-style file metadata returned Content-Length 8,688,880 B for ST003260_Rawfiles.zip; no bytes were downloaded or hashed.",
+          "probe_at": "2026-12-10T02:43:00Z",
+          "reachable": true,
+          "url": "https://www.metabolomicsworkbench.org/rest/study/study_id/ST003260/files"
+        }
+      ],
+      "provider": "Metabolomics Workbench",
+      "retrieved_at": "2026-12-10",
+      "reviewer": "stage-j-maintainer",
+      "source_id": "st003260",
+      "source_url": "https://www.metabolomicsworkbench.org/rest/study/study_id/ST003260/summary",
+      "status": "reachable",
+      "synthetic": false,
+      "terms": {
+        "license_name": "CC BY-NC-ND 4.0",
+        "license_uri": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "notes": "REST v1/revision 1 declares CC BY-NC-ND 4.0. Non-commercial, no-derivatives redistribution is prohibited without a separate authorization; the archive raw-file ZIP is local_only.",
+        "redistribution": "not_allowed",
+        "terms_status": "effective"
+      },
+      "version": "metabolomics-workbench-rest-revision-1-2026-12-10"
+    }
+  ],
+  "synthetic": false
+}

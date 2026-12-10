@@ -1,0 +1,4 @@
+reaction_id	accession	ec_number	gene	evidence	review_status
+SYN-R1	SYN-E1	2.7.1.1	SYNG1	project-authored synthetic enzyme evidence for adapter contract tests (not a measurement)	synthetic_unreviewed
+SYN-R2	SYN-E2	5.3.1.9	SYNG2	project-authored synthetic enzyme evidence for adapter contract tests (not a measurement)	synthetic_unreviewed
+SYN-R3	SYN-E3	2.7.1.11	SYNG3	project-authored synthetic enzyme evidence for adapter contract tests (not a measurement)	synthetic_unreviewed

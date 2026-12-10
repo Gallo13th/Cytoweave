@@ -1,0 +1,18 @@
+{
+  "layer": "kinetics",
+  "records": [
+    {
+      "record_id": "KIN-1",
+      "source_class": "measured_kinetics"
+    },
+    {
+      "record_id": "KIN-2",
+      "source_class": "measured_kinetics"
+    },
+    {
+      "record_id": "KIN-3",
+      "source_class": "synthetic_overlay"
+    }
+  ],
+  "schema": "cytoweave.stage_i.evidence/v1"
+}

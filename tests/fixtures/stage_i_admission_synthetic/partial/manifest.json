@@ -1,0 +1,606 @@
+{
+  "schema": "cytoweave.stage_i.g4_admission_manifest/v1",
+  "manifest_id": "stage-i-4-g4-admission-synthetic",
+  "manifest_version": "1.0.0",
+  "reviewer": "maintainer:review-2026-12-10",
+  "request": {
+    "request_id": "g4-request-synthetic",
+    "question": "Can a mechanism-direction claim be admitted for the synthetic Stage I-4 panel?",
+    "claims": [
+      "mechanism_direction",
+      "kinetics"
+    ],
+    "parameters": [
+      "kAB",
+      "gamma"
+    ]
+  },
+  "policy": {
+    "policy_id": "g4-real-data-admission",
+    "version": "1.0.0",
+    "required_checks": [
+      "BYTES_LICENSE",
+      "CONTEXT_NO_STITCH",
+      "TIME",
+      "INTERVENTION",
+      "REPLICATES",
+      "CALIBRATION",
+      "PREREGISTER",
+      "EVIDENCE"
+    ],
+    "min_biological_units": 3,
+    "allowed_fixture_licenses": [
+      "CC0-1.0",
+      "CC-BY-4.0"
+    ],
+    "allowed_censoring_models": [
+      "left_censored_lognormal"
+    ],
+    "required_thresholds": [
+      "alpha",
+      "holdout_coverage_tolerance",
+      "min_effect_nats"
+    ],
+    "required_time_roles": [
+      "collection",
+      "intervention",
+      "processing"
+    ],
+    "require_external_calibration_anchor": true,
+    "require_preregister": true
+  },
+  "source": {
+    "dataset_id": "synthetic-stage-i-4-g4-fixture",
+    "accession": "SYNTH:STAGE-I-4",
+    "version": "2026-12-10",
+    "taxon_id": 9606,
+    "cell_context": "MCF-10A",
+    "files": [
+      {
+        "file_id": "assay",
+        "path": "evidence/assay.json",
+        "bytes": 248,
+        "sha256": "ab377418cc629c774c98e0d11d4a70839693383eeec0770bd169a58f8d81490b",
+        "media_type": "application/json",
+        "version": "2026-12-10",
+        "license": {
+          "id": "CC-BY-4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "redistribution": "allowed",
+          "terms_status": "effective"
+        },
+        "distribution": "deterministic_fixture"
+      },
+      {
+        "file_id": "calibration",
+        "path": "evidence/calibration.json",
+        "bytes": 2403,
+        "sha256": "73f8a0b3c0c90c914890ed105e3b764716c5172c36952e006d56cd9989b945dd",
+        "media_type": "application/json",
+        "version": "2026-12-10",
+        "license": {
+          "id": "CC-BY-4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "redistribution": "allowed",
+          "terms_status": "effective"
+        },
+        "distribution": "deterministic_fixture"
+      },
+      {
+        "file_id": "kinetics",
+        "path": "evidence/kinetics.json",
+        "bytes": 339,
+        "sha256": "de325edd31a50d9311e503600d8fcb7997ba9d5e34ee170053d26a0a3229cbeb",
+        "media_type": "application/json",
+        "version": "2026-12-10",
+        "license": {
+          "id": "CC-BY-4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "redistribution": "allowed",
+          "terms_status": "effective"
+        },
+        "distribution": "deterministic_fixture"
+      },
+      {
+        "file_id": "overlay",
+        "path": "evidence/overlay.json",
+        "bytes": 376,
+        "sha256": "e0c5610fb2692dfff317cb4a8efb4a5889936793b05e55f3b558de16d92ee643",
+        "media_type": "application/json",
+        "version": "2026-12-10",
+        "license": {
+          "id": "CC-BY-4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "redistribution": "allowed",
+          "terms_status": "effective"
+        },
+        "distribution": "deterministic_fixture"
+      },
+      {
+        "file_id": "preregistration",
+        "path": "evidence/preregistration.json",
+        "bytes": 770,
+        "sha256": "b412995e4d3348affa8f0311f9ac90fee0d5ee5c909071b8787bec710ac0ee16",
+        "media_type": "application/json",
+        "version": "2026-12-10",
+        "license": {
+          "id": "CC-BY-4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "redistribution": "allowed",
+          "terms_status": "effective"
+        },
+        "distribution": "deterministic_fixture"
+      },
+      {
+        "file_id": "raw_source",
+        "path": "evidence/raw_source.tsv",
+        "bytes": 895,
+        "sha256": "2bf13d47d70df7ecb8ecaf09269e2ccbd4a842a221c862a8b8d77cefd0fc9514",
+        "media_type": "text/tab-separated-values",
+        "version": "2026-12-10",
+        "license": {
+          "id": "CC-BY-4.0",
+          "url": "https://creativecommons.org/licenses/by/4.0/",
+          "redistribution": "allowed",
+          "terms_status": "effective"
+        },
+        "distribution": "deterministic_fixture"
+      },
+      {
+        "file_id": "structure",
+        "path": "evidence/structure.json",
+        "bytes": 338,
+        "sha256": "101c91912e3358f65b60f20feaa9aa6c8f6ee00d0da882f84e120516739c2552",
+        "media_type": "application/json",
+        "version": "2026-12-10",
+        "license": {
+          "id": "CC0-1.0",
+          "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "redistribution": "allowed",
+          "terms_status": "pending"
+        },
+        "distribution": "deterministic_fixture"
+      }
+    ]
+  },
+  "context": {
+    "taxon_id": 9606,
+    "cell_context": "MCF-10A",
+    "cell_context_reviewed": true,
+    "exact_map": [
+      {
+        "entity_id": "EGF",
+        "target_id": "EGFR",
+        "taxon_id": 9606,
+        "cell_context": "MCF-10A"
+      },
+      {
+        "entity_id": "AKT1",
+        "target_id": "AKT1",
+        "taxon_id": 9606,
+        "cell_context": "MCF-10A"
+      },
+      {
+        "entity_id": "MAPK1",
+        "target_id": "MAPK1",
+        "taxon_id": 9606,
+        "cell_context": "MCF-10A"
+      }
+    ],
+    "batches": null
+  },
+  "time": {
+    "kind": "physical",
+    "unit": "min",
+    "origin": "stimulation_start",
+    "roles": [
+      "collection",
+      "intervention",
+      "processing"
+    ],
+    "grid": [
+      0.0,
+      1.0,
+      4.0
+    ]
+  },
+  "interventions": [
+    {
+      "intervention_id": "vehicle",
+      "class": "vehicle",
+      "target": null,
+      "directive": {
+        "directive_id": "DIR-VEH",
+        "operator": "identity",
+        "target_ref": "parameter.qA"
+      },
+      "dose": {
+        "value": 1.0,
+        "unit": "1"
+      },
+      "exposure_start": 0.0,
+      "efficiency": {
+        "status": "declared",
+        "value": 1.0
+      },
+      "control_id": null,
+      "mapping": "executable"
+    },
+    {
+      "intervention_id": "egf-10nM",
+      "class": "chemical",
+      "target": {
+        "target_id": "EGFR",
+        "mapped_ref": "parameter.qA",
+        "exact": true
+      },
+      "directive": null,
+      "dose": {
+        "value": 10.0,
+        "unit": "nM"
+      },
+      "exposure_start": 0.0,
+      "efficiency": {
+        "status": "measured",
+        "value": 0.95
+      },
+      "control_id": "vehicle",
+      "mapping": "target_only"
+    }
+  ],
+  "samples": [
+    {
+      "sample_id": "S-vehicle-0-1",
+      "biological_unit_id": "BU-vehicle-0-1",
+      "batch_id": "B1",
+      "intervention_id": "vehicle",
+      "technical_replicates": [
+        "T-vehicle-0-1-1",
+        "T-vehicle-0-1-2"
+      ],
+      "time_roles": {
+        "collection": 0.0,
+        "intervention": 0.0
+      }
+    },
+    {
+      "sample_id": "S-vehicle-0-2",
+      "biological_unit_id": "BU-vehicle-0-2",
+      "batch_id": "B1",
+      "intervention_id": "vehicle",
+      "technical_replicates": [
+        "T-vehicle-0-2-1",
+        "T-vehicle-0-2-2"
+      ],
+      "time_roles": {
+        "collection": 0.0,
+        "intervention": 0.0,
+        "processing": 5.0
+      }
+    },
+    {
+      "sample_id": "S-vehicle-0-3",
+      "biological_unit_id": "BU-vehicle-0-3",
+      "batch_id": "B2",
+      "intervention_id": "vehicle",
+      "technical_replicates": [
+        "T-vehicle-0-3-1",
+        "T-vehicle-0-3-2"
+      ],
+      "time_roles": {
+        "collection": 0.0,
+        "intervention": 0.0,
+        "processing": 5.0
+      }
+    },
+    {
+      "sample_id": "S-vehicle-1-1",
+      "biological_unit_id": "BU-vehicle-1-1",
+      "batch_id": "B1",
+      "intervention_id": "vehicle",
+      "technical_replicates": [
+        "T-vehicle-1-1-1",
+        "T-vehicle-1-1-2"
+      ],
+      "time_roles": {
+        "collection": 1.0,
+        "intervention": 0.0,
+        "processing": 5.0
+      }
+    },
+    {
+      "sample_id": "S-vehicle-1-2",
+      "biological_unit_id": "BU-vehicle-1-2",
+      "batch_id": "B1",
+      "intervention_id": "vehicle",
+      "technical_replicates": [
+        "T-vehicle-1-2-1",
+        "T-vehicle-1-2-2"
+      ],
+      "time_roles": {
+        "collection": 1.0,
+        "intervention": 0.0,
+        "processing": 5.0
+      }
+    },
+    {
+      "sample_id": "S-vehicle-1-3",
+      "biological_unit_id": "BU-vehicle-1-3",
+      "batch_id": "B2",
+      "intervention_id": "vehicle",
+      "technical_replicates": [
+        "T-vehicle-1-3-1",
+        "T-vehicle-1-3-2"
+      ],
+      "time_roles": {
+        "collection": 1.0,
+        "intervention": 0.0,
+        "processing": 5.0
+      }
+    },
+    {
+      "sample_id": "S-vehicle-4-1",
+      "biological_unit_id": "BU-vehicle-4-1",
+      "batch_id": "B1",
+      "intervention_id": "vehicle",
+      "technical_replicates": [
+        "T-vehicle-4-1-1",
+        "T-vehicle-4-1-2"
+      ],
+      "time_roles": {
+        "collection": 4.0,
+        "intervention": 0.0,
+        "processing": 5.0
+      }
+    },
+    {
+      "sample_id": "S-vehicle-4-2",
+      "biological_unit_id": "BU-vehicle-4-2",
+      "batch_id": "B1",
+      "intervention_id": "vehicle",
+      "technical_replicates": [
+        "T-vehicle-4-2-1",
+        "T-vehicle-4-2-2"
+      ],
+      "time_roles": {
+        "collection": 4.0,
+        "intervention": 0.0,
+        "processing": 5.0
+      }
+    },
+    {
+      "sample_id": "S-vehicle-4-3",
+      "biological_unit_id": "BU-vehicle-4-3",
+      "batch_id": "B2",
+      "intervention_id": "vehicle",
+      "technical_replicates": [
+        "T-vehicle-4-3-1",
+        "T-vehicle-4-3-2"
+      ],
+      "time_roles": {
+        "collection": 4.0,
+        "intervention": 0.0,
+        "processing": 5.0
+      }
+    },
+    {
+      "sample_id": "S-egf-10nM-0-1",
+      "biological_unit_id": "BU-egf-10nM-0-1",
+      "batch_id": "B1",
+      "intervention_id": "egf-10nM",
+      "technical_replicates": [
+        "T-egf-10nM-0-1-1",
+        "T-egf-10nM-0-1-2"
+      ],
+      "time_roles": {
+        "collection": 0.0,
+        "intervention": 0.0,
+        "processing": 5.0
+      }
+    },
+    {
+      "sample_id": "S-egf-10nM-0-2",
+      "biological_unit_id": "BU-egf-10nM-0-2",
+      "batch_id": "B1",
+      "intervention_id": "egf-10nM",
+      "technical_replicates": [
+        "T-egf-10nM-0-2-1",
+        "T-egf-10nM-0-2-2"
+      ],
+      "time_roles": {
+        "collection": 0.0,
+        "intervention": 0.0,
+        "processing": 5.0
+      }
+    },
+    {
+      "sample_id": "S-egf-10nM-0-3",
+      "biological_unit_id": "BU-egf-10nM-0-3",
+      "batch_id": "B2",
+      "intervention_id": "egf-10nM",
+      "technical_replicates": [
+        "T-egf-10nM-0-3-1",
+        "T-egf-10nM-0-3-2"
+      ],
+      "time_roles": {
+        "collection": 0.0,
+        "intervention": 0.0,
+        "processing": 5.0
+      }
+    },
+    {
+      "sample_id": "S-egf-10nM-1-1",
+      "biological_unit_id": "BU-egf-10nM-1-1",
+      "batch_id": "B1",
+      "intervention_id": "egf-10nM",
+      "technical_replicates": [
+        "T-egf-10nM-1-1-1",
+        "T-egf-10nM-1-1-2"
+      ],
+      "time_roles": {
+        "collection": 1.0,
+        "intervention": 0.0,
+        "processing": 5.0
+      }
+    },
+    {
+      "sample_id": "S-egf-10nM-1-2",
+      "biological_unit_id": "BU-egf-10nM-1-2",
+      "batch_id": "B1",
+      "intervention_id": "egf-10nM",
+      "technical_replicates": [
+        "T-egf-10nM-1-2-1",
+        "T-egf-10nM-1-2-2"
+      ],
+      "time_roles": {
+        "collection": 1.0,
+        "intervention": 0.0,
+        "processing": 5.0
+      }
+    },
+    {
+      "sample_id": "S-egf-10nM-1-3",
+      "biological_unit_id": "BU-egf-10nM-1-3",
+      "batch_id": "B2",
+      "intervention_id": "egf-10nM",
+      "technical_replicates": [
+        "T-egf-10nM-1-3-1",
+        "T-egf-10nM-1-3-2"
+      ],
+      "time_roles": {
+        "collection": 1.0,
+        "intervention": 0.0,
+        "processing": 5.0
+      }
+    },
+    {
+      "sample_id": "S-egf-10nM-4-1",
+      "biological_unit_id": "BU-egf-10nM-4-1",
+      "batch_id": "B1",
+      "intervention_id": "egf-10nM",
+      "technical_replicates": [
+        "T-egf-10nM-4-1-1",
+        "T-egf-10nM-4-1-2"
+      ],
+      "time_roles": {
+        "collection": 4.0,
+        "intervention": 0.0,
+        "processing": 5.0
+      }
+    },
+    {
+      "sample_id": "S-egf-10nM-4-2",
+      "biological_unit_id": "BU-egf-10nM-4-2",
+      "batch_id": "B1",
+      "intervention_id": "egf-10nM",
+      "technical_replicates": [
+        "T-egf-10nM-4-2-1",
+        "T-egf-10nM-4-2-2"
+      ],
+      "time_roles": {
+        "collection": 4.0,
+        "intervention": 0.0,
+        "processing": 5.0
+      }
+    },
+    {
+      "sample_id": "S-egf-10nM-4-3",
+      "biological_unit_id": "BU-egf-10nM-4-3",
+      "batch_id": "B2",
+      "intervention_id": "egf-10nM",
+      "technical_replicates": [
+        "T-egf-10nM-4-3-1",
+        "T-egf-10nM-4-3-2"
+      ],
+      "time_roles": {
+        "collection": 4.0,
+        "intervention": 0.0,
+        "processing": 5.0
+      }
+    }
+  ],
+  "replicates": {
+    "train_units": [
+      "BU-vehicle-0-1",
+      "BU-vehicle-0-2",
+      "BU-vehicle-0-3",
+      "BU-vehicle-1-1",
+      "BU-vehicle-1-2",
+      "BU-vehicle-1-3",
+      "BU-vehicle-4-1",
+      "BU-vehicle-4-2",
+      "BU-vehicle-4-3",
+      "BU-egf-10nM-0-1",
+      "BU-egf-10nM-0-2",
+      "BU-egf-10nM-0-3",
+      "BU-egf-10nM-1-1",
+      "BU-egf-10nM-1-2",
+      "BU-egf-10nM-1-3"
+    ],
+    "holdout_units": [
+      "BU-egf-10nM-4-1",
+      "BU-egf-10nM-4-2",
+      "BU-egf-10nM-4-3",
+      "BU-vehicle-0-1"
+    ]
+  },
+  "analytes": [
+    {
+      "analyte_id": "A1",
+      "modality": "protein_intensity",
+      "observed_unit": "1",
+      "concentration_unit": "nM",
+      "batch_ids": [
+        "B1",
+        "B2"
+      ]
+    },
+    {
+      "analyte_id": "A2",
+      "modality": "metabolite_intensity",
+      "observed_unit": "1",
+      "concentration_unit": "nM",
+      "batch_ids": [
+        "B1",
+        "B2"
+      ]
+    }
+  ],
+  "calibration": null,
+  "preregistration": {
+    "file_id": "preregistration",
+    "registered_at": "2026-12-10T09:00:00+08:00",
+    "target_fit_started_at": "2026-12-10T08:45:00+08:00",
+    "bound_sha256": "9de89c61f79d9d2005cfbccd23f750cd797275a07fca98cfd9c751d0a0d02aba",
+    "review": {
+      "reviewer": "maintainer:review-2026-12-10",
+      "reviewed_at": "2026-12-10T08:30:00+08:00",
+      "status": "reviewed"
+    }
+  },
+  "evidence": {
+    "structure": {
+      "file_id": "structure",
+      "records": 3,
+      "source_classes": [
+        "database_record",
+        "literature"
+      ],
+      "review_status": "reviewed"
+    },
+    "kinetics": null,
+    "assay": {
+      "file_id": "assay",
+      "records": 2,
+      "source_classes": [
+        "assay_protocol",
+        "calibration"
+      ],
+      "review_status": "reviewed"
+    },
+    "overlay": {
+      "file_id": "overlay",
+      "parameter_count": 4
+    }
+  }
+}

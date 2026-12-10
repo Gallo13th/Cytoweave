@@ -1,0 +1,38 @@
+{
+  "registered": {
+    "candidates": [
+      "M0",
+      "M1",
+      "M2",
+      "M3"
+    ],
+    "hard_constraints": [
+      "positivity",
+      "rate_bounds"
+    ],
+    "holdout_blocks": [
+      "block-holdout-1"
+    ],
+    "parameters": [
+      "kAB",
+      "gamma"
+    ],
+    "thresholds": {
+      "alpha": 0.05,
+      "holdout_coverage_tolerance": 0.1,
+      "min_effect_nats": 0.02
+    },
+    "train_blocks": [
+      "block-train-1",
+      "block-train-2"
+    ]
+  },
+  "registered_at": "2026-12-10T09:00:00+08:00",
+  "review": {
+    "reviewed_at": "2026-12-10T08:30:00+08:00",
+    "reviewer": "maintainer:review-2026-12-10",
+    "status": "reviewed"
+  },
+  "schema": "cytoweave.stage_i.preregistration/v1",
+  "target_fit_started_at": null
+}

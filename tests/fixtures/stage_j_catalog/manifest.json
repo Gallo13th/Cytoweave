@@ -1,0 +1,36 @@
+{
+  "attribution": "Every JSON file is a self-authored projection of public archive metadata (PRIDE/EBI, GEO/NCBI, Metabolomics Workbench, BioStudies). No spectra, mzTab tables, RPPA tables or lipid tables are included. The fixture is released under CC0 1.0; it does not redistribute any third-party bytes and grants no third-party data rights.",
+  "created_at": "2026-12-10",
+  "description": "Self-authored metadata-only desk-review fixture for the Stage J-1 source catalog; it contains no raw or processed data bytes and no G4 admission report.",
+  "files": [
+    {
+      "bytes": 19011,
+      "file_id": "catalog_review",
+      "path": "catalog_review.json",
+      "role": "primary_review",
+      "schema": "cytoweave.stage_j.catalog_review/v1",
+      "sha256": "1ece92aed748302f33203c4356114c2c5cbe94865735f590e9005bf894d728fa"
+    },
+    {
+      "bytes": 5384,
+      "file_id": "synthetic_catalog",
+      "path": "synthetic_catalog.json",
+      "role": "synthetic_review",
+      "schema": "cytoweave.stage_j.catalog_review/v1",
+      "sha256": "657fe7f141d49e4e682dd9a2ba441804b3da53bfb48da8b7b6f255138a716536"
+    },
+    {
+      "bytes": 1804,
+      "file_id": "readme",
+      "path": "README.md",
+      "role": "documentation",
+      "schema": null,
+      "sha256": "b201531a1afa4e824bdb33b94c34e27d6b73484d5e13b631424a5b5ef4041a16"
+    }
+  ],
+  "fixture_id": "stage_j_catalog",
+  "fixture_version": "1.0.0",
+  "license": "CC0-1.0",
+  "reviewer": "stage-j-maintainer",
+  "schema": "cytoweave.stage_j.catalog_fixture/v1"
+}

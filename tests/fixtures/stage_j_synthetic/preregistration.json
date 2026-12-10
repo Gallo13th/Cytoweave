@@ -1,0 +1,146 @@
+{
+  "admission": {
+    "fit_ready": false,
+    "g4_evaluated": false,
+    "g4_report_digest": null,
+    "identify_ready": false,
+    "real_data_binding_ready": false
+  },
+  "authorization": {
+    "decision": "SYNTHETIC_ONLY",
+    "license": "CC0-1.0",
+    "network": false,
+    "real_data": false
+  },
+  "candidates": {
+    "alternative_terms": [
+      "lambda",
+      "delta"
+    ],
+    "candidate_ids": [
+      "J-M0",
+      "J-M1",
+      "J-M2",
+      "J-M3"
+    ],
+    "generating_mechanism": "J-M1",
+    "primary_target": {
+      "candidate": "J-M1",
+      "direction": "non_negative",
+      "parameter": "gamma",
+      "upper_bound": 20.0
+    },
+    "shared_truth_note": "All candidates share the declared truth of every shared/input parameter; only the candidate's own mechanism coefficient differs, so candidate comparison is not confounded by undeclared parameter differences."
+  },
+  "diagnostics": {
+    "bootstrap_replicates": 499,
+    "max_failure_rate": 0.05,
+    "profile_expansion_limit": 8.0,
+    "profile_grid_points": 41,
+    "rank_tolerance": 1e-06,
+    "seed_streams": [
+      "observation",
+      "technical_missing",
+      "optimizer_start",
+      "bootstrap",
+      "null_simulation",
+      "eig"
+    ]
+  },
+  "negative_controls": [
+    {
+      "construction": "steady-state / pooled-plateau readouts with a free scale",
+      "control_id": "J-N0",
+      "expected": "NOT_TESTABLE across the candidate set"
+    },
+    {
+      "construction": "EGF arms only with no upstream RAF/MEK observation",
+      "control_id": "J-N1",
+      "expected": "feedback NOT_TESTABLE"
+    },
+    {
+      "construction": "free unknown observation scale per arm",
+      "control_id": "J-N4",
+      "expected": "feedback NOT_TESTABLE; scale-confounded"
+    }
+  ],
+  "records": {
+    "change_policy": "any change after freeze requires a new registration",
+    "file_digests_bound_by": "fixture_manifest",
+    "generator": "tools/data/make_stage_j_synthetic.py",
+    "model_module": "src/cytoweave/stage_j_model.py",
+    "review": {
+      "reviewed_at": "2026-12-10T00:00:00+08:00",
+      "reviewer": "stage-j-maintainer",
+      "status": "synthetic_rehearsal_only"
+    }
+  },
+  "registered_at": "2026-12-10T00:00:00+08:00",
+  "registration_id": "stage_j_synthetic_preregistration_v1",
+  "registration_version": "1.0.0",
+  "schema": "cytoweave.stage_j.preregistration/v1",
+  "scope": {
+    "cell_context": "synthetic MCF-10A-like EGF response (project-authored; not a cell line)",
+    "context_id": "synthetic_mcf10a_egf_erk",
+    "panel_analyte_ids": [
+      "pEGFR_activity",
+      "pRAF1_S338",
+      "pMEK_activity",
+      "pERK_activity",
+      "total_EGFR",
+      "total_RAF1",
+      "total_MEK",
+      "total_ERK"
+    ],
+    "problem": "Test whether the declared ERK-activity negative feedback on effective RAF activation is distinguishable from receptor adaptation and ERK self-limitation in the declared MCF-10A-like EGF panel.",
+    "real_data": false,
+    "separate_time_windows": [
+      {
+        "grid_id": "seconds_80",
+        "window_s": [
+          0.0,
+          80.0
+        ]
+      },
+      {
+        "grid_id": "minutes_12",
+        "window_s": [
+          0.0,
+          720.0
+        ]
+      }
+    ],
+    "time_unit": "s",
+    "window_s": [
+      0.0,
+      720.0
+    ]
+  },
+  "splits": {
+    "blocks": [
+      "block_1",
+      "block_2",
+      "block_3"
+    ],
+    "holdout_blocks": [
+      "block_3"
+    ],
+    "independent_unit": "biological_block (one independent synthetic culture each)",
+    "leakage_rule": "Samples from one biological block, one shared reference or one batch never straddle a split; the holdout block is scored only after the fit is frozen.",
+    "time_block_holdout": null,
+    "training_blocks": [
+      "block_1",
+      "block_2"
+    ]
+  },
+  "status": "frozen_synthetic_rehearsal",
+  "target_fit_started_at": null,
+  "thresholds": {
+    "family_alpha": 0.05,
+    "family_correction": "holm_family_wise",
+    "holdout_log_score_gain_nats_per_independent_sample": 0.02,
+    "min_biological_units_per_arm": 3,
+    "null_calibration_resamples": 499,
+    "profile_interval_two_sided": 0.95
+  }
+}

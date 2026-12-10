@@ -1,0 +1,411 @@
+{
+  "schema": "cytoweave.stage_h.regulation_evidence/v1",
+  "retrieved_at": "2026-12-09",
+  "scope": "Evidence-only metabolite regulation of the human (taxon 9606) cytosol HK and PFK reactions in the Stage H HK -> PFK slice: HK1 product inhibition by G6P and its relief by phosphate, PFK1 allosteric inhibition by ATP and activation by AMP. This manifest records curated evidence and citations only; it is not a kinetic law and contains no parameter values.",
+  "kinetics": {
+    "present": false,
+    "rate_law_available": false,
+    "statement": "No kinetic parameters, rate constants, Km/Ki/Vmax values, rates, fluxes or concentrations are recorded here. Converting these edges into a rate law requires a separate, reviewed kinetic overlay with units and evidence locators (Stage H-3)."
+  },
+  "licensing": {
+    "article_text_redistributed": false,
+    "redistributed_content": "Bibliographic citation metadata (PMID, DOI, title, journal, year), evidence-class labels and short curation notes written for this fixture only.",
+    "note": "Open-access and subscription articles are cited by DOI/PMID; no abstract, article text, figure or table content is copied into this repository."
+  },
+  "curation_policy": {
+    "evidence_only": true,
+    "allowed_review_status": [
+      "curated_evidence_only_pending_maintainer_review",
+      "maintainer_reviewed"
+    ],
+    "default_review_status": "curated_evidence_only_pending_maintainer_review",
+    "isoform_policy": "A regulation edge may not be applied to an unresolved enzyme aggregate unless every claimed isoform direction agrees; isoform-specific directions are recorded per edge and block a single rate law.",
+    "species_policy": "Only Homo sapiens (taxon 9606) evidence is accepted; cross-species transfer is not performed here."
+  },
+  "targets": {
+    "R-HSA-70420": {
+      "stIdVersion": "R-HSA-70420.7",
+      "rhea_directed": "RHEA:17826",
+      "rhea_master": "RHEA:17825"
+    },
+    "R-HSA-70467": {
+      "stIdVersion": "R-HSA-70467.8",
+      "rhea_directed": "RHEA:16110",
+      "rhea_master": "RHEA:16109"
+    }
+  },
+  "edges": [
+    {
+      "edge_id": "reg-hk1-g6p-product-inhibition",
+      "target": {
+        "source": "Reactome",
+        "reaction_id": "R-HSA-70420",
+        "stIdVersion": "R-HSA-70420.7",
+        "rhea_directed": "RHEA:17826",
+        "rhea_master": "RHEA:17825"
+      },
+      "enzyme": {
+        "canonical_id": "HK1",
+        "uniprot_accession": "P19367",
+        "gene": "HK1",
+        "isoform_scope": [
+          "HK1"
+        ],
+        "isoform_resolution": "resolved_to_HK1_by_cited_evidence",
+        "reactome_catalyst_evidence": "glucokinase activity of glucokinase and hexokinases [cytosol]",
+        "reactome_catalyst_note": "The Reactome catalyst is an unresolved HK1/HK2/HK3/GCK/HKDC1 aggregate. The cited experiments use recombinant human brain hexokinase I (HK1), so this edge is HK1-specific and must not be applied silently to the aggregate."
+      },
+      "regulator": {
+        "canonical_id": "G6P",
+        "chebi_id": "CHEBI:58225",
+        "role": "product"
+      },
+      "effect": "inhibition",
+      "mechanism_class": "allosteric_product_inhibition",
+      "mechanism_note": "G6P binds the N-terminal regulatory domain of HK1 and inhibits catalysis; the effect is potent at physiological G6P levels in the cited in vitro experiments.",
+      "species": {
+        "taxon_id": 9606,
+        "scientific_name": "Homo sapiens",
+        "enzyme_source": "recombinant human brain hexokinase I (HK1)"
+      },
+      "conditions": {
+        "system": "in vitro purified/recombinant enzyme",
+        "temperature": "not_extracted",
+        "ph": "not_extracted",
+        "assay_buffer": "not_extracted",
+        "condition_completeness": "partial",
+        "notes": "Only the species, isoform and experimental system are asserted. Temperature, pH and buffer composition must be extracted from the primary articles before any parameter overlay is built; they are deliberately left unknown rather than guessed."
+      },
+      "evidence": [
+        {
+          "pmid": 9493266,
+          "doi": "10.1016/S0969-2126(98)00006-9",
+          "title": "The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate",
+          "journal": "Structure",
+          "year": 1998,
+          "evidence_class": "structural",
+          "locator": "Abstract; 2.8 A crystal structure of human brain hexokinase I with glucose and G6P",
+          "note": "Human HK1 has a C-terminal catalytic domain and an N-terminal regulatory domain; G6P binds the regulatory domain and the 6-phosphoryl group at that domain overlaps the phosphate-binding site."
+        },
+        {
+          "pmid": 10387081,
+          "doi": "10.1021/bi990523n",
+          "title": "Nonaggregating mutant of recombinant human hexokinase I exhibits wild-type kinetics and rod-like conformations in solution",
+          "journal": "Biochemistry",
+          "year": 1999,
+          "evidence_class": "measurement",
+          "locator": "Abstract; kinetics of the nonaggregating recombinant human HK1 mutant",
+          "note": "The nonaggregating human HK1 mutant retains potent G6P product inhibition of wild-type-like kinetics."
+        }
+      ],
+      "database_corroboration": [],
+      "review": {
+        "status": "curated_evidence_only_pending_maintainer_review",
+        "curator": "dev-h2",
+        "reviewed_at": "2026-12-09",
+        "human_review_required": true,
+        "notes": "Evidence-only edge. Reactome attaches no regulatedBy record to R-HSA-70420, so the primary literature is the only source. No rate law is authorised."
+      },
+      "executable_rate_law": false,
+      "kinetic_parameters": "absent"
+    },
+    {
+      "edge_id": "reg-hk1-pi-relief-of-g6p-inhibition",
+      "target": {
+        "source": "Reactome",
+        "reaction_id": "R-HSA-70420",
+        "stIdVersion": "R-HSA-70420.7",
+        "rhea_directed": "RHEA:17826",
+        "rhea_master": "RHEA:17825"
+      },
+      "enzyme": {
+        "canonical_id": "HK1",
+        "uniprot_accession": "P19367",
+        "gene": "HK1",
+        "isoform_scope": [
+          "HK1"
+        ],
+        "isoform_resolution": "resolved_to_HK1_by_cited_evidence",
+        "reactome_catalyst_evidence": "glucokinase activity of glucokinase and hexokinases [cytosol]",
+        "reactome_catalyst_note": "Same unresolved Reactome catalyst aggregate as the G6P inhibition edge; this edge is HK1-specific."
+      },
+      "regulator": {
+        "canonical_id": "Pi",
+        "chebi_id": "CHEBI:43474",
+        "role": "relieving ligand"
+      },
+      "effect": "relief_of_inhibition",
+      "mechanism_class": "allosteric_relief_by_phosphate",
+      "mechanism_note": "Physiological phosphate relieves G6P product inhibition of HK1 without removing G6P; any HK rate law must therefore carry both G6P and Pi, not G6P alone.",
+      "species": {
+        "taxon_id": 9606,
+        "scientific_name": "Homo sapiens",
+        "enzyme_source": "recombinant human brain hexokinase I (HK1)"
+      },
+      "conditions": {
+        "system": "in vitro purified/recombinant enzyme",
+        "temperature": "not_extracted",
+        "ph": "not_extracted",
+        "assay_buffer": "not_extracted",
+        "condition_completeness": "partial",
+        "notes": "The relief is reported qualitatively/kinetically in the cited work; the exact phosphate concentration dependence is not extracted here."
+      },
+      "evidence": [
+        {
+          "pmid": 10387081,
+          "doi": "10.1021/bi990523n",
+          "title": "Nonaggregating mutant of recombinant human hexokinase I exhibits wild-type kinetics and rod-like conformations in solution",
+          "journal": "Biochemistry",
+          "year": 1999,
+          "evidence_class": "measurement",
+          "locator": "Abstract; phosphate reversal of G6P product inhibition in the human HK1 mutant",
+          "note": "Phosphate relief of G6P product inhibition is an explicit experimental result for recombinant human HK1."
+        },
+        {
+          "pmid": 9493266,
+          "doi": "10.1016/S0969-2126(98)00006-9",
+          "title": "The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate",
+          "journal": "Structure",
+          "year": 1998,
+          "evidence_class": "structural",
+          "locator": "Abstract; N-terminal domain phosphate-binding site in human HK1",
+          "note": "The N-terminal regulatory domain 6-phosphoryl site may overlap the phosphate-binding site, providing a structural rationale for phosphate relief."
+        }
+      ],
+      "database_corroboration": [],
+      "review": {
+        "status": "curated_evidence_only_pending_maintainer_review",
+        "curator": "dev-h2",
+        "reviewed_at": "2026-12-09",
+        "human_review_required": true,
+        "notes": "Evidence-only edge; it exists so that a future overlay cannot silently model G6P inhibition while omitting phosphate relief."
+      },
+      "executable_rate_law": false,
+      "kinetic_parameters": "absent"
+    },
+    {
+      "edge_id": "reg-pfk-atp-inhibition",
+      "target": {
+        "source": "Reactome",
+        "reaction_id": "R-HSA-70467",
+        "stIdVersion": "R-HSA-70467.8",
+        "rhea_directed": "RHEA:16110",
+        "rhea_master": "RHEA:16109"
+      },
+      "enzyme": {
+        "canonical_id": "PFK1",
+        "uniprot_accession": "P08237",
+        "gene": "PFKM",
+        "isoform_scope": [
+          "PFK-M (PFKM)",
+          "PFK-L (PFKL)",
+          "PFK-P (PFKP)"
+        ],
+        "isoform_resolution": "unresolved_in_Reactome_aggregate",
+        "reactome_catalyst_evidence": "6-phosphofructokinase activity of PFK tetramer [cytosol]",
+        "reactome_catalyst_note": "The Reactome catalyst is an unresolved PFK tetramer aggregate. H-2 anchors the UniProt enzyme evidence to PFKM (P08237) and records the human PFK-L/PFK-M/PFK-P evidence separately; no single-isoform assignment is made."
+      },
+      "regulator": {
+        "canonical_id": "ATP",
+        "chebi_id": "CHEBI:30616",
+        "role": "substrate and allosteric inhibitor"
+      },
+      "effect": "inhibition",
+      "mechanism_class": "allosteric_inhibition_by_atp",
+      "mechanism_note": "ATP is both the phosphoryl donor and an allosteric inhibitor of human PFK1; the inhibitory direction is shared by the human isoforms but its magnitude is isoform-specific. A rate law must separate substrate ATP from allosteric ATP.",
+      "species": {
+        "taxon_id": 9606,
+        "scientific_name": "Homo sapiens",
+        "enzyme_source": "recombinant human PFK-M/PFK-L/PFK-P and human PFKL cryo-EM structures"
+      },
+      "conditions": {
+        "system": "in vitro recombinant enzyme kinetics and cryo-EM structures",
+        "temperature": "not_extracted",
+        "ph": "not_extracted",
+        "assay_buffer": "not_extracted",
+        "condition_completeness": "partial",
+        "notes": "The cited kinetic comparison reports PFK-M as more resistant to ATP inhibition than PFK-L/PFK-P under its assay conditions; those exact conditions must be extracted before parameterizing any overlay."
+      },
+      "evidence": [
+        {
+          "pmid": 39183237,
+          "doi": "10.1038/s41467-024-51808-6",
+          "title": "Structural basis for allosteric regulation of human phosphofructokinase-1",
+          "journal": "Nature Communications",
+          "year": 2024,
+          "evidence_class": "structural",
+          "locator": "Abstract and R-state/T-state human PFKL structures; allosteric ATP sites",
+          "note": "Human liver PFK1 (PFKL) structures show the T-state and the mechanism of allosteric inhibition by ATP binding at multiple sites."
+        },
+        {
+          "pmid": 33141153,
+          "doi": "10.1042/BCJ20200656",
+          "title": "Biochemical and transcript level differences between the three human phosphofructokinases show optimisation of each isoform for specific metabolic niches",
+          "journal": "The Biochemical Journal",
+          "year": 2020,
+          "evidence_class": "measurement",
+          "locator": "Abstract and ATP-titration results; isoform comparison of recombinant human PFK-M/PFK-L/PFK-P",
+          "note": "All three recombinant human PFK isoforms are inhibited by ATP, with PFK-M most resistant (reported decreases in specificity constants differ by isoform)."
+        }
+      ],
+      "database_corroboration": [
+        {
+          "database": "Reactome",
+          "id": "R-HSA-71507",
+          "stIdVersion": "R-HSA-71507.1",
+          "direction": "negative",
+          "regulator_stId": "R-ALL-113592",
+          "note": "Reactome regulatedBy record retained in reactome_snapshot.json; it carries no literature reference, so it is corroboration only."
+        }
+      ],
+      "review": {
+        "status": "curated_evidence_only_pending_maintainer_review",
+        "curator": "dev-h2",
+        "reviewed_at": "2026-12-09",
+        "human_review_required": true,
+        "notes": "Evidence-only edge. Isoform-specific magnitudes block a single aggregate-PFK rate law until H-3 declares an isoform scope."
+      },
+      "executable_rate_law": false,
+      "kinetic_parameters": "absent"
+    },
+    {
+      "edge_id": "reg-pfk-amp-activation",
+      "target": {
+        "source": "Reactome",
+        "reaction_id": "R-HSA-70467",
+        "stIdVersion": "R-HSA-70467.8",
+        "rhea_directed": "RHEA:16110",
+        "rhea_master": "RHEA:16109"
+      },
+      "enzyme": {
+        "canonical_id": "PFK1",
+        "uniprot_accession": "P08237",
+        "gene": "PFKM",
+        "isoform_scope": [
+          "PFK-M (PFKM)",
+          "PFK-L (PFKL)",
+          "PFK-P (PFKP)"
+        ],
+        "isoform_resolution": "unresolved_in_Reactome_aggregate",
+        "reactome_catalyst_evidence": "6-phosphofructokinase activity of PFK tetramer [cytosol]",
+        "reactome_catalyst_note": "Same unresolved PFK tetramer aggregate; AMP direction is isoform-specific (see isoform_specificity)."
+      },
+      "regulator": {
+        "canonical_id": "AMP",
+        "chebi_id": "CHEBI:456215",
+        "role": "allosteric activator"
+      },
+      "effect": "activation",
+      "mechanism_class": "allosteric_activation_by_amp",
+      "mechanism_note": "AMP activates human PFK1 through the activating adenine-nucleotide site; the T-state compresses that site. The direction is strong activation for PFK-L/PFK-P and slight inhibition for PFK-M in the cited human isoform comparison.",
+      "isoform_specificity": {
+        "PFK-L (PFKL)": "activation",
+        "PFK-P (PFKP)": "activation",
+        "PFK-M (PFKM)": "slight_inhibition",
+        "note": "The aggregate human 'PFK tetramer' must not receive a single AMP activation term; an overlay must declare an isoform and support the direction with the cited table/figure locator."
+      },
+      "species": {
+        "taxon_id": 9606,
+        "scientific_name": "Homo sapiens",
+        "enzyme_source": "recombinant human PFK-M/PFK-L/PFK-P and human PFKL cryo-EM structures"
+      },
+      "conditions": {
+        "system": "in vitro recombinant enzyme kinetics and cryo-EM structures",
+        "temperature": "not_extracted",
+        "ph": "not_extracted",
+        "assay_buffer": "not_extracted",
+        "condition_completeness": "partial",
+        "notes": "AMP effector concentrations and assay conditions must be extracted from the primary article before any overlay parameter is declared."
+      },
+      "evidence": [
+        {
+          "pmid": 33141153,
+          "doi": "10.1042/BCJ20200656",
+          "title": "Biochemical and transcript level differences between the three human phosphofructokinases show optimisation of each isoform for specific metabolic niches",
+          "journal": "The Biochemical Journal",
+          "year": 2020,
+          "evidence_class": "measurement",
+          "locator": "Results on allosteric modulation of PFK by AMP/ADP; Figure 4 and Table 3 isoform summary",
+          "note": "AMP strongly activates human PFK-L and PFK-P, while PFK-M is slightly inhibited; the AMP effect is consistently greater than the ADP effect."
+        },
+        {
+          "pmid": 39183237,
+          "doi": "10.1038/s41467-024-51808-6",
+          "title": "Structural basis for allosteric regulation of human phosphofructokinase-1",
+          "journal": "Nature Communications",
+          "year": 2024,
+          "evidence_class": "structural",
+          "locator": "Abstract and allosteric site 1 description in the human PFKL structures",
+          "note": "Human PFKL has an activating allosteric adenine-nucleotide site that binds ADP/AMP; the T-state compresses this site, so activation and inhibition are coupled through the same R/T equilibrium."
+        }
+      ],
+      "database_corroboration": [
+        {
+          "database": "Reactome",
+          "id": "R-HSA-71504",
+          "stIdVersion": "R-HSA-71504.1",
+          "direction": "positive",
+          "regulator_stId": "R-ALL-76577",
+          "note": "Reactome regulatedBy record retained in reactome_snapshot.json; it carries no literature reference, so it is corroboration only."
+        }
+      ],
+      "review": {
+        "status": "curated_evidence_only_pending_maintainer_review",
+        "curator": "dev-h2",
+        "reviewed_at": "2026-12-09",
+        "human_review_required": true,
+        "notes": "Evidence-only edge. The isoform-specific direction (PFK-M exception) is explicitly recorded so that no generic AMP activation can be applied to the aggregate."
+      },
+      "executable_rate_law": false,
+      "kinetic_parameters": "absent"
+    }
+  ],
+  "excluded_regulation": [
+    {
+      "database": "Reactome",
+      "id": "R-HSA-71505",
+      "stIdVersion": "R-HSA-71505.1",
+      "direction": "positive",
+      "regulator_canonical_id": "ADP",
+      "regulator_chebi_id": "CHEBI:456216",
+      "reason": "Outside the H-2 curate-two-edges scope (PFK ATP inhibition and AMP activation). Retained as an evidence-only Reactome record in reactome_snapshot.json; no literature curation was performed here and no rate law may be inferred."
+    },
+    {
+      "database": "Reactome",
+      "id": "R-HSA-71506",
+      "stIdVersion": "R-HSA-71506.1",
+      "direction": "positive",
+      "regulator_canonical_id": "D-Fructose 2,6-bisphosphate",
+      "regulator_chebi_id": null,
+      "reason": "Fructose 2,6-bisphosphate is a major physiological PFK activator but belongs to the PFKFB regulatory axis, which is outside the H-2 scope. The Reactome record is retained as evidence-only; no rate law may be inferred. The regulator identity is not curated in H-2 (no ChEBI identity declared here)."
+    },
+    {
+      "database": "Reactome",
+      "id": "R-HSA-71508",
+      "stIdVersion": "R-HSA-71508.1",
+      "direction": "negative",
+      "regulator_canonical_id": "CIT",
+      "regulator_chebi_id": null,
+      "reason": "Citrate inhibition of PFK is outside the H-2 curate-two-edges scope. The Reactome record is retained as evidence-only; no literature curation was performed here and no rate law may be inferred. The regulator identity is not curated in H-2 (no ChEBI identity declared here)."
+    }
+  ],
+  "database_evidence_ledger": {
+    "reactome_regulated_by_ids": [
+      "R-HSA-71504",
+      "R-HSA-71505",
+      "R-HSA-71506",
+      "R-HSA-71507",
+      "R-HSA-71508"
+    ],
+    "curated_as_edges": [
+      "R-HSA-71504",
+      "R-HSA-71507"
+    ],
+    "excluded_from_curation": [
+      "R-HSA-71505",
+      "R-HSA-71506",
+      "R-HSA-71508"
+    ],
+    "note": "Every regulatedBy record attached to the selected Reactome reactions is either curated as an evidence-only edge or explicitly excluded; neither path creates a rate law."
+  }
+}

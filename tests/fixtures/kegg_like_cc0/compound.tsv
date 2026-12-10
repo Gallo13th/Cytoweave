@@ -1,0 +1,8 @@
+compound_id	name	entity_kind	compartment	is_currency	chebi_id
+SYN-C1	D-glucose-like substrate (synthetic label)	compound	cytosol	0	
+SYN-C2	glucose-6-phosphate-like product (synthetic label)	compound	cytosol	0	
+SYN-C3	fructose-6-phosphate-like intermediate (synthetic label)	compound	cytosol	0	
+SYN-C4	ATP-like currency metabolite (synthetic label)	compound	cytosol	1	
+SYN-C5	ADP-like currency metabolite (synthetic label)	compound	cytosol	1	
+SYN-C6	fructose-1,6-bisphosphate-like product (synthetic label)	compound	cytosol	0	
+SYN-C7	declared bystander metabolite (never a reaction participant)	compound	cytosol	0	

@@ -1,0 +1,492 @@
+{
+  "amount_unit": "1",
+  "arms": [
+    {
+      "arm_id": "vehicle",
+      "description": "Matched vehicle; zero EGF dose at t=0.",
+      "egf_dose_nM": 0.0,
+      "egf_event_time_s": 0.0,
+      "erk_inhibitor_efficacy": 1.0,
+      "events": [
+        {
+          "dose_nM": 0.0,
+          "event_id": "egf_stimulus",
+          "event_type": "egf_dose",
+          "role": "matched_vehicle",
+          "time_s": 0.0
+        }
+      ],
+      "mek_inhibitor_efficacy": 1.0,
+      "role": "matched_vehicle"
+    },
+    {
+      "arm_id": "egf_0p4",
+      "description": "Low EGF dose (0.4 nM) at t=0.",
+      "egf_dose_nM": 0.4,
+      "egf_event_time_s": 0.0,
+      "erk_inhibitor_efficacy": 1.0,
+      "events": [
+        {
+          "dose_nM": 0.4,
+          "event_id": "egf_stimulus",
+          "event_type": "egf_dose",
+          "role": "stimulus",
+          "time_s": 0.0
+        }
+      ],
+      "mek_inhibitor_efficacy": 1.0,
+      "role": "egf_dose"
+    },
+    {
+      "arm_id": "egf_2",
+      "description": "Mid EGF dose (2 nM) at t=0.",
+      "egf_dose_nM": 2.0,
+      "egf_event_time_s": 0.0,
+      "erk_inhibitor_efficacy": 1.0,
+      "events": [
+        {
+          "dose_nM": 2.0,
+          "event_id": "egf_stimulus",
+          "event_type": "egf_dose",
+          "role": "stimulus",
+          "time_s": 0.0
+        }
+      ],
+      "mek_inhibitor_efficacy": 1.0,
+      "role": "egf_dose"
+    },
+    {
+      "arm_id": "egf_20",
+      "description": "High EGF dose (20 nM) at t=0.",
+      "egf_dose_nM": 20.0,
+      "egf_event_time_s": 0.0,
+      "erk_inhibitor_efficacy": 1.0,
+      "events": [
+        {
+          "dose_nM": 20.0,
+          "event_id": "egf_stimulus",
+          "event_type": "egf_dose",
+          "role": "stimulus",
+          "time_s": 0.0
+        }
+      ],
+      "mek_inhibitor_efficacy": 1.0,
+      "role": "egf_dose"
+    },
+    {
+      "arm_id": "egf_20_mek_inhibitor",
+      "description": "High EGF dose with a MEK inhibitor retaining a declared 8% B->C drive.",
+      "egf_dose_nM": 20.0,
+      "egf_event_time_s": 0.0,
+      "erk_inhibitor_efficacy": 1.0,
+      "events": [
+        {
+          "dose_nM": 20.0,
+          "event_id": "egf_stimulus",
+          "event_type": "egf_dose",
+          "role": "stimulus",
+          "time_s": 0.0
+        },
+        {
+          "efficacy": 0.08,
+          "event_id": "mek_inhibitor",
+          "event_type": "catalytic_efficacy_override",
+          "target": "MEK_B_to_C_drive",
+          "time_s": 0.0
+        }
+      ],
+      "mek_inhibitor_efficacy": 0.08,
+      "role": "egf_dose_mek_inhibitor"
+    },
+    {
+      "arm_id": "egf_20_erk_inhibitor",
+      "description": "High EGF dose with an ERK inhibitor retaining a declared 10% effective ERK activity; ERK phospho-abundance is unchanged by this arm's efficacy.",
+      "egf_dose_nM": 20.0,
+      "egf_event_time_s": 0.0,
+      "erk_inhibitor_efficacy": 0.1,
+      "events": [
+        {
+          "dose_nM": 20.0,
+          "event_id": "egf_stimulus",
+          "event_type": "egf_dose",
+          "role": "stimulus",
+          "time_s": 0.0
+        },
+        {
+          "efficacy": 0.1,
+          "event_id": "erk_inhibitor",
+          "event_type": "catalytic_efficacy_override",
+          "target": "ERK_effective_activity",
+          "time_s": 0.0
+        }
+      ],
+      "mek_inhibitor_efficacy": 1.0,
+      "role": "egf_dose_erk_inhibitor"
+    }
+  ],
+  "biological_blocks": [
+    {
+      "batch_id": "batch_1",
+      "biological_replicate_index": 0,
+      "block_id": "block_1",
+      "description": "Synthetic independent culture 1 (training).",
+      "independent_culture": true,
+      "split": "train"
+    },
+    {
+      "batch_id": "batch_2",
+      "biological_replicate_index": 1,
+      "block_id": "block_2",
+      "description": "Synthetic independent culture 2 (training).",
+      "independent_culture": true,
+      "split": "train"
+    },
+    {
+      "batch_id": "batch_1",
+      "biological_replicate_index": 2,
+      "block_id": "block_3",
+      "description": "Synthetic independent culture 3 (holdout).",
+      "independent_culture": true,
+      "split": "holdout"
+    }
+  ],
+  "calibration_file": "calibration.json",
+  "design_id": "stage_j_synthetic_panel_v1",
+  "design_version": "1.0.0",
+  "dose_response": {
+    "bounded": true,
+    "declared_egf_doses_nM": [
+      0.0,
+      0.4,
+      2.0,
+      20.0
+    ],
+    "ec50_nM": 1.5,
+    "ec50_nM_bounds": [
+      0.05,
+      100.0
+    ],
+    "function": "g(u) = u^hill / (ec50_nM^hill + u^hill); g(0) = 0",
+    "hill": 2.0,
+    "hill_bounds": [
+      0.5,
+      4.0
+    ]
+  },
+  "grids": [
+    {
+      "experiment_id": "exp_seconds",
+      "grid_id": "seconds_80",
+      "original_time_points": [
+        0.0,
+        10.0,
+        20.0,
+        30.0,
+        40.0,
+        50.0,
+        60.0,
+        70.0,
+        80.0
+      ],
+      "original_unit": "s",
+      "point_count": 9,
+      "time_points_s": [
+        0.0,
+        10.0,
+        20.0,
+        30.0,
+        40.0,
+        50.0,
+        60.0,
+        70.0,
+        80.0
+      ]
+    },
+    {
+      "experiment_id": "exp_minutes",
+      "grid_id": "minutes_12",
+      "original_time_points": [
+        0.0,
+        1.0,
+        2.0,
+        4.0,
+        8.0,
+        12.0
+      ],
+      "original_unit": "min",
+      "point_count": 6,
+      "time_points_s": [
+        0.0,
+        60.0,
+        120.0,
+        240.0,
+        480.0,
+        720.0
+      ]
+    }
+  ],
+  "observables": [
+    {
+      "analyte_id": "pEGFR_activity",
+      "description": "Anchored active receptor input r; a reviewed receptor-activity surrogate.",
+      "detection_limit": 0.012,
+      "observable_id": "pEGFR_activity",
+      "response_curve_id": "rc_pEGFR",
+      "role": "active_fraction",
+      "saturation_limit": 8.0,
+      "state_id": "r",
+      "total_anchor_id": "total_EGFR"
+    },
+    {
+      "analyte_id": "pRAF1_S338",
+      "description": "Anchored effective active RAF pool A via a declared pRAF1 S338 surrogate.",
+      "detection_limit": 0.035,
+      "observable_id": "pRAF1_S338",
+      "response_curve_id": "rc_pRAF1",
+      "role": "active_fraction",
+      "saturation_limit": 8.0,
+      "state_id": "A",
+      "total_anchor_id": "total_RAF1"
+    },
+    {
+      "analyte_id": "pMEK_activity",
+      "description": "Anchored active MEK B via declared MAP2K1/2 activation phospho-proteoform mixture.",
+      "detection_limit": 0.04,
+      "observable_id": "pMEK_activity",
+      "response_curve_id": "rc_pMEK",
+      "role": "active_fraction",
+      "saturation_limit": 8.0,
+      "state_id": "B",
+      "total_anchor_id": "total_MEK"
+    },
+    {
+      "analyte_id": "pERK_activity",
+      "description": "Anchored active ERK C via declared dual-phosphorylated MAPK1/MAPK3 proteoform.",
+      "detection_limit": 0.045,
+      "observable_id": "pERK_activity",
+      "response_curve_id": "rc_pERK",
+      "role": "active_fraction",
+      "saturation_limit": 8.0,
+      "state_id": "C",
+      "total_anchor_id": "total_ERK"
+    },
+    {
+      "analyte_id": "total_EGFR",
+      "description": "Declared total EGFR pool readout anchoring the pEGFR response.",
+      "detection_limit": 0.1,
+      "observable_id": "total_EGFR",
+      "response_curve_id": "rc_total_EGFR",
+      "role": "total_protein_anchor",
+      "saturation_limit": 8.0,
+      "state_id": null,
+      "total_anchor_id": "total_EGFR"
+    },
+    {
+      "analyte_id": "total_RAF1",
+      "description": "Declared total RAF1 pool readout anchoring the pRAF1 response.",
+      "detection_limit": 0.1,
+      "observable_id": "total_RAF1",
+      "response_curve_id": "rc_total_RAF1",
+      "role": "total_protein_anchor",
+      "saturation_limit": 8.0,
+      "state_id": null,
+      "total_anchor_id": "total_RAF1"
+    },
+    {
+      "analyte_id": "total_MEK",
+      "description": "Declared total MEK pool readout anchoring the pMEK response.",
+      "detection_limit": 0.1,
+      "observable_id": "total_MEK",
+      "response_curve_id": "rc_total_MEK",
+      "role": "total_protein_anchor",
+      "saturation_limit": 8.0,
+      "state_id": null,
+      "total_anchor_id": "total_MEK"
+    },
+    {
+      "analyte_id": "total_ERK",
+      "description": "Declared total ERK pool readout anchoring the pERK response.",
+      "detection_limit": 0.1,
+      "observable_id": "total_ERK",
+      "response_curve_id": "rc_total_ERK",
+      "role": "total_protein_anchor",
+      "saturation_limit": 8.0,
+      "state_id": null,
+      "total_anchor_id": "total_ERK"
+    }
+  ],
+  "observation_file": "observations.tsv",
+  "observation_model": {
+    "anchor_form": "h_j(x) = f_j(T_j * x)",
+    "batch_log_offsets": {
+      "batch_1": 0.035,
+      "batch_2": -0.035
+    },
+    "batch_offset_constraint": "sum over declared batches = 0",
+    "left_censoring": "report at detection_limit with censored=true; likelihood uses the left-tail probability",
+    "missing_rates": {
+      "active_fraction": 0.04,
+      "total_protein_anchor": 0.02
+    },
+    "missingness": "technical missing readouts carry an empty response_value, are excluded and never imputed",
+    "model": "log Y | X ~ Normal(log(h(X)) + b_batch, sigma^2)",
+    "model_id": "cytoweave.stage_j.observation/lognormal_censored/v1",
+    "response_curve_form": "f_j(y) = offset_j + gain_j * y",
+    "right_censoring": "report at saturation_limit with saturated=true; likelihood uses the right-tail probability",
+    "scale_estimation": "fixed declared curves and anchors; no per-arm free scale",
+    "sigma": 0.12
+  },
+  "preregistration_file": "preregistration.json",
+  "rate_unit": "s^-1",
+  "replicates": {
+    "biological_blocks": 3,
+    "holdout_blocks": [
+      "block_3"
+    ],
+    "independent_cultures_per_block": 1,
+    "independent_unit": "biological_block",
+    "technical_replicates": 1,
+    "training_blocks": [
+      "block_1",
+      "block_2"
+    ]
+  },
+  "response_curves": {
+    "rc_pEGFR": {
+      "curve_id": "rc_pEGFR",
+      "description": "Declared pEGFR activity response curve (background plus unit gain).",
+      "form": "f(y) = offset + gain * y",
+      "gain": 1.0,
+      "offset": 0.01,
+      "unit": "1"
+    },
+    "rc_pERK": {
+      "curve_id": "rc_pERK",
+      "description": "Declared pERK activation response curve (phospho-abundance, not effective activity).",
+      "form": "f(y) = offset + gain * y",
+      "gain": 1.0,
+      "offset": 0.025,
+      "unit": "1"
+    },
+    "rc_pMEK": {
+      "curve_id": "rc_pMEK",
+      "description": "Declared pMEK activation response curve.",
+      "form": "f(y) = offset + gain * y",
+      "gain": 1.0,
+      "offset": 0.018,
+      "unit": "1"
+    },
+    "rc_pRAF1": {
+      "curve_id": "rc_pRAF1",
+      "description": "Declared pRAF1 S338 surrogate response curve.",
+      "form": "f(y) = offset + gain * y",
+      "gain": 1.0,
+      "offset": 0.02,
+      "unit": "1"
+    },
+    "rc_total_EGFR": {
+      "curve_id": "rc_total_EGFR",
+      "description": "Declared total EGFR anchor response curve (identity in the amount unit).",
+      "form": "f(y) = offset + gain * y",
+      "gain": 1.0,
+      "offset": 0.0,
+      "unit": "1"
+    },
+    "rc_total_ERK": {
+      "curve_id": "rc_total_ERK",
+      "description": "Declared total ERK anchor response curve.",
+      "form": "f(y) = offset + gain * y",
+      "gain": 1.0,
+      "offset": 0.0,
+      "unit": "1"
+    },
+    "rc_total_MEK": {
+      "curve_id": "rc_total_MEK",
+      "description": "Declared total MEK anchor response curve.",
+      "form": "f(y) = offset + gain * y",
+      "gain": 1.0,
+      "offset": 0.0,
+      "unit": "1"
+    },
+    "rc_total_RAF1": {
+      "curve_id": "rc_total_RAF1",
+      "description": "Declared total RAF1 anchor response curve.",
+      "form": "f(y) = offset + gain * y",
+      "gain": 1.0,
+      "offset": 0.0,
+      "unit": "1"
+    }
+  },
+  "response_unit": "1",
+  "schema": "cytoweave.stage_j.synthetic_design/v1",
+  "state_unit": "1",
+  "states": [
+    {
+      "description": "Anchored effective receptor input (active fraction).",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "role": "receptor_input",
+      "state_id": "r",
+      "unit": "1"
+    },
+    {
+      "description": "Anchored effective active RAF pool.",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "role": "effective_raf",
+      "state_id": "A",
+      "unit": "1"
+    },
+    {
+      "description": "Anchored active MEK pool.",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "role": "active_mek",
+      "state_id": "B",
+      "unit": "1"
+    },
+    {
+      "description": "Anchored active ERK pool; C_eff = q_ERK*C is the effective activity.",
+      "range": [
+        0.0,
+        1.0
+      ],
+      "role": "active_erk",
+      "state_id": "C",
+      "unit": "1"
+    }
+  ],
+  "time_unit": "s",
+  "total_protein_anchors": {
+    "total_EGFR": {
+      "amount": 1.0,
+      "anchor_id": "total_EGFR",
+      "description": "Declared relative total EGFR pool.",
+      "unit": "1"
+    },
+    "total_ERK": {
+      "amount": 1.25,
+      "anchor_id": "total_ERK",
+      "description": "Declared relative total ERK pool.",
+      "unit": "1"
+    },
+    "total_MEK": {
+      "amount": 1.1,
+      "anchor_id": "total_MEK",
+      "description": "Declared relative total MEK pool.",
+      "unit": "1"
+    },
+    "total_RAF1": {
+      "amount": 0.85,
+      "anchor_id": "total_RAF1",
+      "description": "Declared relative total RAF1 pool.",
+      "unit": "1"
+    }
+  }
+}

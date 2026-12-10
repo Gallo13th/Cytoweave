@@ -415,7 +415,7 @@ InterventionSpec:
 | 目录对象 | 版本 | 错误码 | 所有者 |
 |---|---|---|---|
 | `errors.INFERENCE_ERROR_CATALOG` | 1.2.0 | 基础目录全部码 + `E-GAUGE-001`（校准/尺度未固定）、`E-GAUGE-002`（多个 gauge 冲突） | `errors.py`；`inference_contracts.py` 重导出 |
-| `errors.SOURCE_ERROR_CATALOG` | 1.1.0 | `E-SOURCE-001`（快照摘要/来源不符）、`E-SOURCE-002`（release 不符）、`E-SOURCE-003`（源记录/参数冲突）、`E-SOURCE-004`（实体映射/证据不满足）、`E-KINETICS-001`（动力学覆盖缺失或不等价） | `errors.py`；`pathway_source.py`、`rhea_source.py` 重导出/发射 |
+| `errors.SOURCE_ERROR_CATALOG` | 1.4.0 | `E-SOURCE-001`（快照摘要/来源不符）、`E-SOURCE-002`（release 不符）、`E-SOURCE-003`（源记录/参数冲突）、`E-SOURCE-004`（实体映射/证据不满足）、`E-KINETICS-001`（动力学覆盖缺失或不等价）、`E-DIRECTION-001`（方向不明/不支持）、`E-COMPARTMENT-001`（区室不一致/多区室）、`E-STOICH-001`（化学计量畸形/不平衡）、`E-REGULATION-001`（调控不能自动映射为速率律）、`E-EVIDENCE-001`（证据 provenance 不完整）、`E-OVERLAY-001`（kinetic overlay 覆盖/schema 不满足）、`E-SPLIT-001`（训练/留出拆分泄漏或非样本不相交） | `errors.py`；`pathway_source.py`、`rhea_source.py`、`kegg_source.py` 重导出/发射 |
 
 历史遗留别名 `E-SOURCE-CONFLICT` 等价于 `E-SOURCE-003`、`E-ENTITY-MAP-001` 等价于 `E-SOURCE-004`。自 2026-12 解冻轮起，本仓源码只发射规范码；别名仅用于**读取历史报告/输入**，登记在 `errors.LEGACY_ERROR_ALIASES`，`errors.canonical_error_code(code)` 用于路由/聚合且不改写诊断中的原码；当前状态见[里程碑记录](../history.md)。
 

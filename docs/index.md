@@ -25,7 +25,13 @@ Cytoweave 是面向 AI 虚拟细胞（AIVC）的可组装、可审计数学约�
 | [Stage F1：真实蛋白组与代谢组观测核规范](design/stage-f1-intensity-observation.md) | 对数正态仪器响应、检测限左删失似然、相对强度与分析物映射边界 |
 | [Stage E 真实组学接入演示规范](design/stage-e-real-omics-demo.md) | 真实 Reactome 模块、真实观测绑定与跨上下文拒绝 |
 | [Stage G 来源核验](design/stage-g-real-data-integration.md) | 果蝇酶证据与按蚊观测不能作为同物种动力学绑定 |
+| [Stage H：真实通路的可执行化](design/stage-h-executable-pathways.md)（[实现说明](design/stage-h-implementation.md)） | 人类 HK→GPI→PFK 固定结构、独立 declared-synthetic overlay、精确 LᵀN 证书、显式 buffer/boundary 与关闭的 fit/identify/G4 |
+| [Stage I：机制发现、时间扰动数据准入与主动实验设计](design/stage-i-discovery-and-data-admission.md)（[实现说明](design/stage-i-implementation.md)） | 合成隐藏反馈基准、M0–M3 候选发现、G3 profile/局部可识别性、G4 真实数据 `NO_GO` 与仅仿真主动设计 |
+| [Stage J：实测时间序列接入、机制恢复与数据准入](design/stage-j-real-data-recovery.md)（[实现说明](design/stage-j-implementation.md)） | PXD003660 元数据案头复审 `NO_GO`、规范化/准入闸门、合成 MCF-10A 面板、J-4 候选恢复/G3 与 J-5 仅仿真设计；真实数据 `fit`/`identify` 关闭 |
+| [Stage K：相对观测准入与机制发现](design/stage-k-relative-data-discovery.md)（[实现说明](design/stage-k-implementation.md)） | PXD062515 合成相对数据重建、K-2 `CALIBRATION=RELATIVE_ONLY` 相对准入 `GO`/`NO_GO`、K-3 E05 训练视图遮蔽、K-4 合成等价类恢复与有向带符号边评分；真实 EV2 保持 `local_only` 与 `NO_GO`，绝对主张关闭 |
+| [Stage K 真实数据验证 Notebook](../notebooks/stage_k_real_data_validation.ipynb) 与 [报告](reports/stage-k-pxd062515-validation.md) | 从 R2HaPpY rep1–4/1–5 min 预测 rep5–6、15 min 与独立 FeIMAC 批；重复留出 r=0.882、时间留出 r=0.773、跨批方向一致率 0.90–1.00；只支持相对时序程序与已知 EGFR→ERK 顺序，不声称绝对/因果 |
 | [真实研究回顾性检验](reports/control-retrospective.md) | 固定对照数据、38 h 留出、重复列核对和不支持的解释 |
+| [PXD062515 真实数据验证报告](reports/stage-k-pxd062515-validation.md) | 使用的 HeLa EGF 相对 pY 数据、训练/重复/时间/独立富集批留出、预测指标、已验证与未验证的发现 |
 
 ## 教材数学骨架
 
@@ -55,7 +61,7 @@ Cytoweave 是面向 AI 虚拟细胞（AIVC）的可组装、可审计数学约�
 
 ## 可执行实例
 
-[`notebooks/`](../notebooks/) 收录 16 个已保存执行输出的实例，打开即可查看数值与图形。索引与内容说明见 [README](../README.md#可执行实例)。
+[`notebooks/`](../notebooks/) 收录 20 个已保存执行输出的实例，打开即可查看数值与图形。索引与内容说明见 [README](../README.md#可执行实例)。
 
 ## 规范约定
 

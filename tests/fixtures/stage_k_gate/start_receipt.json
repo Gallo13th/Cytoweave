@@ -1,0 +1,11 @@
+{
+  "approval_digest": "81cb9ee19a13006aa2f5ae1cb6c7d45f8fd28e51ade18c0cd209b41980b31bfa",
+  "evidence_digest": "1cc21dbe1ff36c2a335f13c1d733cb7501dfa8d0785b2b940839be1ceddceaaa",
+  "receipt_digest": "2eba356b806d33c3ebb1c74f877005ad6b612851c9d1e05c75a3d9888698f6bc",
+  "receipt_id": "stage-k-2-start-receipt-001",
+  "registered_digest": "10753a3ae9b3103d0d48207d1621df484c1527cd1af093325729e57ae3457493",
+  "request_digest": "d95790eeb272306fe75d45a2958300ee712a532c9d2f0ed4a63f85e405d204bd",
+  "reviewer": "maintainer:stage-k-2",
+  "schema": "cytoweave.stage_k.start_receipt/v1",
+  "started_at": "2026-12-03T08:00:00+08:00"
+}

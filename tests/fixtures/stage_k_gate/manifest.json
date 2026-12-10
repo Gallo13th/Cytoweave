@@ -1,0 +1,87 @@
+{
+  "bindings": {
+    "approval_digest": "81cb9ee19a13006aa2f5ae1cb6c7d45f8fd28e51ade18c0cd209b41980b31bfa",
+    "evidence_binding_digest": "1cc21dbe1ff36c2a335f13c1d733cb7501dfa8d0785b2b940839be1ceddceaaa",
+    "evidence_digest": "62189a90365e6d8aa15806782e0735005cfe3d64cbfb7e43543489fe29e8b6b7",
+    "k1_dataset_sha256": "a0dc38075689e4ce611f34967078b80029021dfe8024a9f210202ad33b673bd6",
+    "k1_panel_sha256": "9be3bf3cad4e04ab43a4f9698c8a3f2102d838081a090a7801418efcc6c20105",
+    "k1_source_lock_sha256": "c13b9dd0bb4abecb4cdaf6b796b8fd1a18fd57e834e726f7c5a181492ffb0dee",
+    "k3_edge_table_sha256": "61d32031dd77e200470066db2e8e2a093df2dce4e4ea848b7c0db794790c00bf",
+    "k3_evaluation_lock_digest": "dce70aa1f59e5eaed7faf8c16ce038b86f5f537ba41817c3fbd25e7ad0e2d78c",
+    "k3_hidden_truth_digest": "63ace176275c8cf7d4427ff74ed7eb93a236a7327bfb7e7ee6b2e1048e61dc21",
+    "k3_training_view_digest": "ec7ca8464e3b59c062775818ae54cb9f62c11afdfac83ec4f9e71028f37330b0",
+    "preregistration_digest": "10753a3ae9b3103d0d48207d1621df484c1527cd1af093325729e57ae3457493",
+    "receipt_digest": "2eba356b806d33c3ebb1c74f877005ad6b612851c9d1e05c75a3d9888698f6bc",
+    "request_digest": "d95790eeb272306fe75d45a2958300ee712a532c9d2f0ed4a63f85e405d204bd"
+  },
+  "claims": {
+    "absolute_concentrations": false,
+    "absolute_kinetics": false,
+    "fit_evaluated": false,
+    "hidden_truth_loaded": false,
+    "identify_evaluated": false,
+    "note": "This fixture exercises the Stage K-2 relative admission gate only; it is not a fit, an identification, a discovery claim or an absolute calibration.",
+    "numeric_entry_default_open": false,
+    "relative_only": true
+  },
+  "counts": {
+    "calibration_subchecks": 4,
+    "candidates": 8,
+    "checks": 8,
+    "panel_cells": 270,
+    "panel_sites": 9,
+    "samples": 30,
+    "split_counts": {
+      "replicate_holdout": 6,
+      "time_holdout": 6,
+      "train": 18
+    },
+    "structures": 9
+  },
+  "created_at": "2026-12-10",
+  "data_provenance": "self_authored_synthetic",
+  "files": [
+    {
+      "bytes": 882,
+      "path": "README.md",
+      "role": "documentation",
+      "schema": null,
+      "sha256": "34d88db28d4e61ec6cae22860a0e1ab77c2fde6b815d3d8291952ecd92311b1f"
+    },
+    {
+      "bytes": 2825,
+      "path": "preregistration.json",
+      "role": "preregistration_artifact",
+      "schema": "cytoweave.stage_k.preregistration/v1",
+      "sha256": "a4f5c9eb2990b090f17007962ee5f5d2f3470aedb65cea3c423c95c0821be6d8"
+    },
+    {
+      "bytes": 19516,
+      "path": "relative_evidence.json",
+      "role": "reviewed_relative_evidence",
+      "schema": "cytoweave.stage_k.relative_evidence/v1",
+      "sha256": "b2ef98e7f2ef875e56c8fba3efc74b40ec3b6b4e5cf8a4ad54c1c84032accfd7"
+    },
+    {
+      "bytes": 2280,
+      "path": "relative_request.json",
+      "role": "reviewed_request",
+      "schema": "cytoweave.stage_k.relative_request/v1",
+      "sha256": "ca003d0915cb7c18dac261dc3b619745c7acc26c4fede8af548f0f391ee3c4cd"
+    },
+    {
+      "bytes": 628,
+      "path": "start_receipt.json",
+      "role": "controlled_start_receipt",
+      "schema": "cytoweave.stage_k.start_receipt/v1",
+      "sha256": "95c481b48a1376c0e2f1dde2e771a5e288bb248a75ab4ba6d656825dc9f9c5e8"
+    }
+  ],
+  "fixture_id": "stage_k_relative_admission",
+  "fixture_version": "1.0.0",
+  "license": "CC0-1.0",
+  "license_uri": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "network_used": false,
+  "real_data": false,
+  "schema": "cytoweave.stage_k.admission_fixture/v1"
+}

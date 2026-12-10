@@ -1,0 +1,61 @@
+{
+  "hidden_truth_digest": "63ace176275c8cf7d4427ff74ed7eb93a236a7327bfb7e7ee6b2e1048e61dc21",
+  "initialization_hints": {},
+  "lock_required": true,
+  "masked_edge_ids": [
+    "E05"
+  ],
+  "masked_fields": [
+    "record_ids",
+    "direction",
+    "sign",
+    "source_entity",
+    "target_entity",
+    "effector_state",
+    "reactome_ids",
+    "pmids",
+    "evidence_context",
+    "prior_preference",
+    "initialization_hint",
+    "stage_j_correspondence"
+  ],
+  "schema": "cytoweave.stage_k.training_view/v1",
+  "structure_prior_weights": {
+    "K-M0": 0.1111111111111111,
+    "K-M1": 0.1111111111111111,
+    "K-M2": 0.1111111111111111,
+    "K-M3": 0.1111111111111111,
+    "K-M4": 0.1111111111111111,
+    "K-M5": 0.1111111111111111,
+    "K-M6": 0.1111111111111111,
+    "K-M7.MEK": 0.1111111111111111,
+    "K-M7.TERM": 0.1111111111111111
+  },
+  "training_inputs": [
+    "public_skeleton_edges",
+    "public_competitor_edges",
+    "candidate_structure_specs",
+    "training_fold_relatives"
+  ],
+  "visible_edge_ids": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E06",
+    "E07",
+    "E08",
+    "E09"
+  ],
+  "visible_structure_ids": [
+    "K-M0",
+    "K-M1",
+    "K-M2",
+    "K-M3",
+    "K-M4",
+    "K-M5",
+    "K-M6",
+    "K-M7.MEK",
+    "K-M7.TERM"
+  ]
+}

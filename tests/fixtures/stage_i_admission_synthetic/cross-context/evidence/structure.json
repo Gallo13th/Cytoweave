@@ -1,0 +1,18 @@
+{
+  "layer": "structure",
+  "records": [
+    {
+      "record_id": "STRUCT-1",
+      "source_class": "database_record"
+    },
+    {
+      "record_id": "STRUCT-2",
+      "source_class": "literature"
+    },
+    {
+      "record_id": "STRUCT-3",
+      "source_class": "database_record"
+    }
+  ],
+  "schema": "cytoweave.stage_i.evidence/v1"
+}

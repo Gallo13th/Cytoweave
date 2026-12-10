@@ -1,0 +1,843 @@
+{
+  "assumptions": [
+    "All kinetic parameter values and buffer levels in this overlay are declared-synthetic demonstration values. They are not measured, not fitted and not estimated from the H-2 structural or regulation evidence.",
+    "The H-2 regulation evidence is used only as citation metadata for the shape of the regulation hypotheses (HK1 G6P product inhibition and Pi relief; PFK1 ATP inhibition and AMP activation). No kinetic parameter value is taken from those publications.",
+    "GPI is modelled in the forward direction only; the reverse reaction R-HSA-70475.6 (RHEA:11818) is deliberately omitted under the declared irreversible-forward assumption.",
+    "ATP, ADP, AMP and Pi are fixed buffered overlay parameters (concentration in mM), not dynamic states. No energy homeostasis, adenylate-kinase or phosphate homeostasis claim is made; H-3b owns buffer closure and its short-time-scale validity.",
+    "The boundary glucose source and the F16BP sink are owned by H-3b and are not represented here; this overlay asserts no flux, concentration or conservation property by itself.",
+    "The Reactome HK catalyst is an unresolved HK1/HK2/HK3/GCK/HKDC1 aggregate and the PFK catalyst is an unresolved tetramer; the rate laws are declared synthetic hypotheses and never an isoform-resolved or physiological prediction.",
+    "There are no measured kinetics in this overlay: fit_ready and identify_ready remain false, and deterministic execution would only demonstrate that the declared model path runs."
+  ],
+  "overlay_id": "stage_h_human_glycolysis_kinetic_overlay_v1",
+  "parameters": [
+    {
+      "conditions": {
+        "assay_buffer": "not_applicable",
+        "condition_completeness": "not_applicable",
+        "condition_status": "synthetic_demo_no_assay_conditions",
+        "notes": "No experimental conditions apply: the value is a project declaration, not a measurement.",
+        "ph": "not_applicable",
+        "system": "declared synthetic demonstration value; no assay was performed",
+        "temperature": "not_applicable"
+      },
+      "evidence_class": "declared_synthetic",
+      "id": "k_HK",
+      "notes": "Declared synthetic second-order demonstration rate constant for the HK1-anchored HK reaction; not measured, fitted or estimated from data.",
+      "references": [],
+      "review_status": "declared_synthetic_pending_maintainer_review",
+      "role": "rate_constant",
+      "target_reaction": "R-HSA-70420",
+      "unit": "1/(mM*s)",
+      "value": 0.0025
+    },
+    {
+      "conditions": {
+        "assay_buffer": "not_applicable",
+        "condition_completeness": "not_applicable",
+        "condition_status": "synthetic_demo_no_assay_conditions",
+        "notes": "No experimental conditions apply: the value is a project declaration, not a measurement.",
+        "ph": "not_applicable",
+        "system": "declared synthetic demonstration value; no assay was performed",
+        "temperature": "not_applicable"
+      },
+      "evidence_class": "declared_synthetic",
+      "id": "km_g6p_hk",
+      "notes": "Declared synthetic G6P product-inhibition half-saturation constant motivated by the HK1 G6P-inhibition evidence (PMIDs 9493266, 10387081); not measured, fitted or estimated from data.",
+      "references": [
+        {
+          "conditions": "in vitro purified/recombinant enzyme; temperature, pH and buffer composition not extracted by H-2 curation",
+          "doi": "10.1016/S0969-2126(98)00006-9",
+          "isoform": "HK1 (human recombinant brain hexokinase I)",
+          "journal": "Structure",
+          "locator": "Abstract; crystal structure of human brain hexokinase I with glucose and G6P",
+          "metadata_only": true,
+          "note": "Citation metadata and curated locator only; no article text is redistributed.",
+          "pmid": 9493266,
+          "species": "Homo sapiens (taxon 9606)",
+          "title": "The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate",
+          "year": 1998
+        },
+        {
+          "conditions": "in vitro purified/recombinant enzyme; temperature, pH and buffer composition not extracted by H-2 curation",
+          "doi": "10.1021/bi990523n",
+          "isoform": "HK1 (human recombinant brain hexokinase I)",
+          "journal": "Biochemistry",
+          "locator": "Abstract; kinetics of the nonaggregating recombinant human HK1 mutant",
+          "metadata_only": true,
+          "note": "Citation metadata and curated locator only; no article text is redistributed.",
+          "pmid": 10387081,
+          "species": "Homo sapiens (taxon 9606)",
+          "title": "Nonaggregating mutant of recombinant human hexokinase I exhibits wild-type kinetics and rod-like conformations in solution",
+          "year": 1999
+        }
+      ],
+      "review_status": "declared_synthetic_pending_maintainer_review",
+      "role": "km",
+      "target_reaction": "R-HSA-70420",
+      "unit": "mM",
+      "value": 0.5
+    },
+    {
+      "conditions": {
+        "assay_buffer": "not_applicable",
+        "condition_completeness": "not_applicable",
+        "condition_status": "synthetic_demo_no_assay_conditions",
+        "notes": "No experimental conditions apply: the value is a project declaration, not a measurement.",
+        "ph": "not_applicable",
+        "system": "declared synthetic demonstration value; no assay was performed",
+        "temperature": "not_applicable"
+      },
+      "evidence_class": "declared_synthetic",
+      "id": "n_g6p_hk",
+      "notes": "Declared synthetic G6P repression Hill exponent motivated by the HK1 G6P-inhibition evidence; dimensionless and not measured, fitted or estimated from data.",
+      "references": [
+        {
+          "conditions": "in vitro purified/recombinant enzyme; temperature, pH and buffer composition not extracted by H-2 curation",
+          "doi": "10.1016/S0969-2126(98)00006-9",
+          "isoform": "HK1 (human recombinant brain hexokinase I)",
+          "journal": "Structure",
+          "locator": "Abstract; crystal structure of human brain hexokinase I with glucose and G6P",
+          "metadata_only": true,
+          "note": "Citation metadata and curated locator only; no article text is redistributed.",
+          "pmid": 9493266,
+          "species": "Homo sapiens (taxon 9606)",
+          "title": "The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate",
+          "year": 1998
+        },
+        {
+          "conditions": "in vitro purified/recombinant enzyme; temperature, pH and buffer composition not extracted by H-2 curation",
+          "doi": "10.1021/bi990523n",
+          "isoform": "HK1 (human recombinant brain hexokinase I)",
+          "journal": "Biochemistry",
+          "locator": "Abstract; kinetics of the nonaggregating recombinant human HK1 mutant",
+          "metadata_only": true,
+          "note": "Citation metadata and curated locator only; no article text is redistributed.",
+          "pmid": 10387081,
+          "species": "Homo sapiens (taxon 9606)",
+          "title": "Nonaggregating mutant of recombinant human hexokinase I exhibits wild-type kinetics and rod-like conformations in solution",
+          "year": 1999
+        }
+      ],
+      "review_status": "declared_synthetic_pending_maintainer_review",
+      "role": "hill_exponent",
+      "target_reaction": "R-HSA-70420",
+      "unit": "1",
+      "value": 2.0
+    },
+    {
+      "conditions": {
+        "assay_buffer": "not_applicable",
+        "condition_completeness": "not_applicable",
+        "condition_status": "synthetic_demo_no_assay_conditions",
+        "notes": "No experimental conditions apply: the value is a project declaration, not a measurement.",
+        "ph": "not_applicable",
+        "system": "declared synthetic demonstration value; no assay was performed",
+        "temperature": "not_applicable"
+      },
+      "evidence_class": "declared_synthetic",
+      "id": "km_pi_hk",
+      "notes": "Declared synthetic Pi half-saturation constant for relief of G6P inhibition, motivated by the HK1 phosphate-relief evidence (PMID 10387081); not measured, fitted or estimated from data.",
+      "references": [
+        {
+          "conditions": "in vitro purified/recombinant enzyme; temperature, pH and buffer composition not extracted by H-2 curation",
+          "doi": "10.1021/bi990523n",
+          "isoform": "HK1 (human recombinant brain hexokinase I)",
+          "journal": "Biochemistry",
+          "locator": "Abstract; phosphate reversal of G6P product inhibition",
+          "metadata_only": true,
+          "note": "Citation metadata and curated locator only; no article text is redistributed.",
+          "pmid": 10387081,
+          "species": "Homo sapiens (taxon 9606)",
+          "title": "Nonaggregating mutant of recombinant human hexokinase I exhibits wild-type kinetics and rod-like conformations in solution",
+          "year": 1999
+        }
+      ],
+      "review_status": "declared_synthetic_pending_maintainer_review",
+      "role": "km",
+      "target_reaction": "R-HSA-70420",
+      "unit": "mM",
+      "value": 1.0
+    },
+    {
+      "conditions": {
+        "assay_buffer": "not_applicable",
+        "condition_completeness": "not_applicable",
+        "condition_status": "synthetic_demo_no_assay_conditions",
+        "notes": "No experimental conditions apply: the value is a project declaration, not a measurement.",
+        "ph": "not_applicable",
+        "system": "declared synthetic demonstration value; no assay was performed",
+        "temperature": "not_applicable"
+      },
+      "evidence_class": "declared_synthetic",
+      "id": "n_pi_hk",
+      "notes": "Declared synthetic Pi relief Hill exponent motivated by the HK1 phosphate-relief evidence; dimensionless and not measured, fitted or estimated from data.",
+      "references": [
+        {
+          "conditions": "in vitro purified/recombinant enzyme; temperature, pH and buffer composition not extracted by H-2 curation",
+          "doi": "10.1021/bi990523n",
+          "isoform": "HK1 (human recombinant brain hexokinase I)",
+          "journal": "Biochemistry",
+          "locator": "Abstract; phosphate reversal of G6P product inhibition",
+          "metadata_only": true,
+          "note": "Citation metadata and curated locator only; no article text is redistributed.",
+          "pmid": 10387081,
+          "species": "Homo sapiens (taxon 9606)",
+          "title": "Nonaggregating mutant of recombinant human hexokinase I exhibits wild-type kinetics and rod-like conformations in solution",
+          "year": 1999
+        }
+      ],
+      "review_status": "declared_synthetic_pending_maintainer_review",
+      "role": "hill_exponent",
+      "target_reaction": "R-HSA-70420",
+      "unit": "1",
+      "value": 1.0
+    },
+    {
+      "conditions": {
+        "assay_buffer": "not_applicable",
+        "condition_completeness": "not_applicable",
+        "condition_status": "synthetic_demo_no_assay_conditions",
+        "notes": "No experimental conditions apply: the value is a project declaration, not a measurement.",
+        "ph": "not_applicable",
+        "system": "declared synthetic demonstration value; no assay was performed",
+        "temperature": "not_applicable"
+      },
+      "evidence_class": "declared_synthetic",
+      "id": "k_GPI",
+      "notes": "Declared synthetic first-order demonstration rate constant for forward GPI (unit 1/s); not measured, fitted or estimated from data.",
+      "references": [],
+      "review_status": "declared_synthetic_pending_maintainer_review",
+      "role": "rate_constant",
+      "target_reaction": "R-HSA-70471",
+      "unit": "1/s",
+      "value": 0.02
+    },
+    {
+      "conditions": {
+        "assay_buffer": "not_applicable",
+        "condition_completeness": "not_applicable",
+        "condition_status": "synthetic_demo_no_assay_conditions",
+        "notes": "No experimental conditions apply: the value is a project declaration, not a measurement.",
+        "ph": "not_applicable",
+        "system": "declared synthetic demonstration value; no assay was performed",
+        "temperature": "not_applicable"
+      },
+      "evidence_class": "declared_synthetic",
+      "id": "k_PFK",
+      "notes": "Declared synthetic second-order demonstration rate constant for forward PFK; not measured, fitted or estimated from data.",
+      "references": [],
+      "review_status": "declared_synthetic_pending_maintainer_review",
+      "role": "rate_constant",
+      "target_reaction": "R-HSA-70467",
+      "unit": "1/(mM*s)",
+      "value": 0.003
+    },
+    {
+      "conditions": {
+        "assay_buffer": "not_applicable",
+        "condition_completeness": "not_applicable",
+        "condition_status": "synthetic_demo_no_assay_conditions",
+        "notes": "No experimental conditions apply: the value is a project declaration, not a measurement.",
+        "ph": "not_applicable",
+        "system": "declared synthetic demonstration value; no assay was performed",
+        "temperature": "not_applicable"
+      },
+      "evidence_class": "declared_synthetic",
+      "id": "km_atp_inh",
+      "notes": "Declared synthetic ATP allosteric-inhibition half-saturation constant for PFK, motivated by the H-2 PFK evidence (PMIDs 39183237, 33141153); not measured, fitted or estimated from data.",
+      "references": [
+        {
+          "conditions": "human enzyme kinetics; isoform- and condition-specific values not extracted by H-2 curation",
+          "doi": "10.1038/s41467-024-51808-6",
+          "isoform": "PFK-1 (human; Reactome catalyst is an unresolved PFK tetramer)",
+          "journal": "Nature Communications",
+          "locator": "Abstract; allosteric regulation of human PFK-1",
+          "metadata_only": true,
+          "note": "Citation metadata and curated locator only; no article text is redistributed.",
+          "pmid": 39183237,
+          "species": "Homo sapiens (taxon 9606)",
+          "title": "Structural basis for allosteric regulation of human phosphofructokinase-1",
+          "year": 2024
+        },
+        {
+          "conditions": "human enzyme kinetics; isoform- and condition-specific values not extracted by H-2 curation",
+          "doi": "10.1042/BCJ20200656",
+          "isoform": "PFK-1 (human; Reactome catalyst is an unresolved PFK tetramer)",
+          "journal": "The Biochemical Journal",
+          "locator": "Abstract; substrate/kinetic comparison of human PFK-M/L/P isoforms",
+          "metadata_only": true,
+          "note": "Citation metadata and curated locator only; no article text is redistributed.",
+          "pmid": 33141153,
+          "species": "Homo sapiens (taxon 9606)",
+          "title": "Biochemical and transcript level differences between the three human phosphofructokinases show optimisation of each isoform for specific metabolic niches",
+          "year": 2020
+        }
+      ],
+      "review_status": "declared_synthetic_pending_maintainer_review",
+      "role": "km",
+      "target_reaction": "R-HSA-70467",
+      "unit": "mM",
+      "value": 0.5
+    },
+    {
+      "conditions": {
+        "assay_buffer": "not_applicable",
+        "condition_completeness": "not_applicable",
+        "condition_status": "synthetic_demo_no_assay_conditions",
+        "notes": "No experimental conditions apply: the value is a project declaration, not a measurement.",
+        "ph": "not_applicable",
+        "system": "declared synthetic demonstration value; no assay was performed",
+        "temperature": "not_applicable"
+      },
+      "evidence_class": "declared_synthetic",
+      "id": "n_atp_inh",
+      "notes": "Declared synthetic ATP inhibition Hill exponent for PFK, motivated by the H-2 PFK evidence; dimensionless and not measured, fitted or estimated from data.",
+      "references": [
+        {
+          "conditions": "human enzyme kinetics; isoform- and condition-specific values not extracted by H-2 curation",
+          "doi": "10.1038/s41467-024-51808-6",
+          "isoform": "PFK-1 (human; Reactome catalyst is an unresolved PFK tetramer)",
+          "journal": "Nature Communications",
+          "locator": "Abstract; allosteric regulation of human PFK-1",
+          "metadata_only": true,
+          "note": "Citation metadata and curated locator only; no article text is redistributed.",
+          "pmid": 39183237,
+          "species": "Homo sapiens (taxon 9606)",
+          "title": "Structural basis for allosteric regulation of human phosphofructokinase-1",
+          "year": 2024
+        },
+        {
+          "conditions": "human enzyme kinetics; isoform- and condition-specific values not extracted by H-2 curation",
+          "doi": "10.1042/BCJ20200656",
+          "isoform": "PFK-1 (human; Reactome catalyst is an unresolved PFK tetramer)",
+          "journal": "The Biochemical Journal",
+          "locator": "Abstract; substrate/kinetic comparison of human PFK-M/L/P isoforms",
+          "metadata_only": true,
+          "note": "Citation metadata and curated locator only; no article text is redistributed.",
+          "pmid": 33141153,
+          "species": "Homo sapiens (taxon 9606)",
+          "title": "Biochemical and transcript level differences between the three human phosphofructokinases show optimisation of each isoform for specific metabolic niches",
+          "year": 2020
+        }
+      ],
+      "review_status": "declared_synthetic_pending_maintainer_review",
+      "role": "hill_exponent",
+      "target_reaction": "R-HSA-70467",
+      "unit": "1",
+      "value": 4.0
+    },
+    {
+      "conditions": {
+        "assay_buffer": "not_applicable",
+        "condition_completeness": "not_applicable",
+        "condition_status": "synthetic_demo_no_assay_conditions",
+        "notes": "No experimental conditions apply: the value is a project declaration, not a measurement.",
+        "ph": "not_applicable",
+        "system": "declared synthetic demonstration value; no assay was performed",
+        "temperature": "not_applicable"
+      },
+      "evidence_class": "declared_synthetic",
+      "id": "km_amp_act",
+      "notes": "Declared synthetic AMP activation half-saturation constant for PFK, motivated by the H-2 PFK evidence; not measured, fitted or estimated from data.",
+      "references": [
+        {
+          "conditions": "human enzyme kinetics; isoform- and condition-specific values not extracted by H-2 curation",
+          "doi": "10.1038/s41467-024-51808-6",
+          "isoform": "PFK-1 (human; Reactome catalyst is an unresolved PFK tetramer)",
+          "journal": "Nature Communications",
+          "locator": "Abstract; allosteric regulation of human PFK-1",
+          "metadata_only": true,
+          "note": "Citation metadata and curated locator only; no article text is redistributed.",
+          "pmid": 39183237,
+          "species": "Homo sapiens (taxon 9606)",
+          "title": "Structural basis for allosteric regulation of human phosphofructokinase-1",
+          "year": 2024
+        },
+        {
+          "conditions": "human enzyme kinetics; isoform- and condition-specific values not extracted by H-2 curation",
+          "doi": "10.1042/BCJ20200656",
+          "isoform": "PFK-1 (human; Reactome catalyst is an unresolved PFK tetramer)",
+          "journal": "The Biochemical Journal",
+          "locator": "Abstract; substrate/kinetic comparison of human PFK-M/L/P isoforms",
+          "metadata_only": true,
+          "note": "Citation metadata and curated locator only; no article text is redistributed.",
+          "pmid": 33141153,
+          "species": "Homo sapiens (taxon 9606)",
+          "title": "Biochemical and transcript level differences between the three human phosphofructokinases show optimisation of each isoform for specific metabolic niches",
+          "year": 2020
+        }
+      ],
+      "review_status": "declared_synthetic_pending_maintainer_review",
+      "role": "km",
+      "target_reaction": "R-HSA-70467",
+      "unit": "mM",
+      "value": 0.05
+    },
+    {
+      "conditions": {
+        "assay_buffer": "not_applicable",
+        "condition_completeness": "not_applicable",
+        "condition_status": "synthetic_demo_no_assay_conditions",
+        "notes": "No experimental conditions apply: the value is a project declaration, not a measurement.",
+        "ph": "not_applicable",
+        "system": "declared synthetic demonstration value; no assay was performed",
+        "temperature": "not_applicable"
+      },
+      "evidence_class": "declared_synthetic",
+      "id": "n_amp_act",
+      "notes": "Declared synthetic AMP activation Hill exponent for PFK, motivated by the H-2 PFK evidence; dimensionless and not measured, fitted or estimated from data.",
+      "references": [
+        {
+          "conditions": "human enzyme kinetics; isoform- and condition-specific values not extracted by H-2 curation",
+          "doi": "10.1038/s41467-024-51808-6",
+          "isoform": "PFK-1 (human; Reactome catalyst is an unresolved PFK tetramer)",
+          "journal": "Nature Communications",
+          "locator": "Abstract; allosteric regulation of human PFK-1",
+          "metadata_only": true,
+          "note": "Citation metadata and curated locator only; no article text is redistributed.",
+          "pmid": 39183237,
+          "species": "Homo sapiens (taxon 9606)",
+          "title": "Structural basis for allosteric regulation of human phosphofructokinase-1",
+          "year": 2024
+        },
+        {
+          "conditions": "human enzyme kinetics; isoform- and condition-specific values not extracted by H-2 curation",
+          "doi": "10.1042/BCJ20200656",
+          "isoform": "PFK-1 (human; Reactome catalyst is an unresolved PFK tetramer)",
+          "journal": "The Biochemical Journal",
+          "locator": "Abstract; substrate/kinetic comparison of human PFK-M/L/P isoforms",
+          "metadata_only": true,
+          "note": "Citation metadata and curated locator only; no article text is redistributed.",
+          "pmid": 33141153,
+          "species": "Homo sapiens (taxon 9606)",
+          "title": "Biochemical and transcript level differences between the three human phosphofructokinases show optimisation of each isoform for specific metabolic niches",
+          "year": 2020
+        }
+      ],
+      "review_status": "declared_synthetic_pending_maintainer_review",
+      "role": "hill_exponent",
+      "target_reaction": "R-HSA-70467",
+      "unit": "1",
+      "value": 2.0
+    },
+    {
+      "conditions": {
+        "assay_buffer": "not_applicable",
+        "condition_completeness": "not_applicable",
+        "condition_status": "synthetic_demo_no_assay_conditions",
+        "notes": "No experimental conditions apply: the value is a project declaration, not a measurement.",
+        "ph": "not_applicable",
+        "system": "declared synthetic demonstration value; no assay was performed",
+        "temperature": "not_applicable"
+      },
+      "evidence_class": "declared_synthetic",
+      "id": "buffer_ATP",
+      "notes": "Declared synthetic fixed ATP buffer level; a buffered parameter, not a dynamic state and not measured.",
+      "references": [],
+      "review_status": "declared_synthetic_pending_maintainer_review",
+      "role": "buffer",
+      "target_reaction": "shared",
+      "unit": "mM",
+      "value": 3.0
+    },
+    {
+      "conditions": {
+        "assay_buffer": "not_applicable",
+        "condition_completeness": "not_applicable",
+        "condition_status": "synthetic_demo_no_assay_conditions",
+        "notes": "No experimental conditions apply: the value is a project declaration, not a measurement.",
+        "ph": "not_applicable",
+        "system": "declared synthetic demonstration value; no assay was performed",
+        "temperature": "not_applicable"
+      },
+      "evidence_class": "declared_synthetic",
+      "id": "buffer_ADP",
+      "notes": "Declared synthetic fixed ADP buffer level; a buffered parameter consumed/produced only by H-3b stoichiometry, not used inside any rate law, and not measured.",
+      "references": [],
+      "review_status": "declared_synthetic_pending_maintainer_review",
+      "role": "buffer",
+      "target_reaction": "shared",
+      "unit": "mM",
+      "value": 1.0
+    },
+    {
+      "conditions": {
+        "assay_buffer": "not_applicable",
+        "condition_completeness": "not_applicable",
+        "condition_status": "synthetic_demo_no_assay_conditions",
+        "notes": "No experimental conditions apply: the value is a project declaration, not a measurement.",
+        "ph": "not_applicable",
+        "system": "declared synthetic demonstration value; no assay was performed",
+        "temperature": "not_applicable"
+      },
+      "evidence_class": "declared_synthetic",
+      "id": "buffer_AMP",
+      "notes": "Declared synthetic fixed AMP buffer level; a buffered parameter and not measured.",
+      "references": [],
+      "review_status": "declared_synthetic_pending_maintainer_review",
+      "role": "buffer",
+      "target_reaction": "shared",
+      "unit": "mM",
+      "value": 0.2
+    },
+    {
+      "conditions": {
+        "assay_buffer": "not_applicable",
+        "condition_completeness": "not_applicable",
+        "condition_status": "synthetic_demo_no_assay_conditions",
+        "notes": "No experimental conditions apply: the value is a project declaration, not a measurement.",
+        "ph": "not_applicable",
+        "system": "declared synthetic demonstration value; no assay was performed",
+        "temperature": "not_applicable"
+      },
+      "evidence_class": "declared_synthetic",
+      "id": "buffer_Pi",
+      "notes": "Declared synthetic fixed Pi buffer level; a buffered parameter and not measured.",
+      "references": [],
+      "review_status": "declared_synthetic_pending_maintainer_review",
+      "role": "buffer",
+      "target_reaction": "shared",
+      "unit": "mM",
+      "value": 1.0
+    }
+  ],
+  "provenance": {
+    "author": "dev-h3a",
+    "created_at": "2026-12-09",
+    "declared_synthetic": true,
+    "declared_synthetic_statement": "Every kinetic value, constant and buffer level in this overlay is a project-declared synthetic demonstration value. They are not measured, not fitted and not estimated from data, and no database kinetic payload is redistributed. The overlay exists so that a deterministic demo can be assembled and audited; it is not evidence of biological kinetics.",
+    "fixture": "tests/fixtures/stage_h_human_glycolysis",
+    "licensing": {
+      "article_text_redistributed": false,
+      "parameters_redistributed": "project-declared synthetic values only; no upstream kinetic-parameter database payload",
+      "statement": "Citation metadata only (PMID, DOI, title, journal, year, curated locator); no article abstract, text, figure or table is copied."
+    },
+    "literature_pmids": [
+      9493266,
+      10387081,
+      33141153,
+      39183237
+    ],
+    "review_status": "declared_synthetic_pending_maintainer_review",
+    "source_digests": {
+      "reactome_snapshot.json": "d2c940710664ae80f64639062ac5fc722d5abbcd577bde1da8a4d291579b3be8",
+      "regulation_evidence.json": "9b921dd3da7c48ad37e113e6155e759793d75876266dcd1aa1ef29085790dd1d",
+      "rhea_snapshot.json": "f24681d71a37705413bd2c3f5ab2c5458068aa8272f508fe37026af187a730f4",
+      "snapshot.json": "a82dfa7df8136beb8b7a15a15aaf82a51ed865bb81b8ebc855bca6d969b3c9c4"
+    }
+  },
+  "reactions": [
+    {
+      "assumption": "HK1-anchored HK is represented as irreversible mass action over the dynamic Glc pool and the buffered ATP parameter, multiplied by a G6P Hill product-repression factor and a Pi Hill relief-activation factor. The Reactome catalyst is an unresolved HK1/HK2/HK3/GCK/HKDC1 aggregate and the H-2 regulation evidence is HK1-specific, so this rate law is a declared synthetic hypothesis, not an isoform-resolved prediction.",
+      "direction": "left-to-right",
+      "parameter_ids": [
+        "buffer_ATP",
+        "buffer_Pi",
+        "k_HK",
+        "km_g6p_hk",
+        "km_pi_hk",
+        "n_g6p_hk",
+        "n_pi_hk"
+      ],
+      "rate_dag": {
+        "kind": "RateDAG",
+        "metadata": {},
+        "nodes": [
+          {
+            "dependencies": [],
+            "id": "atp",
+            "metadata": {},
+            "op": "parameter",
+            "params": {
+              "name": "buffer_ATP"
+            },
+            "unit": "mM"
+          },
+          {
+            "dependencies": [
+              "k_hk",
+              "glc",
+              "atp"
+            ],
+            "id": "base_hk",
+            "metadata": {},
+            "op": "mul",
+            "params": {},
+            "unit": "mM/s"
+          },
+          {
+            "dependencies": [],
+            "id": "g6p",
+            "metadata": {},
+            "op": "state",
+            "params": {
+              "name": "G6P"
+            },
+            "unit": "mM"
+          },
+          {
+            "dependencies": [
+              "g6p"
+            ],
+            "id": "g6p_repression",
+            "metadata": {},
+            "op": "hill_repress",
+            "params": {
+              "K": "km_g6p_hk",
+              "V": 1.0,
+              "n": "n_g6p_hk"
+            },
+            "unit": "1"
+          },
+          {
+            "dependencies": [],
+            "id": "glc",
+            "metadata": {},
+            "op": "state",
+            "params": {
+              "name": "Glc"
+            },
+            "unit": "mM"
+          },
+          {
+            "dependencies": [
+              "base_hk",
+              "g6p_repression"
+            ],
+            "id": "hk_base_repressed",
+            "metadata": {},
+            "op": "mul",
+            "params": {},
+            "unit": "mM/s"
+          },
+          {
+            "dependencies": [
+              "hk_base_repressed",
+              "pi_relief"
+            ],
+            "id": "hk_rate",
+            "metadata": {},
+            "op": "mul",
+            "params": {},
+            "unit": "mM/s"
+          },
+          {
+            "dependencies": [],
+            "id": "k_hk",
+            "metadata": {},
+            "op": "parameter",
+            "params": {
+              "name": "k_HK"
+            },
+            "unit": "1/(mM*s)"
+          },
+          {
+            "dependencies": [],
+            "id": "pi",
+            "metadata": {},
+            "op": "parameter",
+            "params": {
+              "name": "buffer_Pi"
+            },
+            "unit": "mM"
+          },
+          {
+            "dependencies": [
+              "pi"
+            ],
+            "id": "pi_relief",
+            "metadata": {},
+            "op": "hill_activate",
+            "params": {
+              "K": "km_pi_hk",
+              "V": 1.0,
+              "n": "n_pi_hk"
+            },
+            "unit": "1"
+          }
+        ],
+        "output": "hk_rate"
+      },
+      "reaction_id": "R-HSA-70420",
+      "rhea_id": "RHEA:17826",
+      "source": "Reactome",
+      "source_version": "R-HSA-70420.7"
+    },
+    {
+      "assumption": "Forward GPI mass action G6P -> F6P only. The reverse reaction R-HSA-70475.6 (RHEA:11818) is deliberately omitted under the declared irreversible-forward assumption; no reverse kinetic law is implied and no equilibrium ratio is asserted.",
+      "direction": "left-to-right",
+      "parameter_ids": [
+        "k_GPI"
+      ],
+      "rate_dag": {
+        "kind": "RateDAG",
+        "metadata": {},
+        "nodes": [
+          {
+            "dependencies": [],
+            "id": "g6p",
+            "metadata": {},
+            "op": "state",
+            "params": {
+              "name": "G6P"
+            },
+            "unit": "mM"
+          },
+          {
+            "dependencies": [
+              "k_gpi",
+              "g6p"
+            ],
+            "id": "gpi_rate",
+            "metadata": {},
+            "op": "mul",
+            "params": {},
+            "unit": "mM/s"
+          },
+          {
+            "dependencies": [],
+            "id": "k_gpi",
+            "metadata": {},
+            "op": "parameter",
+            "params": {
+              "name": "k_GPI"
+            },
+            "unit": "1/s"
+          }
+        ],
+        "output": "gpi_rate"
+      },
+      "reaction_id": "R-HSA-70471",
+      "rhea_id": "RHEA:11817",
+      "source": "Reactome",
+      "source_version": "R-HSA-70471.6"
+    },
+    {
+      "assumption": "PFK forward mass action over the dynamic F6P pool and the buffered ATP parameter, multiplied by an ATP allosteric-inhibition Hill factor and an AMP allosteric-activation Hill factor. The H-2 evidence records isoform-specific directions (AMP activates PFK-L/PFK-P but slightly inhibits PFK-M) and the Reactome catalyst is an unresolved tetramer, so this is a declared synthetic hypothesis with unresolved isoform scope, not a physiological prediction.",
+      "direction": "left-to-right",
+      "parameter_ids": [
+        "buffer_AMP",
+        "buffer_ATP",
+        "k_PFK",
+        "km_amp_act",
+        "km_atp_inh",
+        "n_amp_act",
+        "n_atp_inh"
+      ],
+      "rate_dag": {
+        "kind": "RateDAG",
+        "metadata": {},
+        "nodes": [
+          {
+            "dependencies": [],
+            "id": "amp",
+            "metadata": {},
+            "op": "parameter",
+            "params": {
+              "name": "buffer_AMP"
+            },
+            "unit": "mM"
+          },
+          {
+            "dependencies": [
+              "amp"
+            ],
+            "id": "amp_activation",
+            "metadata": {},
+            "op": "hill_activate",
+            "params": {
+              "K": "km_amp_act",
+              "V": 1.0,
+              "n": "n_amp_act"
+            },
+            "unit": "1"
+          },
+          {
+            "dependencies": [],
+            "id": "atp",
+            "metadata": {},
+            "op": "parameter",
+            "params": {
+              "name": "buffer_ATP"
+            },
+            "unit": "mM"
+          },
+          {
+            "dependencies": [
+              "atp"
+            ],
+            "id": "atp_inhibition",
+            "metadata": {},
+            "op": "hill_repress",
+            "params": {
+              "K": "km_atp_inh",
+              "V": 1.0,
+              "n": "n_atp_inh"
+            },
+            "unit": "1"
+          },
+          {
+            "dependencies": [],
+            "id": "f6p",
+            "metadata": {},
+            "op": "state",
+            "params": {
+              "name": "F6P"
+            },
+            "unit": "mM"
+          },
+          {
+            "dependencies": [],
+            "id": "k_pfk",
+            "metadata": {},
+            "op": "parameter",
+            "params": {
+              "name": "k_PFK"
+            },
+            "unit": "1/(mM*s)"
+          },
+          {
+            "dependencies": [
+              "k_pfk",
+              "f6p",
+              "atp"
+            ],
+            "id": "pfk_mass_action",
+            "metadata": {},
+            "op": "mul",
+            "params": {},
+            "unit": "mM/s"
+          },
+          {
+            "dependencies": [
+              "pfk_mass_action",
+              "atp_inhibition",
+              "amp_activation"
+            ],
+            "id": "pfk_rate",
+            "metadata": {},
+            "op": "mul",
+            "params": {},
+            "unit": "mM/s"
+          }
+        ],
+        "output": "pfk_rate"
+      },
+      "reaction_id": "R-HSA-70467",
+      "rhea_id": "RHEA:16110",
+      "source": "Reactome",
+      "source_version": "R-HSA-70467.8"
+    }
+  ],
+  "schema": "cytoweave.stage_h.kinetic_overlay/v1",
+  "source_release": "98",
+  "state_ids": [
+    "Glc",
+    "G6P",
+    "F6P",
+    "F16BP"
+  ],
+  "time_unit": "s",
+  "variable_unit": "mM",
+  "version": "1.0.0"
+}

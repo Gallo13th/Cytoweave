@@ -1,0 +1,1651 @@
+{
+  "evidence_enrichment": {
+    "note": "The reaction query returns catalystActivity/regulatedBy as shallow nested references. Each nested object is enriched from the dedicated Content Service sub-record (query/{dbId} for catalysts, query/{stId} for regulations); the source URL and response SHA-256 are recorded per enriched object and in source_documents.",
+    "records": {
+      "R-HSA-70420": {
+        "catalyst_activity": [
+          {
+            "dbId": 70419,
+            "response_sha256": "7c23840381de7b17b96305da0e1b3fe7fd7cf188eef8317d23ba17ac2015f07f",
+            "url": "https://reactome.org/ContentService/data/query/70419"
+          }
+        ],
+        "regulation": []
+      },
+      "R-HSA-70467": {
+        "catalyst_activity": [
+          {
+            "dbId": 70466,
+            "response_sha256": "7025ee66f6c924f9223a265a44b1a0a46f9fe7ffc6e4f88e4a4737477a2a7189",
+            "url": "https://reactome.org/ContentService/data/query/70466"
+          }
+        ],
+        "regulation": [
+          {
+            "response_sha256": "25b61da3cc34d7dbe70b0c6ee6f26b0f3e67e9eaa4dd898470d22ff8d9db9e7f",
+            "stId": "R-HSA-71504",
+            "url": "https://reactome.org/ContentService/data/query/R-HSA-71504"
+          },
+          {
+            "response_sha256": "1b382287c62eec96ee475e8a59ca7dc0584e4a2ccee798e1a349c243fc54f654",
+            "stId": "R-HSA-71505",
+            "url": "https://reactome.org/ContentService/data/query/R-HSA-71505"
+          },
+          {
+            "response_sha256": "2fcf9fb7918d7ee87969b28c1818ccaa4f9c48c5854d1c23d98889d5336c7aa2",
+            "stId": "R-HSA-71506",
+            "url": "https://reactome.org/ContentService/data/query/R-HSA-71506"
+          },
+          {
+            "response_sha256": "862d883020d790593316ad8239f4c9af085d98a355d276172c6ca46034e0751a",
+            "stId": "R-HSA-71507",
+            "url": "https://reactome.org/ContentService/data/query/R-HSA-71507"
+          },
+          {
+            "response_sha256": "8745f99a03794d332e33716fcda89b09d6a1fd9e31f3ba6cd0c2a72b67fc3167",
+            "stId": "R-HSA-71508",
+            "url": "https://reactome.org/ContentService/data/query/R-HSA-71508"
+          }
+        ]
+      },
+      "R-HSA-70471": {
+        "catalyst_activity": [
+          {
+            "dbId": 70470,
+            "response_sha256": "7b24e3e336d940c897c365b773aeb2513b6aae585e5c119dfee1a0278ce63831",
+            "url": "https://reactome.org/ContentService/data/query/70470"
+          }
+        ],
+        "regulation": []
+      },
+      "R-HSA-70475": {
+        "catalyst_activity": [
+          {
+            "dbId": 70470,
+            "response_sha256": "7b24e3e336d940c897c365b773aeb2513b6aae585e5c119dfee1a0278ce63831",
+            "url": "https://reactome.org/ContentService/data/query/70470"
+          }
+        ],
+        "regulation": []
+      }
+    }
+  },
+  "participant_entities": [
+    {
+      "compartment": "cytosol",
+      "displayName": "ATP [cytosol]",
+      "reference_entity": {
+        "chebi_id": "CHEBI:30616",
+        "database": "ChEBI",
+        "displayName": "ATP(4-) [ChEBI:30616]",
+        "identifier": "30616"
+      },
+      "response_sha256": "0364e1d0cd1189d394c6257577d9af448159dd3afe136976940610512863fe9e",
+      "role": "currency_buffer",
+      "schemaClass": "SimpleEntity",
+      "source_url": "https://reactome.org/ContentService/data/query/R-ALL-113592",
+      "stId": "R-ALL-113592",
+      "stIdVersion": "R-ALL-113592.6"
+    },
+    {
+      "compartment": "cytosol",
+      "displayName": "ADP [cytosol]",
+      "reference_entity": {
+        "chebi_id": "CHEBI:456216",
+        "database": "ChEBI",
+        "displayName": "ADP(3-) [ChEBI:456216]",
+        "identifier": "456216"
+      },
+      "response_sha256": "070335f0823402d663fda0ffc6bf1442707e952ad0c9dca4b640cc1ad94aa1fc",
+      "role": "currency_buffer",
+      "schemaClass": "SimpleEntity",
+      "source_url": "https://reactome.org/ContentService/data/query/R-ALL-29370",
+      "stId": "R-ALL-29370",
+      "stIdVersion": "R-ALL-29370.6"
+    },
+    {
+      "compartment": "cytosol",
+      "displayName": "Fru(6)P [cytosol]",
+      "reference_entity": {
+        "chebi_id": "CHEBI:57634",
+        "database": "ChEBI",
+        "displayName": "beta-D-fructofuranose 6-phosphate(2-) [ChEBI:57634]",
+        "identifier": "57634"
+      },
+      "response_sha256": "6edaa9dd74cccfc3014be9d82d18064e60e50f333cefb4b8075d734a149cb12f",
+      "role": "state",
+      "schemaClass": "SimpleEntity",
+      "source_url": "https://reactome.org/ContentService/data/query/R-ALL-29512",
+      "stId": "R-ALL-29512",
+      "stIdVersion": "R-ALL-29512.7"
+    },
+    {
+      "compartment": "cytosol",
+      "displayName": "F1,6PP [cytosol]",
+      "reference_entity": {
+        "chebi_id": "CHEBI:32966",
+        "database": "ChEBI",
+        "displayName": "beta-D-fructofuranose 1,6-bisphosphate(4-) [ChEBI:32966]",
+        "identifier": "32966"
+      },
+      "response_sha256": "71b453522bea31c22b2d015c0cfd1871c34625a35aae9231340479bd14e0ad04",
+      "role": "state",
+      "schemaClass": "SimpleEntity",
+      "source_url": "https://reactome.org/ContentService/data/query/R-ALL-30014",
+      "stId": "R-ALL-30014",
+      "stIdVersion": "R-ALL-30014.6"
+    },
+    {
+      "compartment": "cytosol",
+      "displayName": "G6P [cytosol]",
+      "reference_entity": {
+        "chebi_id": "CHEBI:58225",
+        "database": "ChEBI",
+        "displayName": "alpha-D-glucose 6-phosphate(2-) [ChEBI:58225]",
+        "identifier": "58225"
+      },
+      "response_sha256": "b47f154157b452c268dc81b24aa13dca9d8f87971385d5bee1b24dbabed6bdb1",
+      "role": "state",
+      "schemaClass": "SimpleEntity",
+      "source_url": "https://reactome.org/ContentService/data/query/R-ALL-30537",
+      "stId": "R-ALL-30537",
+      "stIdVersion": "R-ALL-30537.6"
+    },
+    {
+      "compartment": "cytosol",
+      "displayName": "H+ [cytosol]",
+      "reference_entity": {
+        "chebi_id": "CHEBI:15378",
+        "database": "ChEBI",
+        "displayName": "hydron [ChEBI:15378]",
+        "identifier": "15378"
+      },
+      "response_sha256": "417591cf205cc02de753a356c1800b4c12686762ea2546106b6f72bda79ea3eb",
+      "role": "excluded_buffered",
+      "schemaClass": "SimpleEntity",
+      "source_url": "https://reactome.org/ContentService/data/query/R-ALL-70106",
+      "stId": "R-ALL-70106",
+      "stIdVersion": "R-ALL-70106.5"
+    },
+    {
+      "compartment": "cytosol",
+      "displayName": "Glc [cytosol]",
+      "reference_entity": {
+        "chebi_id": "CHEBI:4167",
+        "database": "ChEBI",
+        "displayName": "D-glucopyranose [ChEBI:4167]",
+        "identifier": "4167"
+      },
+      "response_sha256": "3816cb0f086ca3e9d043b167ee1483e574071018ea79474bb65a2fdf78cb07c9",
+      "role": "state",
+      "schemaClass": "SimpleEntity",
+      "source_url": "https://reactome.org/ContentService/data/query/R-ALL-70113",
+      "stId": "R-ALL-70113",
+      "stIdVersion": "R-ALL-70113.5"
+    }
+  ],
+  "pathway": {
+    "compartment": "cytosol",
+    "displayName": "Glycolysis",
+    "evidence_only_members": [],
+    "executable_members": [
+      "R-HSA-70420",
+      "R-HSA-70471",
+      "R-HSA-70467"
+    ],
+    "members": [
+      {
+        "displayName": "Regulation of Glucokinase by Glucokinase Regulatory Protein",
+        "schemaClass": "Pathway",
+        "stId": "R-HSA-170822",
+        "stIdVersion": "R-HSA-170822.7"
+      },
+      {
+        "displayName": "ADPGK:Mg2+ phosphorylates Glc to G6P",
+        "schemaClass": "Reaction",
+        "stId": "R-HSA-5696021",
+        "stIdVersion": "R-HSA-5696021.6"
+      },
+      {
+        "displayName": "BPGM dimer isomerises 1,3BPG to 2,3BPG",
+        "schemaClass": "Reaction",
+        "stId": "R-HSA-6798335",
+        "stIdVersion": "R-HSA-6798335.4"
+      },
+      {
+        "displayName": "GNPDA1,2 hexamers deaminate GlcN6P to Fru(6)P",
+        "schemaClass": "Reaction",
+        "stId": "R-HSA-6799604",
+        "stIdVersion": "R-HSA-6799604.5"
+      },
+      {
+        "displayName": "HK1,2,3,GCK,HKDC1 phosphorylate Glc to form G6P",
+        "schemaClass": "Reaction",
+        "stId": "R-HSA-70420",
+        "stIdVersion": "R-HSA-70420.7"
+      },
+      {
+        "displayName": "GADPH tetramer dehydrogenates GA3P",
+        "schemaClass": "Reaction",
+        "stId": "R-HSA-70449",
+        "stIdVersion": "R-HSA-70449.5"
+      },
+      {
+        "displayName": "TPI1 dimer isomerizes DHAP to GA3P",
+        "schemaClass": "Reaction",
+        "stId": "R-HSA-70454",
+        "stIdVersion": "R-HSA-70454.5"
+      },
+      {
+        "displayName": "PFK tetramer phosphorylates Fru(6)P",
+        "schemaClass": "Reaction",
+        "stId": "R-HSA-70467",
+        "stIdVersion": "R-HSA-70467.8"
+      },
+      {
+        "displayName": "GPI dimer isomerizes G6P",
+        "schemaClass": "Reaction",
+        "stId": "R-HSA-70471",
+        "stIdVersion": "R-HSA-70471.6"
+      },
+      {
+        "displayName": "Aldolase tetramer cleaves F1,6PP",
+        "schemaClass": "Reaction",
+        "stId": "R-HSA-71496",
+        "stIdVersion": "R-HSA-71496.6"
+      },
+      {
+        "displayName": "PGAM dimers isomerise 3PG to 2PG",
+        "schemaClass": "Reaction",
+        "stId": "R-HSA-71654",
+        "stIdVersion": "R-HSA-71654.6"
+      },
+      {
+        "displayName": "Enolase dimers dehydrates 2PG",
+        "schemaClass": "Reaction",
+        "stId": "R-HSA-71660",
+        "stIdVersion": "R-HSA-71660.5"
+      },
+      {
+        "displayName": "Pyruvate kinase dephosphorylates PEP to PYR",
+        "schemaClass": "Reaction",
+        "stId": "R-HSA-71670",
+        "stIdVersion": "R-HSA-71670.9"
+      },
+      {
+        "displayName": "PGK complexes dephosphorylate 1,3BPG",
+        "schemaClass": "Reaction",
+        "stId": "R-HSA-71850",
+        "stIdVersion": "R-HSA-71850.7"
+      },
+      {
+        "displayName": "PGM2L1:Mg2+ phosphorylates G6P to G1,6BP",
+        "schemaClass": "Reaction",
+        "stId": "R-HSA-8955760",
+        "stIdVersion": "R-HSA-8955760.5"
+      },
+      {
+        "displayName": "Regulation of glycolysis by fructose 2,6-bisphosphate metabolism",
+        "schemaClass": "Pathway",
+        "stId": "R-HSA-9634600",
+        "stIdVersion": "R-HSA-9634600.6"
+      }
+    ],
+    "membership_source": "https://reactome.org/ContentService/data/query/R-HSA-70171 :: hasEvent (direct children)",
+    "schemaClass": "Pathway",
+    "speciesName": "Homo sapiens",
+    "stId": "R-HSA-70171",
+    "stIdVersion": "R-HSA-70171.10",
+    "taxon_id": 9606
+  },
+  "records": [
+    {
+      "catalystActivity": [
+        {
+          "activeUnit": [
+            {
+              "className": "Set",
+              "dbId": 450097,
+              "displayName": "glucokinase and hexokinases [cytosol]",
+              "name": [
+                "glucokinase and hexokinases",
+                "GCK, HK1, HK2, HK3"
+              ],
+              "schemaClass": "CandidateSet",
+              "speciesName": "Homo sapiens",
+              "stId": "R-HSA-450097",
+              "stIdVersion": "R-HSA-450097.2"
+            }
+          ],
+          "activity": {
+            "accession": "0004340",
+            "className": "GO_MolecularFunction",
+            "databaseName": "GO",
+            "dbId": 10457,
+            "displayName": "glucokinase activity",
+            "ecNumber": "2.7.1.2",
+            "schemaClass": "GO_MolecularFunction",
+            "url": "https://www.ebi.ac.uk/QuickGO/term/GO:0004340"
+          },
+          "catalyzedEvent": [
+            70420
+          ],
+          "className": "CatalystActivity",
+          "dbId": 70419,
+          "displayName": "glucokinase activity of glucokinase and hexokinases [cytosol]",
+          "physicalEntity": {
+            "className": "Set",
+            "dbId": 450097,
+            "displayName": "glucokinase and hexokinases [cytosol]",
+            "name": [
+              "glucokinase and hexokinases",
+              "GCK, HK1, HK2, HK3"
+            ],
+            "schemaClass": "CandidateSet",
+            "speciesName": "Homo sapiens",
+            "stId": "R-HSA-450097",
+            "stIdVersion": "R-HSA-450097.2"
+          },
+          "schemaClass": "CatalystActivity",
+          "source": {
+            "response_sha256": "7c23840381de7b17b96305da0e1b3fe7fd7cf188eef8317d23ba17ac2015f07f",
+            "url": "https://reactome.org/ContentService/data/query/70419"
+          }
+        }
+      ],
+      "category": "transition",
+      "compartment": [
+        {
+          "accession": "0005829",
+          "className": "Compartment",
+          "databaseName": "GO",
+          "dbId": 70101,
+          "definition": "\"The part of the cytoplasm that does not contain organelles but which does contain other particulate matter, such as protein complexes.\" [GOC:hjd, GOC:jl]",
+          "displayName": "cytosol",
+          "name": "cytosol",
+          "schemaClass": "Compartment",
+          "url": "https://www.ebi.ac.uk/QuickGO/term/GO:0005829"
+        }
+      ],
+      "dbId": 70420,
+      "direction": "left-to-right",
+      "displayName": "HK1,2,3,GCK,HKDC1 phosphorylate Glc to form G6P",
+      "input": [
+        {
+          "className": "Chemical Compound",
+          "dbId": 113592,
+          "displayName": "ATP [cytosol]",
+          "name": [
+            "ATP",
+            "ATP(4-)",
+            "Adenosine 5'-triphosphate"
+          ],
+          "referenceType": "ReferenceMolecule",
+          "schemaClass": "SimpleEntity",
+          "stId": "R-ALL-113592",
+          "stIdVersion": "R-ALL-113592.6"
+        },
+        {
+          "className": "Chemical Compound",
+          "dbId": 70113,
+          "displayName": "Glc [cytosol]",
+          "name": [
+            "Glc",
+            "D-glucopyranose",
+            "D-glucose"
+          ],
+          "referenceType": "ReferenceMolecule",
+          "schemaClass": "SimpleEntity",
+          "stId": "R-ALL-70113",
+          "stIdVersion": "R-ALL-70113.5"
+        }
+      ],
+      "isInDisease": false,
+      "isInferred": false,
+      "literatureReference": [
+        {
+          "className": "LiteratureReference",
+          "dbId": 199694,
+          "displayName": "The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate",
+          "journal": "Structure",
+          "pages": "39-50",
+          "pubMedIdentifier": 9493266,
+          "schemaClass": "LiteratureReference",
+          "title": "The mechanism of regulation of hexokinase: new insights from the crystal structure of recombinant human brain hexokinase complexed with glucose and glucose-6-phosphate",
+          "url": "http://www.ncbi.nlm.nih.gov/pubmed/9493266",
+          "volume": 6,
+          "year": 1998
+        },
+        {
+          "className": "LiteratureReference",
+          "dbId": 9820637,
+          "displayName": "Coordinated regulatory variation associated with gestational hyperglycaemia regulates expression of the novel hexokinase HKDC1",
+          "journal": "Nat Commun",
+          "pages": "6069",
+          "pubMedIdentifier": 25648650,
+          "schemaClass": "LiteratureReference",
+          "title": "Coordinated regulatory variation associated with gestational hyperglycaemia regulates expression of the novel hexokinase HKDC1",
+          "url": "http://www.ncbi.nlm.nih.gov/pubmed/25648650",
+          "volume": 6,
+          "year": 2015
+        },
+        {
+          "className": "LiteratureReference",
+          "dbId": 199692,
+          "displayName": "Human hexokinase II gene: exon-intron organization, mutation screening in NIDDM, and its relationship to muscle hexokinase activity",
+          "journal": "Diabetologia",
+          "pages": "1466-74",
+          "pubMedIdentifier": 8786021,
+          "schemaClass": "LiteratureReference",
+          "title": "Human hexokinase II gene: exon-intron organization, mutation screening in NIDDM, and its relationship to muscle hexokinase activity",
+          "url": "http://www.ncbi.nlm.nih.gov/pubmed/8786021",
+          "volume": 38,
+          "year": 1995
+        },
+        {
+          "className": "LiteratureReference",
+          "dbId": 9828521,
+          "displayName": "Hepatic HKDC1 Expression Contributes to Liver Metabolism",
+          "journal": "Endocrinology",
+          "pages": "313-330",
+          "pubMedIdentifier": 30517626,
+          "schemaClass": "LiteratureReference",
+          "title": "Hepatic HKDC1 Expression Contributes to Liver Metabolism",
+          "url": "http://www.ncbi.nlm.nih.gov/pubmed/30517626",
+          "volume": 160,
+          "year": 2019
+        },
+        {
+          "className": "LiteratureReference",
+          "dbId": 199700,
+          "displayName": "Compartmentation of hexokinase in human blood cells. Characterization of soluble and particulate enzymes.",
+          "journal": "Biochim Biophys Acta",
+          "pages": "431-7",
+          "pubMedIdentifier": 7150652,
+          "schemaClass": "LiteratureReference",
+          "title": "Compartmentation of hexokinase in human blood cells. Characterization of soluble and particulate enzymes.",
+          "url": "http://www.ncbi.nlm.nih.gov/pubmed/7150652",
+          "volume": 719,
+          "year": 1982
+        },
+        {
+          "className": "LiteratureReference",
+          "dbId": 199710,
+          "displayName": "Structure/function studies of human beta-cell glucokinase. Enzymatic properties of a sequence polymorphism, mutations associated with diabetes, and other site-directed mutants.",
+          "journal": "J Biol Chem",
+          "pages": "15200-4",
+          "pubMedIdentifier": 8325892,
+          "schemaClass": "LiteratureReference",
+          "title": "Structure/function studies of human beta-cell glucokinase. Enzymatic properties of a sequence polymorphism, mutations associated with diabetes, and other site-directed mutants.",
+          "url": "http://www.ncbi.nlm.nih.gov/pubmed/8325892",
+          "volume": 268,
+          "year": 1993
+        },
+        {
+          "className": "LiteratureReference",
+          "dbId": 391483,
+          "displayName": "Human liver glucokinase gene: cloning and sequence determination of two alternatively spliced cDNAs",
+          "journal": "Proc Natl Acad Sci U S A",
+          "pages": "7294-7",
+          "pubMedIdentifier": 1871135,
+          "schemaClass": "LiteratureReference",
+          "title": "Human liver glucokinase gene: cloning and sequence determination of two alternatively spliced cDNAs",
+          "url": "http://www.ncbi.nlm.nih.gov/pubmed/1871135",
+          "volume": 88,
+          "year": 1991
+        },
+        {
+          "className": "LiteratureReference",
+          "dbId": 264743,
+          "displayName": "GLUT2 in pancreatic and extra-pancreatic gluco-detection (review)",
+          "journal": "Mol Membr Biol",
+          "pages": "265-73",
+          "pubMedIdentifier": 11780755,
+          "schemaClass": "LiteratureReference",
+          "title": "GLUT2 in pancreatic and extra-pancreatic gluco-detection (review)",
+          "url": "http://www.ncbi.nlm.nih.gov/pubmed/11780755",
+          "volume": 18,
+          "year": 2001
+        },
+        {
+          "className": "LiteratureReference",
+          "dbId": 9828532,
+          "displayName": "Hexokinase domain-containing protein-1 in metabolic diseases and beyond",
+          "journal": "Trends Endocrinol Metab",
+          "pages": "72-84",
+          "pubMedIdentifier": 34782236,
+          "schemaClass": "LiteratureReference",
+          "title": "Hexokinase domain-containing protein-1 in metabolic diseases and beyond",
+          "url": "http://www.ncbi.nlm.nih.gov/pubmed/34782236",
+          "volume": 33,
+          "year": 2022
+        }
+      ],
+      "name": [
+        "HK1,2,3,GCK,HKDC1 phosphorylate Glc to form G6P",
+        "alpha-D-Glucose + ATP => alpha-D-glucose 6-phosphate + ADP"
+      ],
+      "output": [
+        {
+          "className": "Chemical Compound",
+          "dbId": 29370,
+          "displayName": "ADP [cytosol]",
+          "name": [
+            "ADP",
+            "ADP(3-)",
+            "Adenosine 5'-diphosphate"
+          ],
+          "referenceType": "ReferenceMolecule",
+          "schemaClass": "SimpleEntity",
+          "stId": "R-ALL-29370",
+          "stIdVersion": "R-ALL-29370.6"
+        },
+        {
+          "className": "Chemical Compound",
+          "dbId": 30537,
+          "displayName": "G6P [cytosol]",
+          "name": [
+            "G6P",
+            "alpha-D-glucose 6-phosphate(2-)",
+            "D-glucose 6-phosphate",
+            "D-glucose 6-phosphate(2-)"
+          ],
+          "referenceType": "ReferenceMolecule",
+          "schemaClass": "SimpleEntity",
+          "stId": "R-ALL-30537",
+          "stIdVersion": "R-ALL-30537.6"
+        },
+        {
+          "className": "Chemical Compound",
+          "dbId": 70106,
+          "displayName": "H+ [cytosol]",
+          "name": [
+            "H+",
+            "hydron",
+            "proton"
+          ],
+          "referenceType": "ReferenceMolecule",
+          "schemaClass": "SimpleEntity",
+          "stId": "R-ALL-70106",
+          "stIdVersion": "R-ALL-70106.5"
+        }
+      ],
+      "releaseDate": "2004-07-06",
+      "reviewStatus": {
+        "className": "ReviewStatus",
+        "dbId": 9821382,
+        "definition": "externally reviewed",
+        "displayName": "five stars",
+        "name": [
+          "five stars"
+        ],
+        "schemaClass": "ReviewStatus"
+      },
+      "schemaClass": "Reaction",
+      "species": [
+        {
+          "abbreviation": "HSA",
+          "className": "Species",
+          "dbId": 48887,
+          "displayName": "Homo sapiens",
+          "name": [
+            "Homo sapiens",
+            "H. sapiens",
+            "Hs",
+            "human",
+            "man"
+          ],
+          "schemaClass": "Species",
+          "taxId": "9606"
+        }
+      ],
+      "speciesName": "Homo sapiens",
+      "stId": "R-HSA-70420",
+      "stIdVersion": "R-HSA-70420.7"
+    },
+    {
+      "catalystActivity": [
+        {
+          "activeUnit": [
+            {
+              "className": "Set",
+              "dbId": 9965412,
+              "displayName": "PFK monomer [cytosol]",
+              "name": [
+                "PFK monomer"
+              ],
+              "schemaClass": "DefinedSet",
+              "speciesName": "Homo sapiens",
+              "stId": "R-HSA-9965412",
+              "stIdVersion": "R-HSA-9965412.2"
+            }
+          ],
+          "activity": {
+            "accession": "0003872",
+            "className": "GO_MolecularFunction",
+            "databaseName": "GO",
+            "dbId": 11692,
+            "displayName": "6-phosphofructokinase activity",
+            "ecNumber": "2.7.1.11",
+            "schemaClass": "GO_MolecularFunction",
+            "url": "https://www.ebi.ac.uk/QuickGO/term/GO:0003872"
+          },
+          "catalyzedEvent": [
+            70467
+          ],
+          "className": "CatalystActivity",
+          "dbId": 70466,
+          "displayName": "6-phosphofructokinase activity of PFK tetramer [cytosol]",
+          "physicalEntity": {
+            "className": "Set",
+            "dbId": 179517,
+            "displayName": "PFK tetramer [cytosol]",
+            "name": [
+              "PFK tetramer",
+              "phosphofructokinase tetramer"
+            ],
+            "schemaClass": "DefinedSet",
+            "speciesName": "Homo sapiens",
+            "stId": "R-HSA-179517",
+            "stIdVersion": "R-HSA-179517.2"
+          },
+          "schemaClass": "CatalystActivity",
+          "source": {
+            "response_sha256": "7025ee66f6c924f9223a265a44b1a0a46f9fe7ffc6e4f88e4a4737477a2a7189",
+            "url": "https://reactome.org/ContentService/data/query/70466"
+          }
+        }
+      ],
+      "category": "transition",
+      "compartment": [
+        {
+          "accession": "0005829",
+          "className": "Compartment",
+          "databaseName": "GO",
+          "dbId": 70101,
+          "definition": "\"The part of the cytoplasm that does not contain organelles but which does contain other particulate matter, such as protein complexes.\" [GOC:hjd, GOC:jl]",
+          "displayName": "cytosol",
+          "name": "cytosol",
+          "schemaClass": "Compartment",
+          "url": "https://www.ebi.ac.uk/QuickGO/term/GO:0005829"
+        }
+      ],
+      "dbId": 70467,
+      "direction": "left-to-right",
+      "displayName": "PFK tetramer phosphorylates Fru(6)P",
+      "input": [
+        {
+          "className": "Chemical Compound",
+          "dbId": 29512,
+          "displayName": "Fru(6)P [cytosol]",
+          "name": [
+            "Fru(6)P",
+            "beta-D-fructofuranose 6-phosphate(2-)",
+            "D-Fructose 6-phosphate",
+            "keto-D-fructose 6-phosphate",
+            "D-Fructose 6-phosphoric acid",
+            "Neuberg ester",
+            "D-fructose 6-phosphate(2-)"
+          ],
+          "referenceType": "ReferenceMolecule",
+          "schemaClass": "SimpleEntity",
+          "stId": "R-ALL-29512",
+          "stIdVersion": "R-ALL-29512.7"
+        },
+        {
+          "className": "Chemical Compound",
+          "dbId": 113592,
+          "displayName": "ATP [cytosol]",
+          "name": [
+            "ATP",
+            "ATP(4-)",
+            "Adenosine 5'-triphosphate"
+          ],
+          "referenceType": "ReferenceMolecule",
+          "schemaClass": "SimpleEntity",
+          "stId": "R-ALL-113592",
+          "stIdVersion": "R-ALL-113592.6"
+        }
+      ],
+      "isInDisease": false,
+      "isInferred": false,
+      "literatureReference": [
+        {
+          "className": "LiteratureReference",
+          "dbId": 71622,
+          "displayName": "Cloning of a complete protein-coding sequence of human platelet-type phosphofructokinase isozyme from pancreatic islet",
+          "journal": "Biochem Biophys Res Commun",
+          "pages": "990-8",
+          "pubMedIdentifier": 8117307,
+          "schemaClass": "LiteratureReference",
+          "title": "Cloning of a complete protein-coding sequence of human platelet-type phosphofructokinase isozyme from pancreatic islet.",
+          "url": "http://www.ncbi.nlm.nih.gov/pubmed/8117307",
+          "volume": 198,
+          "year": 1994
+        },
+        {
+          "className": "LiteratureReference",
+          "dbId": 141464,
+          "displayName": "Functional expression of human mutant phosphofructokinase in yeast: genetic defects in French Canadian and Swiss patients with phosphofructokinase deficiency",
+          "journal": "Am J Hum Genet",
+          "pages": "131-41",
+          "pubMedIdentifier": 7825568,
+          "schemaClass": "LiteratureReference",
+          "title": "Functional expression of human mutant phosphofructokinase in yeast: genetic defects in French Canadian and Swiss patients with phosphofructokinase deficiency",
+          "url": "http://www.ncbi.nlm.nih.gov/pubmed/7825568",
+          "volume": 56,
+          "year": 1995
+        },
+        {
+          "className": "LiteratureReference",
+          "dbId": 141470,
+          "displayName": "Isozymes of human phosphofructokinase in blood cells and cultured cell lines: molecular and genetic evidence for a trigenic system",
+          "journal": "Blood",
+          "pages": "724-32",
+          "pubMedIdentifier": 6451249,
+          "schemaClass": "LiteratureReference",
+          "title": "Isozymes of human phosphofructokinase in blood cells and cultured cell lines: molecular and genetic evidence for a trigenic system",
+          "url": "http://www.ncbi.nlm.nih.gov/pubmed/6451249",
+          "volume": 57,
+          "year": 1981
+        },
+        {
+          "className": "LiteratureReference",
+          "dbId": 141529,
+          "displayName": "Isozymes of human phosphofructokinase: identification and subunit structural characterization of a new system",
+          "journal": "Proc Natl Acad Sci U S A",
+          "pages": "62-6",
+          "pubMedIdentifier": 6444721,
+          "schemaClass": "LiteratureReference",
+          "title": "Isozymes of human phosphofructokinase: identification and subunit structural characterization of a new system",
+          "url": "http://www.ncbi.nlm.nih.gov/pubmed/6444721",
+          "volume": 77,
+          "year": 1980
+        },
+        {
+          "className": "LiteratureReference",
+          "dbId": 70305,
+          "displayName": "Characterization of the enzymatic defect in late-onset muscle phosphofructokinase deficiency. New subtype of glycogen storage disease type VII",
+          "journal": "J Clin Invest",
+          "pages": "1479-85",
+          "pubMedIdentifier": 2960695,
+          "schemaClass": "LiteratureReference",
+          "title": "Characterization of the enzymatic defect in late-onset muscle phosphofructokinase deficiency. New subtype of glycogen storage disease type VII.",
+          "url": "http://www.ncbi.nlm.nih.gov/pubmed/2960695",
+          "volume": 80,
+          "year": 1987
+        }
+      ],
+      "name": [
+        "PFK tetramer phosphorylates Fru(6)P",
+        "D-fructose 6-phosphate + ATP => D-fructose 1,6-bisphosphate + ADP"
+      ],
+      "output": [
+        {
+          "className": "Chemical Compound",
+          "dbId": 30014,
+          "displayName": "F1,6PP [cytosol]",
+          "name": [
+            "F1,6PP",
+            "beta-D-fructofuranose 1,6-bisphosphate(4-)",
+            "D-Fructose 1,6-bisphosphate",
+            "keto-D-fructose 1,6-bisphosphate"
+          ],
+          "referenceType": "ReferenceMolecule",
+          "schemaClass": "SimpleEntity",
+          "stId": "R-ALL-30014",
+          "stIdVersion": "R-ALL-30014.6"
+        },
+        {
+          "className": "Chemical Compound",
+          "dbId": 29370,
+          "displayName": "ADP [cytosol]",
+          "name": [
+            "ADP",
+            "ADP(3-)",
+            "Adenosine 5'-diphosphate"
+          ],
+          "referenceType": "ReferenceMolecule",
+          "schemaClass": "SimpleEntity",
+          "stId": "R-ALL-29370",
+          "stIdVersion": "R-ALL-29370.6"
+        },
+        {
+          "className": "Chemical Compound",
+          "dbId": 70106,
+          "displayName": "H+ [cytosol]",
+          "name": [
+            "H+",
+            "hydron",
+            "proton"
+          ],
+          "referenceType": "ReferenceMolecule",
+          "schemaClass": "SimpleEntity",
+          "stId": "R-ALL-70106",
+          "stIdVersion": "R-ALL-70106.5"
+        }
+      ],
+      "regulatedBy": [
+        {
+          "className": "PositiveRegulation",
+          "dbId": 71504,
+          "displayName": "Positive regulation by 'AMP [cytosol]'",
+          "regulatedEntity": [
+            70467
+          ],
+          "regulator": {
+            "className": "Chemical Compound",
+            "dbId": 76577,
+            "displayName": "AMP [cytosol]",
+            "name": [
+              "AMP",
+              "adenosine 5'-monophosphate(2-)",
+              "adenosine 5'-monophosphate",
+              "Adenylic acid",
+              "Adenylate",
+              "5'-AMP",
+              "5'-Adenylic acid",
+              "5'-Adenosine monophosphate"
+            ],
+            "referenceType": "ReferenceMolecule",
+            "schemaClass": "SimpleEntity",
+            "stId": "R-ALL-76577",
+            "stIdVersion": "R-ALL-76577.6"
+          },
+          "schemaClass": "PositiveRegulation",
+          "source": {
+            "response_sha256": "25b61da3cc34d7dbe70b0c6ee6f26b0f3e67e9eaa4dd898470d22ff8d9db9e7f",
+            "url": "https://reactome.org/ContentService/data/query/R-HSA-71504"
+          },
+          "stId": "R-HSA-71504",
+          "stIdVersion": "R-HSA-71504.1"
+        },
+        {
+          "className": "PositiveRegulation",
+          "dbId": 71505,
+          "displayName": "Positive regulation by 'ADP [cytosol]'",
+          "regulatedEntity": [
+            70467
+          ],
+          "regulator": {
+            "className": "Chemical Compound",
+            "dbId": 29370,
+            "displayName": "ADP [cytosol]",
+            "name": [
+              "ADP",
+              "ADP(3-)",
+              "Adenosine 5'-diphosphate"
+            ],
+            "referenceType": "ReferenceMolecule",
+            "schemaClass": "SimpleEntity",
+            "stId": "R-ALL-29370",
+            "stIdVersion": "R-ALL-29370.6"
+          },
+          "schemaClass": "PositiveRegulation",
+          "source": {
+            "response_sha256": "1b382287c62eec96ee475e8a59ca7dc0584e4a2ccee798e1a349c243fc54f654",
+            "url": "https://reactome.org/ContentService/data/query/R-HSA-71505"
+          },
+          "stId": "R-HSA-71505",
+          "stIdVersion": "R-HSA-71505.1"
+        },
+        {
+          "className": "PositiveRegulation",
+          "dbId": 71506,
+          "displayName": "Positive regulation by 'D-Fructose 2,6-bisphosphate [cytosol]'",
+          "regulatedEntity": [
+            70467
+          ],
+          "regulator": {
+            "className": "Chemical Compound",
+            "dbId": 30533,
+            "displayName": "D-Fructose 2,6-bisphosphate [cytosol]",
+            "name": [
+              "D-Fructose 2,6-bisphosphate",
+              "beta-D-fructofuranose 2,6-bisphosphate(4-)",
+              "beta-D-fructofuranose 2,6-bisphosphate"
+            ],
+            "referenceType": "ReferenceMolecule",
+            "schemaClass": "SimpleEntity",
+            "stId": "R-ALL-30533",
+            "stIdVersion": "R-ALL-30533.5"
+          },
+          "schemaClass": "PositiveRegulation",
+          "source": {
+            "response_sha256": "2fcf9fb7918d7ee87969b28c1818ccaa4f9c48c5854d1c23d98889d5336c7aa2",
+            "url": "https://reactome.org/ContentService/data/query/R-HSA-71506"
+          },
+          "stId": "R-HSA-71506",
+          "stIdVersion": "R-HSA-71506.1"
+        },
+        {
+          "className": "NegativeRegulation",
+          "dbId": 71507,
+          "displayName": "Negative regulation by 'ATP [cytosol]'",
+          "regulatedEntity": [
+            70467
+          ],
+          "regulator": {
+            "className": "Chemical Compound",
+            "dbId": 113592,
+            "displayName": "ATP [cytosol]",
+            "name": [
+              "ATP",
+              "ATP(4-)",
+              "Adenosine 5'-triphosphate"
+            ],
+            "referenceType": "ReferenceMolecule",
+            "schemaClass": "SimpleEntity",
+            "stId": "R-ALL-113592",
+            "stIdVersion": "R-ALL-113592.6"
+          },
+          "schemaClass": "NegativeRegulation",
+          "source": {
+            "response_sha256": "862d883020d790593316ad8239f4c9af085d98a355d276172c6ca46034e0751a",
+            "url": "https://reactome.org/ContentService/data/query/R-HSA-71507"
+          },
+          "stId": "R-HSA-71507",
+          "stIdVersion": "R-HSA-71507.1"
+        },
+        {
+          "className": "NegativeRegulation",
+          "dbId": 71508,
+          "displayName": "Negative regulation by 'CIT [cytosol]'",
+          "regulatedEntity": [
+            70467
+          ],
+          "regulator": {
+            "className": "Chemical Compound",
+            "dbId": 76190,
+            "displayName": "CIT [cytosol]",
+            "name": [
+              "CIT",
+              "citrate(3-)",
+              "Citrate",
+              "citric acid"
+            ],
+            "referenceType": "ReferenceMolecule",
+            "schemaClass": "SimpleEntity",
+            "stId": "R-ALL-76190",
+            "stIdVersion": "R-ALL-76190.5"
+          },
+          "schemaClass": "NegativeRegulation",
+          "source": {
+            "response_sha256": "8745f99a03794d332e33716fcda89b09d6a1fd9e31f3ba6cd0c2a72b67fc3167",
+            "url": "https://reactome.org/ContentService/data/query/R-HSA-71508"
+          },
+          "stId": "R-HSA-71508",
+          "stIdVersion": "R-HSA-71508.1"
+        }
+      ],
+      "releaseDate": "2004-07-06",
+      "reviewStatus": {
+        "className": "ReviewStatus",
+        "dbId": 9821382,
+        "definition": "externally reviewed",
+        "displayName": "five stars",
+        "name": [
+          "five stars"
+        ],
+        "schemaClass": "ReviewStatus"
+      },
+      "schemaClass": "Reaction",
+      "species": [
+        {
+          "abbreviation": "HSA",
+          "className": "Species",
+          "dbId": 48887,
+          "displayName": "Homo sapiens",
+          "name": [
+            "Homo sapiens",
+            "H. sapiens",
+            "Hs",
+            "human",
+            "man"
+          ],
+          "schemaClass": "Species",
+          "taxId": "9606"
+        }
+      ],
+      "speciesName": "Homo sapiens",
+      "stId": "R-HSA-70467",
+      "stIdVersion": "R-HSA-70467.8"
+    },
+    {
+      "catalystActivity": [
+        {
+          "activeUnit": [
+            {
+              "className": "Protein",
+              "dbId": 70468,
+              "displayName": "GPI [cytosol]",
+              "name": [
+                "GPI",
+                "Glucose-6-phosphate isomerase ",
+                "Phosphoglucose isomerase",
+                "PGI",
+                "Phosphohexose isomerase",
+                "PHI",
+                "Neuroleukin",
+                "NLK",
+                "Sperm antigen-36",
+                "SA-36"
+              ],
+              "schemaClass": "EntityWithAccessionedSequence",
+              "speciesName": "Homo sapiens",
+              "stId": "R-HSA-70468",
+              "stIdVersion": "R-HSA-70468.1"
+            }
+          ],
+          "activity": {
+            "accession": "0004347",
+            "className": "GO_MolecularFunction",
+            "databaseName": "GO",
+            "dbId": 10472,
+            "displayName": "glucose-6-phosphate isomerase activity",
+            "ecNumber": "5.3.1.9",
+            "schemaClass": "GO_MolecularFunction",
+            "url": "https://www.ebi.ac.uk/QuickGO/term/GO:0004347"
+          },
+          "catalyzedEvent": [
+            70471
+          ],
+          "className": "CatalystActivity",
+          "dbId": 70470,
+          "displayName": "glucose-6-phosphate isomerase activity of GPI dimer [cytosol]",
+          "physicalEntity": {
+            "className": "Complex",
+            "dbId": 70469,
+            "displayName": "GPI dimer [cytosol]",
+            "name": [
+              "GPI dimer",
+              "glucose 6-phosphate isomerase dimer"
+            ],
+            "schemaClass": "Complex",
+            "speciesName": "Homo sapiens",
+            "stId": "R-HSA-70469",
+            "stIdVersion": "R-HSA-70469.2"
+          },
+          "schemaClass": "CatalystActivity",
+          "source": {
+            "response_sha256": "7b24e3e336d940c897c365b773aeb2513b6aae585e5c119dfee1a0278ce63831",
+            "url": "https://reactome.org/ContentService/data/query/70470"
+          }
+        }
+      ],
+      "category": "transition",
+      "compartment": [
+        {
+          "accession": "0005829",
+          "className": "Compartment",
+          "databaseName": "GO",
+          "dbId": 70101,
+          "definition": "\"The part of the cytoplasm that does not contain organelles but which does contain other particulate matter, such as protein complexes.\" [GOC:hjd, GOC:jl]",
+          "displayName": "cytosol",
+          "name": "cytosol",
+          "schemaClass": "Compartment",
+          "url": "https://www.ebi.ac.uk/QuickGO/term/GO:0005829"
+        }
+      ],
+      "dbId": 70471,
+      "direction": "left-to-right",
+      "displayName": "GPI dimer isomerizes G6P",
+      "input": [
+        {
+          "className": "Chemical Compound",
+          "dbId": 30537,
+          "displayName": "G6P [cytosol]",
+          "name": [
+            "G6P",
+            "alpha-D-glucose 6-phosphate(2-)",
+            "D-glucose 6-phosphate",
+            "D-glucose 6-phosphate(2-)"
+          ],
+          "referenceType": "ReferenceMolecule",
+          "schemaClass": "SimpleEntity",
+          "stId": "R-ALL-30537",
+          "stIdVersion": "R-ALL-30537.6"
+        }
+      ],
+      "isInDisease": false,
+      "isInferred": false,
+      "literatureReference": [
+        {
+          "chapterTitle": "Phosphofructokinase",
+          "className": "Book",
+          "dbId": 71618,
+          "displayName": "The Enzymes, 3rd ed Boyer, PD Phosphofructokinase 0121227022",
+          "isbn": "0121227022",
+          "pages": "239-278",
+          "schemaClass": "Book",
+          "title": "The Enzymes, 3rd ed",
+          "year": 1973
+        },
+        {
+          "chapterTitle": "Aldose-ketose isomerases",
+          "className": "Book",
+          "dbId": 70473,
+          "displayName": "The Enzymes, 3rd ed Boyer, PD Aldose-ketose isomerases 0121227022",
+          "isbn": "0121227022",
+          "pages": "271-354",
+          "schemaClass": "Book",
+          "title": "The Enzymes, 3rd ed",
+          "year": 1972
+        },
+        {
+          "className": "LiteratureReference",
+          "dbId": 450657,
+          "displayName": "The crystal structure of human phosphoglucose isomerase at 1.6 A resolution: implications for catalytic mechanism, cytokine activity and haemolytic anaemia",
+          "journal": "J Mol Biol",
+          "pages": "447-63",
+          "pubMedIdentifier": 11371164,
+          "schemaClass": "LiteratureReference",
+          "title": "The crystal structure of human phosphoglucose isomerase at 1.6 A resolution: implications for catalytic mechanism, cytokine activity and haemolytic anaemia",
+          "url": "http://www.ncbi.nlm.nih.gov/pubmed/11371164",
+          "volume": 309,
+          "year": 2001
+        },
+        {
+          "className": "LiteratureReference",
+          "dbId": 141483,
+          "displayName": "Enzymes of the human erythrocyte. IV. Phosphoglucose isomerase, purification and properties.",
+          "journal": "J Biol Chem",
+          "pages": "19-29",
+          "pubMedIdentifier": 13538944,
+          "schemaClass": "LiteratureReference",
+          "title": "Enzymes of the human erythrocyte. IV. Phosphoglucose isomerase, purification and properties.",
+          "url": "http://www.ncbi.nlm.nih.gov/pubmed/13538944",
+          "volume": 231,
+          "year": 1958
+        },
+        {
+          "className": "LiteratureReference",
+          "dbId": 141528,
+          "displayName": "The characterization of gene mutations for human glucose phosphate isomerase deficiency associated with chronic hemolytic anemia",
+          "journal": "J Clin Invest",
+          "pages": "2326-9",
+          "pubMedIdentifier": 7989588,
+          "schemaClass": "LiteratureReference",
+          "title": "The characterization of gene mutations for human glucose phosphate isomerase deficiency associated with chronic hemolytic anemia",
+          "url": "http://www.ncbi.nlm.nih.gov/pubmed/7989588",
+          "volume": 94,
+          "year": 1994
+        }
+      ],
+      "name": [
+        "GPI dimer isomerizes G6P",
+        "alpha-D-glucose 6-phosphate <=> D-fructose 6-phosphate",
+        "Glucose 6-phosphate is isomerized to form fructose-6-phosphate"
+      ],
+      "output": [
+        {
+          "className": "Chemical Compound",
+          "dbId": 29512,
+          "displayName": "Fru(6)P [cytosol]",
+          "name": [
+            "Fru(6)P",
+            "beta-D-fructofuranose 6-phosphate(2-)",
+            "D-Fructose 6-phosphate",
+            "keto-D-fructose 6-phosphate",
+            "D-Fructose 6-phosphoric acid",
+            "Neuberg ester",
+            "D-fructose 6-phosphate(2-)"
+          ],
+          "referenceType": "ReferenceMolecule",
+          "schemaClass": "SimpleEntity",
+          "stId": "R-ALL-29512",
+          "stIdVersion": "R-ALL-29512.7"
+        }
+      ],
+      "releaseDate": "2004-07-06",
+      "reviewStatus": {
+        "className": "ReviewStatus",
+        "dbId": 9821382,
+        "definition": "externally reviewed",
+        "displayName": "five stars",
+        "name": [
+          "five stars"
+        ],
+        "schemaClass": "ReviewStatus"
+      },
+      "schemaClass": "Reaction",
+      "species": [
+        {
+          "abbreviation": "HSA",
+          "className": "Species",
+          "dbId": 48887,
+          "displayName": "Homo sapiens",
+          "name": [
+            "Homo sapiens",
+            "H. sapiens",
+            "Hs",
+            "human",
+            "man"
+          ],
+          "schemaClass": "Species",
+          "taxId": "9606"
+        }
+      ],
+      "speciesName": "Homo sapiens",
+      "stId": "R-HSA-70471",
+      "stIdVersion": "R-HSA-70471.6"
+    },
+    {
+      "catalystActivity": [
+        {
+          "activeUnit": [
+            {
+              "className": "Protein",
+              "dbId": 70468,
+              "displayName": "GPI [cytosol]",
+              "name": [
+                "GPI",
+                "Glucose-6-phosphate isomerase ",
+                "Phosphoglucose isomerase",
+                "PGI",
+                "Phosphohexose isomerase",
+                "PHI",
+                "Neuroleukin",
+                "NLK",
+                "Sperm antigen-36",
+                "SA-36"
+              ],
+              "schemaClass": "EntityWithAccessionedSequence",
+              "speciesName": "Homo sapiens",
+              "stId": "R-HSA-70468",
+              "stIdVersion": "R-HSA-70468.1"
+            }
+          ],
+          "activity": {
+            "accession": "0004347",
+            "className": "GO_MolecularFunction",
+            "databaseName": "GO",
+            "dbId": 10472,
+            "displayName": "glucose-6-phosphate isomerase activity",
+            "ecNumber": "5.3.1.9",
+            "schemaClass": "GO_MolecularFunction",
+            "url": "https://www.ebi.ac.uk/QuickGO/term/GO:0004347"
+          },
+          "catalyzedEvent": [
+            70475
+          ],
+          "className": "CatalystActivity",
+          "dbId": 70470,
+          "displayName": "glucose-6-phosphate isomerase activity of GPI dimer [cytosol]",
+          "physicalEntity": {
+            "className": "Complex",
+            "dbId": 70469,
+            "displayName": "GPI dimer [cytosol]",
+            "name": [
+              "GPI dimer",
+              "glucose 6-phosphate isomerase dimer"
+            ],
+            "schemaClass": "Complex",
+            "speciesName": "Homo sapiens",
+            "stId": "R-HSA-70469",
+            "stIdVersion": "R-HSA-70469.2"
+          },
+          "schemaClass": "CatalystActivity",
+          "source": {
+            "response_sha256": "7b24e3e336d940c897c365b773aeb2513b6aae585e5c119dfee1a0278ce63831",
+            "url": "https://reactome.org/ContentService/data/query/70470"
+          }
+        }
+      ],
+      "category": "transition",
+      "compartment": [
+        {
+          "accession": "0005829",
+          "className": "Compartment",
+          "databaseName": "GO",
+          "dbId": 70101,
+          "definition": "\"The part of the cytoplasm that does not contain organelles but which does contain other particulate matter, such as protein complexes.\" [GOC:hjd, GOC:jl]",
+          "displayName": "cytosol",
+          "name": "cytosol",
+          "schemaClass": "Compartment",
+          "url": "https://www.ebi.ac.uk/QuickGO/term/GO:0005829"
+        }
+      ],
+      "dbId": 70475,
+      "direction": "left-to-right",
+      "displayName": "GPI dimer isomerizes Fru(6)P to G6P",
+      "input": [
+        {
+          "className": "Chemical Compound",
+          "dbId": 29512,
+          "displayName": "Fru(6)P [cytosol]",
+          "name": [
+            "Fru(6)P",
+            "beta-D-fructofuranose 6-phosphate(2-)",
+            "D-Fructose 6-phosphate",
+            "keto-D-fructose 6-phosphate",
+            "D-Fructose 6-phosphoric acid",
+            "Neuberg ester",
+            "D-fructose 6-phosphate(2-)"
+          ],
+          "referenceType": "ReferenceMolecule",
+          "schemaClass": "SimpleEntity",
+          "stId": "R-ALL-29512",
+          "stIdVersion": "R-ALL-29512.7"
+        }
+      ],
+      "isInDisease": false,
+      "isInferred": false,
+      "literatureReference": [
+        {
+          "className": "LiteratureReference",
+          "dbId": 141528,
+          "displayName": "The characterization of gene mutations for human glucose phosphate isomerase deficiency associated with chronic hemolytic anemia",
+          "journal": "J Clin Invest",
+          "pages": "2326-9",
+          "pubMedIdentifier": 7989588,
+          "schemaClass": "LiteratureReference",
+          "title": "The characterization of gene mutations for human glucose phosphate isomerase deficiency associated with chronic hemolytic anemia",
+          "url": "http://www.ncbi.nlm.nih.gov/pubmed/7989588",
+          "volume": 94,
+          "year": 1994
+        },
+        {
+          "className": "LiteratureReference",
+          "dbId": 141483,
+          "displayName": "Enzymes of the human erythrocyte. IV. Phosphoglucose isomerase, purification and properties.",
+          "journal": "J Biol Chem",
+          "pages": "19-29",
+          "pubMedIdentifier": 13538944,
+          "schemaClass": "LiteratureReference",
+          "title": "Enzymes of the human erythrocyte. IV. Phosphoglucose isomerase, purification and properties.",
+          "url": "http://www.ncbi.nlm.nih.gov/pubmed/13538944",
+          "volume": 231,
+          "year": 1958
+        },
+        {
+          "chapterTitle": "Aldose-ketose isomerases",
+          "className": "Book",
+          "dbId": 70473,
+          "displayName": "The Enzymes, 3rd ed Boyer, PD Aldose-ketose isomerases 0121227022",
+          "isbn": "0121227022",
+          "pages": "271-354",
+          "schemaClass": "Book",
+          "title": "The Enzymes, 3rd ed",
+          "year": 1972
+        }
+      ],
+      "name": [
+        "GPI dimer isomerizes Fru(6)P to G6P",
+        "beta-D-fructose 6-phosphate => alpha-D-glucose 6-phosphate"
+      ],
+      "output": [
+        {
+          "className": "Chemical Compound",
+          "dbId": 30537,
+          "displayName": "G6P [cytosol]",
+          "name": [
+            "G6P",
+            "alpha-D-glucose 6-phosphate(2-)",
+            "D-glucose 6-phosphate",
+            "D-glucose 6-phosphate(2-)"
+          ],
+          "referenceType": "ReferenceMolecule",
+          "schemaClass": "SimpleEntity",
+          "stId": "R-ALL-30537",
+          "stIdVersion": "R-ALL-30537.6"
+        }
+      ],
+      "releaseDate": "2003-09-03",
+      "reviewStatus": {
+        "className": "ReviewStatus",
+        "dbId": 9821382,
+        "definition": "externally reviewed",
+        "displayName": "five stars",
+        "name": [
+          "five stars"
+        ],
+        "schemaClass": "ReviewStatus"
+      },
+      "schemaClass": "Reaction",
+      "species": [
+        {
+          "abbreviation": "HSA",
+          "className": "Species",
+          "dbId": 48887,
+          "displayName": "Homo sapiens",
+          "name": [
+            "Homo sapiens",
+            "H. sapiens",
+            "Hs",
+            "human",
+            "man"
+          ],
+          "schemaClass": "Species",
+          "taxId": "9606"
+        }
+      ],
+      "speciesName": "Homo sapiens",
+      "stId": "R-HSA-70475",
+      "stIdVersion": "R-HSA-70475.6"
+    }
+  ],
+  "schema": "cytoweave.reactome.snapshot/v1",
+  "slice": {
+    "boundary_plan": {
+      "buffered": [
+        "ATP",
+        "ADP",
+        "AMP",
+        "Pi"
+      ],
+      "conservation_scope": "Only the carbon skeleton of the four mapped pools can be checked. Boundary source/sink fluxes and fixed ATP/ADP/AMP/Pi buffers break global conservation, so no closed-system conservation claim is made.",
+      "excluded": [
+        "H+ (buffered, excluded from the mapped stoichiometry)",
+        "transport reactions",
+        "mitochondrial steps",
+        "glycogen branch",
+        "disease / inferred / black-box events"
+      ],
+      "sink": "F16BP boundary sink (explicit declaration, not an observed flux)",
+      "source": "glucose supply boundary (explicit declaration, not an observed flux)",
+      "state_variables": [
+        "Glc",
+        "G6P",
+        "F6P",
+        "F16BP"
+      ]
+    },
+    "compartment": "cytosol",
+    "compartment_go_id": "GO:0005829",
+    "cross_source_correspondence": [
+      {
+        "note": "Reactome crossReference to the directional Rhea record; the direction and equation-arrow agreement is verified against rhea_snapshot.json by tools/verify/verify_stage_h_fixtures.py.",
+        "reactome_reaction": "R-HSA-70420",
+        "reactome_stIdVersion": "R-HSA-70420.7",
+        "relation": "directed_equation_cross_reference",
+        "rhea_directed": "RHEA:17826",
+        "rhea_master": "RHEA:17825"
+      },
+      {
+        "note": "Reactome crossReference to the directional Rhea record; the direction and equation-arrow agreement is verified against rhea_snapshot.json by tools/verify/verify_stage_h_fixtures.py.",
+        "reactome_reaction": "R-HSA-70467",
+        "reactome_stIdVersion": "R-HSA-70467.8",
+        "relation": "directed_equation_cross_reference",
+        "rhea_directed": "RHEA:16110",
+        "rhea_master": "RHEA:16109"
+      },
+      {
+        "note": "Reactome crossReference to the directional Rhea record; the direction and equation-arrow agreement is verified against rhea_snapshot.json by tools/verify/verify_stage_h_fixtures.py.",
+        "reactome_reaction": "R-HSA-70471",
+        "reactome_stIdVersion": "R-HSA-70471.6",
+        "relation": "directed_equation_cross_reference",
+        "rhea_directed": "RHEA:11817",
+        "rhea_master": "RHEA:11816"
+      },
+      {
+        "note": "Reactome crossReference to the directional Rhea record; the direction and equation-arrow agreement is verified against rhea_snapshot.json by tools/verify/verify_stage_h_fixtures.py.",
+        "reactome_reaction": "R-HSA-70475",
+        "reactome_stIdVersion": "R-HSA-70475.6",
+        "relation": "directed_equation_cross_reference",
+        "rhea_directed": "RHEA:11818",
+        "rhea_master": "RHEA:11816"
+      }
+    ],
+    "currency_buffers": [
+      "ATP",
+      "ADP",
+      "AMP",
+      "Pi"
+    ],
+    "direction_basis": "Every retained record is projected left-to-right in the source input -> output direction. The direction of the executable reactions is cross-checked against the directional Rhea equation arrow ('=>') of the cross-referenced RHEA record declared in cross_source_correspondence.",
+    "evidence_only_reactions": [
+      {
+        "reason": "Reverse GPI event (F6P -> G6P); it is the exact reverse of the executable forward event R-HSA-70471 and is retained only to cross-check the Rhea directional record RHEA:11818 and the reversible master RHEA:11816. It is not part of the forward HK -> PFK flux slice and must never be treated as a second, simultaneous flux.",
+        "role": "glucose-6-phosphate isomerase (reverse)",
+        "stId": "R-HSA-70475",
+        "stIdVersion": "R-HSA-70475.6"
+      }
+    ],
+    "excluded_participants": [
+      {
+        "chebi_id": "CHEBI:15378",
+        "reason": "Proton is produced by HK and PFK but is treated as a buffered species outside the reduced state vector; it is explicitly excluded from the mapped stoichiometric projection and no pH dynamics are claimed.",
+        "role": "product",
+        "stId": "R-ALL-70106"
+      }
+    ],
+    "executable_reactions": [
+      {
+        "role": "hexokinase",
+        "stId": "R-HSA-70420",
+        "stIdVersion": "R-HSA-70420.7"
+      },
+      {
+        "role": "glucose-6-phosphate isomerase (forward)",
+        "stId": "R-HSA-70471",
+        "stIdVersion": "R-HSA-70471.6"
+      },
+      {
+        "role": "phosphofructokinase",
+        "stId": "R-HSA-70467",
+        "stIdVersion": "R-HSA-70467.8"
+      }
+    ],
+    "not_complete_glycolysis": "Deliberately discontinuous HK -> PFK entry slice: PFK does not consume the PK substrate and the intermediate aldolase/TPI/GAPDH/PGK steps are absent. This fixture must never be described as complete glycolysis.",
+    "organism": "Homo sapiens",
+    "slice_id": "stage_h_human_glycolysis_hk_to_pfk_cytosol_v1",
+    "state_variables": [
+      "Glc",
+      "G6P",
+      "F6P",
+      "F16BP"
+    ],
+    "taxon_id": 9606
+  },
+  "source": {
+    "license": "CC0 1.0",
+    "license_url": "https://reactome.org/license",
+    "name": "Reactome",
+    "pathway_url": "https://reactome.org/ContentService/data/query/R-HSA-70171",
+    "projection": "Selected Content Service fields for the normal human cytosol HK -> GPI -> PFK slice (reactome_* KEEP_FIELDS) plus an explicit per-record direction and the slice/pathway provenance blocks. Structure only: catalystActivity and regulatedBy are retained as source evidence and must not be converted into rate laws.",
+    "release": "98",
+    "retrieved_at": "2026-12-09",
+    "url": "https://reactome.org/ContentService/data/query/R-HSA-70420",
+    "urls": [
+      "https://reactome.org/ContentService/data/query/R-HSA-70420",
+      "https://reactome.org/ContentService/data/query/R-HSA-70467",
+      "https://reactome.org/ContentService/data/query/R-HSA-70471",
+      "https://reactome.org/ContentService/data/query/R-HSA-70475"
+    ],
+    "version_url": "https://reactome.org/ContentService/data/database/version"
+  },
+  "source_documents": {
+    "reactome_R-HSA-70171.json": {
+      "bytes": 15553,
+      "kind": "parent pathway membership record",
+      "sha256": "af36fe5852348784a59fb8eed035bc15695294813ca5d6ba9da9bb1e9880bd00",
+      "url": "https://reactome.org/ContentService/data/query/R-HSA-70171"
+    },
+    "reactome_R-HSA-70420.json": {
+      "bytes": 15669,
+      "kind": "selected normal human cytosol reaction record",
+      "sha256": "6745ae6b27374180b31ec00e57bdd8cce9d2f6196f027030a6fc68bc4193d740",
+      "url": "https://reactome.org/ContentService/data/query/R-HSA-70420"
+    },
+    "reactome_R-HSA-70467.json": {
+      "bytes": 15038,
+      "kind": "selected normal human cytosol reaction record",
+      "sha256": "5c1f39ccb3a3f9d119bfc0f2031291316d101b0212e8c0ac517069e9aca7019c",
+      "url": "https://reactome.org/ContentService/data/query/R-HSA-70467"
+    },
+    "reactome_R-HSA-70471.json": {
+      "bytes": 13174,
+      "kind": "selected normal human cytosol reaction record",
+      "sha256": "e899910ef088411f1d5cfec325f36b564db0d5f16ef45520bb5a706912eebd3b",
+      "url": "https://reactome.org/ContentService/data/query/R-HSA-70471"
+    },
+    "reactome_R-HSA-70475.json": {
+      "bytes": 11603,
+      "kind": "selected normal human cytosol reaction record",
+      "sha256": "939ae3d46d588d247a600076a7c3de14a1658602223146721e35081078e7a423",
+      "url": "https://reactome.org/ContentService/data/query/R-HSA-70475"
+    },
+    "reactome_catalyst_activity_70419.json": {
+      "bytes": 902,
+      "kind": "catalyst-activity evidence sub-record (physical entity + GO activity)",
+      "sha256": "7c23840381de7b17b96305da0e1b3fe7fd7cf188eef8317d23ba17ac2015f07f",
+      "url": "https://reactome.org/ContentService/data/query/70419"
+    },
+    "reactome_catalyst_activity_70466.json": {
+      "bytes": 1147,
+      "kind": "catalyst-activity evidence sub-record (physical entity + GO activity)",
+      "sha256": "7025ee66f6c924f9223a265a44b1a0a46f9fe7ffc6e4f88e4a4737477a2a7189",
+      "url": "https://reactome.org/ContentService/data/query/70466"
+    },
+    "reactome_catalyst_activity_70470.json": {
+      "bytes": 1383,
+      "kind": "catalyst-activity evidence sub-record (physical entity + GO activity)",
+      "sha256": "7b24e3e336d940c897c365b773aeb2513b6aae585e5c119dfee1a0278ce63831",
+      "url": "https://reactome.org/ContentService/data/query/70470"
+    },
+    "reactome_database_version.txt": {
+      "bytes": 2,
+      "kind": "release declaration",
+      "sha256": "29db0c6782dbd5000559ef4d9e953e300e2b479eed26d887ef3f92b921c06a67",
+      "url": "https://reactome.org/ContentService/data/database/version"
+    },
+    "reactome_participant_entities.json": {
+      "bytes": 4675,
+      "kind": "participant SimpleEntity ChEBI projection",
+      "projection": "Minimal projection: only the SimpleEntity referenceEntity ChEBI identifier, compartment, stable ID/version and role are retained. Raw response bytes are not committed; response_sha256 records the acquisition-time digest. Third-party compound cross-references present in the raw responses are not redistributed.",
+      "sha256": "eaae4f9ff5269fa747687a1d185034e4eb488563cd2f33138d9edbbb4c6411f9",
+      "url": "https://reactome.org/ContentService/data/query/{stId} (minimal ChEBI projection)"
+    },
+    "reactome_regulation_R-HSA-71504.json": {
+      "bytes": 616,
+      "kind": "signed regulation evidence sub-record (polarity + regulator identity)",
+      "sha256": "25b61da3cc34d7dbe70b0c6ee6f26b0f3e67e9eaa4dd898470d22ff8d9db9e7f",
+      "url": "https://reactome.org/ContentService/data/query/R-HSA-71504"
+    },
+    "reactome_regulation_R-HSA-71505.json": {
+      "bytes": 506,
+      "kind": "signed regulation evidence sub-record (polarity + regulator identity)",
+      "sha256": "1b382287c62eec96ee475e8a59ca7dc0584e4a2ccee798e1a349c243fc54f654",
+      "url": "https://reactome.org/ContentService/data/query/R-HSA-71505"
+    },
+    "reactome_regulation_R-HSA-71506.json": {
+      "bytes": 627,
+      "kind": "signed regulation evidence sub-record (polarity + regulator identity)",
+      "sha256": "2fcf9fb7918d7ee87969b28c1818ccaa4f9c48c5854d1c23d98889d5336c7aa2",
+      "url": "https://reactome.org/ContentService/data/query/R-HSA-71506"
+    },
+    "reactome_regulation_R-HSA-71507.json": {
+      "bytes": 510,
+      "kind": "signed regulation evidence sub-record (polarity + regulator identity)",
+      "sha256": "862d883020d790593316ad8239f4c9af085d98a355d276172c6ca46034e0751a",
+      "url": "https://reactome.org/ContentService/data/query/R-HSA-71507"
+    },
+    "reactome_regulation_R-HSA-71508.json": {
+      "bytes": 507,
+      "kind": "signed regulation evidence sub-record (polarity + regulator identity)",
+      "sha256": "8745f99a03794d332e33716fcda89b09d6a1fd9e31f3ba6cd0c2a72b67fc3167",
+      "url": "https://reactome.org/ContentService/data/query/R-HSA-71508"
+    }
+  }
+}

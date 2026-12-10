@@ -1,0 +1,705 @@
+{
+  "amount_unit": "1",
+  "batch_constraint": "declared batch log offsets sum to zero",
+  "batch_log_offsets": {
+    "batch_1": 0.035,
+    "batch_2": -0.035
+  },
+  "calibration_id": "stage_j_synthetic_calibration_v1",
+  "calibration_version": "1.0.0",
+  "created_at": "2026-12-10",
+  "curve_model": "response = offset + gain * amount",
+  "curve_parameter_uncertainty": {
+    "pEGFR_activity": {
+      "declared_only": true,
+      "gain": [
+        1.0,
+        0.02
+      ],
+      "offset": [
+        0.01,
+        0.0012000000000000001
+      ]
+    },
+    "pERK_activity": {
+      "declared_only": true,
+      "gain": [
+        1.0,
+        0.02
+      ],
+      "offset": [
+        0.025,
+        0.0045
+      ]
+    },
+    "pMEK_activity": {
+      "declared_only": true,
+      "gain": [
+        1.0,
+        0.02
+      ],
+      "offset": [
+        0.018,
+        0.004
+      ]
+    },
+    "pRAF1_S338": {
+      "declared_only": true,
+      "gain": [
+        1.0,
+        0.02
+      ],
+      "offset": [
+        0.02,
+        0.0035000000000000005
+      ]
+    },
+    "total_EGFR": {
+      "declared_only": true,
+      "gain": [
+        1.0,
+        0.02
+      ],
+      "offset": [
+        0.0,
+        0.010000000000000002
+      ]
+    },
+    "total_ERK": {
+      "declared_only": true,
+      "gain": [
+        1.0,
+        0.02
+      ],
+      "offset": [
+        0.0,
+        0.010000000000000002
+      ]
+    },
+    "total_MEK": {
+      "declared_only": true,
+      "gain": [
+        1.0,
+        0.02
+      ],
+      "offset": [
+        0.0,
+        0.010000000000000002
+      ]
+    },
+    "total_RAF1": {
+      "declared_only": true,
+      "gain": [
+        1.0,
+        0.02
+      ],
+      "offset": [
+        0.0,
+        0.010000000000000002
+      ]
+    }
+  },
+  "data_provenance": "self_authored_synthetic",
+  "detection_limit_rule": "left-censoring limit equals the declared observation operator LOD",
+  "license": "CC0-1.0",
+  "matrix": "project-authored synthetic assay buffer (no biological matrix)",
+  "records": [
+    {
+      "analyte_id": "pEGFR_activity",
+      "batch_id": "batch_1",
+      "curve_id": "rc_pEGFR",
+      "description": "Self-authored exact synthetic standard curve for pEGFR_activity in batch_1; no measured standard or third-party bytes.",
+      "gain": 1.0,
+      "linear_range_amount": [
+        0.05,
+        1.5
+      ],
+      "linear_range_intensity": [
+        0.012,
+        1.51
+      ],
+      "lod_amount": 0.002,
+      "lod_intensity": 0.012,
+      "loq_intensity": 0.03,
+      "offset": 0.01,
+      "replicates_per_standard": 3,
+      "saturation_limit": 8.0,
+      "standard_amounts": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        1.5
+      ],
+      "standard_responses": [
+        0.06,
+        0.11,
+        0.26,
+        0.51,
+        1.01,
+        1.51
+      ]
+    },
+    {
+      "analyte_id": "pEGFR_activity",
+      "batch_id": "batch_2",
+      "curve_id": "rc_pEGFR",
+      "description": "Self-authored exact synthetic standard curve for pEGFR_activity in batch_2; no measured standard or third-party bytes.",
+      "gain": 1.0,
+      "linear_range_amount": [
+        0.05,
+        1.5
+      ],
+      "linear_range_intensity": [
+        0.012,
+        1.51
+      ],
+      "lod_amount": 0.002,
+      "lod_intensity": 0.012,
+      "loq_intensity": 0.03,
+      "offset": 0.01,
+      "replicates_per_standard": 3,
+      "saturation_limit": 8.0,
+      "standard_amounts": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        1.5
+      ],
+      "standard_responses": [
+        0.06,
+        0.11,
+        0.26,
+        0.51,
+        1.01,
+        1.51
+      ]
+    },
+    {
+      "analyte_id": "pRAF1_S338",
+      "batch_id": "batch_1",
+      "curve_id": "rc_pRAF1",
+      "description": "Self-authored exact synthetic standard curve for pRAF1_S338 in batch_1; no measured standard or third-party bytes.",
+      "gain": 1.0,
+      "linear_range_amount": [
+        0.05,
+        1.5
+      ],
+      "linear_range_intensity": [
+        0.035,
+        1.52
+      ],
+      "lod_amount": 0.015,
+      "lod_intensity": 0.035,
+      "loq_intensity": 0.0875,
+      "offset": 0.02,
+      "replicates_per_standard": 3,
+      "saturation_limit": 8.0,
+      "standard_amounts": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        1.5
+      ],
+      "standard_responses": [
+        0.07,
+        0.12,
+        0.27,
+        0.52,
+        1.02,
+        1.52
+      ]
+    },
+    {
+      "analyte_id": "pRAF1_S338",
+      "batch_id": "batch_2",
+      "curve_id": "rc_pRAF1",
+      "description": "Self-authored exact synthetic standard curve for pRAF1_S338 in batch_2; no measured standard or third-party bytes.",
+      "gain": 1.0,
+      "linear_range_amount": [
+        0.05,
+        1.5
+      ],
+      "linear_range_intensity": [
+        0.035,
+        1.52
+      ],
+      "lod_amount": 0.015,
+      "lod_intensity": 0.035,
+      "loq_intensity": 0.0875,
+      "offset": 0.02,
+      "replicates_per_standard": 3,
+      "saturation_limit": 8.0,
+      "standard_amounts": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        1.5
+      ],
+      "standard_responses": [
+        0.07,
+        0.12,
+        0.27,
+        0.52,
+        1.02,
+        1.52
+      ]
+    },
+    {
+      "analyte_id": "pMEK_activity",
+      "batch_id": "batch_1",
+      "curve_id": "rc_pMEK",
+      "description": "Self-authored exact synthetic standard curve for pMEK_activity in batch_1; no measured standard or third-party bytes.",
+      "gain": 1.0,
+      "linear_range_amount": [
+        0.05,
+        1.5
+      ],
+      "linear_range_intensity": [
+        0.04,
+        1.518
+      ],
+      "lod_amount": 0.022,
+      "lod_intensity": 0.04,
+      "loq_intensity": 0.1,
+      "offset": 0.018,
+      "replicates_per_standard": 3,
+      "saturation_limit": 8.0,
+      "standard_amounts": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        1.5
+      ],
+      "standard_responses": [
+        0.068,
+        0.118,
+        0.268,
+        0.518,
+        1.018,
+        1.518
+      ]
+    },
+    {
+      "analyte_id": "pMEK_activity",
+      "batch_id": "batch_2",
+      "curve_id": "rc_pMEK",
+      "description": "Self-authored exact synthetic standard curve for pMEK_activity in batch_2; no measured standard or third-party bytes.",
+      "gain": 1.0,
+      "linear_range_amount": [
+        0.05,
+        1.5
+      ],
+      "linear_range_intensity": [
+        0.04,
+        1.518
+      ],
+      "lod_amount": 0.022,
+      "lod_intensity": 0.04,
+      "loq_intensity": 0.1,
+      "offset": 0.018,
+      "replicates_per_standard": 3,
+      "saturation_limit": 8.0,
+      "standard_amounts": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        1.5
+      ],
+      "standard_responses": [
+        0.068,
+        0.118,
+        0.268,
+        0.518,
+        1.018,
+        1.518
+      ]
+    },
+    {
+      "analyte_id": "pERK_activity",
+      "batch_id": "batch_1",
+      "curve_id": "rc_pERK",
+      "description": "Self-authored exact synthetic standard curve for pERK_activity in batch_1; no measured standard or third-party bytes.",
+      "gain": 1.0,
+      "linear_range_amount": [
+        0.05,
+        1.5
+      ],
+      "linear_range_intensity": [
+        0.045,
+        1.525
+      ],
+      "lod_amount": 0.02,
+      "lod_intensity": 0.045,
+      "loq_intensity": 0.1125,
+      "offset": 0.025,
+      "replicates_per_standard": 3,
+      "saturation_limit": 8.0,
+      "standard_amounts": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        1.5
+      ],
+      "standard_responses": [
+        0.075,
+        0.125,
+        0.275,
+        0.525,
+        1.025,
+        1.525
+      ]
+    },
+    {
+      "analyte_id": "pERK_activity",
+      "batch_id": "batch_2",
+      "curve_id": "rc_pERK",
+      "description": "Self-authored exact synthetic standard curve for pERK_activity in batch_2; no measured standard or third-party bytes.",
+      "gain": 1.0,
+      "linear_range_amount": [
+        0.05,
+        1.5
+      ],
+      "linear_range_intensity": [
+        0.045,
+        1.525
+      ],
+      "lod_amount": 0.02,
+      "lod_intensity": 0.045,
+      "loq_intensity": 0.1125,
+      "offset": 0.025,
+      "replicates_per_standard": 3,
+      "saturation_limit": 8.0,
+      "standard_amounts": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        1.5
+      ],
+      "standard_responses": [
+        0.075,
+        0.125,
+        0.275,
+        0.525,
+        1.025,
+        1.525
+      ]
+    },
+    {
+      "analyte_id": "total_EGFR",
+      "batch_id": "batch_1",
+      "curve_id": "rc_total_EGFR",
+      "description": "Self-authored exact synthetic standard curve for total_EGFR in batch_1; no measured standard or third-party bytes.",
+      "gain": 1.0,
+      "linear_range_amount": [
+        0.05,
+        1.5
+      ],
+      "linear_range_intensity": [
+        0.1,
+        1.5
+      ],
+      "lod_amount": 0.1,
+      "lod_intensity": 0.1,
+      "loq_intensity": 0.25,
+      "offset": 0.0,
+      "replicates_per_standard": 3,
+      "saturation_limit": 8.0,
+      "standard_amounts": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        1.5
+      ],
+      "standard_responses": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        1.5
+      ]
+    },
+    {
+      "analyte_id": "total_EGFR",
+      "batch_id": "batch_2",
+      "curve_id": "rc_total_EGFR",
+      "description": "Self-authored exact synthetic standard curve for total_EGFR in batch_2; no measured standard or third-party bytes.",
+      "gain": 1.0,
+      "linear_range_amount": [
+        0.05,
+        1.5
+      ],
+      "linear_range_intensity": [
+        0.1,
+        1.5
+      ],
+      "lod_amount": 0.1,
+      "lod_intensity": 0.1,
+      "loq_intensity": 0.25,
+      "offset": 0.0,
+      "replicates_per_standard": 3,
+      "saturation_limit": 8.0,
+      "standard_amounts": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        1.5
+      ],
+      "standard_responses": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        1.5
+      ]
+    },
+    {
+      "analyte_id": "total_RAF1",
+      "batch_id": "batch_1",
+      "curve_id": "rc_total_RAF1",
+      "description": "Self-authored exact synthetic standard curve for total_RAF1 in batch_1; no measured standard or third-party bytes.",
+      "gain": 1.0,
+      "linear_range_amount": [
+        0.05,
+        1.5
+      ],
+      "linear_range_intensity": [
+        0.1,
+        1.5
+      ],
+      "lod_amount": 0.1,
+      "lod_intensity": 0.1,
+      "loq_intensity": 0.25,
+      "offset": 0.0,
+      "replicates_per_standard": 3,
+      "saturation_limit": 8.0,
+      "standard_amounts": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        1.5
+      ],
+      "standard_responses": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        1.5
+      ]
+    },
+    {
+      "analyte_id": "total_RAF1",
+      "batch_id": "batch_2",
+      "curve_id": "rc_total_RAF1",
+      "description": "Self-authored exact synthetic standard curve for total_RAF1 in batch_2; no measured standard or third-party bytes.",
+      "gain": 1.0,
+      "linear_range_amount": [
+        0.05,
+        1.5
+      ],
+      "linear_range_intensity": [
+        0.1,
+        1.5
+      ],
+      "lod_amount": 0.1,
+      "lod_intensity": 0.1,
+      "loq_intensity": 0.25,
+      "offset": 0.0,
+      "replicates_per_standard": 3,
+      "saturation_limit": 8.0,
+      "standard_amounts": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        1.5
+      ],
+      "standard_responses": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        1.5
+      ]
+    },
+    {
+      "analyte_id": "total_MEK",
+      "batch_id": "batch_1",
+      "curve_id": "rc_total_MEK",
+      "description": "Self-authored exact synthetic standard curve for total_MEK in batch_1; no measured standard or third-party bytes.",
+      "gain": 1.0,
+      "linear_range_amount": [
+        0.05,
+        1.5
+      ],
+      "linear_range_intensity": [
+        0.1,
+        1.5
+      ],
+      "lod_amount": 0.1,
+      "lod_intensity": 0.1,
+      "loq_intensity": 0.25,
+      "offset": 0.0,
+      "replicates_per_standard": 3,
+      "saturation_limit": 8.0,
+      "standard_amounts": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        1.5
+      ],
+      "standard_responses": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        1.5
+      ]
+    },
+    {
+      "analyte_id": "total_MEK",
+      "batch_id": "batch_2",
+      "curve_id": "rc_total_MEK",
+      "description": "Self-authored exact synthetic standard curve for total_MEK in batch_2; no measured standard or third-party bytes.",
+      "gain": 1.0,
+      "linear_range_amount": [
+        0.05,
+        1.5
+      ],
+      "linear_range_intensity": [
+        0.1,
+        1.5
+      ],
+      "lod_amount": 0.1,
+      "lod_intensity": 0.1,
+      "loq_intensity": 0.25,
+      "offset": 0.0,
+      "replicates_per_standard": 3,
+      "saturation_limit": 8.0,
+      "standard_amounts": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        1.5
+      ],
+      "standard_responses": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        1.5
+      ]
+    },
+    {
+      "analyte_id": "total_ERK",
+      "batch_id": "batch_1",
+      "curve_id": "rc_total_ERK",
+      "description": "Self-authored exact synthetic standard curve for total_ERK in batch_1; no measured standard or third-party bytes.",
+      "gain": 1.0,
+      "linear_range_amount": [
+        0.05,
+        1.5
+      ],
+      "linear_range_intensity": [
+        0.1,
+        1.5
+      ],
+      "lod_amount": 0.1,
+      "lod_intensity": 0.1,
+      "loq_intensity": 0.25,
+      "offset": 0.0,
+      "replicates_per_standard": 3,
+      "saturation_limit": 8.0,
+      "standard_amounts": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        1.5
+      ],
+      "standard_responses": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        1.5
+      ]
+    },
+    {
+      "analyte_id": "total_ERK",
+      "batch_id": "batch_2",
+      "curve_id": "rc_total_ERK",
+      "description": "Self-authored exact synthetic standard curve for total_ERK in batch_2; no measured standard or third-party bytes.",
+      "gain": 1.0,
+      "linear_range_amount": [
+        0.05,
+        1.5
+      ],
+      "linear_range_intensity": [
+        0.1,
+        1.5
+      ],
+      "lod_amount": 0.1,
+      "lod_intensity": 0.1,
+      "loq_intensity": 0.25,
+      "offset": 0.0,
+      "replicates_per_standard": 3,
+      "saturation_limit": 8.0,
+      "standard_amounts": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        1.5
+      ],
+      "standard_responses": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        1.5
+      ]
+    }
+  ],
+  "replicates_per_standard": 3,
+  "response_unit": "1",
+  "schema": "cytoweave.stage_j.synthetic_calibration/v1",
+  "standard_noise_model": "none (exact declared-curve synthetic standards)",
+  "synthetic": true
+}

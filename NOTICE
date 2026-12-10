@@ -39,6 +39,12 @@ was derived from.
   License: CC0 1.0 Universal (data content)
   https://reactome.org/license
 
+* Reactome release 98 human glycolysis slice used by the Stage H executable
+  pathway fixture (selected reaction/pathway fields only)
+  https://reactome.org/
+  License: CC0 1.0 Universal (data content)
+  https://reactome.org/license
+
 * Rhea 2026_04 reaction participants
   https://www.rhea-db.org/
   License: CC BY 4.0
@@ -50,6 +56,17 @@ was derived from.
 * ChEBI identifiers referenced by Rhea participants
   https://www.ebi.ac.uk/chebi/
   License: CC BY 4.0
+
+* Rhea 2026_04 human HK/GPI/PFK reaction structure and UniProtKB human enzyme
+  entries (HK1 P19367, GPI P06744, PFKM P08237) used by the Stage H fixture
+  https://www.rhea-db.org/ ; https://www.uniprot.org/
+  License: Rhea CC BY 4.0; UniProt CC BY 4.0
+  Regulation evidence in the Stage H fixture is citation metadata only
+  (PMID/DOI/title/journal/year); no article text is redistributed.
+
+* Synthetic KEGG-like fixture ``tests/fixtures/kegg_like_cc0`` and the Stage H
+  kinetic overlay are project-authored test data, released under CC0 1.0.
+  No real KEGG data is downloaded, redistributed, or embedded in CI.
 
 Reference textbook (cited, not distributed):
 

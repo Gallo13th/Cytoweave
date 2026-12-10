@@ -198,7 +198,7 @@ def check_error_catalog() -> None:
             errors.INFERENCE_ERROR_CATALOG.version,
             errors.SOURCE_ERROR_CATALOG.version,
         )
-        == ("1.1.0", "1.2.0", "1.1.0"),
+        == ("1.1.0", "1.2.0", "1.4.0"),
         f"{(errors.DEFAULT_ERROR_CATALOG.version, errors.INFERENCE_ERROR_CATALOG.version, errors.SOURCE_ERROR_CATALOG.version)}",
     )
     check(

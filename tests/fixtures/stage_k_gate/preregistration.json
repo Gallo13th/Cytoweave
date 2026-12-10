@@ -1,0 +1,106 @@
+{
+  "candidates": [
+    "K-M0",
+    "K-M1",
+    "K-M2",
+    "K-M3",
+    "K-M4",
+    "K-M5",
+    "K-M6",
+    "K-M7"
+  ],
+  "claim_scope": "RELATIVE_ONLY",
+  "dataset_sha256": "a0dc38075689e4ce611f34967078b80029021dfe8024a9f210202ad33b673bd6",
+  "edge_table_sha256": "61d32031dd77e200470066db2e8e2a093df2dce4e4ea848b7c0db794790c00bf",
+  "evaluation_lock_digest": "dce70aa1f59e5eaed7faf8c16ce038b86f5f537ba41817c3fbd25e7ad0e2d78c",
+  "frozen_at": "2026-12-01T08:00:00+08:00",
+  "hidden_truth_digest": "63ace176275c8cf7d4427ff74ed7eb93a236a7327bfb7e7ee6b2e1048e61dc21",
+  "hypothesis": "A single EGF trajectory can only adjudicate relative prediction support: the registered question is whether any candidate of the K-M0..K-M7 family is distinguishable from its parent within the relative observation model, not whether an absolute kinetic rate or molecular feedback exists.",
+  "panel_sha256": "9be3bf3cad4e04ab43a4f9698c8a3f2102d838081a090a7801418efcc6c20105",
+  "panel_site_keys": [
+    "EGFR_Y1110",
+    "EGFR_Y1172",
+    "SHC1_Y427",
+    "MAPK1_Y187",
+    "MAPK3_Y204",
+    "GAB1_Y659",
+    "PTPN11_Y542",
+    "CBL_Y674",
+    "PLCG1_Y783"
+  ],
+  "preregistration_digest": "10753a3ae9b3103d0d48207d1621df484c1527cd1af093325729e57ae3457493",
+  "preregistration_id": "stage-k-relative-preregistration-001",
+  "registered_at": "2026-12-02T08:00:00+08:00",
+  "required_site_keys": [
+    "EGFR_Y1110",
+    "EGFR_Y1172",
+    "SHC1_Y427",
+    "MAPK1_Y187",
+    "MAPK3_Y204",
+    "GAB1_Y659",
+    "PTPN11_Y542",
+    "CBL_Y674"
+  ],
+  "reviewer": "maintainer:stage-k-2",
+  "sample_map_sha256": "6176a45ee4ff2a55c35f50997371cbeb97ed4f440a15fe5815b1a9512968d86e",
+  "schema": "cytoweave.stage_k.preregistration/v1",
+  "seed": 90127,
+  "splits": {
+    "replicate_holdout": [
+      "k1.t01.r5",
+      "k1.t01.r6",
+      "k1.t03.r5",
+      "k1.t03.r6",
+      "k1.t05.r5",
+      "k1.t05.r6"
+    ],
+    "time_holdout": [
+      "k1.t15.r1",
+      "k1.t15.r2",
+      "k1.t15.r3",
+      "k1.t15.r4",
+      "k1.t15.r5",
+      "k1.t15.r6"
+    ],
+    "train": [
+      "k1.t00.r1",
+      "k1.t00.r2",
+      "k1.t00.r3",
+      "k1.t00.r4",
+      "k1.t00.r5",
+      "k1.t00.r6",
+      "k1.t01.r1",
+      "k1.t01.r2",
+      "k1.t01.r3",
+      "k1.t01.r4",
+      "k1.t03.r1",
+      "k1.t03.r2",
+      "k1.t03.r3",
+      "k1.t03.r4",
+      "k1.t05.r1",
+      "k1.t05.r2",
+      "k1.t05.r3",
+      "k1.t05.r4"
+    ]
+  },
+  "structures": [
+    "K-M0",
+    "K-M1",
+    "K-M2",
+    "K-M3",
+    "K-M4",
+    "K-M5",
+    "K-M6",
+    "K-M7.MEK",
+    "K-M7.TERM"
+  ],
+  "target_fit_started_at": null,
+  "thresholds": {
+    "direction_stability": 0.8,
+    "equivalence_tolerance": 0.08,
+    "holm_alpha": 0.05,
+    "min_log_gain_nats": 0.02,
+    "resamples": 499
+  },
+  "training_view_digest": "ec7ca8464e3b59c062775818ae54cb9f62c11afdfac83ec4f9e71028f37330b0"
+}

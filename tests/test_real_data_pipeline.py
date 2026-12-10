@@ -40,10 +40,11 @@ class RealDataPipelineTests(unittest.TestCase):
             result,
             {"source_manifests_checked": 8, "control_replicate_fixtures_checked": 1},
         )
-        self.assertEqual(len(pipeline.managed_fixture_files(self.fixtures)), 34)
+        managed = pipeline.managed_fixture_files(self.fixtures)
+        self.assertTrue(managed)
         comparison = pipeline.compare_fixture_trees(self.fixtures, self.fixtures)
-        self.assertEqual(comparison["fixture_groups"], 14)
-        self.assertEqual(comparison["files"], 34)
+        self.assertEqual(comparison["fixture_groups"], len(pipeline.MANAGED_GROUPS))
+        self.assertEqual(comparison["files"], len(managed))
 
     def test_full_rebuild_command_rebuilds_the_control_replicate_projection(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:

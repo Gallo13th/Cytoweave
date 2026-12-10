@@ -71,6 +71,15 @@ MANAGED_GROUPS = (
     CONTROL_REPLICATES_FIXTURE,
     *(f"reactome_{name}_release98.json" for name in REACTOME_CASES),
     "rhea_dme_metabolite_pathways",
+    "stage_h_human_glycolysis",
+    "stage_i_synthetic",
+    "stage_i_admission_synthetic",
+    "stage_j_catalog",
+    "stage_j_synthetic",
+    "stage_k_data",
+    "stage_k_gate",
+    "stage_k_network",
+    "kegg_like_cc0",
 )
 CATALOG_FIXTURES = {
     "pbmc_1k_v3": ("pbmc_1k_v3_subset",),

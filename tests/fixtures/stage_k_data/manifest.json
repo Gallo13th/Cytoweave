@@ -1,0 +1,199 @@
+{
+  "attribution": "Self-authored deterministic synthetic Stage K-1 fixture. No third-party data bytes are included or redistributed. panel.tsv carries public UniProt accession/position metadata from the design's frozen relative panel only.",
+  "claims": {
+    "absolute_kinetics": false,
+    "fit_evaluated": false,
+    "g4_evaluated": false,
+    "note": "This fixture exercises the Stage K-1 ingestion/rebuild pipeline only; it is not an admission report, a fit, an identification or a discovery claim.",
+    "real_data": false,
+    "relative_only": true
+  },
+  "counts": {
+    "duplicate_charge_rows": 0,
+    "exclusion_rows": 5,
+    "panel_auxiliary_members": 1,
+    "panel_baseline_missing": 4,
+    "panel_cells": 270,
+    "panel_censored_not_imputed": 0,
+    "panel_members": 9,
+    "panel_missing_unknown": 6,
+    "panel_observed": 264,
+    "panel_relative_observed": 260,
+    "panel_required_members": 8,
+    "peptide_rows_accepted_pY": 389,
+    "peptide_rows_censored": 0,
+    "peptide_rows_excluded_non_pY": 30,
+    "peptide_rows_missing": 5,
+    "peptide_rows_observed": 384,
+    "peptide_rows_read": 419,
+    "replicates": 6,
+    "sample_key_ignored_rows": 4,
+    "samples": 30,
+    "site_observation_rows": 330,
+    "site_sample_cells": 330,
+    "site_sample_cells_censored": 0,
+    "site_sample_cells_missing_unknown": 6,
+    "site_sample_cells_observed": 324,
+    "time_points": 5,
+    "unique_non_pY_sites": 1,
+    "unique_sites_accepted_pY": 11,
+    "unique_sites_all_residues": 12
+  },
+  "created_at": "2026-12-10",
+  "data_provenance": "self_authored_synthetic",
+  "files": [
+    {
+      "bytes": 1446,
+      "path": "README.md",
+      "role": "documentation",
+      "schema": null,
+      "sha256": "26bccda5f8780d5d52c48579e88cd1582bd7b9428c87e5c201f468f5f7e55e0a"
+    },
+    {
+      "bytes": 998,
+      "path": "exclusions.tsv",
+      "role": "exclusion_ledger",
+      "schema": "cytoweave.stage_k.exclusion_ledger/v1",
+      "sha256": "0c031db84f2666140481c6ef82b165bbc2fe82763f98a0af73a0224d5d834db5"
+    },
+    {
+      "bytes": 64055,
+      "path": "normalized_panel.tsv",
+      "role": "normalized_relative_panel",
+      "schema": "cytoweave.stage_k.normalized_panel/v1",
+      "sha256": "626505bce4d5f6af243e9a2a5a13bb39505c32e95748013bb1c787dc4dad95aa"
+    },
+    {
+      "bytes": 1682,
+      "path": "panel.tsv",
+      "role": "frozen_relative_panel_metadata",
+      "schema": "cytoweave.stage_k.relative_panel/v1",
+      "sha256": "9be3bf3cad4e04ab43a4f9698c8a3f2102d838081a090a7801418efcc6c20105"
+    },
+    {
+      "bytes": 34881,
+      "path": "qc_manifest.json",
+      "role": "qc_manifest",
+      "schema": "cytoweave.stage_k.qc_manifest/v1",
+      "sha256": "300a04457777620f332a156fcfae8a5ed00e78e8628e5aa54a304ef9c38acee0"
+    },
+    {
+      "bytes": 6091,
+      "path": "sample_map.tsv",
+      "role": "sample_map",
+      "schema": "cytoweave.stage_k.sample_map/v1",
+      "sha256": "6176a45ee4ff2a55c35f50997371cbeb97ed4f440a15fe5815b1a9512968d86e"
+    },
+    {
+      "bytes": 39615,
+      "path": "site_observations.tsv",
+      "role": "site_observations",
+      "schema": "cytoweave.stage_k.site_observations/v1",
+      "sha256": "edcfcf01026d49bb79b95cb39cae191cfa74d4411e0f36372b209f1ea4d97891"
+    },
+    {
+      "bytes": 4171,
+      "path": "source_lock.json",
+      "role": "source_lock",
+      "schema": "cytoweave.stage_k.source_lock/v1",
+      "sha256": "c13b9dd0bb4abecb4cdaf6b796b8fd1a18fd57e834e726f7c5a181492ffb0dee"
+    },
+    {
+      "bytes": 37512,
+      "path": "synthetic_peptides.tsv",
+      "role": "synthetic_peptide_input",
+      "schema": [
+        "condition",
+        "replicate",
+        "ascore_sequence",
+        "charge",
+        "ascore",
+        "intensity",
+        "reference",
+        "sample_name",
+        "gene",
+        "mod_position_in_protein",
+        "ref"
+      ],
+      "sha256": "fc446a1cc79d161606cf6f7d693f95c61b23ff861ecf90aa7522d4bd787fc9ea"
+    },
+    {
+      "bytes": 4916,
+      "path": "synthetic_sample_key.tsv",
+      "role": "synthetic_sample_key_input",
+      "schema": [
+        "experiment",
+        "condition",
+        "replicate",
+        "enrichment/fraction",
+        "search_set_id",
+        "filename_1",
+        "filename_2",
+        "xlsx tab name"
+      ],
+      "sha256": "5e70c959204436a0399ecbeaf7f48d79153bacf7e363337c24eefd91e094b7ff"
+    }
+  ],
+  "fixture_id": "stage_k_synthetic",
+  "fixture_version": "1.0.0",
+  "license": "CC0-1.0",
+  "license_uri": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "network_used": false,
+  "outputs": [
+    "exclusions.tsv",
+    "normalized_panel.tsv",
+    "qc_manifest.json",
+    "sample_map.tsv",
+    "site_observations.tsv",
+    "source_lock.json"
+  ],
+  "panel": {
+    "auxiliary_members": [
+      "P19174_Y783"
+    ],
+    "members": 9,
+    "required_members": [
+      "P00533_Y1110",
+      "P00533_Y1172",
+      "P29353_Y427",
+      "P28482_Y187",
+      "P27361_Y204",
+      "Q13480_Y659",
+      "Q06124_Y542",
+      "P22681_Y674"
+    ],
+    "schema": "cytoweave.stage_k.relative_panel/v1",
+    "sha256": "9be3bf3cad4e04ab43a4f9698c8a3f2102d838081a090a7801418efcc6c20105"
+  },
+  "parser": {
+    "id": "cytoweave.stage_k.ev2_parser/v1",
+    "version": "1.0.0"
+  },
+  "real_data": false,
+  "sample_grid": {
+    "conditions": [
+      "untreated",
+      "EGF1min",
+      "EGF3min",
+      "EGF5min",
+      "EGF15min"
+    ],
+    "replicates": [
+      "rep1",
+      "rep2",
+      "rep3",
+      "rep4",
+      "rep5",
+      "rep6"
+    ],
+    "samples": 30,
+    "time_points_min": [
+      0,
+      1,
+      3,
+      5,
+      15
+    ]
+  },
+  "schema": "cytoweave.stage_k.synthetic_fixture/v1"
+}

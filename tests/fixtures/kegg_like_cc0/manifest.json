@@ -1,0 +1,68 @@
+{
+  "bundle_kind": "synthetic_cc0",
+  "contains_real_kegg_data": false,
+  "entity_map": {
+    "source": "kegg_like_cc0",
+    "version": "kegg-like-cc0-entity-map-v1"
+  },
+  "files": {
+    "compound.tsv": {
+      "bytes": 614,
+      "schema": "cytoweave.kegg.table.compound/v1",
+      "sha256": "411acbf007745966804f18c5e50a4865eca765cbb2f053bee65ac6c3ed146732"
+    },
+    "entity_map.tsv": {
+      "bytes": 639,
+      "schema": "cytoweave.kegg.table.entity_map/v1",
+      "sha256": "c9fde4a6b1180b728e67a77b4354fa5d3ce53101d16021b022d962986020f465"
+    },
+    "enzyme.tsv": {
+      "bytes": 478,
+      "schema": "cytoweave.kegg.table.enzyme/v1",
+      "sha256": "979afd4ce26311c1f4f9a8e7679a37d8f2f0ce2dceda7400c191c62363c6d77e"
+    },
+    "participant.tsv": {
+      "bytes": 381,
+      "schema": "cytoweave.kegg.table.participant/v1",
+      "sha256": "76e99427f44703df83878306c38790ff6bf329f9638d7fec32d4da8e0c8179aa"
+    },
+    "pathway.tsv": {
+      "bytes": 115,
+      "schema": "cytoweave.kegg.table.pathway/v1",
+      "sha256": "4626b5f4575cb43282f312ee842af37b9d176da26ad5c23a494a0191ed3379bd"
+    },
+    "reaction.tsv": {
+      "bytes": 437,
+      "schema": "cytoweave.kegg.table.reaction/v1",
+      "sha256": "fc7d950c36bbb5a12ab4e1c0eaa34faf1b8fb00d449e808fc29ca5ad165d2699"
+    },
+    "regulation.tsv": {
+      "bytes": 340,
+      "schema": "cytoweave.kegg.table.regulation/v1",
+      "sha256": "af6e99a8d9cbcedd51ce97009f3e2f033308b08fd36531daf22530ea3bf80abc"
+    }
+  },
+  "license": {
+    "acknowledged": true,
+    "id": "CC0-1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "notes": [
+    "This bundle is project-authored synthetic data licensed CC0 1.0; it contains no real KEGG records, identifiers or derived content and must never be presented as real KEGG support.",
+    "It is a KEGG-like schema fixture for the local-only adapter contract: exact entity mappings, explicit reaction direction, closed single compartment, honest enzyme/EC evidence and evidence-only regulation arcs.",
+    "No kinetic overlay is included; the structural adapter returns kinetic_overlay_required=true and simulate_ready=false."
+  ],
+  "organism": {
+    "code": "syn",
+    "name": "Cytoweave synthetic glycolysis-like test organism (project-authored)",
+    "taxon_id": null
+  },
+  "pathway_ids": [
+    "SYN-PW-01"
+  ],
+  "projection": "cytoweave.kegg.projection/v1",
+  "release": "kegg-like-cc0-2026.12",
+  "retrieved_at": "2026-12-09",
+  "schema": "cytoweave.kegg.bundle/v1",
+  "source": "Project-authored synthetic KEGG-like fixture for adapter contract tests; no real KEGG records are present."
+}
