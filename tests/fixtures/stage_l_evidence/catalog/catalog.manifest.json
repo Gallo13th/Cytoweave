@@ -1,0 +1,244 @@
+{
+  "build_timestamp_utc": "2026-12-11T00:00:00Z",
+  "catalog_format": "cytoweave-pathway-catalog",
+  "content_digest": "7bfe05971fa34cfbb1fb751036f18f87b496b52980c4746efd3e07f04445eb78",
+  "content_digest_excludes": [
+    "build_timestamp_utc"
+  ],
+  "counts": {
+    "cell_class_total": 0,
+    "compartment_total": "unverified",
+    "context_mapping_total": 0,
+    "entity_by_class": {
+      "gene": 3,
+      "protein": 5
+    },
+    "entity_hsapiens": 2,
+    "entity_pathway_by_source": {
+      "NCBI2Reactome": 3,
+      "UniProt2Reactome": 6
+    },
+    "entity_pathway_total": 9,
+    "entity_scerevisiae": 6,
+    "entity_total": 8,
+    "event_hsapiens": "unverified",
+    "event_scerevisiae": "unverified",
+    "event_total": "unverified",
+    "evidence_by_grade": {
+      "E0": 0,
+      "E1": 0,
+      "E2": 0
+    },
+    "evidence_total": 0,
+    "max_hierarchy_depth": 1,
+    "participant_total": "unverified",
+    "pathway_hierarchy_edges": 2,
+    "pathway_hsapiens": 1,
+    "pathway_scerevisiae": 3,
+    "pathway_top_level_hsapiens": 1,
+    "pathway_top_level_scerevisiae": 1,
+    "pathway_top_level_total": 2,
+    "pathway_total": 4,
+    "reaction_hsapiens": "unverified",
+    "reaction_scerevisiae": "unverified",
+    "reactome_physical_entity_counts": "unverified",
+    "species": 2,
+    "xref_total": 8
+  },
+  "database": {
+    "bytes": 184320,
+    "content_digest": "7bfe05971fa34cfbb1fb751036f18f87b496b52980c4746efd3e07f04445eb78",
+    "filename": "catalog.sqlite",
+    "sha256": "7a04004c76b8dad7747f17d58d0dabf606e6c456eb3d29459dfc393f1cf6bc2f"
+  },
+  "database_bytes": 184320,
+  "database_filename": "catalog.sqlite",
+  "database_sha256": "7a04004c76b8dad7747f17d58d0dabf606e6c456eb3d29459dfc393f1cf6bc2f",
+  "distribution": "repository_fixture",
+  "evidence_admitted": false,
+  "executable": false,
+  "integrity": {
+    "checks": {
+      "foreign_key_check": "ok",
+      "integrity_check": "ok"
+    },
+    "status": "ok"
+  },
+  "local_only": false,
+  "manifest_schema": "cytoweave.stage_l.catalog_manifest/v1",
+  "matched_via_superclass": false,
+  "no_real_data": true,
+  "numeric_entry_allowed": false,
+  "parser_version": "stage_l/catalog/1",
+  "reactome_release": "fixture-reactome-98",
+  "readiness": {
+    "catalog_query_ready": true,
+    "execute_ready": false,
+    "fit_ready": false,
+    "g4_ready": false,
+    "identify_ready": false,
+    "overlay_ready": false
+  },
+  "rejections": {
+    "by_reason": {},
+    "rows_collapsed_duplicates": 0,
+    "samples": [],
+    "total": 0
+  },
+  "schema_additions": [
+    {
+      "reason": "The design §4 schema has no entity->pathway relation, while the official All-Levels mapping files are entity->pathway associations. This additive table stores them without fabricating events.",
+      "table": "entity_pathway"
+    }
+  ],
+  "schema_version": 1,
+  "sources": [
+    {
+      "actual_url": "synthetic://stage_l_catalog/ReactomePathways.txt",
+      "availability": "synthetic",
+      "bytes": 450,
+      "etag": null,
+      "last_modified": null,
+      "license": {
+        "attribution": "Self-authored synthetic Stage L-2 catalog fixture; not derived from any real release.",
+        "id": "CC0-1.0",
+        "status": "verified",
+        "uri": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "ReactomePathways.txt",
+      "normalisations": {},
+      "optional": false,
+      "parser_version": "stage_l/reactome_pathways/1",
+      "rejected_samples": [],
+      "rejection_reasons": {},
+      "release": "fixture-reactome-98",
+      "role": "pathways",
+      "row_count_semantics": "self-authored synthetic fixture rows; not real data",
+      "rows_accepted": 4,
+      "rows_collapsed_duplicates": 0,
+      "rows_filtered": 1,
+      "rows_read": 5,
+      "rows_rejected": 0,
+      "sha256": "3a13c40128d968d232a4f30d6a4d21c47727ac3a5bf9f25426de7d8012e0727c",
+      "source_id": "synthetic_reactomepathways",
+      "url": "synthetic://stage_l_catalog/ReactomePathways.txt"
+    },
+    {
+      "actual_url": "synthetic://stage_l_catalog/ReactomePathwaysRelation.txt",
+      "availability": "synthetic",
+      "bytes": 174,
+      "etag": null,
+      "last_modified": null,
+      "license": {
+        "attribution": "Self-authored synthetic Stage L-2 catalog fixture; not derived from any real release.",
+        "id": "CC0-1.0",
+        "status": "verified",
+        "uri": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "ReactomePathwaysRelation.txt",
+      "normalisations": {},
+      "optional": false,
+      "parser_version": "stage_l/reactome_relations/1",
+      "rejected_samples": [],
+      "rejection_reasons": {},
+      "release": "fixture-reactome-98",
+      "role": "pathways_relation",
+      "row_count_semantics": "self-authored synthetic fixture rows; not real data",
+      "rows_accepted": 2,
+      "rows_collapsed_duplicates": 0,
+      "rows_filtered": 0,
+      "rows_read": 2,
+      "rows_rejected": 0,
+      "sha256": "25849ae42ffe368eef9d8584b80dc12de5bad15b55a63ce0872b36f7f4799589",
+      "source_id": "synthetic_reactomepathwaysrelation",
+      "url": "synthetic://stage_l_catalog/ReactomePathwaysRelation.txt"
+    },
+    {
+      "actual_url": "synthetic://stage_l_catalog/UniProt2Reactome_All_Levels.txt",
+      "availability": "synthetic",
+      "bytes": 969,
+      "etag": null,
+      "last_modified": null,
+      "license": {
+        "attribution": "Self-authored synthetic Stage L-2 catalog fixture; not derived from any real release.",
+        "id": "CC0-1.0",
+        "status": "verified",
+        "uri": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "UniProt2Reactome_All_Levels.txt",
+      "normalisations": {},
+      "optional": false,
+      "parser_version": "stage_l/reactome_mapping/1",
+      "rejected_samples": [],
+      "rejection_reasons": {},
+      "release": "fixture-reactome-98",
+      "role": "uniprot_pathway_mapping",
+      "row_count_semantics": "self-authored synthetic fixture rows; not real data",
+      "rows_accepted": 6,
+      "rows_collapsed_duplicates": 0,
+      "rows_filtered": 0,
+      "rows_read": 6,
+      "rows_rejected": 0,
+      "sha256": "c3ee8528ab99284c1cb70a91b965c7dd48f5bf510e38a947ed78b15c75b0051a",
+      "source_id": "synthetic_uniprot2reactome_all_levels",
+      "url": "synthetic://stage_l_catalog/UniProt2Reactome_All_Levels.txt"
+    },
+    {
+      "actual_url": "synthetic://stage_l_catalog/NCBI2Reactome_All_Levels.txt",
+      "availability": "synthetic",
+      "bytes": 562,
+      "etag": null,
+      "last_modified": null,
+      "license": {
+        "attribution": "Self-authored synthetic Stage L-2 catalog fixture; not derived from any real release.",
+        "id": "CC0-1.0",
+        "status": "verified",
+        "uri": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "name": "NCBI2Reactome_All_Levels.txt",
+      "normalisations": {},
+      "optional": false,
+      "parser_version": "stage_l/reactome_mapping/1",
+      "rejected_samples": [],
+      "rejection_reasons": {},
+      "release": "fixture-reactome-98",
+      "role": "ncbi_pathway_mapping",
+      "row_count_semantics": "self-authored synthetic fixture rows; not real data",
+      "rows_accepted": 3,
+      "rows_collapsed_duplicates": 0,
+      "rows_filtered": 0,
+      "rows_read": 3,
+      "rows_rejected": 0,
+      "sha256": "ee961564acb8ca5937d7e665094380d46feda04796956f940d144ace9316740d",
+      "source_id": "synthetic_ncbi2reactome_all_levels",
+      "url": "synthetic://stage_l_catalog/NCBI2Reactome_All_Levels.txt"
+    }
+  ],
+  "species": [
+    {
+      "scientific_name": "Saccharomyces cerevisiae",
+      "taxon_id": 4932
+    },
+    {
+      "scientific_name": "Homo sapiens",
+      "taxon_id": 9606
+    }
+  ],
+  "species_taxa": [
+    4932,
+    9606
+  ],
+  "structure_overlay": {
+    "files": [],
+    "note": "No structure overlay was supplied. Event, participant and compartment structure is explicitly unverified; no event, participant or compartment row was fabricated.",
+    "status": "absent"
+  },
+  "synthetic": true,
+  "unverified": [
+    "compartment_counts",
+    "event_counts",
+    "participant_counts",
+    "reaction_counts",
+    "reactome_physical_entity_counts"
+  ]
+}

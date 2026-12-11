@@ -17,9 +17,10 @@
 | Stage I 机制发现与数据准入 | `IMPLEMENTED` | 合成隐藏反馈基准、M0–M3 候选发现、G3 profile/局部可识别性、G4 真实数据准入门（保持 `NO_GO`）与仅仿真主动设计；真实数据 `fit`/`identify` 关闭 |
 | Stage J 实测时间序列、机制恢复与数据准入 | `IMPLEMENTED` | J-1 元数据案头复审（PXD003660 `NO_GO`、`g4_evaluated=false`）、J-2 规范化/五项准入闸门、J-3 合成 MCF-10A 面板、J-4 合成候选恢复/G3、J-5 仅仿真主动设计；真实数据 `fit`/`identify` 与实验执行关闭 |
 | Stage K 相对观测准入与机制发现 | `IMPLEMENTED` | K-1 合成相对数据重建、K-2 `CALIBRATION=RELATIVE_ONLY` 相对准入（合成 `GO` / 缺回执 `NO_GO`）、K-3 E05 训练视图遮蔽与评估锁、K-4 合成等价类恢复/对照/评分卡、K-6 离线 demo；真实 EV2 保持 `local_only` 与 `NO_GO`，绝对主张、真实 `fit`/`identify` 与 K-5 主动设计关闭 |
+| Stage L 通路目录与细胞超类 | `IMPLEMENTED` | L-1 来源锁/受控获取、L-2 确定性 SQLite 结构目录（Reactome 98，仅 9606/4932）、L-3 `CellContextSpec`/CL/CLO/Uberon 投影与超类检索、L-4 E0–E2 SGD 证据索引、L-5 上下文查询与 H/I/K 纯数据接缝、L-6 离线 verifier/Notebook/CI；仅 `catalog_query_ready` 可开，真实数据读取与 `fit`/`identify`/`execute` 关闭 |
 | 真实数据管线 | `IMPLEMENTED` | 四个公开来源的固定摘要下载、安全解包、确定性夹具重建与逐字节比较 |
 | 审计修复与解冻项 | `IMPLEMENTED` | 形式化审计修订；`semantic-v1` 双身份；`RateDAG`/声明 v1 严格信封；`ClaimGateReport`；opt-in 编译缓存；生命周期状态机；错误码运行期闭包 |
-| 工程验证 | `IMPLEMENTED` | 2000+ 项测试、20 个可执行 Notebook、Python 3.11–3.13 CI、文档链接检查、wheel 元数据与安装冒烟测试 |
+| 工程验证 | `IMPLEMENTED` | 2000+ 项测试、22 个可执行 Notebook、Python 3.11–3.13 CI、文档链接检查、wheel 元数据与安装冒烟测试 |
 
 “已实现”指代码、规范与测试三者一致；处于 `PLANNED` 状态的计划测试不会因已有结构而自动升级。
 
@@ -70,6 +71,12 @@
 设计与验收说明见 [Stage K 设计稿](design/stage-k-relative-data-discovery.md) 与 [Stage K 实现说明](design/stage-k-implementation.md)。已实现范围：K-1 相对数据接收与确定性重建（合成夹具、缺失/删失语义、匹配 untreated 的相对基线）、K-2 相对准入闸门（八项 G4 原序检查 + `CALIBRATION=RELATIVE_ONLY` 四子项、受控数值入口）、K-3 不完整 EGFR 有效池网络与 E01–E09 有向带符号边表（E05 训练视图遮蔽 + 评估锁）、K-4 合成回顾发现与评分（等价类恢复、对照/拒答、有向带符号评分卡与摘要重放）、K-6 离线 demo/verify/Notebook/CI 集成；K-5 仅仿真主动设计为可选项、本发行版未实现。
 
 当前结论：合成相对路线只在自制夹具上验证算法与拒答规则——K-2 合成证据相对 `GO`、缺回执 `NO_GO` 且数值入口零调用；K-4 E05 以声明等价类 `{K-M2, K-M7.MEK, K-M7.TERM}` 判为 `RECOVERED`、精确分子节点不虚构，无反馈/观测等价基准拒答、反方向/错号不计真阳性。真实 EV2（PRIDE PXD062515，数据集 CC0 1.0、论文 CC BY 4.0）完整强度表与实测拟合产物仅 `local_only`、不入库；缺授权本地字节、逐输入线性证据与预注册时真实准入保持 `NO_GO`（`g4_evaluated=false`），`fit_ready`/`identify_ready` 恒为 `false`，探索性路线只是声明参照响应尺度下的诊断，不是 `GO`、绝对标定或因果结论。
+
+### 3.1f Stage L：通路目录与细胞超类（L-1 至 L-6 已实现）
+
+设计与验收说明见 [Stage L 设计稿](design/stage-l-pathway-catalog-and-cell-superclasses.md)。已实现范围：L-1 来源锁与受控获取（严格 schema v1、字节/摘要/许可绑定、离线 `--check --offline --fixture`、显式 opt-in 的 `--probe`/`--download` 仓外写入与 `--build-lock` 离线再钉定）；L-2 确定性 SQLite 结构目录（Reactome 98、仅 9606/4932、外键/完整性/层级环校验、无时钟无主机路径、逻辑内容摘要与 sidecar manifest）；L-3 细胞上下文与超类投影（`CellContextSpec`、CL/CLO/Uberon 语义区分、显式本体版本、人类 schema 骨架、机器可读拒绝）；L-4 SGD 证据索引（E0–E2 失败关闭分级、许可/字节绑定、同条件反向冲突保留、确定性报告与目录附加）；L-5 上下文查询与 H/I/K 纯数据接缝（只有 `catalog_query_ready` 可开、准入 `NO_GO`、数值入口调用前拒绝）；L-6 离线 `tools/verify/verify_stage_l_catalog.py`、`notebooks/stage_l_catalog_demo.ipynb`、`.github/workflows/stage-l.yml` 离线作业与本页状态。
+
+当前结论：仓库内 Stage L 条目全部来自**自制合成夹具**（CC0 1.0），不下载、不读取、不提交真实 Reactome 98 / SGD / CL / Uberon / CLO 数据；真实全量来源保持 `local_only`。离线全量构建记录的聚合规模为 3,740 通路（人类 2,889 + 酵母 851）、26,905 实体、219,263 条 E0–E2 证据，但该规模**不是** Notebook 或 CI 的在线查询结果，也不构成生物学主张。目录只保存结构与来源证据，不提供速率、参数或可执行模型；E2 仅表示可追溯的 SGD phenotype 观察，不等于通路激活、动力学或因果。H/I/K 接缝准入恒为 `NO_GO`，`overlay_ready`/`g4_ready`/`fit_ready`/`identify_ready`/`execute_ready` 恒为 `false`；真实数据 `simulate`/`fit`/`identify`、绝对浓度/速率、人类 bulk 证据、跨物种或跨组织拼接继续关闭。
 
 ### 3.2 KEGG E4 结构扩展（synthetic + local-only）
 

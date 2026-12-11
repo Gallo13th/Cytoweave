@@ -1,0 +1,6 @@
+# SYNTHETIC FIXTURE: self-authored by Cytoweave; CC0-1.0; never use as real data.
+# columns: evidence_id<TAB>source<TAB>accession<TAB>grade<TAB>citation<TAB>conditions_json<TAB>conflict_group
+E-SYN-1	SGD	S0000001	E1	PMID:99999991	{"condition":"synthetic condition 1"}	
+E-SYN-2	SGD	S0000002	E2	PMID:99999992	{"condition":"synthetic condition 2"}	
+E-SYN-3	SGD	S0000003	E1			CG-SYN-1
+E-SYN-4	SGD	S0000004	E1	PMID:99999994		CG-SYN-1

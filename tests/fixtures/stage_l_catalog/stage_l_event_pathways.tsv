@@ -1,0 +1,5 @@
+# SYNTHETIC FIXTURE: self-authored by Cytoweave; CC0-1.0; never use as real data.
+# columns: event_stable_id<TAB>pathway_stable_id
+R-SYN-4001	R-SYN-1002
+R-SYN-4002	R-SYN-1003
+R-SYN-4003	R-SYN-2002

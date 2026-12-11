@@ -1,0 +1,145 @@
+{
+  "created_at": "2026-12-11",
+  "evidence_format": "cytoweave-stage-l-evidence-index",
+  "evidence_schema_version": 1,
+  "expected": {
+    "catalog_content_digest": "7bfe05971fa34cfbb1fb751036f18f87b496b52980c4746efd3e07f04445eb78",
+    "conflict_groups": 1,
+    "counts": {
+      "citations_distinct": 10,
+      "citations_total": 14,
+      "conflict_groups": 1,
+      "conflicted_evidence": 2,
+      "evidence_accepted": 14,
+      "evidence_by_grade": {
+        "E0": 9,
+        "E1": 5,
+        "E2": 9
+      },
+      "evidence_by_source": {
+        "sgd_go_slim_mapping": 5,
+        "sgd_phenotype_data": 18
+      },
+      "evidence_entity_links": 16,
+      "evidence_pathway_by_status": {
+        "accepted": 12,
+        "conflicted": 2,
+        "rejected": 0
+      },
+      "evidence_pathway_links": 14,
+      "evidence_rejected": 9,
+      "evidence_total": 23,
+      "go_slim_not_admitted": 3,
+      "missing_total": 32,
+      "pmids_distinct": 8,
+      "pmids_total": 8
+    },
+    "evidence_payload_digest": "68c1228569f8b5531dee87405cc33453a47d16794262524d73546804af0c5437",
+    "missing_by_reason": {
+      "citation_missing": 1,
+      "condition_unspecified": 14,
+      "entity_taxon_mismatch": 1,
+      "feature_type_unrecognized": 1,
+      "gene_entity_not_in_catalog": 1,
+      "gene_mapping_conflict": 2,
+      "gene_unmapped": 7,
+      "mutant_type_unrecognized": 1,
+      "mutant_unspecified": 1,
+      "non_standard_strain": 1,
+      "phenotype_term_unexplained": 1,
+      "pmid_missing": 1
+    },
+    "sources_digest": "ece624410581cfbe09ce40d51aa4c452fc1b8e2319cdeac90dff422eaaaf4302"
+  },
+  "files": [
+    {
+      "bytes": 1879,
+      "path": "README.md",
+      "role": "documentation",
+      "sha256": "4af1faf352bd5cf5a782c0ae357dab6a14bf2e21c4d4fec4a16c65c1c86b338f"
+    },
+    {
+      "bytes": 562,
+      "path": "catalog/NCBI2Reactome_All_Levels.txt",
+      "role": "catalog_synthetic_input",
+      "sha256": "ee961564acb8ca5937d7e665094380d46feda04796956f940d144ace9316740d"
+    },
+    {
+      "bytes": 450,
+      "path": "catalog/ReactomePathways.txt",
+      "role": "catalog_synthetic_input",
+      "sha256": "3a13c40128d968d232a4f30d6a4d21c47727ac3a5bf9f25426de7d8012e0727c"
+    },
+    {
+      "bytes": 174,
+      "path": "catalog/ReactomePathwaysRelation.txt",
+      "role": "catalog_synthetic_input",
+      "sha256": "25849ae42ffe368eef9d8584b80dc12de5bad15b55a63ce0872b36f7f4799589"
+    },
+    {
+      "bytes": 969,
+      "path": "catalog/UniProt2Reactome_All_Levels.txt",
+      "role": "catalog_synthetic_input",
+      "sha256": "c3ee8528ab99284c1cb70a91b965c7dd48f5bf510e38a947ed78b15c75b0051a"
+    },
+    {
+      "bytes": 8207,
+      "path": "catalog/catalog.manifest.json",
+      "role": "catalog_manifest",
+      "sha256": "a575a8ad7a40763ce7bc0b4a25a3cd15f221a544aea74b4fafc1fa03ba66e66b"
+    },
+    {
+      "bytes": 184320,
+      "path": "catalog/catalog.sqlite",
+      "role": "catalog_database",
+      "sha256": "7a04004c76b8dad7747f17d58d0dabf606e6c456eb3d29459dfc393f1cf6bc2f"
+    },
+    {
+      "bytes": 534,
+      "path": "gene_map_sample.tsv",
+      "role": "synthetic_gene_map",
+      "sha256": "ff1f47c9773200639b8f061ea7736865137afc295f339a444b1956f208749910"
+    },
+    {
+      "bytes": 818,
+      "path": "go_slim_sample.tsv",
+      "role": "synthetic_go_slim_table",
+      "sha256": "973442eeeb87f4c43f8540201e5c28c9204ce27f140e4111439c00fd603f31e0"
+    },
+    {
+      "bytes": 3016,
+      "path": "phenotype_sample.tsv",
+      "role": "synthetic_phenotype_table",
+      "sha256": "5c31b150b57656815dcf8e1b6121fe41e0aef92dce68b2bcf206725dd8e3248d"
+    },
+    {
+      "bytes": 3701,
+      "path": "source_lock.json",
+      "role": "synthetic_source_lock",
+      "sha256": "0181aced9379c6f3429c00fb465df3745e06db56630f41b0b0ae30ecb038226e"
+    },
+    {
+      "bytes": 1310,
+      "path": "supplemental_sources.json",
+      "role": "synthetic_supplemental_sources",
+      "sha256": "da6d48894d7603bff70f0268abc6b79ef7bf820e9fc75b26bdf4de36c64ae838"
+    }
+  ],
+  "fixture_id": "stage_l_evidence_synthetic",
+  "fixture_version": "1.0.0",
+  "generator": "cytoweave.stage_l_evidence.write_fixture",
+  "license": {
+    "attribution": "Cytoweave self-authored synthetic fixture; no third-party bytes",
+    "basis": "self-authored fixture; the project dedication is CC0-1.0",
+    "id": "CC0-1.0",
+    "redistribution": "allowed",
+    "scope": "Stage L-4 synthetic evidence fixture",
+    "status": "verified",
+    "uri": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "network_used": false,
+  "no_real_data": true,
+  "schema": "cytoweave.stage_l.evidence_fixture/v1",
+  "species_taxon": 4932,
+  "synthetic": true
+}

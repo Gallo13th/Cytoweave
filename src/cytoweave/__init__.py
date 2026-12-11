@@ -1,4 +1,4 @@
-"""Cytoweave constraints, stages A–D, omics evidence and Stage E–K pathways.
+"""Cytoweave constraints, stages A–D, omics evidence and Stage E–L pathways.
 
 Only the APIs exported here have executable implementations.  Unsupported
 backends and scientific claims are rejected explicitly by their validators.
@@ -20,6 +20,13 @@ EGFR network with the masked E05 edge, and the K-4 synthetic retrospective
 discovery/scoring rehearsal; a real EV2 admission stays ``NO_GO`` without
 authorised local bytes, absolute ``fit_ready``/``identify_ready`` stay false
 and the local exploratory route is diagnostic-only, never a GO.
+Stage L exposes the offline Reactome-98 structure catalog (human 9606 and
+budding yeast 4932 only), the synthetic ontology projection and context
+registry, the SGD E0-E2 evidence index and the L-5 context query skeleton with
+its Stage H/I/K pure-data seam; it is discovery/explanation only, so
+``catalog_query_ready`` may be true after a read-only catalog query while
+``overlay_ready``/``g4_ready``/``fit_ready``/``identify_ready``/``execute_ready``
+stay permanently false and no numeric entry is reachable.
 """
 
 from .errors import (
@@ -1109,6 +1116,178 @@ from .examples import (
     positive_feedback_problem,
     self_repressing_gene_model,
     self_repressing_gene_problem,
+)
+# ---------------------------------------------------------------------------
+# Stage L: pathway catalog, cell superclasses and the L-5 query skeleton
+#
+# Stage L is discovery/explanation only: the catalog is structure-only and every
+# overlay/G4/fit/identify/execute gate stays closed.  The generic names used by
+# the L-1..L-5 modules (``Catalog``, ``REACTOME_RELEASE``, ``READINESS``,
+# ``check_fixture``, ``resolve_context``, ``write_fixture`` ...) already exist at
+# the package root for other stages, so they are exported under explicit
+# ``StageL*`` / ``stage_l_*`` / ``STAGE_L_*`` aliases instead of silently
+# overwriting a Stage H/I/J/K export of the same name.
+# ---------------------------------------------------------------------------
+from .stage_l_catalog import (
+    CATALOG_FORMAT,
+    CATALOG_SCHEMA_VERSION,
+    CHECK_REPORT_SCHEMA as STAGE_L_CATALOG_CHECK_SCHEMA,
+    MANIFEST_SCHEMA as STAGE_L_CATALOG_MANIFEST_SCHEMA,
+    PARSER_VERSION as STAGE_L_CATALOG_PARSER_VERSION,
+    READINESS as STAGE_L_CATALOG_READINESS,
+    REACTOME_RELEASE as STAGE_L_REACTOME_RELEASE,
+    STRUCTURE_ONLY_FLAGS as STAGE_L_STRUCTURE_ONLY_FLAGS,
+    ALLOWED_TAXA as STAGE_L_ALLOWED_TAXA,
+    HUMAN_TAXON_ID as STAGE_L_HUMAN_TAXON_ID,
+    YEAST_TAXON_ID as STAGE_L_YEAST_TAXON_ID,
+    Catalog as StageLCatalog,
+    CatalogBuildResult as StageLCatalogBuildResult,
+    CatalogError as StageLCatalogError,
+    EntityRecord as StageLEntityRecord,
+    PathwayNode as StageLPathwayNode,
+    PathwayRecord as StageLPathwayRecord,
+    build_catalog as build_stage_l_catalog,
+    check_catalog as check_stage_l_catalog,
+    load_catalog as load_stage_l_catalog,
+    verify_catalog as verify_stage_l_catalog,
+    check_fixture as check_stage_l_catalog_fixture,
+    write_fixture as write_stage_l_catalog_fixture,
+)
+from .stage_l_context import (
+    CELL_CONTEXT_SPEC_SCHEMA,
+    CONTEXT_RESOLUTION_SCHEMA,
+    EVIDENCE_CATALOG_ONLY as STAGE_L_EVIDENCE_CATALOG_ONLY,
+    EVIDENCE_SCOPES as STAGE_L_EVIDENCE_SCOPES,
+    EVIDENCE_SGD as STAGE_L_EVIDENCE_SGD,
+    READINESS_KEYS as STAGE_L_READINESS_KEYS,
+    CellContextSpec,
+    ContextExecutabilityError as StageLContextExecutabilityError,
+    ContextRefusal,
+    ContextResolution,
+    ContextScope,
+    FUNGAL_CELL_SCOPE,
+    GENERIC_EUKARYOTIC_SCOPE,
+    INTERNAL_SCOPE_IDS,
+    CL_SCHEMA_PLACEHOLDER,
+    MAX_HIERARCHY_DEPTH,
+    ONTOLOGY_CL,
+    ONTOLOGY_CLO,
+    ONTOLOGY_INTERNAL,
+    ONTOLOGY_UBERON,
+    YEAST_CELL_SCOPE,
+    OntologyRegistry,
+    OntologySource,
+    OntologyTerm,
+    SuperclassMatch,
+    REFUSAL_AMBIGUOUS_CELL_CONTEXT,
+    REFUSAL_ANATOMY_TAXON_MISMATCH,
+    REFUSAL_CODES,
+    REFUSAL_CONTEXT_TAXON_MISMATCH,
+    REFUSAL_CROSS_SPECIES_CONTEXT,
+    REFUSAL_HUMAN_EVIDENCE_UNSUPPORTED,
+    REFUSAL_HUMAN_EVIDENCE_WITHOUT_SPECIFIC_CL,
+    REFUSAL_ONTOLOGY_TERM_MISMATCH,
+    REFUSAL_ONTOLOGY_VERSION_MISMATCH,
+    REFUSAL_ONTOLOGY_VERSION_MISSING,
+    REFUSAL_UNKNOWN_ONTOLOGY_TERM,
+    REFUSAL_YEAST_SCOPE_REQUIRED,
+    STATUS_REFUSED,
+    STATUS_SCHEMA_ONLY,
+    STATUS_UNRESOLVED,
+    STATUS_VALID,
+    STATUS_VALUES,
+    audit_executability as audit_stage_l_executability,
+    build_fixture_payload as build_stage_l_context_fixture_payload,
+    check_fixture as check_stage_l_context_fixture,
+    default_fixture_dir as default_stage_l_context_fixture_directory,
+    fixture_digests as stage_l_context_fixture_digests,
+    load_registry as load_stage_l_registry,
+    refuse_execution as refuse_stage_l_execution,
+    resolve_context as resolve_stage_l_context,
+    resolve_contexts as resolve_stage_l_contexts,
+    write_fixture as write_stage_l_context_fixture,
+)
+from .stage_l_evidence import (
+    ATTACH_MANIFEST_SCHEMA,
+    CATALOG_EVIDENCE_INDEX_SCHEMA,
+    EVIDENCE_FORMAT,
+    EVIDENCE_GRADES as STAGE_L_EVIDENCE_GRADES,
+    EVIDENCE_INDEX_SCHEMA,
+    EVIDENCE_SCHEMA_VERSION,
+    L1_LOCK_SCHEMA,
+    MISSING_REASONS,
+    PARSER_VERSION as STAGE_L_EVIDENCE_PARSER_VERSION,
+    PATHWAY_LINK_STATUSES,
+    SUPPLEMENTAL_SOURCES_SCHEMA,
+    EvidenceBuildResult as StageLEvidenceBuildResult,
+    EvidenceError as StageLEvidenceError,
+    EvidenceIndex as StageLEvidenceIndex,
+    EvidenceRecord as StageLEvidenceRecord,
+    GeneMap as StageLGeneMap,
+    GoSlimAnnotation as StageLGoSlimAnnotation,
+    PhenotypeObservation as StageLPhenotypeObservation,
+    SourceBinding as StageLSourceBinding,
+    attach_to_catalog as attach_stage_l_evidence_to_catalog,
+    build_evidence as build_stage_l_evidence,
+    check_fixture as check_stage_l_evidence_fixture,
+    load_catalog_index as load_stage_l_catalog_index,
+    load_gene_map as load_stage_l_gene_map,
+    load_source_lock as load_stage_l_source_lock,
+    load_supplemental_sources as load_stage_l_supplemental_sources,
+    parse_go_slim_table as parse_stage_l_go_slim_table,
+    parse_phenotype_table as parse_stage_l_phenotype_table,
+    write_fixture as write_stage_l_evidence_fixture,
+    write_report as write_stage_l_evidence_report,
+)
+from .stage_l_query import (
+    ADMISSION_BLOCKERS,
+    ADMISSION_DECISIONS,
+    ADMISSION_DECISION_NO_GO,
+    ADMISSION_G4_NOT_PERFORMED,
+    ADMISSION_PROPOSAL_SCHEMA,
+    CANDIDATE_SET_SCHEMA,
+    CLOSED_READINESS as STAGE_L_CLOSED_READINESS,
+    EXPLANATION_SCHEMA,
+    MISSING_ENTITY_STRUCTURE,
+    MISSING_EVENT_STRUCTURE,
+    MISSING_EVIDENCE_SCOPE,
+    MISSING_HUMAN_BULK_EVIDENCE,
+    MISSING_HUMAN_EVIDENCE,
+    MISSING_SGD_EVIDENCE,
+    MISSING_SPECIFIC_CL,
+    MISSING_SUPPLIED_INDEX,
+    OVERLAY_BLOCKERS,
+    OVERLAY_MISSING,
+    OVERLAY_SKELETON_SCHEMA,
+    PURE_DATA_AUDIT_SCHEMA,
+    QUERY_FIXTURE_CHECK_SCHEMA,
+    QUERY_FIXTURE_SCHEMA,
+    READINESS as STAGE_L_QUERY_READINESS,
+    STRUCTURAL_CANDIDATE_SCHEMA,
+    AdmissionProposal,
+    Candidate,
+    CandidateExplanation,
+    CandidateFilters,
+    CandidateSet,
+    EvidenceRef,
+    OverlaySkeleton,
+    StageLExecutabilityError,
+    StageLQueryError,
+    StructuralCandidate,
+    audit_pure_data,
+    build_admission_proposal,
+    build_fixture_payload as build_stage_l_query_fixture_payload,
+    build_overlay_skeleton,
+    build_structural_candidate,
+    check_fixture as check_stage_l_query_fixture,
+    default_fixture_dir as default_stage_l_query_fixture_directory,
+    explain_candidate,
+    fixture_digests as stage_l_query_fixture_digests,
+    query_candidates,
+    refuse_numeric_entry,
+    resolve_context as resolve_stage_l_query_context,
+    resolve_context_batch as resolve_stage_l_query_context_batch,
+    write_fixture as write_stage_l_query_fixture,
 )
 
 __version__ = "0.1.0"

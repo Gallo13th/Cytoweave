@@ -1,0 +1,6 @@
+# SYNTHETIC FIXTURE: self-authored by Cytoweave; CC0-1.0; never use as real data.
+# columns: evidence_id<TAB>pathway_stable_id<TAB>method<TAB>confidence<TAB>status
+E-SYN-1	R-SYN-2002	gene_entity_membership	0.8	accepted
+E-SYN-2	R-SYN-2001	gene_entity_membership	0.9	accepted
+E-SYN-3	R-SYN-2002	pathway_name_match	0.2	rejected
+E-SYN-4	R-SYN-2002	gene_entity_membership	0.5	conflicted

@@ -1,0 +1,8 @@
+# SYNTHETIC FIXTURE: self-authored by Cytoweave; CC0-1.0; never use as real data.
+# columns: uniprot_id<TAB>pathway_stable_id<TAB>url<TAB>pathway_name<TAB>evidence_code<TAB>species
+P0SYN001	R-SYN-1001	https://example.invalid/PathwayBrowser/#/R-SYN-1001	Synthetic human pathway root A	IEA	Homo sapiens
+P0SYN003	R-SYN-2001	https://example.invalid/PathwayBrowser/#/R-SYN-2001	Synthetic yeast pathway root B	IEA	Saccharomyces cerevisiae
+P0SYN003	R-SYN-2002	https://example.invalid/PathwayBrowser/#/R-SYN-2002	Synthetic yeast pathway child B1	TAS	Saccharomyces cerevisiae
+P0SYN004	R-SYN-2003	https://example.invalid/PathwayBrowser/#/R-SYN-2003	Synthetic yeast pathway child B2	TAS	Saccharomyces cerevisiae
+P0SYN005	R-SYN-2002	https://example.invalid/PathwayBrowser/#/R-SYN-2002	Synthetic yeast pathway child B1	IEA	Saccharomyces cerevisiae
+P0SYN006	R-SYN-2003	https://example.invalid/PathwayBrowser/#/R-SYN-2003	Synthetic yeast pathway child B2	IEA	Saccharomyces cerevisiae

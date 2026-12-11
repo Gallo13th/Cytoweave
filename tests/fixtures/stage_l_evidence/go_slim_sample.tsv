@@ -1,0 +1,11 @@
+# SYNTHETIC FIXTURE: self-authored by Cytoweave; CC0-1.0; never use as real data.
+# columns: feature_name<TAB>standard_name<TAB>sgd_id<TAB>aspect<TAB>go_slim_term<TAB>go_id<TAB>feature_type
+SYN0001C	SYNTFC3	S000900001	P	biological process	GO:0008150	ORF|Verified
+SYN0001C	SYNTFC3	S000900001	F	molecular function	GO:0003674	ORF|Verified
+SYN0002W	SYNVPS8	S000900002	C	cytoplasm	GO:0005737	ORF|Verified
+SYN0003W	SYNEFB1	S000900003	P	biosynthetic process	GO:0009058	ORF|Verified
+SYN0001C	SYNTFC3	S000900001	P	biological process	GO:0008150	ORF|Verified
+SYN0004W		S000900004	P	biological process	GO:0008150	ORF|Dubious
+SYN0005C	SYNSSA1	S000900006	P	biological process	GO:0008150	ORF|Verified
+CPX-1015	synthetic complex	S000917642	C	organelle	GO:0043226	protein complex
+SYN0012C		S000900012	C	nucleus	GO:0005634	ORF|Verified

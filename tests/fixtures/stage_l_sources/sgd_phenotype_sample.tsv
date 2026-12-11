@@ -1,0 +1,6 @@
+# SYNTHETIC FIXTURE: self-authored by Cytoweave; not derived from Reactome, SGD,
+# Cell Ontology, Uberon, CLO or any other real release. CC0-1.0. Never use as real data.
+# columns: strain<TAB>gene<TAB>phenotype<TAB>citation
+SYN-STRAIN-1	SYN-GENE-1	synthetic phenotype alpha	SYN-REF-1
+SYN-STRAIN-1	SYN-GENE-2	synthetic phenotype beta	SYN-REF-2
+SYN-STRAIN-2	SYN-GENE-1	synthetic phenotype gamma	SYN-REF-3

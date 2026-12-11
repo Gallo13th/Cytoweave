@@ -1,0 +1,21 @@
+# SYNTHETIC FIXTURE: self-authored by Cytoweave; CC0-1.0; never use as real data.
+# columns: feature_name<TAB>feature_type<TAB>standard_name<TAB>sgd_id<TAB>reference<TAB>experiment_type<TAB>mutant_type<TAB>mutant_description<TAB>strain_background<TAB>phenotype<TAB>chemical<TAB>condition<TAB>details<TAB>reporter
+SYN0001C	ORF	SYNTFC3	S000900001	SGD_REF:S000900001|PMID:99990001	classical genetics	null	syn0001c-Δ	S288C	respiratory growth: absent		synthetic minimal medium	synthetic detail	
+SYN0002W	ORF	SYNVPS8	S000900002	SGD_REF:S000900002|PMID:99990002	classical genetics	null	syn0002w-Δ	S288C	competitive fitness: decreased				
+SYN0003W	ORF	SYNEFB1	S000900003	SGD_REF:S000900003|PMID:99990003	homozygous diploid, competitive growth	null	syn0003w-Δ	W303	resistance to chemicals: decreased	synthetic compound X (1mM)	synthetic rich medium		ReporterX
+SYN0001C	ORF	SYNTFC3	S000900001	SGD_REF:S000900005|PMID:99990005	classical genetics	null	syn0001c-Δ	S288C	resistance to chemicals: decreased	synthetic compound Y (2mM)	synthetic minimal medium		
+SYN0001C	ORF	SYNTFC3	S000900001	SGD_REF:S000900006|PMID:99990006	classical genetics	null	syn0001c-Δ	S288C	resistance to chemicals: increased	synthetic compound Y (2mM)	synthetic minimal medium		
+SYN0004W	ORF		S000900004	SGD_REF:S000900004|PMID:99990004	classical genetics	null	syn0004w-Δ	S288C	viable				
+SYN0005C	ORF	SYNSSA1	S000900006	SGD_REF:S000900007|PMID:99990007	classical genetics	null	syn0005c-Δ	S288C	respiratory growth: absent				
+SYN0006W	ORF		S000900005	SGD_REF:S000900008|PMID:99990008	classical genetics	null	syn0006w-Δ	S288C	respiratory growth: absent				
+SYN0007W	ORF		S000900007	SGD_REF:S000900009|PMID:99990009	classical genetics	null	syn0007w-Δ	S288C	viable				
+SYN0008W	ORF		S000900008	synthetic reference without accession	classical genetics	null	syn0008w-Δ	S288C	viable				
+SYN0009W	ORF		S000900009	SGD_REF:S000900010|PMID:99990010	classical genetics	null	syn0009w-Δ	SYNTH-STRAIN-9	viable				
+SYN0010C	ORF		S000900010	SGD_REF:S000900011|PMID:99990011	classical genetics	unspecified		S288C	viable				
+SYN0011W	ORF		S000900011	SGD_REF:S000900012|PMID:99990012	classical genetics	null	syn0011w-Δ	S288C	synthetic unparsed phenotype				
+SYN0012C	ORF		S000900012	SGD_REF:S000900013|PMID:99990013	phenotype assays	null	syn0012c-Δ	S288C	viable				
+SYN0013W	synthetic feature type		S000900013	SGD_REF:S000900014|PMID:99990014	classical genetics	null	syn0013w-Δ	S288C	viable				
+SYN0014C	ORF		S000900014	SGD_REF:S000900017|PMID:99990017	classical genetics	synthetic mutant type	syn0014c-ALT	S288C	viable				
+SYN0002W	ORF	SYNVPS8	S000900002	SGD_REF:S000900015	classical genetics	null	syn0002w-Δ	S288C	competitive fitness: decreased				
+SYN0001C	ORF	SYNTFC3	S000900001	SGD_REF:S000900001|PMID:99990001	classical genetics	null	syn0001c-Δ	S288C	respiratory growth: absent		synthetic minimal medium	synthetic detail	
+SYN0001C	ORF	SYNTFC3	S000900001	SGD_REF:S000900016|PMID:99990016	homozygous diploid	null	syn0001c-Δ	S288C	haploinsufficient				

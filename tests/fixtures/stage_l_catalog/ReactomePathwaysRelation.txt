@@ -1,0 +1,8 @@
+# SYNTHETIC FIXTURE: self-authored by Cytoweave; CC0-1.0; never use as real data.
+# columns: parent_stable_id<TAB>child_stable_id
+R-SYN-1001	R-SYN-1002
+R-SYN-1001	R-SYN-1003
+R-SYN-1002	R-SYN-1004
+R-SYN-2001	R-SYN-2002
+R-SYN-2001	R-SYN-2003
+R-SYN-9001	R-SYN-9002

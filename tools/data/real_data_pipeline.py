@@ -79,6 +79,11 @@ MANAGED_GROUPS = (
     "stage_k_data",
     "stage_k_gate",
     "stage_k_network",
+    "stage_l_catalog",
+    "stage_l_context",
+    "stage_l_evidence",
+    "stage_l_query",
+    "stage_l_sources",
     "kegg_like_cc0",
 )
 CATALOG_FIXTURES = {

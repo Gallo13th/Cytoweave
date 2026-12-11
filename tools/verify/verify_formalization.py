@@ -157,6 +157,10 @@ def registered_codes() -> set[str]:
 
 CODE_PATTERN = re.compile(r"^(?:E|W)-[A-Z]+-\d{3}$")
 CODE_LITERAL = re.compile(r"^[EW]-[A-Z0-9-]+$")
+# Synthetic Stage L fixtures deliberately use E-SYN-N as row identifiers; they
+# are data fixtures, never runtime diagnostics.  Keep them out of the emitted
+# error-code audit instead of registering a fake production code family.
+SYNTHETIC_FIXTURE_PREFIXES = ("E-SYN-",)
 
 
 def _emitted_code_literals() -> set[str]:
@@ -185,6 +189,7 @@ def check_error_catalog() -> None:
 
     catalog = registered_codes()
     emitted = _emitted_code_literals()
+    emitted = {code for code in emitted if not code.startswith(SYNTHETIC_FIXTURE_PREFIXES)}
     canonical = {errors.canonical_error_code(code) for code in emitted}
     unregistered = sorted(code for code in canonical if code not in catalog)
     malformed = sorted(code for code in canonical if not CODE_PATTERN.match(code))

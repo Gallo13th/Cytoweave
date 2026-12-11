@@ -1,0 +1,75 @@
+{
+  "schema": "cytoweave.stage_l.ontology_terms/v1",
+  "terms": [
+    {
+      "label": "cell (non-specific schema placeholder)",
+      "ontology": "CL",
+      "parent_id": null,
+      "taxon_scope": 9606,
+      "term_id": "CL:0000000"
+    },
+    {
+      "label": "synthetic human epithelial cell",
+      "ontology": "CL",
+      "parent_id": "CL:0000000",
+      "taxon_scope": 9606,
+      "term_id": "CL:9000001"
+    },
+    {
+      "label": "synthetic human T cell",
+      "ontology": "CL",
+      "parent_id": "CL:0000000",
+      "taxon_scope": 9606,
+      "term_id": "CL:9000002"
+    },
+    {
+      "label": "synthetic human epithelial cell line",
+      "ontology": "CLO",
+      "parent_id": null,
+      "taxon_scope": 9606,
+      "term_id": "CLO:9000001"
+    },
+    {
+      "label": "synthetic human T cell line",
+      "ontology": "CLO",
+      "parent_id": null,
+      "taxon_scope": 9606,
+      "term_id": "CLO:9000002"
+    },
+    {
+      "label": "synthetic human tissue",
+      "ontology": "UBERON",
+      "parent_id": null,
+      "taxon_scope": 9606,
+      "term_id": "UBERON:9000001"
+    },
+    {
+      "label": "synthetic non-human anatomical term",
+      "ontology": "UBERON",
+      "parent_id": null,
+      "taxon_scope": 4932,
+      "term_id": "UBERON:9000002"
+    },
+    {
+      "label": "fungal cell",
+      "ontology": "cytoweave_scope",
+      "parent_id": null,
+      "taxon_scope": 4932,
+      "term_id": "CYTOWEAVE:fungal_cell"
+    },
+    {
+      "label": "generic eukaryotic cell",
+      "ontology": "cytoweave_scope",
+      "parent_id": null,
+      "taxon_scope": 4932,
+      "term_id": "CYTOWEAVE:generic_eukaryotic_cell"
+    },
+    {
+      "label": "yeast cell",
+      "ontology": "cytoweave_scope",
+      "parent_id": "CYTOWEAVE:fungal_cell",
+      "taxon_scope": 4932,
+      "term_id": "CYTOWEAVE:yeast_cell"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+# SYNTHETIC FIXTURE: self-authored by Cytoweave; CC0-1.0; never use as real data.
+# columns: ontology<TAB>term_id<TAB>label<TAB>parent_id
+CL	CL:9999001	Synthetic cell type	
+UBERON	UBERON:9999001	Synthetic anatomy	
+cytoweave_scope	CYTOWEAVE:synthetic_cell	Synthetic internal scope	

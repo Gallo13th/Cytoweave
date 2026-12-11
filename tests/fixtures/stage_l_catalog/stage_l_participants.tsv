@@ -1,0 +1,5 @@
+# SYNTHETIC FIXTURE: self-authored by Cytoweave; CC0-1.0; never use as real data.
+# columns: event_stable_id<TAB>entity_stable_id<TAB>role<TAB>compartment_stable_id
+R-SYN-4001	UniProt:P0SYN001	input	R-SYN-C-1
+R-SYN-4002	UniProt:P0SYN002	catalyst	R-SYN-C-1
+R-SYN-4003	UniProt:P0SYN003	regulator	R-SYN-C-2

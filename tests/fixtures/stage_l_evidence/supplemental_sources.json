@@ -1,0 +1,35 @@
+{
+  "created_at": "2026-12-11",
+  "network_used": false,
+  "no_real_data": true,
+  "schema": "cytoweave.stage_l.evidence_supplemental_sources/v1",
+  "schema_version": 1,
+  "sources": [
+    {
+      "actual_url": "fixture://stage_l_evidence/gene_map_sample.tsv",
+      "bytes": 534,
+      "last_modified": null,
+      "license": {
+        "attribution": "Cytoweave self-authored synthetic fixture; no third-party bytes",
+        "basis": "self-authored fixture; the project dedication is CC0-1.0",
+        "id": "CC0-1.0",
+        "redistribution": "allowed",
+        "scope": "Stage L-4 synthetic evidence fixture",
+        "status": "verified",
+        "uri": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "local_only": false,
+      "notes": "Synthetic SGDID -> UniProt/NCBI bridge used only by the fixture.",
+      "parser_version": "stage_l/local_sgd_gene_map/1",
+      "path": "gene_map_sample.tsv",
+      "release": "synthetic-v1",
+      "role": "gene_map",
+      "row_count": 11,
+      "row_count_semantics": "self-authored synthetic stable-identifier mapping rows",
+      "sha256": "ff1f47c9773200639b8f061ea7736865137afc295f339a444b1956f208749910",
+      "source_id": "local_gene_map",
+      "url": "fixture://stage_l_evidence/gene_map_sample.tsv"
+    }
+  ],
+  "synthetic": true
+}

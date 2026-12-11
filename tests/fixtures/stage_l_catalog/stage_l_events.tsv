@@ -1,0 +1,5 @@
+# SYNTHETIC FIXTURE: self-authored by Cytoweave; CC0-1.0; never use as real data.
+# columns: stable_id<TAB>display_name<TAB>class<TAB>taxon_id<TAB>stable_id_version
+R-SYN-4001	Synthetic event alpha	Reaction	9606	v1
+R-SYN-4002	Synthetic event beta	Reaction	9606	v1
+R-SYN-4003	Synthetic event gamma	Reaction	4932	v1

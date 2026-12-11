@@ -74,6 +74,7 @@ print(result.states[-1])  # 趋近平稳值 k_birth / k_death = 4.0
 | [Stage I：机制发现、时间扰动数据准入与主动实验设计](docs/design/stage-i-discovery-and-data-admission.md)（[实现说明](docs/design/stage-i-implementation.md)） | 合成隐藏反馈基准、M0–M3 候选发现、G3 profile/局部可识别性、G4 真实数据 `NO_GO` 与仅仿真主动设计 |
 | [Stage J：实测时间序列接入、机制恢复与数据准入](docs/design/stage-j-real-data-recovery.md)（[实现说明](docs/design/stage-j-implementation.md)） | PXD003660 元数据案头复审 `NO_GO`、J-2 规范化/准入闸门、合成 MCF-10A 面板、J-4 候选恢复/G3 与 J-5 仅仿真设计；真实数据 `fit`/`identify` 关闭 |
 | [Stage K：相对观测准入与机制发现](docs/design/stage-k-relative-data-discovery.md)（[实现说明](docs/design/stage-k-implementation.md)） | PXD062515 合成相对数据重建、K-2 `CALIBRATION=RELATIVE_ONLY` 相对准入 `GO`/`NO_GO`、K-3 E05 训练视图遮蔽、K-4 合成等价类恢复与有向带符号边评分；真实 EV2 保持 `local_only` 与 `NO_GO`，绝对主张关闭 |
+| [Stage L：通路目录与细胞超类](docs/design/stage-l-pathway-catalog-and-cell-superclasses.md)（[实现说明](docs/design/stage-l-implementation.md)） | 离线 SQLite 结构目录（Reactome 98，仅 9606/4932）、SGD E0–E2 证据索引、`CellContextSpec` 与超类检索、人类 schema 骨架与机器可读拒绝、H/I/K 纯数据接缝（`NO_GO`）；只有 `catalog_query_ready` 可开，`fit`/`identify`/`execute` 与真实数据读取继续关闭 |
 | [教材数学骨架（第 1—3 章）](docs/reference/textbook-math-ch01-03.md)、[（第 4—6 章及附录）](docs/reference/textbook-math-ch04-06-appendix.md) | 参考教材的数学对象、公式前提与函数映射（派生整理，非原文转录） |
 | [数据来源与许可](docs/data-sources.md) | 真实数据夹具来源、许可证、复现方式与数据接入顺序 |
 | [路线图与能力状态](docs/roadmap.md) | 当前能力、保持关闭的门禁、G4 决策门与下一阶段方向 |
@@ -86,7 +87,7 @@ print(result.states[-1])  # 趋近平稳值 k_birth / k_death = 4.0
 |---|---|
 | `src/cytoweave/` | 唯一实现：规格、反应数学、后端、约束、观测、推断、Stage E/F 与真实组学适配 |
 | `tests/` | 1000+ 项单元/性质/回归测试与固定真实数据夹具 |
-| `notebooks/` | 21 个含执行输出的可执行实例（教材定位与数值结果） |
+| `notebooks/` | 22 个含执行输出的可执行实例（教材定位与数值结果） |
 | `docs/` | 设计规范、教材数学骨架、审计记录、发布与数据文档 |
 | `tools/` | 数据管线、Notebook 构建、文档与安装验证脚本 |
 | `LICENSES/` | 文档与第三方材料的许可证文本 |
@@ -118,6 +119,7 @@ print(result.states[-1])  # 趋近平稳值 k_birth / k_death = 4.0
 | J | [实测时间序列接入与机制恢复](notebooks/stage_j_real_data_recovery.ipynb) | PXD003660 元数据案头复审 NO_GO、合成 MCF-10A 面板、J-4 候选恢复/γ profile、J-5 仅仿真 EIG 排序、J-2 合成准入 GO/NO_GO 与关闭的真实 `fit`/`identify` |
 | K | [相对观测准入与机制发现](notebooks/stage_k_relative_discovery.ipynb) | 合成 K-1 相对数据重建、K-2 相对准入 GO/NO_GO 与关闭的数值入口、K-3 E05 训练视图遮蔽、K-4 合成等价类恢复/对照/评分卡，以及真实 EV2 的 local-only 与探索性诊断边界 |
 | K | [PXD062515 真实数据验证](notebooks/stage_k_real_data_validation.ipynb) | 真实 HeLa EGF pY 数据：训练 rep1–4 → 留出 rep5–6、15 min 与独立 FeIMAC 富集批；重复/时间/跨批预测指标、时序程序图与已知 EGFR→ERK 机制回顾，明确相对主张边界 |
+| L | [离线通路目录与细胞上下文查询](notebooks/stage_l_catalog_demo.ipynb) | 合成夹具上的 SQLite 完整性/查询计数、酵母 E2/E1/E0 候选、人类 schema 与拒绝、超类扩展标志、解释/冲突、H/I/K 接缝 `NO_GO` 与关闭就绪标志；记录离线全量 L-2/L-4 聚合规模但不在 Notebook 中查询真实数据 |
 
 ## 工具链
 
@@ -136,6 +138,8 @@ print(result.states[-1])  # 趋近平稳值 k_birth / k_death = 4.0
 | [`tools/data/stage_k_rebuild.py`](tools/data/stage_k_rebuild.py) | Stage K-1 相对数据重建 CLI：离线合成夹具逐字节 `--check --synthetic`，以及授权本地 EV2 的只读接收与摘要核验 |
 | [`tools/verify/verify_stage_k_recovery.py`](tools/verify/verify_stage_k_recovery.py) | 复核 Stage K-4 合成恢复/拒答/等价类/评分卡/摘要重放，并检查关闭的数值入口与边界 |
 | [`tools/verify/verify_stage_k_demo.py`](tools/verify/verify_stage_k_demo.py) | 离线重跑 Stage K K-1→K-4 全链路（合成重建、相对准入 GO/NO_GO、E05 遮蔽、合成等价类恢复/评分卡），输出 JSON+Markdown 并检查边界与重放 |
+| [`tools/data/stage_l_sources.py`](tools/data/stage_l_sources.py) | Stage L-1 来源锁 CLI：`--check --offline --fixture` 离线校验元数据/字节/摘要；`--probe`/`--download` 为显式 opt-in 且只写仓外目录 |
+| [`tools/verify/verify_stage_l_catalog.py`](tools/verify/verify_stage_l_catalog.py) | Stage L-6 离线集成复核：L-1→L-5 全链路夹具重放、目录完整性与查询计数、上下文/证据/查询期望、关闭门禁与 `NO_GO` 边界 |
 | [`tools/verify/check_docs_links.py`](tools/verify/check_docs_links.py) | 校验文档相对链接、锚点与过期路径引用 |
 | [`tools/build_notebooks.py`](tools/build_notebooks.py) | 重建或校验可执行 Notebook（`--check` 只校验，不清除既有输出） |
 | [`tools/verify/verify_install.py`](tools/verify/verify_install.py) | 从隔离安装目录导入包并运行 ODE 模拟（安装冒烟测试） |
@@ -185,6 +189,11 @@ PYTHONPATH=src python tools/data/stage_k_rebuild.py --check --synthetic
 PYTHONPATH=src python -m unittest discover -s tests -p 'test_stage_k_*.py'
 PYTHONPATH=src python tools/verify/verify_stage_k_recovery.py --synthetic-smoke
 PYTHONPATH=src python tools/verify/verify_stage_k_demo.py --offline --check-no-go --synthetic-smoke --json /tmp/stage-k-demo.json --markdown /tmp/stage-k-demo.md
+
+# Stage L：来源锁、目录/上下文/证据/查询夹具与 L-6 集成复核（全部离线）
+python tools/data/stage_l_sources.py --check --offline --fixture
+PYTHONPATH=src python -m unittest discover -s tests -p 'test_stage_l_*.py'
+PYTHONPATH=src python tools/verify/verify_stage_l_catalog.py --offline --fixture --json /tmp/stage-l-verify.json --markdown /tmp/stage-l-verify.md
 ```
 
 GitHub Actions 在 Python 3.11 / 3.12 / 3.13 下执行同一套检查，同时构建 wheel 并校验元数据，在仓库目录外导入独立安装产物并运行 ODE 解析解模拟。审计参考环境为 **Python 3.12.2、NumPy 1.26.4、SciPy 1.15.3**，仅用于复现审计结论，不替代跨版本 CI。
@@ -216,6 +225,7 @@ python3 -m venv "$HOME/aivc_data/pipeline-venv"
 - Stage H 人类 HK→GPI→PFK 切片的反应结构来自固定 Reactome release 98（CC0 1.0），可执行参数则全部是项目**声明的 synthetic 演示值**，不是测量值、拟合值或数据库动力学；`simulate_ready` 只对该声明 overlay 成立，`fit_ready` / `identify_ready` 保持关闭，G4 仍为 `NO_GO`。切片止于 F16BP 显式边界，不含 PK、醛缩酶或中段/NAD(H)，不声称完整糖酵解或总碳守恒。
 - Stage I 的机制恢复、可识别性与主动设计结果全部来自**自制合成基准与仿真**，不是真实数据拟合、真实机制恢复或因果声明；真实数据准入保持 `NO_GO`，PXD003660 只是优先复审候选（缺少覆盖目标分析物范围的外部定量锚、预注册等必检证据），主动设计仅用于仿真排序、不连接设备或执行实验。
 - Stage K 的相对准入、隐藏边遮蔽与合成回顾发现同样只来自**自制合成夹具与合成基准**：K-1 合成夹具（CC0）逐字节重建，K-2 相对准入 `GO` 仅对合成证据成立，K-4 的 E05 只以声明等价类 `{K-M2, K-M7.MEK, K-M7.TERM}` 判为 `RECOVERED` 且不识别精确分子节点。真实 EV2（PRIDE PXD062515，数据集 CC0 1.0、论文 CC BY 4.0）的完整强度表、原始谱与实测拟合产物一律 `local_only`、不入库；缺少授权本地字节、逐输入线性证据与预注册时真实准入保持 `NO_GO`（`g4_evaluated=false`），`fit_ready`/`identify_ready` 恒为 `false`，探索性路线只是在声明参照响应尺度下的诊断，不是 `GO`、绝对标定或因果结论。
+- Stage L 的通路目录、细胞上下文与证据级查询只用于**发现、解释与审查**：仓库内条目全部来自**自制合成夹具**（CC0 1.0），真实 Reactome 98 / SGD / CL / Uberon / CLO 完整数据保持 `local_only` 且不入库。记录的全量构建规模（3,740 通路、26,905 实体、219,263 条 E0–E2 证据）不构成任何 Notebook 或 CI 的在线查询结果。只有 `catalog_query_ready` 可能为真；`overlay_ready` / `g4_ready` / `fit_ready` / `identify_ready` / `execute_ready` 恒为 `false`，H/I/K 接缝保持 `NO_GO`。E2 仅表示可追溯的 SGD phenotype 观察，不等于通路激活、动力学或因果结论；目录记录不提供速率、参数或可执行模型。
 
 ## 引用与许可
 

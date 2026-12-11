@@ -1,0 +1,101 @@
+{
+  "design_authority": "docs/design/stage-l-pathway-catalog-and-cell-superclasses.md",
+  "lock_id": "stage_l_evidence_synthetic_v1",
+  "lock_kind": "synthetic_fixture",
+  "policy": {
+    "full_data_local_only": true,
+    "network_default": false,
+    "no_fabricated_bytes": true,
+    "no_fabricated_licenses": true,
+    "offline_check_deterministic": true,
+    "repository_payload": [
+      "source_lock_template",
+      "synthetic_fixture",
+      "builder"
+    ],
+    "unknown_license_forces_local_only": true
+  },
+  "retrieved_at": "2026-12-11",
+  "schema": "cytoweave.stage_l.source_lock/v1",
+  "schema_version": 1,
+  "sources": [
+    {
+      "actual_url": "fixture://stage_l_evidence/phenotype_sample.tsv",
+      "alternate_urls": [],
+      "availability": {
+        "checked_at": "2026-12-11",
+        "http_status": null,
+        "method": "SYNTHETIC",
+        "note": "self-authored synthetic fixture; no network probe and no real source bytes",
+        "status": "synthetic"
+      },
+      "bytes": 3016,
+      "etag": null,
+      "fixture_file": "phenotype_sample.tsv",
+      "kind": "data_file",
+      "last_modified": null,
+      "layer": "sgd",
+      "license": {
+        "attribution": "Cytoweave self-authored synthetic fixture; no third-party bytes",
+        "basis": "self-authored fixture; the project dedication is CC0-1.0",
+        "id": "CC0-1.0",
+        "redistribution": "allowed",
+        "scope": "Stage L-4 synthetic evidence fixture",
+        "status": "verified",
+        "uri": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "local_only": false,
+      "name": "phenotype_sample.tsv",
+      "notes": "Fabricated rows; never cite as SGD evidence outside fixture tests.",
+      "optional": false,
+      "parser_version": "stage_l/sgd_phenotype_normalised/1",
+      "release": "synthetic-v1",
+      "row_count": 19,
+      "row_count_semantics": "self-authored synthetic fixture rows; no real data",
+      "sha256": "5c31b150b57656815dcf8e1b6121fe41e0aef92dce68b2bcf206725dd8e3248d",
+      "source_id": "sgd_phenotype_data",
+      "url": "fixture://stage_l_evidence/phenotype_sample.tsv"
+    },
+    {
+      "actual_url": "fixture://stage_l_evidence/go_slim_sample.tsv",
+      "alternate_urls": [],
+      "availability": {
+        "checked_at": "2026-12-11",
+        "http_status": null,
+        "method": "SYNTHETIC",
+        "note": "self-authored synthetic fixture; no network probe and no real source bytes",
+        "status": "synthetic"
+      },
+      "bytes": 818,
+      "etag": null,
+      "fixture_file": "go_slim_sample.tsv",
+      "kind": "data_file",
+      "last_modified": null,
+      "layer": "sgd",
+      "license": {
+        "attribution": "Cytoweave self-authored synthetic fixture; no third-party bytes",
+        "basis": "self-authored fixture; the project dedication is CC0-1.0",
+        "id": "CC0-1.0",
+        "redistribution": "allowed",
+        "scope": "Stage L-4 synthetic evidence fixture",
+        "status": "verified",
+        "uri": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "local_only": false,
+      "name": "go_slim_sample.tsv",
+      "notes": "Fabricated rows; never cite as SGD evidence outside fixture tests.",
+      "optional": true,
+      "parser_version": "stage_l/sgd_go_slim_annotation/1",
+      "release": "synthetic-v1",
+      "row_count": 9,
+      "row_count_semantics": "self-authored synthetic fixture rows; no real data",
+      "sha256": "973442eeeb87f4c43f8540201e5c28c9204ce27f140e4111439c00fd603f31e0",
+      "source_id": "sgd_go_slim_mapping",
+      "url": "fixture://stage_l_evidence/go_slim_sample.tsv"
+    }
+  ],
+  "species_taxa": [
+    4932
+  ],
+  "template_sha256": null
+}

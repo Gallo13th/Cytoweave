@@ -1,0 +1,8 @@
+# SYNTHETIC FIXTURE: self-authored by Cytoweave; CC0-1.0; never use as real data.
+# columns: ncbi_gene_id<TAB>pathway_stable_id<TAB>url<TAB>pathway_name<TAB>evidence_code<TAB>species
+10001	R-SYN-1002	https://example.invalid/PathwayBrowser/#/R-SYN-1002	Synthetic human pathway child A1	TAS	Homo sapiens
+10001	R-SYN-1003	https://example.invalid/PathwayBrowser/#/R-SYN-1003	Synthetic human pathway child A2	IEA	Homo sapiens
+10002	R-SYN-2002	https://example.invalid/PathwayBrowser/#/R-SYN-2002	Synthetic yeast pathway child B1	IEA	Saccharomyces cerevisiae
+10003	R-SYN-2003	https://example.invalid/PathwayBrowser/#/R-SYN-2003	Synthetic yeast pathway child B2	TAS	Saccharomyces cerevisiae
+10004	R-SYN-3002	https://example.invalid/PathwayBrowser/#/R-SYN-3002	Synthetic missing pathway 2	IEA	Saccharomyces cerevisiae
+10005	R-SYN-9002	https://example.invalid/PathwayBrowser/#/R-SYN-9002	Synthetic out-of-scope pathway 2	IEA	Mus musculus

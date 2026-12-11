@@ -1,0 +1,7 @@
+# SYNTHETIC FIXTURE: self-authored by Cytoweave; not derived from Reactome, SGD,
+# Cell Ontology, Uberon, CLO or any other real release. CC0-1.0. Never use as real data.
+# columns: parent_stable_id<TAB>child_stable_id
+R-SYN-9001	R-SYN-9003
+R-SYN-9001	R-SYN-9004
+R-SYN-9003	R-SYN-9005
+R-SYN-9004	R-SYN-9005

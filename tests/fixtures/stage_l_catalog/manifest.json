@@ -1,0 +1,121 @@
+{
+  "catalog_format": "cytoweave-pathway-catalog",
+  "catalog_schema_version": 1,
+  "created_at": "2026-12-11",
+  "files": [
+    {
+      "bytes": 928,
+      "path": "NCBI2Reactome_All_Levels.txt",
+      "role": "synthetic_source_bytes",
+      "sha256": "530501b64693ce89a5c98d4cf18a3a02811be6a0977c46a56d7537a4ed7e9a4f"
+    },
+    {
+      "bytes": 1381,
+      "path": "README.md",
+      "role": "documentation",
+      "sha256": "22b2df5674340a5f699c82a18d0df00f76da450ab7bd7a9a4a5f2db8e83d7e25"
+    },
+    {
+      "bytes": 678,
+      "path": "ReactomePathways.txt",
+      "role": "synthetic_source_bytes",
+      "sha256": "53caaeb8f61ea79f98247f03c7d5c5fe0369f921979c0124571226c86a2969a8"
+    },
+    {
+      "bytes": 262,
+      "path": "ReactomePathwaysRelation.txt",
+      "role": "synthetic_source_bytes",
+      "sha256": "ce5eac38ab94a354e092b5ff4c70d3f528a0cfa890aa9938564812f9b834b3aa"
+    },
+    {
+      "bytes": 1179,
+      "path": "UniProt2Reactome_All_Levels.txt",
+      "role": "synthetic_source_bytes",
+      "sha256": "2f717d8ad6b8a999624eaecb718b7c9e339daaa640ba5926f1e45b137ac8fa2c"
+    },
+    {
+      "bytes": 19698,
+      "path": "catalog.manifest.json",
+      "role": "catalog_manifest",
+      "sha256": "c5b31046a2391e8a1c4797182c50c227ca62f8e5e69d24fabf767a0dbf0c5c2f"
+    },
+    {
+      "bytes": 184320,
+      "path": "catalog.sqlite",
+      "role": "catalog_database",
+      "sha256": "eca4b3626e6e1d882cf35102f0ffeb69b2776c5fd3584440b683fa54901b5de3"
+    },
+    {
+      "bytes": 281,
+      "path": "stage_l_cell_classes.tsv",
+      "role": "synthetic_structure_overlay",
+      "sha256": "8eb98247dc5f625d620be44af629739a10b1ed8819c5218ad714ed623c1d0c8f"
+    },
+    {
+      "bytes": 208,
+      "path": "stage_l_compartments.tsv",
+      "role": "synthetic_structure_overlay",
+      "sha256": "f111edb0e2e78c246efd2cc26a330dc35c84f13deeb6fe123cd4bab0aac582d2"
+    },
+    {
+      "bytes": 293,
+      "path": "stage_l_context_mappings.tsv",
+      "role": "synthetic_structure_overlay",
+      "sha256": "e22f3f68aee0538c915ab4df47b27dddd3f6c77681208b8c29b073228ea5fee1"
+    },
+    {
+      "bytes": 197,
+      "path": "stage_l_event_pathways.tsv",
+      "role": "synthetic_structure_overlay",
+      "sha256": "63174ef66cc64d2488c756c2c40efd58ba3af642c47117ba47a5d6b8bcf4365d"
+    },
+    {
+      "bytes": 314,
+      "path": "stage_l_events.tsv",
+      "role": "synthetic_structure_overlay",
+      "sha256": "f45c8cb7b4d22d43292fa5e78b440eb2d2c02177aa403cbed3b38964f9cbaf97"
+    },
+    {
+      "bytes": 429,
+      "path": "stage_l_evidence.tsv",
+      "role": "synthetic_structure_overlay",
+      "sha256": "5054de2b5c0f6d0726df7daf11a43cf89f386bfffa8482438e06c56540935f25"
+    },
+    {
+      "bytes": 226,
+      "path": "stage_l_evidence_entities.tsv",
+      "role": "synthetic_structure_overlay",
+      "sha256": "5fbdba307f25cb30804d8f5bbcda0390ee91ba68d96a2b6f90855d07f77d8336"
+    },
+    {
+      "bytes": 382,
+      "path": "stage_l_evidence_pathways.tsv",
+      "role": "synthetic_structure_overlay",
+      "sha256": "eb0535bff359eb9323aa59b1f345a615f353f2420942c031fab2ee698bc19597"
+    },
+    {
+      "bytes": 304,
+      "path": "stage_l_participants.tsv",
+      "role": "synthetic_structure_overlay",
+      "sha256": "9d087b3411cfb15cc92063d81501513319626f7b4b1c6a25b8e41d77e5d6fda5"
+    }
+  ],
+  "fixture_id": "stage_l_catalog_synthetic",
+  "fixture_version": "1.0.0",
+  "generator": "cytoweave.stage_l_catalog.write_fixture",
+  "license": {
+    "attribution": "Self-authored synthetic Stage L-2 catalog fixture; not derived from any real release.",
+    "id": "CC0-1.0",
+    "status": "verified",
+    "uri": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "network_used": false,
+  "no_real_data": true,
+  "reactome_release": "fixture-reactome-98",
+  "schema": "cytoweave.stage_l.catalog_fixture_manifest/v1",
+  "species_taxa": [
+    4932,
+    9606
+  ],
+  "synthetic": true
+}

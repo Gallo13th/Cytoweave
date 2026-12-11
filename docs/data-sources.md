@@ -17,12 +17,29 @@
 | `stage_h_human_glycolysis/` | Reactome release 98 人胞质 HK/GPI/PFK 结构快照；Rhea 2026_04 人反应方向与 UniProt 人酶证据（HK1/GPI/PFKM）；调控证据仅保留 PMID/DOI 元数据 | Reactome CC0 1.0；Rhea/UniProt/ChEBI CC BY 4.0 | `tools/data/make_stage_h_reactome_snapshot.py`、`tools/data/make_stage_h_rhea_snapshot.py` |
 | `kegg_like_cc0/` | 项目自写 synthetic KEGG-like fixture（不含真实 KEGG 数据） | CC0 1.0 | `tools/data/make_kegg_like_fixture.py` |
 | `stage_k_data/`、`stage_k_gate/`、`stage_k_network/` | **仅项目自写合成夹具**（不含真实强度字节）；真实参照为 PRIDE PXD062515（HeLa EGF 时间序列）的 Supplementary Dataset EV2 完整强度表；数据公开发表且许可允许使用，完整表因体积与仓库策略 **`local_only`、不入库**，使用时注明来源 | 合成夹具 CC0 1.0；真实 EV2 数据集 CC0 1.0，论文（Chang 等，*EMBO Journal* 2026）CC BY 4.0 | `tools/data/stage_k_rebuild.py`（合成 `--check --synthetic`；真实仅在授权本地路径 `--evidence` 下只读重建） |
+| `stage_l_catalog/`、`stage_l_context/`、`stage_l_evidence/`、`stage_l_query/`、`stage_l_sources/` | Stage L 自制合成夹具：SQLite 结构目录、CL/Uberon/内部 scope 本体投影、SGD 证据索引、派生查询期望与来源锁模板；**不含真实 Reactome/SGD/CL/Uberon/CLO 字节或其切片**，目录/证据等级仅用于发现与解释 | 全部自造 CC0 1.0 | `cytoweave.stage_l_*` 的 `write_fixture()`/`--write-fixture` 与 `tools/data/stage_l_sources.py`（`--write-template`/`--write-fixture`，显式维护者模式） |
+
+### 1.1 Stage L 声明来源的版本、许可与限制（元数据，非数据字节）
+
+Stage L 的来源锁模板只记录**声明层元数据**；真实完整文件不入库（`local_only`），未核验字段在锁中保持 `null` 并在检查报告中记为 `unverified`。`tests/fixtures/stage_l_sources/` 与 `tests/fixtures/stage_l_evidence/catalog/` 等目录中的字节全部为项目自造合成数据（CC0 1.0）。
+
+| 来源 | 固定版本 / 锚点 | 许可 | 核验状态与限制 |
+|---|---|---|---|
+| Reactome | release **98**（仅用版本化 `/98/` URL，禁止跟随 `/version/` 别名） | **CC0 1.0** | 知识库数据；`ReactomePathways.txt` 1,596,703 bytes、ETag `587a5eb…`、SHA-256 与行数已固定（全物种 23,652 行：人类 2,889 / 酵母 851）；关系文件 23,762 行。这些是**通路行数**，不是 reaction/event 数；完整文件与 SBML/BioPAX 仅本地保存 |
+| SGD phenotype | 无官方 release id；以 `Last-Modified` + SHA-256 为快照锚点 | **CC BY 4.0**（站点页脚 `rel="license"`） | 202,998 行；文件体无独立许可头，因此**每个发布版本都必须复核**许可；完整表 `local_only`，仓库只放合成行 |
+| SGD GO-Slim | 同上（HTTP archive 与 downloads 主机均为备选入口） | **CC BY 4.0**（站点级声明，逐版本复核） | 57,671 行；GO-Slim 映射只是功能注释辅助，**永不作为表型实验证据**，也不能提升到 E2 |
+| Cell Ontology (CL) | **v2026-11-13** 固定 OBO 资产（purl 仅作入口，不取可变 latest） | **CC BY 4.0** | 仅可投影稳定 ID/label/parent，不拷贝大本体；CL 尚无已审真菌/酵母细胞 term，因此试点超类使用 Cytoweave 内部 scope ID 并标记 `ontology_mapping=unresolved`，不伪造 accession |
+| Uberon | **v2026-11-05** 固定 OBO 资产 | **CC BY 3.0**（注意：不是 CC BY 4.0） | 仅用于人类解剖槽位；Uberon 组织/器官节点**不等于细胞类型**，不得据此推断 CL cell class |
+| Cell Line Ontology (CLO) | 无可固定版本（发布目标为可变 `master`） | CC BY 4.0（来自 OBO Foundry registry 元数据） | 2026-12-11 发布资产 TLS 连接失败，版本/字节/SHA-256 均无法固定，因此 **CLO 术语投影保持阻塞**；只保留可核验的 registry 许可元数据 |
 
 来源许可参考：
 
 - 10x Genomics 数据集使用条款：<https://www.10xgenomics.com/datasets>
 - EBI Terms of Use：<https://www.ebi.ac.uk/about/terms-of-use>
 - Reactome License Agreement：<https://reactome.org/license>
+- SGD downloads（站点级 CC BY 4.0 许可声明）：<https://www.yeastgenome.org/downloads>
+- OBO Foundry 本体登记（CL/Uberon/CLO 许可与版本元数据）：<https://obofoundry.org/>
+- Cell Ontology：<https://obophenotype.github.io/cell-ontology/>；Uberon：<http://uberon.org>；CLO：<https://github.com/CLO-Ontology/CLO>
 - Rhea license disclaimer：<https://www.rhea-db.org/help/license-disclaimer>
 - UniProt license：<https://www.uniprot.org/help/license>
 - ChEBI license：<https://www.ebi.ac.uk/chebi/aboutChebiForward.do>
@@ -65,7 +82,7 @@ PYTHONPATH=src python tools/verify/verify_real_data_snapshots.py
 - 唯一动力学识别、反应通量或个体轨迹；
 - 跨生物学上下文的联合观测。
 
-跨生物学上下文（人 PBMC、人 HeLa、**Anopheles gambiae 按蚊胚胎**）的联合会被 `E-CONTEXT-001` 拒绝。 Stage K 的真实 EV2（PRIDE PXD062515）为公开发表数据（CC0/CC BY），完整表与实测产物因体积与仓库策略留在仓外 `local_only` 目录；真实准入在发行版未运行逐输入线性证据与预注册时保持 `NO_GO`，不产生绝对浓度/速率或因果结论。具体断言见 [数据语义边界](design/data-boundaries.md) 与 [Stage E 真实组学演示](design/stage-e-real-omics-demo.md)。
+跨生物学上下文（人 PBMC、人 HeLa、**Anopheles gambiae 按蚊胚胎**）的联合会被 `E-CONTEXT-001` 拒绝。 Stage K 的真实 EV2（PRIDE PXD062515）为公开发表数据（CC0/CC BY），完整表与实测产物因体积与仓库策略留在仓外 `local_only` 目录；真实准入在发行版未运行逐输入线性证据与预注册时保持 `NO_GO`，不产生绝对浓度/速率或因果结论。 Stage L 的 SQLite 目录、细胞上下文与 E0–E2 证据索引只用于发现、解释与审查：仓库内条目全部来自**自制合成夹具**（CC0 1.0），真实 Reactome 98 / SGD / CL / Uberon / CLO 完整数据保持 `local_only`，`fit`/`identify`/`execute` 与 E3/G4 声明继续关闭。具体断言见 [数据语义边界](design/data-boundaries.md)、[Stage E 真实组学演示](design/stage-e-real-omics-demo.md) 与 [Stage L 设计](design/stage-l-pathway-catalog-and-cell-superclasses.md)。
 
 物种来源必须显式区分：上述 PLOS Biology 代谢组夹具属于 **Anopheles gambiae（按蚊，taxon 7165）**；`rhea_dme_metabolite_pathways/` 中的 Rhea 反应结构与 UniProt 果蝇酶记录属于 ***Drosophila melanogaster*（taxon 7227）**，是独立的结构/证据来源，不是按蚊实验证据，也不构成同物种验证。跨物种绑定按 `E-CONTEXT-001` 拒绝，仅保留观测层分析。
 

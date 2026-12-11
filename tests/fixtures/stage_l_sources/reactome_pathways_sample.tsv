@@ -1,0 +1,8 @@
+# SYNTHETIC FIXTURE: self-authored by Cytoweave; not derived from Reactome, SGD,
+# Cell Ontology, Uberon, CLO or any other real release. CC0-1.0. Never use as real data.
+# columns: stable_id<TAB>name<TAB>species
+R-SYN-9001	Synthetic pathway alpha	Homo sapiens
+R-SYN-9002	Synthetic pathway beta	Homo sapiens
+R-SYN-9003	Synthetic pathway gamma	Saccharomyces cerevisiae
+R-SYN-9004	Synthetic pathway delta	Saccharomyces cerevisiae
+R-SYN-9005	Synthetic pathway epsilon	Saccharomyces cerevisiae

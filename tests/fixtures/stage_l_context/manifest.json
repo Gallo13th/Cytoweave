@@ -1,0 +1,82 @@
+{
+  "claims": {
+    "database_used": false,
+    "executable": false,
+    "large_ontology_dump": false,
+    "network_used": false,
+    "real_ontology_export": false,
+    "synthetic": true
+  },
+  "counts": {
+    "by_ontology": {
+      "CL": 3,
+      "CLO": 2,
+      "UBERON": 2,
+      "cytoweave_scope": 3
+    },
+    "parent_edges": 3,
+    "terms": 10
+  },
+  "created_at": "2026-12-11",
+  "data_provenance": "self_authored_synthetic",
+  "description": "Self-authored synthetic Stage L-3 ontology projection for offline cell-context validation; no real ontology release bytes.",
+  "files": [
+    {
+      "bytes": 1715,
+      "path": "README.md",
+      "role": "documentation",
+      "schema": null,
+      "sha256": "1d7a63ca00b45ae1d3c0729080c2c599c8c7b892c62c33057c918aa8bbeb4391"
+    },
+    {
+      "bytes": 1844,
+      "path": "terms.json",
+      "role": "ontology_terms",
+      "schema": "cytoweave.stage_l.ontology_terms/v1",
+      "sha256": "419992d480c0df8aace5dab23f268b727896737c7d7951e9248dbe67af745c01"
+    }
+  ],
+  "fixture_id": "stage_l_cell_context_ontology",
+  "fixture_license": "CC0-1.0",
+  "fixture_version": "1.0.0",
+  "ontologies": [
+    {
+      "attribution": "Self-authored synthetic Stage L projection; no Cell Ontology release bytes.",
+      "license_id": "CC0-1.0",
+      "ontology": "CL",
+      "provenance": "synthetic_fixture",
+      "term_count": 3,
+      "terms_sha256": "0e9983603b5a0f5348c7ef5eec3e291ad6049253759712fa03398b0784004c04",
+      "version": "cytoweave-synthetic-cl/1.0"
+    },
+    {
+      "attribution": "Self-authored synthetic Stage L projection; no Cell Line Ontology release bytes.",
+      "license_id": "CC0-1.0",
+      "ontology": "CLO",
+      "provenance": "synthetic_fixture",
+      "term_count": 2,
+      "terms_sha256": "aeaf83d649aea4a06d451975ea97e40f4dcd98297685c95f5d9fa91a4b40b521",
+      "version": "cytoweave-synthetic-clo/1.0"
+    },
+    {
+      "attribution": "Self-authored synthetic Stage L projection; no Uberon release bytes.",
+      "license_id": "CC0-1.0",
+      "ontology": "UBERON",
+      "provenance": "synthetic_fixture",
+      "term_count": 2,
+      "terms_sha256": "308c2a4c2fd719ddf2ebd5f50cbd2ec999cd20d6cd3e87c3286d10944575fc32",
+      "version": "cytoweave-synthetic-uberon/1.0"
+    },
+    {
+      "attribution": "Internally named Cytoweave scope ids; not an ontology release.",
+      "license_id": "CC0-1.0",
+      "ontology": "cytoweave_scope",
+      "provenance": "synthetic_fixture",
+      "term_count": 3,
+      "terms_sha256": "28c304587e16642079010023d6326bde1dd859f92c4757b79fb3a13b64426148",
+      "version": "cytoweave-internal-scope/1"
+    }
+  ],
+  "real_ontology_export": false,
+  "schema": "cytoweave.stage_l.ontology_fixture/v1"
+}

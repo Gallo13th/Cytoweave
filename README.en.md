@@ -74,6 +74,7 @@ Start at [`docs/index.md`](docs/index.md). The authoritative design documents ar
 | [Stage I mechanism discovery, data admission and active design](docs/design/stage-i-discovery-and-data-admission.md) ([implementation note](docs/design/stage-i-implementation.md)) | Synthetic hidden-feedback benchmark, M0–M3 candidate discovery, G3 profile/local identifiability, real-data G4 `NO_GO`, and simulation-only active design |
 | [Stage J measured time series, mechanism recovery and data admission](docs/design/stage-j-real-data-recovery.md) ([implementation note](docs/design/stage-j-implementation.md)) | PXD003660 metadata desk review `NO_GO`, J-2 normalization/admission gate, synthetic MCF-10A panel, J-4 candidate recovery/G3 and J-5 simulation-only design; real-data `fit`/`identify` closed |
 | [Stage K relative observation admission and mechanism discovery](docs/design/stage-k-relative-data-discovery.md) ([implementation note](docs/design/stage-k-implementation.md)) | PXD062515 synthetic relative rebuild, K-2 `CALIBRATION=RELATIVE_ONLY` relative admission `GO`/`NO_GO`, K-3 E05 training-view masking, K-4 synthetic equivalence-class recovery and directed + signed edge scoring; real EV2 stays `local_only` and `NO_GO`, absolute claims closed |
+| [Stage L pathway catalog and cell superclasses](docs/design/stage-l-pathway-catalog-and-cell-superclasses.md) ([implementation note](docs/design/stage-l-implementation.md)) | Offline SQLite structure catalog (Reactome 98, taxa 9606/4932 only), SGD E0–E2 evidence index, `CellContextSpec` with superclass retrieval, human schema skeleton and machine-readable refusals, and the H/I/K pure-data seam (`NO_GO`); only `catalog_query_ready` may open, `fit`/`identify`/`execute` and real-data reads stay closed |
 | [Textbook mathematics (Ch. 1–3)](docs/reference/textbook-math-ch01-03.md), [(Ch. 4–6 and appendices)](docs/reference/textbook-math-ch04-06-appendix.md) | Derived mathematical skeleton of the reference textbook (not a verbatim transcription) |
 | [Data sources and licenses](docs/data-sources.md) | Fixture provenance, licenses, reproduction, and data-ingestion order |
 | [Roadmap and capability status](docs/roadmap.md) | Current capabilities, closed gates, the G4 decision gate, and next directions |
@@ -86,7 +87,7 @@ Start at [`docs/index.md`](docs/index.md). The authoritative design documents ar
 |---|---|
 | `src/cytoweave/` | Sole implementation: specifications, reaction mathematics, backends, constraints, observations, inference, Stage E/F, and real-omics adapters |
 | `tests/` | 1000+ unit/property/regression tests and deterministic real-data fixtures |
-| `notebooks/` | 21 executable examples with saved outputs |
+| `notebooks/` | 22 executable examples with saved outputs |
 | `docs/` | Design documents, textbook mathematics, audit records, and release and data documentation |
 | `tools/` | Data pipeline, notebook builder, and verification scripts |
 | `LICENSES/` | License texts for documentation and third-party material |
@@ -118,6 +119,7 @@ New code should use `import cytoweave as cw`. The full module map is in the [arc
 | J | [Measured time series and mechanism recovery](notebooks/stage_j_real_data_recovery.ipynb) | PXD003660 metadata desk-review NO_GO, synthetic MCF-10A panel, J-4 candidate recovery / gamma profile, J-5 simulation-only EIG ranking, J-2 synthetic admission GO/NO_GO, and closed real `fit`/`identify` |
 | K | [Relative observation admission and mechanism discovery](notebooks/stage_k_relative_discovery.ipynb) | Synthetic K-1 relative rebuild, K-2 relative admission GO/NO_GO with a closed numeric entry, K-3 E05 training-view masking, K-4 synthetic equivalence-class recovery/controls/scorecard, and the real-EV2 local-only and exploratory-diagnostic boundary |
 | K | [PXD062515 real-data validation](notebooks/stage_k_real_data_validation.ipynb) | Real HeLa EGF pY data: train rep1–4 → held-out rep5–6, 15 min, and independent FeIMAC enrichment; replicate/time/cross-batch prediction metrics, temporal-program figures, and known EGFR→ERK mechanism retrospective with explicit relative-claim boundaries |
+| L | [Offline catalog and cell-context queries](notebooks/stage_l_catalog_demo.ipynb) | SQLite integrity/query counts, yeast E2/E1/E0 candidates, human schema skeleton and refusals, superclass expansion flag, explanation/conflict, H/I/K seam with `NO_GO` and closed readiness on synthetic fixtures; records offline full-build L-2/L-4 aggregates without querying real data |
 
 ## Toolchain
 
@@ -136,6 +138,8 @@ Scripts in `tools/` provide reproducible development workflows and are not runti
 | [`tools/data/stage_k_rebuild.py`](tools/data/stage_k_rebuild.py) | Stage K-1 relative rebuild CLI: offline synthetic fixture byte check (`--check --synthetic`) and read-only authorized local-EV2 ingestion with digest verification |
 | [`tools/verify/verify_stage_k_recovery.py`](tools/verify/verify_stage_k_recovery.py) | Verify Stage K-4 synthetic recovery/refusal/equivalence-class/scorecard/digest replay, the closed numeric entry, and the offline boundary |
 | [`tools/verify/verify_stage_k_demo.py`](tools/verify/verify_stage_k_demo.py) | Re-run the whole Stage K K-1→K-4 chain offline (synthetic rebuild, relative admission GO/NO_GO, E05 masking, synthetic equivalence-class recovery/scorecard), emit JSON+Markdown, and check boundaries and replay |
+| [`tools/data/stage_l_sources.py`](tools/data/stage_l_sources.py) | Stage L-1 source-lock CLI: offline `--check --offline --fixture` metadata/byte/digest validation; `--probe`/`--download` are explicit opt-ins that only write outside the repository |
+| [`tools/verify/verify_stage_l_catalog.py`](tools/verify/verify_stage_l_catalog.py) | Stage L-6 offline integration verifier: replays the whole L-1→L-5 fixture chain, catalog integrity and query counts, context/evidence/query expectations, closed gates and the `NO_GO` boundary |
 | [`tools/verify/check_docs_links.py`](tools/verify/check_docs_links.py) | Validate relative documentation links, anchors, and stale path references |
 | [`tools/build_notebooks.py`](tools/build_notebooks.py) | Rebuild or validate executable notebooks (`--check` validates without clearing outputs) |
 | [`tools/verify/verify_install.py`](tools/verify/verify_install.py) | Import from an isolated install target and run an ODE simulation smoke test |
@@ -185,6 +189,11 @@ PYTHONPATH=src python tools/data/stage_k_rebuild.py --check --synthetic
 PYTHONPATH=src python -m unittest discover -s tests -p 'test_stage_k_*.py'
 PYTHONPATH=src python tools/verify/verify_stage_k_recovery.py --synthetic-smoke
 PYTHONPATH=src python tools/verify/verify_stage_k_demo.py --offline --check-no-go --synthetic-smoke --json /tmp/stage-k-demo.json --markdown /tmp/stage-k-demo.md
+
+# Stage L: source lock, catalog/context/evidence/query fixtures, and the L-6 integration verifier (all offline)
+python tools/data/stage_l_sources.py --check --offline --fixture
+PYTHONPATH=src python -m unittest discover -s tests -p 'test_stage_l_*.py'
+PYTHONPATH=src python tools/verify/verify_stage_l_catalog.py --offline --fixture --json /tmp/stage-l-verify.json --markdown /tmp/stage-l-verify.md
 ```
 
 GitHub Actions runs the same checks on Python 3.11 / 3.12 / 3.13, builds a wheel to validate package metadata, and runs the install smoke test from outside the repository. The audit reference environment is **Python 3.12.2, NumPy 1.26.4, SciPy 1.15.3**; it reproduces the audit conclusions without replacing the cross-version CI matrix.
@@ -216,6 +225,7 @@ The pipeline safely unpacks only declared 10x archive members, rebuilds fixtures
 - The Stage H human HK→GPI→PFK reaction structure comes from a fixed Reactome release 98 snapshot (CC0 1.0), while every executable parameter is a project-**declared synthetic** demonstration value — not a measurement, fit, or database kinetics. `simulate_ready` holds only for that declared overlay, `fit_ready` / `identify_ready` stay closed, and G4 remains `NO_GO`. The slice ends at an explicit F16BP boundary; it excludes PK, aldolase, the intermediate span, and NAD(H), and it claims neither complete glycolysis nor total-carbon conservation.
 - Stage I mechanism recovery, identifiability and active-design results are all **self-authored synthetic-benchmark or simulation** output, not real-data fitting, real mechanism recovery, or causal claims. Real-data admission stays `NO_GO`; PXD003660 is only a priority re-review candidate (missing an external quantitative anchor covering the target analytes, a pre-registration, and other required evidence), and the active design is used for simulation ranking only — it connects no device and executes no experiment.
 - Stage K relative admission, hidden-edge masking and synthetic retrospective discovery are likewise **self-authored synthetic fixtures and benchmarks only**: the K-1 synthetic fixture (CC0) rebuilds byte-for-byte, the K-2 relative `GO` holds only for synthetic evidence, and the K-4 E05 edge is `RECOVERED` only as the declared equivalence class `{K-M2, K-M7.MEK, K-M7.TERM}` without identifying the exact molecular node. The full real EV2 intensity table, raw spectra and measured fit products (PRIDE PXD062515; dataset CC0 1.0, article CC BY 4.0) remain `local_only` and are not committed; without authorized local bytes, per-input linearity evidence and a pre-registration, real admission stays `NO_GO` (`g4_evaluated=false`), `fit_ready`/`identify_ready` stay `false`, and the exploratory route is only a declared-reference response-scale diagnostic — never a `GO`, an absolute calibration, or a causal claim.
+- Stage L catalogs, cell contexts and evidence-grade queries are for **discovery, explanation and review only**: the committed catalog rows are **self-authored synthetic fixtures** (CC0 1.0), while the full Reactome 98 / SGD / CL / Uberon / CLO releases stay `local_only` and are never committed. The recorded full-build scale (3,740 pathways, 26,905 entities, 219,263 graded E0–E2 evidence rows) is not an online query result of any notebook or CI job. Only `catalog_query_ready` may become true; `overlay_ready` / `g4_ready` / `fit_ready` / `identify_ready` / `execute_ready` stay `false`, and the H/I/K seam stays `NO_GO`. E2 means a traceable SGD phenotype observation, never pathway activation, kinetics or a causal conclusion; catalog rows carry no rates, parameters or executable model.
 
 ## Citation and license
 

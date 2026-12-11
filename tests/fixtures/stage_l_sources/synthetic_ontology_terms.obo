@@ -1,0 +1,16 @@
+format-version: 1.2
+ontology: synthetic_stage_l_terms
+data-version: synthetic-v1
+date: 11:12:2026 00:00
+# SYNTHETIC FIXTURE: self-authored by Cytoweave; not derived from Reactome, SGD,
+# Cell Ontology, Uberon, CLO or any other real release. CC0-1.0. Never use as real data.
+
+[Term]
+id: SYN:0000001
+name: synthetic cell class
+is_a: SYN:0000000
+
+[Term]
+id: SYN:0000002
+name: synthetic cell line
+is_a: SYN:0000000

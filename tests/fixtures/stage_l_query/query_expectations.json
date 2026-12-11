@@ -1,0 +1,464 @@
+{
+  "created_at": "2026-12-11",
+  "dependencies": {
+    "catalog": {
+      "content_digest": "7c779ee6d70672f0eca669aaff7cd8d808ff79e8746c50271bcfc3a705d30c00",
+      "database_filename": "catalog.sqlite",
+      "database_sha256": "eca4b3626e6e1d882cf35102f0ffeb69b2776c5fd3584440b683fa54901b5de3",
+      "fixture_id": "stage_l_catalog_synthetic",
+      "fixture_version": "1.0.0",
+      "reactome_release": "fixture-reactome-98"
+    },
+    "ontology": {
+      "fixture_id": "stage_l_cell_context_ontology",
+      "fixture_version": "1.0.0",
+      "registry_digest": "6eb2b6836925824aa5bbc0a6f8d6778a86beade36b94632955c25fb1b8a7a63d",
+      "term_count": 10
+    }
+  },
+  "expectations": {
+    "admission": {
+      "blockers": [
+        "evidence_not_admitted",
+        "g4_not_performed",
+        "numeric_entry_closed",
+        "overlay_incomplete"
+      ],
+      "decision": "NO_GO",
+      "digest": "8acf82e2e2cdc8116e1deb9be6347c34888515dd2fd06016f03a85f41fb9ad9c",
+      "g4_status": "not_performed",
+      "readiness": {
+        "catalog_query_ready": false,
+        "execute_ready": false,
+        "fit_ready": false,
+        "g4_ready": false,
+        "identify_ready": false,
+        "overlay_ready": false
+      }
+    },
+    "closed_readiness": {
+      "catalog_query_ready": false,
+      "execute_ready": false,
+      "fit_ready": false,
+      "g4_ready": false,
+      "identify_ready": false,
+      "overlay_ready": false
+    },
+    "cross_species": {
+      "candidate_ids": [],
+      "candidates": [],
+      "context_missing": [],
+      "context_status": "refused",
+      "digest": "3f752abd949702e2662c1bfd64725f9da529347726642a2b5aafe744a4e2a67f",
+      "expanded_cell_class_ids": [],
+      "matched_via_superclass": false,
+      "readiness": {
+        "catalog_query_ready": false,
+        "execute_ready": false,
+        "fit_ready": false,
+        "g4_ready": false,
+        "identify_ready": false,
+        "overlay_ready": false
+      },
+      "refusal_reasons": [
+        "CROSS_SPECIES_CONTEXT"
+      ],
+      "taxon_id": 4932
+    },
+    "explanation": {
+      "conflicts": [
+        "E-SYN-4"
+      ],
+      "digest": "7cdf3b038f7cd415db60275f76876a5ef35ab3018039fab0cd8967c8d6613584",
+      "evidence_ids": [
+        "E-SYN-1",
+        "E-SYN-3",
+        "E-SYN-4"
+      ],
+      "evidence_statuses": {
+        "E-SYN-1": "accepted",
+        "E-SYN-3": "rejected",
+        "E-SYN-4": "conflicted"
+      },
+      "grade": "E1",
+      "hierarchy_path": [
+        "R-SYN-2001",
+        "R-SYN-2002"
+      ],
+      "license_status": "verified",
+      "mapping_methods": [
+        "gene_entity_membership"
+      ],
+      "no_fabricated_evidence": true,
+      "pathway_id": "R-SYN-2002"
+    },
+    "human": {
+      "candidate_ids": [
+        "R-SYN-1001",
+        "R-SYN-1002",
+        "R-SYN-1003",
+        "R-SYN-1004"
+      ],
+      "candidates": [
+        {
+          "conflicts": [],
+          "evidence": [],
+          "grade": "E0",
+          "matched_via_superclass": false,
+          "missing": [
+            "evidence_scope_catalog_only",
+            "human_bulk_evidence_not_admitted",
+            "human_evidence_missing",
+            "reactome_event_structure_unverified",
+            "sgd_evidence_not_admitted"
+          ],
+          "pathway_id": "R-SYN-1001"
+        },
+        {
+          "conflicts": [],
+          "evidence": [],
+          "grade": "E0",
+          "matched_via_superclass": false,
+          "missing": [
+            "evidence_scope_catalog_only",
+            "human_bulk_evidence_not_admitted",
+            "human_evidence_missing",
+            "sgd_evidence_not_admitted"
+          ],
+          "pathway_id": "R-SYN-1002"
+        },
+        {
+          "conflicts": [],
+          "evidence": [],
+          "grade": "E0",
+          "matched_via_superclass": false,
+          "missing": [
+            "evidence_scope_catalog_only",
+            "human_bulk_evidence_not_admitted",
+            "human_evidence_missing",
+            "sgd_evidence_not_admitted"
+          ],
+          "pathway_id": "R-SYN-1003"
+        },
+        {
+          "conflicts": [],
+          "evidence": [],
+          "grade": "E0",
+          "matched_via_superclass": false,
+          "missing": [
+            "evidence_scope_catalog_only",
+            "human_bulk_evidence_not_admitted",
+            "human_evidence_missing",
+            "reactome_entity_structure_unverified",
+            "reactome_event_structure_unverified",
+            "sgd_evidence_not_admitted"
+          ],
+          "pathway_id": "R-SYN-1004"
+        }
+      ],
+      "context_missing": [],
+      "context_status": "valid",
+      "digest": "beba2e49080b2a9a0c0f532acc0035df64d5acfcc8757894401dbea0ac1e0239",
+      "expanded_cell_class_ids": [],
+      "matched_via_superclass": false,
+      "readiness": {
+        "catalog_query_ready": true,
+        "execute_ready": false,
+        "fit_ready": false,
+        "g4_ready": false,
+        "identify_ready": false,
+        "overlay_ready": false
+      },
+      "refusal_reasons": [],
+      "taxon_id": 9606
+    },
+    "human_evidence": {
+      "candidate_ids": [],
+      "candidates": [],
+      "context_missing": [],
+      "context_status": "refused",
+      "digest": "a77b1f0b52463b2354829be04f116d1c548bd814815070620d31904bebeac247",
+      "expanded_cell_class_ids": [],
+      "matched_via_superclass": false,
+      "readiness": {
+        "catalog_query_ready": false,
+        "execute_ready": false,
+        "fit_ready": false,
+        "g4_ready": false,
+        "identify_ready": false,
+        "overlay_ready": false
+      },
+      "refusal_reasons": [
+        "HUMAN_EVIDENCE_UNSUPPORTED"
+      ],
+      "taxon_id": 9606
+    },
+    "human_schema": {
+      "candidate_ids": [],
+      "candidates": [],
+      "context_missing": [
+        "specific_cl_cell_class_required"
+      ],
+      "context_status": "schema_only",
+      "digest": "f48b47a785edeb2ba3af452f824b21c14847fc6680528120c39d8d6b97c3e7e5",
+      "expanded_cell_class_ids": [],
+      "matched_via_superclass": false,
+      "readiness": {
+        "catalog_query_ready": false,
+        "execute_ready": false,
+        "fit_ready": false,
+        "g4_ready": false,
+        "identify_ready": false,
+        "overlay_ready": false
+      },
+      "refusal_reasons": [],
+      "taxon_id": 9606
+    },
+    "overlay": {
+      "blockers": [
+        "context_missing",
+        "direction_missing",
+        "g4_not_performed",
+        "overlay_not_authored",
+        "parameters_missing"
+      ],
+      "complete": false,
+      "digest": "a6532ca4ee149aa5579af3e1c5815b415bb828521c6a03fbdc9765495b844c84",
+      "missing": [
+        "context",
+        "direction",
+        "parameters"
+      ],
+      "overlay_ready": false,
+      "readiness": {
+        "catalog_query_ready": false,
+        "execute_ready": false,
+        "fit_ready": false,
+        "g4_ready": false,
+        "identify_ready": false,
+        "overlay_ready": false
+      }
+    },
+    "readiness": {
+      "catalog_query_ready": true,
+      "execute_ready": false,
+      "fit_ready": false,
+      "g4_ready": false,
+      "identify_ready": false,
+      "overlay_ready": false
+    },
+    "structural": {
+      "ancestor_ids": [
+        "R-SYN-2001"
+      ],
+      "compartment_ids": [
+        "R-SYN-C-2"
+      ],
+      "digest": "6e0cbd197a6d14ba1278fff721aa79fc5737104674c96fb205f0a00849bf57b0",
+      "entity_ids": [
+        "NCBI:10002",
+        "UniProt:P0SYN003"
+      ],
+      "event_ids": [
+        "R-SYN-4003"
+      ],
+      "executable": false,
+      "pathway_id": "R-SYN-2002",
+      "readiness": {
+        "catalog_query_ready": true,
+        "execute_ready": false,
+        "fit_ready": false,
+        "g4_ready": false,
+        "identify_ready": false,
+        "overlay_ready": false
+      },
+      "structure_only": true
+    },
+    "yeast": {
+      "candidate_ids": [
+        "R-SYN-2001",
+        "R-SYN-2002",
+        "R-SYN-2003"
+      ],
+      "candidates": [
+        {
+          "conflicts": [],
+          "evidence": [
+            "E-SYN-2"
+          ],
+          "grade": "E2",
+          "matched_via_superclass": false,
+          "missing": [
+            "reactome_event_structure_unverified"
+          ],
+          "pathway_id": "R-SYN-2001"
+        },
+        {
+          "conflicts": [
+            "E-SYN-4"
+          ],
+          "evidence": [
+            "E-SYN-1"
+          ],
+          "grade": "E1",
+          "matched_via_superclass": false,
+          "missing": [],
+          "pathway_id": "R-SYN-2002"
+        },
+        {
+          "conflicts": [],
+          "evidence": [],
+          "grade": "E0",
+          "matched_via_superclass": false,
+          "missing": [
+            "reactome_event_structure_unverified",
+            "sgd_evidence_not_admitted"
+          ],
+          "pathway_id": "R-SYN-2003"
+        }
+      ],
+      "context_missing": [],
+      "context_status": "valid",
+      "digest": "e58c3e34d0c6593ae473f0b1d27a7866fc6869e3ef0a62235c98c51877fe8830",
+      "expanded_cell_class_ids": [],
+      "matched_via_superclass": false,
+      "readiness": {
+        "catalog_query_ready": true,
+        "execute_ready": false,
+        "fit_ready": false,
+        "g4_ready": false,
+        "identify_ready": false,
+        "overlay_ready": false
+      },
+      "refusal_reasons": [],
+      "taxon_id": 4932
+    },
+    "yeast_catalog_only": {
+      "candidate_ids": [
+        "R-SYN-2001",
+        "R-SYN-2002",
+        "R-SYN-2003"
+      ],
+      "candidates": [
+        {
+          "conflicts": [],
+          "evidence": [],
+          "grade": "E0",
+          "matched_via_superclass": false,
+          "missing": [
+            "evidence_scope_catalog_only",
+            "reactome_event_structure_unverified",
+            "sgd_evidence_not_admitted"
+          ],
+          "pathway_id": "R-SYN-2001"
+        },
+        {
+          "conflicts": [],
+          "evidence": [],
+          "grade": "E0",
+          "matched_via_superclass": false,
+          "missing": [
+            "evidence_scope_catalog_only",
+            "sgd_evidence_not_admitted"
+          ],
+          "pathway_id": "R-SYN-2002"
+        },
+        {
+          "conflicts": [],
+          "evidence": [],
+          "grade": "E0",
+          "matched_via_superclass": false,
+          "missing": [
+            "evidence_scope_catalog_only",
+            "reactome_event_structure_unverified",
+            "sgd_evidence_not_admitted"
+          ],
+          "pathway_id": "R-SYN-2003"
+        }
+      ],
+      "context_missing": [],
+      "context_status": "valid",
+      "digest": "b9dfc5b28aee89ed9b9e1d4d10818b770d847e9a88b39a5982913bb610692079",
+      "expanded_cell_class_ids": [],
+      "matched_via_superclass": false,
+      "readiness": {
+        "catalog_query_ready": true,
+        "execute_ready": false,
+        "fit_ready": false,
+        "g4_ready": false,
+        "identify_ready": false,
+        "overlay_ready": false
+      },
+      "refusal_reasons": [],
+      "taxon_id": 4932
+    },
+    "yeast_superclass": {
+      "candidate_ids": [
+        "R-SYN-2001",
+        "R-SYN-2002",
+        "R-SYN-2003"
+      ],
+      "candidates": [
+        {
+          "conflicts": [],
+          "evidence": [
+            "E-SYN-2"
+          ],
+          "grade": "E2",
+          "matched_via_superclass": true,
+          "missing": [
+            "reactome_event_structure_unverified"
+          ],
+          "pathway_id": "R-SYN-2001"
+        },
+        {
+          "conflicts": [
+            "E-SYN-4"
+          ],
+          "evidence": [
+            "E-SYN-1"
+          ],
+          "grade": "E1",
+          "matched_via_superclass": true,
+          "missing": [],
+          "pathway_id": "R-SYN-2002"
+        },
+        {
+          "conflicts": [],
+          "evidence": [],
+          "grade": "E0",
+          "matched_via_superclass": true,
+          "missing": [
+            "reactome_event_structure_unverified",
+            "sgd_evidence_not_admitted"
+          ],
+          "pathway_id": "R-SYN-2003"
+        }
+      ],
+      "context_missing": [],
+      "context_status": "valid",
+      "digest": "f4b90dece28584229e7da80a93eb0a6d82b594d0665bccd27364de8b05250476",
+      "expanded_cell_class_ids": [
+        "CYTOWEAVE:yeast_cell"
+      ],
+      "matched_via_superclass": true,
+      "readiness": {
+        "catalog_query_ready": true,
+        "execute_ready": false,
+        "fit_ready": false,
+        "g4_ready": false,
+        "identify_ready": false,
+        "overlay_ready": false
+      },
+      "refusal_reasons": [],
+      "taxon_id": 4932
+    }
+  },
+  "fixture_id": "stage_l_query_synthetic",
+  "fixture_version": "1.0.0",
+  "license": "CC0-1.0",
+  "network_used": false,
+  "no_real_data": true,
+  "schema": "cytoweave.stage_l.query_fixture/v1",
+  "synthetic": true
+}

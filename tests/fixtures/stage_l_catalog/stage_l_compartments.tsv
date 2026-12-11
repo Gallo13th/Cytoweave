@@ -1,0 +1,4 @@
+# SYNTHETIC FIXTURE: self-authored by Cytoweave; CC0-1.0; never use as real data.
+# columns: stable_id<TAB>name<TAB>go_id
+R-SYN-C-1	Synthetic compartment C1	SYNTHETIC:GO:1
+R-SYN-C-2	Synthetic compartment C2	

@@ -1,0 +1,4 @@
+# SYNTHETIC FIXTURE: self-authored by Cytoweave; CC0-1.0; never use as real data.
+# columns: context_id<TAB>ontology<TAB>term_id<TAB>scope<TAB>mapping_status
+ctx-syn-human	CL	CL:9999001	schema_skeleton	resolved
+ctx-syn-yeast	cytoweave_scope	CYTOWEAVE:synthetic_cell	synthetic_scope	unresolved

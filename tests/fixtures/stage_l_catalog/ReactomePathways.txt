@@ -1,0 +1,11 @@
+# SYNTHETIC FIXTURE: self-authored by Cytoweave; CC0-1.0; never use as real data.
+# columns: stable_id<TAB>name<TAB>species
+R-SYN-1001	Synthetic human pathway root A	Homo sapiens
+R-SYN-1002	Synthetic human pathway child A1	Homo sapiens
+R-SYN-1003	Synthetic human pathway child A2	Homo sapiens
+R-SYN-1004	Synthetic human pathway leaf A1a	Homo sapiens
+R-SYN-2001	Synthetic yeast pathway root B	Saccharomyces cerevisiae
+R-SYN-2002	Synthetic yeast pathway child B1	Saccharomyces cerevisiae
+R-SYN-2003	Synthetic yeast pathway child B2	Saccharomyces cerevisiae
+R-SYN-9001	Synthetic out-of-scope pathway	Drosophila melanogaster
+R-SYN-9002	Synthetic out-of-scope pathway 2	Mus musculus

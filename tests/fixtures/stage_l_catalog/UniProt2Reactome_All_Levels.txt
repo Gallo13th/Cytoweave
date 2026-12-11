@@ -1,0 +1,10 @@
+# SYNTHETIC FIXTURE: self-authored by Cytoweave; CC0-1.0; never use as real data.
+# columns: uniprot_id<TAB>pathway_stable_id<TAB>url<TAB>pathway_name<TAB>evidence_code<TAB>species
+P0SYN001	R-SYN-1002	https://example.invalid/PathwayBrowser/#/R-SYN-1002	Synthetic human pathway child A1	TAS	Homo sapiens
+P0SYN001	R-SYN-1002	https://example.invalid/PathwayBrowser/#/R-SYN-1002	Synthetic human pathway child A1	IEA	Homo sapiens
+P0SYN001	R-SYN-1001	https://example.invalid/PathwayBrowser/#/R-SYN-1001	Synthetic human pathway root A	IEA	Homo sapiens
+P0SYN002	R-SYN-1003	https://example.invalid/PathwayBrowser/#/R-SYN-1003	Synthetic human pathway child A2	IEA	Homo sapiens
+P0SYN003	R-SYN-2002	https://example.invalid/PathwayBrowser/#/R-SYN-2002	Synthetic yeast pathway child B1	TAS	Saccharomyces cerevisiae
+P0SYN003	R-SYN-2001	https://example.invalid/PathwayBrowser/#/R-SYN-2001	Synthetic yeast pathway root B	IEA	Saccharomyces cerevisiae
+P0SYN004	R-SYN-3001	https://example.invalid/PathwayBrowser/#/R-SYN-3001	Synthetic missing pathway	IEA	Homo sapiens
+P0SYN005	R-SYN-9001	https://example.invalid/PathwayBrowser/#/R-SYN-9001	Synthetic out-of-scope pathway	IEA	Drosophila melanogaster
