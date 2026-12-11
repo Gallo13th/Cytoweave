@@ -1,0 +1,163 @@
+{
+  "attribution": "Self-authored deterministic synthetic Stage M-2 cell-line multi-omics fixture. No DepMap, CCLE or PRISM data bytes are included or redistributed; gene symbols and drug names are public nomenclature only.",
+  "content_digest": "832b02722d24c876d327b173061ab652a7fe488b5b4741a4ab272639a9ee194e",
+  "counts": {
+    "cell_lines": 24,
+    "claims": 7,
+    "claims_mapped": 6,
+    "claims_unmapped": 1,
+    "cn_cells": 480,
+    "cn_genes": 20,
+    "cn_missing": 17,
+    "cn_rows": 480,
+    "drug_response_missing": 10,
+    "drug_response_rows": 144,
+    "drugs": 6,
+    "genes_rna": 34,
+    "hotspot_genes": 9,
+    "hotspot_rows": 26,
+    "lineages": 7,
+    "mutation_rows": 32,
+    "non_hotspot_rows": 6,
+    "rna_cells": 816,
+    "rna_missing": 13,
+    "tissues": 6
+  },
+  "created_at": "2026-12-11",
+  "data_provenance": "self_authored_deterministic_synthetic",
+  "files": [
+    {
+      "bytes": 1196,
+      "columns": [
+        "model_id",
+        "name",
+        "tissue",
+        "lineage",
+        "ACH"
+      ],
+      "path": "cell_lines.tsv",
+      "role": "cell_line_manifest",
+      "rows": 24,
+      "schema": "cytoweave.stage_m.cell_lines/v1",
+      "sha256": "8355755146b4d9aa94532fb861a2773308bcfc9f08cb3f88ace5a349c0866f70"
+    },
+    {
+      "bytes": 7722,
+      "columns": [
+        "gene",
+        "MODEL-0001",
+        "MODEL-0002",
+        "MODEL-0003",
+        "MODEL-0004",
+        "MODEL-0005",
+        "MODEL-0006",
+        "MODEL-0007",
+        "MODEL-0008",
+        "MODEL-0009",
+        "MODEL-0010",
+        "MODEL-0011",
+        "MODEL-0012",
+        "MODEL-0013",
+        "MODEL-0014",
+        "MODEL-0015",
+        "MODEL-0016",
+        "MODEL-0017",
+        "MODEL-0018",
+        "MODEL-0019",
+        "MODEL-0020",
+        "MODEL-0021",
+        "MODEL-0022",
+        "MODEL-0023",
+        "MODEL-0024"
+      ],
+      "path": "rna.tsv",
+      "role": "rna_expression_matrix",
+      "rows": 34,
+      "schema": "cytoweave.stage_m.rna_expression/v1",
+      "sha256": "f51d6e4ef6e6de03d14a49c26a1179ad3d4191ddab2a47a624cd199dc332e1b8"
+    },
+    {
+      "bytes": 902,
+      "columns": [
+        "cell_line",
+        "gene",
+        "variant",
+        "hotspot"
+      ],
+      "path": "mutations.tsv",
+      "role": "mutation_table",
+      "rows": 32,
+      "schema": "cytoweave.stage_m.mutations/v1",
+      "sha256": "a96b919532463c5a6813dc4e8c0bc7172ee7e6678771ebb6fc018860c67a18ef"
+    },
+    {
+      "bytes": 9796,
+      "columns": [
+        "cell_line",
+        "gene",
+        "copy_number"
+      ],
+      "path": "cn.tsv",
+      "role": "copy_number_table",
+      "rows": 480,
+      "schema": "cytoweave.stage_m.copy_number/v1",
+      "sha256": "22fe9ccf4be2cb826bed160547cf8c2881ef63e6d6909afa8a5cf3014f3af74a"
+    },
+    {
+      "bytes": 8491,
+      "columns": [
+        "cell_line",
+        "drug",
+        "response_value",
+        "unit"
+      ],
+      "path": "drug_response.tsv",
+      "role": "drug_response_table",
+      "rows": 144,
+      "schema": "cytoweave.stage_m.drug_response/v1",
+      "sha256": "8844060dcc71e8d0cca2aace4ac5ec4bd662ab68dfdcb3373ecfc86ba5f55edd"
+    },
+    {
+      "bytes": 3696,
+      "columns": [
+        "schema",
+        "claims"
+      ],
+      "path": "claims.json",
+      "role": "preregistered_claims",
+      "rows": 7,
+      "schema": "cytoweave.stage_m.preregistered_claims/v1",
+      "sha256": "9784e6f91420c6f118d950572ebe9e809f17000435101da8429642200dad08bc"
+    },
+    {
+      "bytes": 1508,
+      "columns": [],
+      "path": "README.md",
+      "role": "documentation",
+      "rows": null,
+      "schema": null,
+      "sha256": "68f0b1a746ef79ba4f67cf643574f41a98229c6e2845638005579c527b92275c"
+    }
+  ],
+  "fixture_id": "stage_m_synthetic",
+  "fixture_version": "1.0.0",
+  "license": "CC0-1.0",
+  "license_uri": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "network_used": false,
+  "real_data": false,
+  "response": {
+    "absolute_ic50": false,
+    "direction": "lower_is_more_sensitive",
+    "scale": "relative_viability",
+    "unit": "log2_relative_viability_lfc"
+  },
+  "rppa_included": false,
+  "schema": "cytoweave.stage_m.synthetic_fixture/v1",
+  "semantics": {
+    "cn_unit": "gene_level_copy_number_call",
+    "missing_token": "NA",
+    "mutation_absence": "not_called_mutated",
+    "zero_fill": false
+  },
+  "source_kind": "synthetic"
+}

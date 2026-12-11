@@ -1,0 +1,15 @@
+# SYNTHETIC FIXTURE: self-authored by Cytoweave; not derived from DepMap, CCLE, PRISM or any
+# other real release. CC0-1.0. Never use as real data.
+# columns: synthetic_model_id<TAB>synthetic_compound_id<TAB>synthetic_relative_response
+SYN-CELL-1	SYN-DRUG-1	-0.85
+SYN-CELL-1	SYN-DRUG-2	0.10
+SYN-CELL-1	SYN-DRUG-3	0.42
+SYN-CELL-2	SYN-DRUG-1	-0.30
+SYN-CELL-2	SYN-DRUG-2	0.55
+SYN-CELL-2	SYN-DRUG-3	-1.10
+SYN-CELL-3	SYN-DRUG-1	0.25
+SYN-CELL-3	SYN-DRUG-2	-0.65
+SYN-CELL-3	SYN-DRUG-3	0.05
+SYN-CELL-4	SYN-DRUG-1	-0.40
+SYN-CELL-4	SYN-DRUG-2	0.80
+SYN-CELL-4	SYN-DRUG-3	-0.20

@@ -30,8 +30,10 @@ Cytoweave 是面向 AI 虚拟细胞（AIVC）的可组装、可审计数学约�
 | [Stage J：实测时间序列接入、机制恢复与数据准入](design/stage-j-real-data-recovery.md)（[实现说明](design/stage-j-implementation.md)） | PXD003660 元数据案头复审 `NO_GO`、规范化/准入闸门、合成 MCF-10A 面板、J-4 候选恢复/G3 与 J-5 仅仿真设计；真实数据 `fit`/`identify` 关闭 |
 | [Stage K：相对观测准入与机制发现](design/stage-k-relative-data-discovery.md)（[实现说明](design/stage-k-implementation.md)） | PXD062515 合成相对数据重建、K-2 `CALIBRATION=RELATIVE_ONLY` 相对准入 `GO`/`NO_GO`、K-3 E05 训练视图遮蔽、K-4 合成等价类恢复与有向带符号边评分；真实 EV2 保持 `local_only` 与 `NO_GO`，绝对主张关闭 |
 | [Stage L：通路目录与细胞超类](design/stage-l-pathway-catalog-and-cell-superclasses.md)（[实现说明](design/stage-l-implementation.md)） | 离线 SQLite 结构目录（Reactome 98，仅 9606/4932）、SGD E0–E2 证据索引、`CellContextSpec` 与超类检索、人类 schema 骨架与机器可读拒绝、H/I/K 纯数据接缝 `NO_GO`；仅 `catalog_query_ready` 可开，真实数据读取与 `fit`/`identify`/`execute` 关闭 |
+| [Stage M：细胞系多组学状态与药物响应回顾性检验](design/stage-m-cell-state-multiomics.md)（[实现说明](design/stage-m-implementation.md)） | DepMap Public 19Q4 v3 / PRISM Repurposing 19Q4 v4 合成夹具上的部分组学状态模型、按细胞系分组留出预测、四基线与五视图消融、七条预注册文献主张判定、负对照与部分数据恢复；真实全量矩阵 `local_only`、RPPA 排除，因果/绝对/临床主张关闭 |
 | [Stage K 真实数据验证 Notebook](../notebooks/stage_k_real_data_validation.ipynb) 与 [报告](reports/stage-k-pxd062515-validation.md) | 从 R2HaPpY rep1–4/1–5 min 预测 rep5–6、15 min 与独立 FeIMAC 批；重复留出 r=0.882、时间留出 r=0.773、跨批方向一致率 0.90–1.00；只支持相对时序程序与已知 EGFR→ERK 顺序，不声称绝对/因果 |
 | [Stage L 目录与上下文查询 Notebook](../notebooks/stage_l_catalog_demo.ipynb) | 合成夹具上的 SQLite 完整性/查询计数、酵母 E2/E1/E0 候选、人类 schema 与拒绝、超类扩展标志、解释/冲突、H/I/K `NO_GO` 与关闭就绪；记录离线全量 L-2/L-4 聚合规模但不在 Notebook 中查询真实数据 |
+| [Stage M 细胞状态与药物响应 Notebook](../notebooks/stage_m_cell_state.ipynb) | 合成夹具上的来源锁/预注册主张表、多组学视图与分组切分、留出预测/校准/消融与基线对照、七条文献主张判定、负对照与部分数据恢复；记录 DepMap/PRISM local-only 与未解析下载 URL 边界，因果/绝对主张关闭 |
 | [真实研究回顾性检验](reports/control-retrospective.md) | 固定对照数据、38 h 留出、重复列核对和不支持的解释 |
 | [PXD062515 真实数据验证报告](reports/stage-k-pxd062515-validation.md) | 使用的 HeLa EGF 相对 pY 数据、训练/重复/时间/独立富集批留出、预测指标、已验证与未验证的发现 |
 
@@ -63,7 +65,7 @@ Cytoweave 是面向 AI 虚拟细胞（AIVC）的可组装、可审计数学约�
 
 ## 可执行实例
 
-[`notebooks/`](../notebooks/) 收录 22 个已保存执行输出的实例，打开即可查看数值与图形。索引与内容说明见 [README](../README.md#可执行实例)。
+[`notebooks/`](../notebooks/) 收录 23 个已保存执行输出的实例，打开即可查看数值与图形。索引与内容说明见 [README](../README.md#可执行实例)。
 
 ## 规范约定
 

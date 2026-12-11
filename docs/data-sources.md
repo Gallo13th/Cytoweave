@@ -18,6 +18,7 @@
 | `kegg_like_cc0/` | 项目自写 synthetic KEGG-like fixture（不含真实 KEGG 数据） | CC0 1.0 | `tools/data/make_kegg_like_fixture.py` |
 | `stage_k_data/`、`stage_k_gate/`、`stage_k_network/` | **仅项目自写合成夹具**（不含真实强度字节）；真实参照为 PRIDE PXD062515（HeLa EGF 时间序列）的 Supplementary Dataset EV2 完整强度表；数据公开发表且许可允许使用，完整表因体积与仓库策略 **`local_only`、不入库**，使用时注明来源 | 合成夹具 CC0 1.0；真实 EV2 数据集 CC0 1.0，论文（Chang 等，*EMBO Journal* 2026）CC BY 4.0 | `tools/data/stage_k_rebuild.py`（合成 `--check --synthetic`；真实仅在授权本地路径 `--evidence` 下只读重建） |
 | `stage_l_catalog/`、`stage_l_context/`、`stage_l_evidence/`、`stage_l_query/`、`stage_l_sources/` | Stage L 自制合成夹具：SQLite 结构目录、CL/Uberon/内部 scope 本体投影、SGD 证据索引、派生查询期望与来源锁模板；**不含真实 Reactome/SGD/CL/Uberon/CLO 字节或其切片**，目录/证据等级仅用于发现与解释 | 全部自造 CC0 1.0 | `cytoweave.stage_l_*` 的 `write_fixture()`/`--write-fixture` 与 `tools/data/stage_l_sources.py`（`--write-template`/`--write-fixture`，显式维护者模式） |
+| `stage_m_data/`、`stage_m_sources/` | Stage M 自制合成夹具：24 个合成细胞系的 RNA/突变/拷贝数/相对药物响应、7 条预注册文献主张表、来源锁模板与 4 个合成样本文件；**不含 DepMap/CCLE/PRISM 真实字节或其切片** | 合成夹具与样本 CC0 1.0；真实来源 DepMap Public 19Q4 v3 / PRISM Repurposing 19Q4 v4 为 CC BY 4.0，完整数据 `local_only` | `cytoweave.stage_m_data.write_synthetic_fixture()`；`tools/data/stage_m_sources.py --write-fixture`（维护者模式） |
 
 ### 1.1 Stage L 声明来源的版本、许可与限制（元数据，非数据字节）
 
@@ -32,6 +33,17 @@ Stage L 的来源锁模板只记录**声明层元数据**；真实完整文件�
 | Uberon | **v2026-11-05** 固定 OBO 资产 | **CC BY 3.0**（注意：不是 CC BY 4.0） | 仅用于人类解剖槽位；Uberon 组织/器官节点**不等于细胞类型**，不得据此推断 CL cell class |
 | Cell Line Ontology (CLO) | 无可固定版本（发布目标为可变 `master`） | CC BY 4.0（来自 OBO Foundry registry 元数据） | 2026-12-11 发布资产 TLS 连接失败，版本/字节/SHA-256 均无法固定，因此 **CLO 术语投影保持阻塞**；只保留可核验的 registry 许可元数据 |
 
+### 1.2 Stage M 声明来源的版本、许可与限制（元数据，非数据字节）
+
+Stage M 的来源锁同样只记录**声明层元数据**；真实完整矩阵不入库（`local_only`），未核验字段在锁中保持 `null` 并在离线检查报告中记为 `unverified`，因此**不得把声明字节数当作已验证字节**。fixture 模式下锁中 5 个真实来源的 `download_urls` 为空：既不联网、也没有把可变 portal 地址解析成固定下载 URL；真实获取只能走显式 opt-in 的 `--probe`/`--download`（只写仓外目录）与随后的离线 `--build-lock` 本地再钉定，完成后才能固定逐文件字节与 SHA-256。
+
+| 来源 | 固定版本 / 锚点 | 许可 | 核验状态与限制 |
+|---|---|---|---|
+| DepMap Public（CCLE 多组学发布合集） | **19Q4 v3**（figshare doi `10.6084/m9.figshare.11384241.v3`） | **CC BY 4.0** | 声明总量 6,759,579,658 B；SHA-256 与逐文件字节未核验（`unverified`），完整合集 `local_only` |
+| CCLE RNA 表达 / 拷贝数 / 突变 | **19Q4**，随 DepMap Public | **CC BY 4.0** | 声明规模 1,249 × 19,144（RNA）、1,682 × 27,639（CN）、1,666 × 18,798（突变）；逐文件字节与 SHA-256 未核验，`local_only` |
+| PRISM Repurposing 二次筛选 | **19Q4 v4** | **CC BY 4.0** | 声明总量 1,010,555,140 B、1,448 化合物 × 最多 489 细胞系；化合物名映射与逐 claim 药物覆盖未在真实数据上核验，`local_only` |
+| CCLE RPPA（蛋白） | 19Q4（899 × 214） | **许可未核验，且不随主资源继承** | 一期排除（`excluded=true`、`rppa_license_not_inherited=true`）；文件级许可/字节/SHA 核验通过前不得作为视图加入 |
+
 来源许可参考：
 
 - 10x Genomics 数据集使用条款：<https://www.10xgenomics.com/datasets>
@@ -43,6 +55,8 @@ Stage L 的来源锁模板只记录**声明层元数据**；真实完整文件�
 - Rhea license disclaimer：<https://www.rhea-db.org/help/license-disclaimer>
 - UniProt license：<https://www.uniprot.org/help/license>
 - ChEBI license：<https://www.ebi.ac.uk/chebi/aboutChebiForward.do>
+- DepMap / CCLE：<https://depmap.org/portal/>；figshare 发布（DepMap Public 19Q4 v3）：<https://figshare.com/articles/dataset/DepMap_19Q4_Public/11384241>
+- PRISM Repurposing：<https://depmap.org/repurposing/>
 - Creative Commons CC0 1.0：<https://creativecommons.org/publicdomain/zero/1.0/>；CC BY 4.0：<https://creativecommons.org/licenses/by/4.0/>
 
 第三方材料的完整归属声明见仓库根目录 [NOTICE](../NOTICE)。
@@ -82,7 +96,7 @@ PYTHONPATH=src python tools/verify/verify_real_data_snapshots.py
 - 唯一动力学识别、反应通量或个体轨迹；
 - 跨生物学上下文的联合观测。
 
-跨生物学上下文（人 PBMC、人 HeLa、**Anopheles gambiae 按蚊胚胎**）的联合会被 `E-CONTEXT-001` 拒绝。 Stage K 的真实 EV2（PRIDE PXD062515）为公开发表数据（CC0/CC BY），完整表与实测产物因体积与仓库策略留在仓外 `local_only` 目录；真实准入在发行版未运行逐输入线性证据与预注册时保持 `NO_GO`，不产生绝对浓度/速率或因果结论。 Stage L 的 SQLite 目录、细胞上下文与 E0–E2 证据索引只用于发现、解释与审查：仓库内条目全部来自**自制合成夹具**（CC0 1.0），真实 Reactome 98 / SGD / CL / Uberon / CLO 完整数据保持 `local_only`，`fit`/`identify`/`execute` 与 E3/G4 声明继续关闭。具体断言见 [数据语义边界](design/data-boundaries.md)、[Stage E 真实组学演示](design/stage-e-real-omics-demo.md) 与 [Stage L 设计](design/stage-l-pathway-catalog-and-cell-superclasses.md)。
+跨生物学上下文（人 PBMC、人 HeLa、**Anopheles gambiae 按蚊胚胎**）的联合会被 `E-CONTEXT-001` 拒绝。 Stage K 的真实 EV2（PRIDE PXD062515）为公开发表数据（CC0/CC BY），完整表与实测产物因体积与仓库策略留在仓外 `local_only` 目录；真实准入在发行版未运行逐输入线性证据与预注册时保持 `NO_GO`，不产生绝对浓度/速率或因果结论。 Stage L 的 SQLite 目录、细胞上下文与 E0–E2 证据索引只用于发现、解释与审查：仓库内条目全部来自**自制合成夹具**（CC0 1.0），真实 Reactome 98 / SGD / CL / Uberon / CLO 完整数据保持 `local_only`，`fit`/`identify`/`execute` 与 E3/G4 声明继续关闭。Stage M 的细胞系多组学状态与文献主张复核只使用**自制合成夹具**（CC0 1.0），真实 DepMap Public 19Q4 v3 / PRISM Repurposing 19Q4 v4 全量矩阵保持 `local_only` 且不入库，CCLE RPPA 因许可不继承而一期排除；真实数据读取、绝对 IC50、因果/临床/前瞻主张继续关闭。具体断言见 [数据语义边界](design/data-boundaries.md)、[Stage E 真实组学演示](design/stage-e-real-omics-demo.md) 与 [Stage L 设计](design/stage-l-pathway-catalog-and-cell-superclasses.md)。
 
 物种来源必须显式区分：上述 PLOS Biology 代谢组夹具属于 **Anopheles gambiae（按蚊，taxon 7165）**；`rhea_dme_metabolite_pathways/` 中的 Rhea 反应结构与 UniProt 果蝇酶记录属于 ***Drosophila melanogaster*（taxon 7227）**，是独立的结构/证据来源，不是按蚊实验证据，也不构成同物种验证。跨物种绑定按 `E-CONTEXT-001` 拒绝，仅保留观测层分析。
 

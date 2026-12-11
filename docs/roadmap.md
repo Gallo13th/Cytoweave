@@ -18,9 +18,10 @@
 | Stage J 实测时间序列、机制恢复与数据准入 | `IMPLEMENTED` | J-1 元数据案头复审（PXD003660 `NO_GO`、`g4_evaluated=false`）、J-2 规范化/五项准入闸门、J-3 合成 MCF-10A 面板、J-4 合成候选恢复/G3、J-5 仅仿真主动设计；真实数据 `fit`/`identify` 与实验执行关闭 |
 | Stage K 相对观测准入与机制发现 | `IMPLEMENTED` | K-1 合成相对数据重建、K-2 `CALIBRATION=RELATIVE_ONLY` 相对准入（合成 `GO` / 缺回执 `NO_GO`）、K-3 E05 训练视图遮蔽与评估锁、K-4 合成等价类恢复/对照/评分卡、K-6 离线 demo；真实 EV2 保持 `local_only` 与 `NO_GO`，绝对主张、真实 `fit`/`identify` 与 K-5 主动设计关闭 |
 | Stage L 通路目录与细胞超类 | `IMPLEMENTED` | L-1 来源锁/受控获取、L-2 确定性 SQLite 结构目录（Reactome 98，仅 9606/4932）、L-3 `CellContextSpec`/CL/CLO/Uberon 投影与超类检索、L-4 E0–E2 SGD 证据索引、L-5 上下文查询与 H/I/K 纯数据接缝、L-6 离线 verifier/Notebook/CI；仅 `catalog_query_ready` 可开，真实数据读取与 `fit`/`identify`/`execute` 关闭 |
+| Stage M 细胞系多组学状态与药物响应 | `IMPLEMENTED` | M-1 来源锁/预注册主张表、M-2 细胞系多组学视图与分组切分、M-3 留出预测/校准/四基线与五视图消融、M-4 判定/负对照/部分数据恢复、M-5 离线 verifier/Notebook/CI；仅声明留出细胞系可 `predict_ready`，真实 DepMap/PRISM 保持 `local_only`、RPPA 排除，因果/绝对/临床主张关闭 |
 | 真实数据管线 | `IMPLEMENTED` | 四个公开来源的固定摘要下载、安全解包、确定性夹具重建与逐字节比较 |
 | 审计修复与解冻项 | `IMPLEMENTED` | 形式化审计修订；`semantic-v1` 双身份；`RateDAG`/声明 v1 严格信封；`ClaimGateReport`；opt-in 编译缓存；生命周期状态机；错误码运行期闭包 |
-| 工程验证 | `IMPLEMENTED` | 2000+ 项测试、22 个可执行 Notebook、Python 3.11–3.13 CI、文档链接检查、wheel 元数据与安装冒烟测试 |
+| 工程验证 | `IMPLEMENTED` | 2000+ 项测试、23 个可执行 Notebook、Python 3.11–3.13 CI、文档链接检查、wheel 元数据与安装冒烟测试 |
 
 “已实现”指代码、规范与测试三者一致；处于 `PLANNED` 状态的计划测试不会因已有结构而自动升级。
 
@@ -33,7 +34,8 @@
 - 将仪器响应因子、捕获效率、噪声与检测限视为已识别量；
 - 跨生物学上下文的联合观测；
 - 将伪时序、横截面样本或排序样本解释为物理时间导数；
-- 将数据库记录（Reactome/Rhea/UniProt）当作速率或参数证据。
+- 将数据库记录（Reactome/Rhea/UniProt）当作速率或参数证据；
+- 将回顾性预测或文献关联表述为因果、机制、临床、前瞻验证或绝对药物敏感性/IC50。
 
 ## 3. 当前状态与下一步（2026-12 合并）
 
@@ -77,6 +79,12 @@
 设计与验收说明见 [Stage L 设计稿](design/stage-l-pathway-catalog-and-cell-superclasses.md)。已实现范围：L-1 来源锁与受控获取（严格 schema v1、字节/摘要/许可绑定、离线 `--check --offline --fixture`、显式 opt-in 的 `--probe`/`--download` 仓外写入与 `--build-lock` 离线再钉定）；L-2 确定性 SQLite 结构目录（Reactome 98、仅 9606/4932、外键/完整性/层级环校验、无时钟无主机路径、逻辑内容摘要与 sidecar manifest）；L-3 细胞上下文与超类投影（`CellContextSpec`、CL/CLO/Uberon 语义区分、显式本体版本、人类 schema 骨架、机器可读拒绝）；L-4 SGD 证据索引（E0–E2 失败关闭分级、许可/字节绑定、同条件反向冲突保留、确定性报告与目录附加）；L-5 上下文查询与 H/I/K 纯数据接缝（只有 `catalog_query_ready` 可开、准入 `NO_GO`、数值入口调用前拒绝）；L-6 离线 `tools/verify/verify_stage_l_catalog.py`、`notebooks/stage_l_catalog_demo.ipynb`、`.github/workflows/stage-l.yml` 离线作业与本页状态。
 
 当前结论：仓库内 Stage L 条目全部来自**自制合成夹具**（CC0 1.0），不下载、不读取、不提交真实 Reactome 98 / SGD / CL / Uberon / CLO 数据；真实全量来源保持 `local_only`。离线全量构建记录的聚合规模为 3,740 通路（人类 2,889 + 酵母 851）、26,905 实体、219,263 条 E0–E2 证据，但该规模**不是** Notebook 或 CI 的在线查询结果，也不构成生物学主张。目录只保存结构与来源证据，不提供速率、参数或可执行模型；E2 仅表示可追溯的 SGD phenotype 观察，不等于通路激活、动力学或因果。H/I/K 接缝准入恒为 `NO_GO`，`overlay_ready`/`g4_ready`/`fit_ready`/`identify_ready`/`execute_ready` 恒为 `false`；真实数据 `simulate`/`fit`/`identify`、绝对浓度/速率、人类 bulk 证据、跨物种或跨组织拼接继续关闭。
+
+### 3.1g Stage M：细胞系多组学状态与药物响应回顾性检验（M-1 至 M-5 已实现）
+
+设计与验收说明见 [Stage M 设计稿](design/stage-m-cell-state-multiomics.md) 与 [Stage M 实现说明](design/stage-m-implementation.md)。已实现范围：M-1 来源锁与预注册文献主张表（严格 schema、字节/摘要/许可绑定、离线 `--check --offline --fixture`、显式 opt-in 的 `--probe`/`--download` 与离线 `--build-lock`）；M-2 细胞系多组学加载/对齐/缺失语义、设计 §4 五视图与按细胞系分组并按组织分层的切分；M-3 训练折内 PCA/ridge 细胞状态模型、留出指标/校准/bootstrap、四基线与五视图部分数据消融；M-4 七条冻结主张的判定、组织混杂报告、四类负对照、部分数据恢复与 claim review 门禁；M-5 离线 `tools/verify/verify_stage_m_demo.py`、`notebooks/stage_m_cell_state.ipynb`、`.github/workflows/stage-m.yml` 离线作业与本页状态。
+
+当前结论：仓库内 Stage M 数据全部来自**自制合成夹具**（CC0 1.0），不含 DepMap/CCLE/PRISM 真实字节或其切片；真实 DepMap Public 19Q4 v3 与 PRISM Repurposing 19Q4 v4 完整矩阵保持 `local_only`，fixture 锁中 5 个真实来源 `download_urls` 为空、逐文件字节/SHA-256 在显式 opt-in 下载前记为 `unverified`；CCLE RPPA 许可不继承，一期排除。合成夹具上的 M-3 留出 RMSE 0.508、MAE 0.358、Spearman 0.542；M-4 中 M-C01/M-C04/M-C05 为 `SUPPORTED`、M-C03 为 `NOT_TESTABLE`、M-C02/M-C06 为 `UNADJUDICATED`，四类负对照通过，部分数据恢复单独标注。这些数值不是真实药物响应性能；`predict_ready` 只在声明留出细胞系成立，`mechanism_claim_ready`/`causal_claim_ready`/`absolute_claim_ready` 恒为 `false`，真实数据读取、绝对 IC50、临床效用与前瞻验证继续关闭。
 
 ### 3.2 KEGG E4 结构扩展（synthetic + local-only）
 

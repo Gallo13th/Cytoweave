@@ -1,0 +1,126 @@
+name: Stage M
+
+on:
+  push:
+    paths:
+      - "src/cytoweave/stage_m_*.py"
+      - "tools/data/stage_m_sources.py"
+      - "tools/verify/verify_stage_m_*.py"
+      - "notebooks/stage_m_cell_state.ipynb"
+      - "tests/fixtures/stage_m_*"
+      - "tests/test_stage_m_*.py"
+      - "docs/design/stage-m-*.md"
+      - "docs/data-sources.md"
+      - "docs/roadmap.md"
+      - "docs/history.md"
+      - "docs/index.md"
+      - "README.md"
+      - "README.en.md"
+      - ".github/workflows/stage-m.yml"
+  pull_request:
+    paths:
+      - "src/cytoweave/stage_m_*.py"
+      - "tools/data/stage_m_sources.py"
+      - "tools/verify/verify_stage_m_*.py"
+      - "notebooks/stage_m_cell_state.ipynb"
+      - "tests/fixtures/stage_m_*"
+      - "tests/test_stage_m_*.py"
+      - "docs/design/stage-m-*.md"
+      - "docs/data-sources.md"
+      - "docs/roadmap.md"
+      - "docs/history.md"
+      - "docs/index.md"
+      - "README.md"
+      - "README.en.md"
+      - ".github/workflows/stage-m.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-stage-m:
+    name: Stage M offline validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # CI is strictly offline: no Stage M job may download real data or probe a source.
+      PYTHONPATH: src
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Install project and notebook dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install ".[notebooks]"
+          mkdir -p validation-artifacts
+
+      - name: M-1 source lock and claim table offline check (metadata + fixture bytes, no network)
+        run: |
+          set -o pipefail
+          python tools/data/stage_m_sources.py --check --offline --fixture 2>&1 \
+            | tee validation-artifacts/stage-m-sources-check.json
+
+      - name: M-2 / M-3 / M-4 unit and regression tests (synthetic fixture only)
+        run: |
+          set -o pipefail
+          python -m unittest discover -s tests -p 'test_stage_m_*.py' 2>&1 \
+            | tee validation-artifacts/stage-m-unittest.txt
+
+      - name: M-5 offline integration verifier (M-1 -> M-4, replay and boundary)
+        run: |
+          set -o pipefail
+          python tools/verify/verify_stage_m_demo.py --offline --synthetic-smoke \
+            --json validation-artifacts/stage-m-demo.json \
+            --markdown validation-artifacts/stage-m-demo.md 2>&1 \
+            | tee validation-artifacts/stage-m-demo.txt
+
+      # The committed M-4 standalone verifier is run when a release ships one; it
+      # re-checks the literature-claim adjudication on its own.  The M-5 verifier
+      # above is the accepted integration gate either way.
+      - name: M-4 standalone verifier (run when present, else record note)
+        run: |
+          set -o pipefail
+          shopt -s nullglob
+          verifiers=(tools/verify/verify_stage_m_validation.py)
+          if [ "${#verifiers[@]}" -eq 0 ]; then
+            echo "NOTE: no tools/verify/verify_stage_m_validation.py in this release."
+          else
+            for script in "${verifiers[@]}"; do
+              base="$(basename "${script}" .py)"
+              echo "running ${script}"
+              args=(--synthetic-smoke)
+              help_text="$(python "${script}" --help 2>&1 || true)"
+              if grep -q -- "--json" <<<"${help_text}"; then
+                args+=(--json "validation-artifacts/${base}.json")
+              fi
+              python "${script}" "${args[@]}" 2>&1 | tee "validation-artifacts/${base}.txt"
+            done
+          fi
+
+      - name: Validate the executed Stage M notebook (>= 3 PNG figures, no errors)
+        run: |
+          set -o pipefail
+          python tools/build_notebooks.py --check 2>&1 | tee validation-artifacts/stage-m-notebooks.txt
+
+      - name: Check documentation links and stale references
+        run: |
+          set -o pipefail
+          python tools/verify/check_docs_links.py 2>&1 | tee validation-artifacts/stage-m-docs-links.txt
+
+      - name: Upload Stage M validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: stage-m-validation-report
+          path: validation-artifacts/
+          if-no-files-found: warn

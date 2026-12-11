@@ -1,0 +1,135 @@
+{
+  "claims": [
+    {
+      "alteration_detail": "V600E",
+      "alteration_kind": "hotspot_mutation",
+      "biomarker_gene": "BRAF",
+      "claim_id": "M-C01",
+      "data_view": "mutation",
+      "drug": "dabrafenib",
+      "drug_class": "BRAF_inhibitor",
+      "evidence_status": "cited",
+      "expected_direction": "sensitive",
+      "mapped": true,
+      "mapping_note": "",
+      "pmid": "21639808",
+      "role": "primary_positive",
+      "tissue_scope": [
+        "skin"
+      ]
+    },
+    {
+      "alteration_detail": "V600E",
+      "alteration_kind": "hotspot_mutation",
+      "biomarker_gene": "BRAF",
+      "claim_id": "M-C02",
+      "data_view": "mutation",
+      "drug": "trametinib",
+      "drug_class": "MEK_inhibitor",
+      "evidence_status": "unverified_requires_m1_review",
+      "expected_direction": "sensitive",
+      "mapped": true,
+      "mapping_note": "",
+      "pmid": null,
+      "role": "primary_positive",
+      "tissue_scope": [
+        "skin"
+      ]
+    },
+    {
+      "alteration_detail": "kinase_domain",
+      "alteration_kind": "activating_mutation",
+      "biomarker_gene": "EGFR",
+      "claim_id": "M-C03",
+      "data_view": "mutation",
+      "drug": "erlotinib",
+      "drug_class": "EGFR_TKI",
+      "evidence_status": "cited",
+      "expected_direction": "sensitive",
+      "mapped": true,
+      "mapping_note": "",
+      "pmid": "15118073",
+      "role": "primary_positive",
+      "tissue_scope": [
+        "lung"
+      ]
+    },
+    {
+      "alteration_detail": "copy_number_gain",
+      "alteration_kind": "amplification",
+      "biomarker_gene": "ERBB2",
+      "claim_id": "M-C04",
+      "data_view": "cn",
+      "drug": "lapatinib",
+      "drug_class": "HER2_inhibitor",
+      "evidence_status": "cited",
+      "expected_direction": "sensitive",
+      "mapped": true,
+      "mapping_note": "",
+      "pmid": "11248153",
+      "role": "conditional_positive",
+      "tissue_scope": [
+        "breast",
+        "ovary"
+      ]
+    },
+    {
+      "alteration_detail": "G12/G13",
+      "alteration_kind": "hotspot_mutation",
+      "biomarker_gene": "KRAS",
+      "claim_id": "M-C05",
+      "data_view": "mutation",
+      "drug": "trametinib",
+      "drug_class": "MEK_inhibitor",
+      "evidence_status": "cited",
+      "expected_direction": "resistant",
+      "mapped": true,
+      "mapping_note": "",
+      "pmid": "23714689",
+      "role": "negative_resistance",
+      "tissue_scope": [
+        "lung",
+        "colorectal",
+        "pancreas",
+        "ovary"
+      ]
+    },
+    {
+      "alteration_detail": "EML4-ALK",
+      "alteration_kind": "fusion",
+      "biomarker_gene": "ALK",
+      "claim_id": "M-C06",
+      "data_view": "mutation",
+      "drug": "crizotinib",
+      "drug_class": "ALK_inhibitor",
+      "evidence_status": "cited",
+      "expected_direction": "sensitive",
+      "mapped": false,
+      "mapping_note": "The fixture mutation table carries no fusion-call annotation; the pre-registered hotspot matrix cannot represent ALK fusions, so the claim stays UNADJUDICATED at M-2.",
+      "pmid": "20979469",
+      "role": "conditional_positive",
+      "tissue_scope": [
+        "lung"
+      ]
+    },
+    {
+      "alteration_detail": null,
+      "alteration_kind": "lineage",
+      "biomarker_gene": null,
+      "claim_id": "M-C07",
+      "data_view": "tissue_baseline",
+      "drug": null,
+      "drug_class": null,
+      "evidence_status": "pre_registered_negative_control",
+      "expected_direction": "non_specific",
+      "mapped": true,
+      "mapping_note": "",
+      "pmid": null,
+      "role": "confounder",
+      "tissue_scope": [
+        "*"
+      ]
+    }
+  ],
+  "schema": "cytoweave.stage_m.preregistered_claims/v1"
+}

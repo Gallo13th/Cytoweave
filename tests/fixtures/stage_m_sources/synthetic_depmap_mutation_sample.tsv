@@ -1,0 +1,9 @@
+# SYNTHETIC FIXTURE: self-authored by Cytoweave; not derived from DepMap, CCLE, PRISM or any
+# other real release. CC0-1.0. Never use as real data.
+# columns: synthetic_cell_line_id<TAB>synthetic_gene_id<TAB>synthetic_alteration_id
+SYN-CELL-1	SYN-GENE-1	SYN-ALT-1
+SYN-CELL-1	SYN-GENE-5	SYN-ALT-2
+SYN-CELL-2	SYN-GENE-2	SYN-ALT-1
+SYN-CELL-3	SYN-GENE-5	SYN-ALT-3
+SYN-CELL-3	SYN-GENE-6	SYN-ALT-2
+SYN-CELL-4	SYN-GENE-1	SYN-ALT-1
