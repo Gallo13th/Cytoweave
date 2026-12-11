@@ -63,3 +63,11 @@ PYTHONPATH=src python3 -m pytest tests -q
 python3 tools/build_notebooks.py --check
 python3 tools/verify/check_docs_links.py
 ```
+
+## 7. 真实数据补录（2026-12-11）
+
+图形式 figshare/DepMap 下载被 WAF 阻断后，改用公开的 Zenodo **24386492** benchmark（CC BY 4.0；PRISM 19Q4 + DepMap 24Q4）：376 细胞系 × 544 药物、139,950 训练对 / 50,900 held-out 对（new_lineage/new_mechanism/new_both）、1,766 细胞特征 + 1,276 药物特征，自带 6 条文献 biomarker 关系。真实结果：
+
+- Ridge 留出 RMSE **0.1754**、Spearman **0.3976**；expression-only 0.1752，mutation-only 0.1808；药物均值基线 0.1749、细胞均值 0.1892，**模型未超过药物均值**。
+- 文献关系：BRAF→RAF/MEK、KRAS/NRAS→MEK 的观测方向与文献一致且 95% CI 排除 0；模型预测方向**未恢复**。SLFN11/PIK3CA/RB1 在验证子集中 `NOT_TESTABLE`；打乱标签负对照无 SUPPORTED。
+- 结论：真实验证是**数据关联可复现、部分组学模型推导未通过**；不声称因果/临床/前瞻。完整报告见 [Stage M 真实报告](../reports/stage-m-real-prism-validation.md)，Notebook 见 [`notebooks/stage_m_real_validation.ipynb`](../../notebooks/stage_m_real_validation.ipynb)。

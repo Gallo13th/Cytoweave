@@ -88,7 +88,7 @@ print(result.states[-1])  # 趋近平稳值 k_birth / k_death = 4.0
 |---|---|
 | `src/cytoweave/` | 唯一实现：规格、反应数学、后端、约束、观测、推断、Stage E/F 与真实组学适配 |
 | `tests/` | 1000+ 项单元/性质/回归测试与固定真实数据夹具 |
-| `notebooks/` | 23 个含执行输出的可执行实例（教材定位与数值结果） |
+| `notebooks/` | 24 个含执行输出的可执行实例（教材定位与数值结果） |
 | `docs/` | 设计规范、教材数学骨架、审计记录、发布与数据文档 |
 | `tools/` | 数据管线、Notebook 构建、文档与安装验证脚本 |
 | `LICENSES/` | 文档与第三方材料的许可证文本 |
@@ -122,6 +122,7 @@ print(result.states[-1])  # 趋近平稳值 k_birth / k_death = 4.0
 | K | [PXD062515 真实数据验证](notebooks/stage_k_real_data_validation.ipynb) | 真实 HeLa EGF pY 数据：训练 rep1–4 → 留出 rep5–6、15 min 与独立 FeIMAC 富集批；重复/时间/跨批预测指标、时序程序图与已知 EGFR→ERK 机制回顾，明确相对主张边界 |
 | L | [离线通路目录与细胞上下文查询](notebooks/stage_l_catalog_demo.ipynb) | 合成夹具上的 SQLite 完整性/查询计数、酵母 E2/E1/E0 候选、人类 schema 与拒绝、超类扩展标志、解释/冲突、H/I/K 接缝 `NO_GO` 与关闭就绪标志；记录离线全量 L-2/L-4 聚合规模但不在 Notebook 中查询真实数据 |
 | M | [细胞系多组学状态与药物响应回顾性检验](notebooks/stage_m_cell_state.ipynb) | 合成夹具上的来源锁/预注册主张表、细胞系多组学视图与分组切分、留出预测/校准/消融与基线对照、七条文献主张判定、负对照与部分数据恢复；记录 DepMap/PRISM 的 local-only 与未解析下载 URL 边界，因果/绝对主张关闭 |
+| M | [真实 PRISM/DepMap 验证](notebooks/stage_m_real_validation.ipynb) | Zenodo 24386492（CC BY 4.0；PRISM 19Q4 + DepMap 24Q4）：376 细胞系 × 544 药物真实 AUC；Ridge 留出 RMSE 0.175，BRAF/KRAS 文献关联方向支持但模型未恢复 |
 
 ## 工具链
 
