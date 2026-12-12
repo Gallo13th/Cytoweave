@@ -1,0 +1,11 @@
+depmap_id	ccle_name	tissue	lineage
+ACH-000001	SYN_LUNG_A	lung	lung adenocarcinoma
+ACH-000002	SYN_COLON_A	colon	colorectal adenocarcinoma
+ACH-000003	SYN_MELANOMA_A	skin	melanoma
+ACH-000004	SYN_THYROID_A	thyroid	thyroid carcinoma
+ACH-000005	SYN_LUNG_B	lung	non-small cell lung carcinoma
+ACH-000006	SYN_PANCREAS_A	pancreas	pancreatic adenocarcinoma
+ACH-000007	SYN_MELANOMA_B	skin	melanoma
+ACH-000008	SYN_BREAST_A	breast	breast carcinoma
+ACH-000009	SYN_OVARY_A	ovary	ovarian carcinoma
+ACH-000010	SYN_COLON_B	colon	colorectal adenocarcinoma

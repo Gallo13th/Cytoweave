@@ -1,0 +1,7 @@
+node_id	label	entity_kind	role	member_genes	description
+EGFR	EGFR	protein	receptor	EGFR	Receptor tyrosine kinase input of the module.
+RAS_GTP	RAS-GTP	gtpase	small_gtpase	KRAS,NRAS	Active GTP-bound RAS; HRAS is not mapped in the first version.
+RAF	RAF	kinase	kinase	BRAF,RAF1	RAF family kinase node.
+MEK	MEK	kinase	kinase	MAP2K1,MAP2K2	MEK1/MEK2 dual-specificity kinase node.
+ERK	ERK	kinase	kinase	MAPK1,MAPK3	ERK1/ERK2 terminal kinase node of the modelled module.
+DUSP6	DUSP6	phosphatase	phosphatase	DUSP6	ERK-inducible dual-specificity phosphatase (negative feedback).

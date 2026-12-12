@@ -131,3 +131,4 @@ PYTHONPATH=src python tools/verify/verify_real_data_snapshots.py
 设计文档引用了雷锦志《系统生物学：建模、分析、模拟》（上海科学技术出版社，2010）中的数学对象与公式。本仓库**只包含提炼整理的数学骨架**（[reference/](reference/)），不含逐页原文转录或疑点登记表；相关材料保存在维护者本地工作区（`private/`），不随仓库分发，也不通过 Issue/PR 接收。如需核对某条 `TR-NNN` 疑点，请引用设计文档标注的编号与页码，不要要求仓库提供原书内容。
 
 | `stage_m_real`（Zenodo 24386492） | PRISM 19Q4 + DepMap 24Q4 药物响应/多组学 benchmark；完整矩阵 local-only，仓库只保留聚合报告/图 | CC BY 4.0（Zenodo、PRISM、DepMap） | `tools/analysis/stage_m_real_prism_report.py` |
+| `stage_n`（PRISM 19Q4 + DepMap 19Q4） | 真实剂量响应（701,004 行）、剂量级 LFC、表达/突变/CN；完整矩阵 local-only，仓库只保留合成夹具、报告与代码 | CC BY 4.0（PRISM、DepMap） | `src/cytoweave/stage_n_drugs.py`、`stage_n_model.py`（本地只读；完整矩阵 local-only） |

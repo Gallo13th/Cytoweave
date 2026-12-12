@@ -75,3 +75,11 @@ PYTHONPATH=src python3 tools/verify/verify_stage_l_catalog.py --offline --fixtur
 - **G4 真实数据决策门保持 `NO_GO`（关闭）**：真实数据的 `simulate / fit / identify` 继续关闭；绝对分子数、绝对浓度、绝对速率、唯一动力学、反应通量与跨上下文联合仍为拒绝或 `NOT_TESTABLE`。工程验收与测试全绿不改变科学授权。
 - 已结案：五阶段复审的 8 项 P1 全部修复，回归测试保留在 `tests/test_review_regressions.py`；形式化审计发现的验证器崩溃、记号冲突与测度错误已修复并有机器检查。
 - 仍开放：缓存淘汰与跨进程锁策略；CME/FPE/POP_DDE 等模拟后端与通用交换标准；教材逐页转录的独立视觉核对（材料不随仓库分发）；`RateNode.from_dict(strict=False)` 节点级弃用逃逸的最终退役；历史错误码别名的读取期收尾（发射已切换为规范码）。
+
+### 2026-12-12 Stage N：ERK 机理模型与 PRISM 验证
+
+- 接收 PRISM 19Q4 + DepMap 19Q4 真实数据，完成 N-0 数据/参数审计。
+- 实现冻结 ERK 模块、38 个 RAF/MEK 药物映射与无黑箱稳态 AUC 模型。
+- 真实 held-out：477 系/38 药/16,623 AUC，357/120 分组切分；RMSE 0.0501 vs 每药均值 0.0531，Spearman 0.657。
+- BRAF/KRAS 文献方向支持；NRAS 单独因验证样本不足 `NOT_TESTABLE`；负对照通过。
+- 报告/Notebook/verifier/CI 已接入；仍不声称完整时变动力学或绝对浓度。

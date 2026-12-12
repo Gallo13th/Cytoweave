@@ -1,0 +1,12 @@
+parameter	value
+b_intercept	0.000000
+b_BRAF_mut	1.500000
+b_KRAS_mut	1.000000
+b_NRAS_mut	0.750000
+b_EGFR_z	0.250000
+b_BRAF_z	0.000000
+b_RAF1_z	0.200000
+b_MAP2K1_z	0.150000
+b_MAPK1_z	0.100000
+b_MAPK3_z	0.050000
+b_DUSP6_z	-0.300000

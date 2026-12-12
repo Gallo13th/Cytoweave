@@ -1505,3 +1505,36 @@ from .stage_m_validation import (
 __version__ = "0.1.0"
 
 __all__ = [name for name in globals() if not name.startswith("_")]
+
+# Stage N: mechanistic ERK pathway model (steady-state AUC link; no black box)
+from .stage_n_model import (  # noqa: E402,F401
+    ModelConfig as StageNModelConfig,
+    ModelDataset as StageNModelDataset,
+    ModelReport as StageNModelReport,
+    MechanisticFit as StageNMechanisticFit,
+    PredictionTable as StageNPredictionTable,
+    EvaluationReport as StageNEvaluationReport,
+    ClaimResult as StageNClaimResult,
+    NegativeControlReport as StageNNegativeControlReport,
+    MODEL_FORMULA as STAGE_N_MODEL_FORMULA,
+    MODEL_VARIANTS as STAGE_N_MODEL_VARIANTS,
+    fit_mechanistic_model,
+    load_real_dataset as load_stage_n_real_dataset,
+    run_model_pipeline as run_stage_n_model_pipeline,
+    run_real as run_stage_n_real,
+)
+from .stage_n_pathways import (  # noqa: E402,F401
+    PATHWAY_MODULE as STAGE_N_PATHWAY_MODULE,
+    PARAMETER_REGISTRY as STAGE_N_PARAMETER_REGISTRY,
+    CellLineFeatures as StageNCellLineFeatures,
+    ActivityCoefficients as StageNActivityCoefficients,
+    build_cell_line_features as build_stage_n_cell_line_features,
+    pathway_activity as stage_n_pathway_activity,
+    auc_link as stage_n_auc_link,
+)
+from .stage_n_drugs import (  # noqa: E402,F401
+    DrugDataset as StageNDrugDataset,
+    ModuleDrugTable as StageNModuleDrugTable,
+    load_prism_directory as load_stage_n_prism_directory,
+    load_prism_pair as load_stage_n_prism_pair,
+)

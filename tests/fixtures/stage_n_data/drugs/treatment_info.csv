@@ -1,0 +1,34 @@
+column_name,broad_id,dose,screen_id,compound_plate,name,moa,target,disease.area,indication,smiles,phase
+BRD-K00000001-001-01-1::0.001::MTS999::SYN_PLATE,BRD-K00000001-001-01-1,0.001,MTS999,SYN_PLATE,syn-raf-inhibitor-1,RAF inhibitor,"BRAF, RAF1",oncology,synthetic indication,C,Launched
+BRD-K00000001-001-01-1::0.01::MTS999::SYN_PLATE,BRD-K00000001-001-01-1,0.01,MTS999,SYN_PLATE,syn-raf-inhibitor-1,RAF inhibitor,"BRAF, RAF1",oncology,synthetic indication,C,Launched
+BRD-K00000001-001-01-1::0.1::MTS999::SYN_PLATE,BRD-K00000001-001-01-1,0.1,MTS999,SYN_PLATE,syn-raf-inhibitor-1,RAF inhibitor,"BRAF, RAF1",oncology,synthetic indication,C,Launched
+BRD-K00000002-001-01-1::0.001::MTS999::SYN_PLATE,BRD-K00000002-001-01-1,0.001,MTS999,SYN_PLATE,syn-raf-inhibitor-2,RAF inhibitor,BRAF,oncology,synthetic indication,C,Phase 2
+BRD-K00000002-001-01-1::0.01::MTS999::SYN_PLATE,BRD-K00000002-001-01-1,0.01,MTS999,SYN_PLATE,syn-raf-inhibitor-2,RAF inhibitor,BRAF,oncology,synthetic indication,C,Phase 2
+BRD-K00000002-001-01-1::0.1::MTS999::SYN_PLATE,BRD-K00000002-001-01-1,0.1,MTS999,SYN_PLATE,syn-raf-inhibitor-2,RAF inhibitor,BRAF,oncology,synthetic indication,C,Phase 2
+BRD-K00000003-001-01-1::0.001::MTS999::SYN_PLATE,BRD-K00000003-001-01-1,0.001,MTS999,SYN_PLATE,syn-mek-inhibitor-1,MEK inhibitor,"MAP2K1, MAP2K2",oncology,synthetic indication,C,Launched
+BRD-K00000003-001-01-1::0.01::MTS999::SYN_PLATE,BRD-K00000003-001-01-1,0.01,MTS999,SYN_PLATE,syn-mek-inhibitor-1,MEK inhibitor,"MAP2K1, MAP2K2",oncology,synthetic indication,C,Launched
+BRD-K00000003-001-01-1::0.1::MTS999::SYN_PLATE,BRD-K00000003-001-01-1,0.1,MTS999,SYN_PLATE,syn-mek-inhibitor-1,MEK inhibitor,"MAP2K1, MAP2K2",oncology,synthetic indication,C,Launched
+BRD-K00000004-001-01-1::0.001::MTS999::SYN_PLATE,BRD-K00000004-001-01-1,0.001,MTS999,SYN_PLATE,syn-mek-inhibitor-2,MEK inhibitor,MAP2K1,oncology,synthetic indication,C,Phase 1
+BRD-K00000004-001-01-1::0.01::MTS999::SYN_PLATE,BRD-K00000004-001-01-1,0.01,MTS999,SYN_PLATE,syn-mek-inhibitor-2,MEK inhibitor,MAP2K1,oncology,synthetic indication,C,Phase 1
+BRD-K00000004-001-01-1::0.1::MTS999::SYN_PLATE,BRD-K00000004-001-01-1,0.1,MTS999,SYN_PLATE,syn-mek-inhibitor-2,MEK inhibitor,MAP2K1,oncology,synthetic indication,C,Phase 1
+BRD-K00000005-001-01-1::0.001::MTS999::SYN_PLATE,BRD-K00000005-001-01-1,0.001,MTS999,SYN_PLATE,syn-mek-inhibitor-3,MEK inhibitor,NA,oncology,synthetic indication,C,Phase 2
+BRD-K00000005-001-01-1::0.01::MTS999::SYN_PLATE,BRD-K00000005-001-01-1,0.01,MTS999,SYN_PLATE,syn-mek-inhibitor-3,MEK inhibitor,NA,oncology,synthetic indication,C,Phase 2
+BRD-K00000005-001-01-1::0.1::MTS999::SYN_PLATE,BRD-K00000005-001-01-1,0.1,MTS999,SYN_PLATE,syn-mek-inhibitor-3,MEK inhibitor,NA,oncology,synthetic indication,C,Phase 2
+BRD-K00000006-001-01-1::0.001::MTS999::SYN_PLATE,BRD-K00000006-001-01-1,0.001,MTS999,SYN_PLATE,syn-unannotated-1,NA,NA,oncology,synthetic indication,C,Preclinical
+BRD-K00000006-001-01-1::0.01::MTS999::SYN_PLATE,BRD-K00000006-001-01-1,0.01,MTS999,SYN_PLATE,syn-unannotated-1,NA,NA,oncology,synthetic indication,C,Preclinical
+BRD-K00000006-001-01-1::0.1::MTS999::SYN_PLATE,BRD-K00000006-001-01-1,0.1,MTS999,SYN_PLATE,syn-unannotated-1,NA,NA,oncology,synthetic indication,C,Preclinical
+BRD-K00000007-001-01-1::0.001::MTS999::SYN_PLATE,BRD-K00000007-001-01-1,0.001,MTS999,SYN_PLATE,syn-egfr-inhibitor-1,EGFR inhibitor,EGFR,oncology,synthetic indication,C,Launched
+BRD-K00000007-001-01-1::0.01::MTS999::SYN_PLATE,BRD-K00000007-001-01-1,0.01,MTS999,SYN_PLATE,syn-egfr-inhibitor-1,EGFR inhibitor,EGFR,oncology,synthetic indication,C,Launched
+BRD-K00000007-001-01-1::0.1::MTS999::SYN_PLATE,BRD-K00000007-001-01-1,0.1,MTS999,SYN_PLATE,syn-egfr-inhibitor-1,EGFR inhibitor,EGFR,oncology,synthetic indication,C,Launched
+BRD-K00000008-001-01-1::0.001::MTS999::SYN_PLATE,BRD-K00000008-001-01-1,0.001,MTS999,SYN_PLATE,syn-src-inhibitor-1,SRC inhibitor,"MAP2K1, SRC",oncology,synthetic indication,C,Phase 1
+BRD-K00000008-001-01-1::0.01::MTS999::SYN_PLATE,BRD-K00000008-001-01-1,0.01,MTS999,SYN_PLATE,syn-src-inhibitor-1,SRC inhibitor,"MAP2K1, SRC",oncology,synthetic indication,C,Phase 1
+BRD-K00000008-001-01-1::0.1::MTS999::SYN_PLATE,BRD-K00000008-001-01-1,0.1,MTS999,SYN_PLATE,syn-src-inhibitor-1,SRC inhibitor,"MAP2K1, SRC",oncology,synthetic indication,C,Phase 1
+BRD-K00000009-001-01-1::0.001::MTS999::SYN_PLATE,BRD-K00000009-001-01-1,0.001,MTS999,SYN_PLATE,syn-dual-inhibitor-1,"MEK inhibitor, RAF inhibitor","BRAF, MAP2K1",oncology,synthetic indication,C,Phase 1
+BRD-K00000009-001-01-1::0.01::MTS999::SYN_PLATE,BRD-K00000009-001-01-1,0.01,MTS999,SYN_PLATE,syn-dual-inhibitor-1,"MEK inhibitor, RAF inhibitor","BRAF, MAP2K1",oncology,synthetic indication,C,Phase 1
+BRD-K00000009-001-01-1::0.1::MTS999::SYN_PLATE,BRD-K00000009-001-01-1,0.1,MTS999,SYN_PLATE,syn-dual-inhibitor-1,"MEK inhibitor, RAF inhibitor","BRAF, MAP2K1",oncology,synthetic indication,C,Phase 1
+BRD-K00000010-001-01-1::0.001::MTS999::SYN_PLATE,BRD-K00000010-001-01-1,0.001,MTS999,SYN_PLATE,syn-unknown-moa-1,NA,BRAF,oncology,synthetic indication,C,Preclinical
+BRD-K00000010-001-01-1::0.01::MTS999::SYN_PLATE,BRD-K00000010-001-01-1,0.01,MTS999,SYN_PLATE,syn-unknown-moa-1,NA,BRAF,oncology,synthetic indication,C,Preclinical
+BRD-K00000010-001-01-1::0.1::MTS999::SYN_PLATE,BRD-K00000010-001-01-1,0.1,MTS999,SYN_PLATE,syn-unknown-moa-1,NA,BRAF,oncology,synthetic indication,C,Preclinical
+BRD-K00000011-001-01-1::0.001::MTS999::SYN_PLATE,BRD-K00000011-001-01-1,0.001,MTS999,SYN_PLATE,syn-mek-inhibitor-4,MEK inhibitor,MAP2K2,oncology,synthetic indication,C,Preclinical
+BRD-K00000011-001-01-1::0.01::MTS999::SYN_PLATE,BRD-K00000011-001-01-1,0.01,MTS999,SYN_PLATE,syn-mek-inhibitor-4,MEK inhibitor,MAP2K2,oncology,synthetic indication,C,Preclinical
+BRD-K00000011-001-01-1::0.1::MTS999::SYN_PLATE,BRD-K00000011-001-01-1,0.1,MTS999,SYN_PLATE,syn-mek-inhibitor-4,MEK inhibitor,MAP2K2,oncology,synthetic indication,C,Preclinical

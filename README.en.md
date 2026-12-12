@@ -88,7 +88,7 @@ Start at [`docs/index.md`](docs/index.md). The authoritative design documents ar
 |---|---|
 | `src/cytoweave/` | Sole implementation: specifications, reaction mathematics, backends, constraints, observations, inference, Stage E/F, and real-omics adapters |
 | `tests/` | 1000+ unit/property/regression tests and deterministic real-data fixtures |
-| `notebooks/` | 24 executable examples with saved outputs |
+| `notebooks/` | 25 executable examples with saved outputs |
 | `docs/` | Design documents, textbook mathematics, audit records, and release and data documentation |
 | `tools/` | Data pipeline, notebook builder, and verification scripts |
 | `LICENSES/` | License texts for documentation and third-party material |
@@ -123,6 +123,7 @@ New code should use `import cytoweave as cw`. The full module map is in the [arc
 | L | [Offline catalog and cell-context queries](notebooks/stage_l_catalog_demo.ipynb) | SQLite integrity/query counts, yeast E2/E1/E0 candidates, human schema skeleton and refusals, superclass expansion flag, explanation/conflict, H/I/K seam with `NO_GO` and closed readiness on synthetic fixtures; records offline full-build L-2/L-4 aggregates without querying real data |
 | M | [Cell-line multi-omics state and retrospective drug response](notebooks/stage_m_cell_state.ipynb) | Source lock and pre-registered claim table, multi-omics views and cell-line-grouped splits, held-out prediction/calibration/ablation against baselines, seven literature-claim adjudications, negative controls and partial-data recovery; records the DepMap/PRISM local-only and unresolved-download-URL boundary and keeps causal/absolute claims closed |
 | M | [Real PRISM/DepMap validation](notebooks/stage_m_real_validation.ipynb) | Zenodo 24386492 (CC BY 4.0; PRISM 19Q4 + DepMap 24Q4): real AUC for 376 cell lines × 544 drugs; Ridge held-out RMSE 0.175; BRAF/KRAS literature directions supported but not recovered by the model |
+| N | [ERK mechanistic model and PRISM validation](notebooks/stage_n_erk_mechanistic.ipynb) | Real PRISM/DepMap: ERK module, non-black-box steady-state AUC model, 357/120 cell-line split, model RMSE 0.0501 vs per-drug 0.0531, BRAF/KRAS supported, NRAS NOT_TESTABLE |
 
 ## Toolchain
 

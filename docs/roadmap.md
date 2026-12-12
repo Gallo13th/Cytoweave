@@ -86,6 +86,10 @@
 
 当前结论：仓库内 Stage M 数据全部来自**自制合成夹具**（CC0 1.0），不含 DepMap/CCLE/PRISM 真实字节或其切片；真实 DepMap Public 19Q4 v3 与 PRISM Repurposing 19Q4 v4 完整矩阵保持 `local_only`，fixture 锁中 5 个真实来源 `download_urls` 为空、逐文件字节/SHA-256 在显式 opt-in 下载前记为 `unverified`；CCLE RPPA 许可不继承，一期排除。合成夹具上的 M-3 留出 RMSE 0.508、MAE 0.358、Spearman 0.542；M-4 中 M-C01/M-C04/M-C05 为 `SUPPORTED`、M-C03 为 `NOT_TESTABLE`、M-C02/M-C06 为 `UNADJUDICATED`，四类负对照通过，部分数据恢复单独标注。这些数值不是真实药物响应性能；`predict_ready` 只在声明留出细胞系成立，`mechanism_claim_ready`/`causal_claim_ready`/`absolute_claim_ready` 恒为 `false`，真实数据读取、绝对 IC50、临床效用与前瞻验证继续关闭。
 
+### 3.1h Stage N：ERK 通路机理模型与 PRISM 验证（已实现）
+
+设计与结果见 [Stage N 设计](design/stage-n-erk-mechanistic.md)、[N-0 审计](reports/stage-n-n0-data-audit.md)、[真实验证报告](reports/stage-n-erk-validation.md)。范围：ERK 模块（EGFR→RAS→RAF→MEK→ERK + DUSP6 反馈），RAF/MEK 38 药、477 细胞系、16,623 AUC；357/120 细胞系分组留出。无黑箱稳态 AUC 模型 held-out RMSE **0.0501** vs 每药均值 0.0531（约 5.6%），Spearman 0.657；BRAF→RAF/MEK、KRAS/NRAS→MEK 方向 `SUPPORTED`，NRAS 单独 `NOT_TESTABLE`；负对照通过。边界：稳态有效参数，不恢复 ODE 时间常数/绝对浓度；仅 ERK 模块，PI3K/CDK/topo 未纳入。
+
 ### 3.2 KEGG E4 结构扩展（synthetic + local-only）
 
 真实 KEGG 不进入自动下载与再分发管线；首个切片使用项目自制、CC0 的 synthetic KEGG-like 夹具，真实 KEGG 由用户本地提供并固定 release/摘要/许可证。第一版只支持 organism-specific pathway、compound、精确 entity/reaction 映射、方程/方向/化学计量、pathway membership 与独立 kinetic overlay；以下必须阻断或显式记录：可逆反应无方向决定、KGML 调控弧自动变反应、KO/glycan/drug 自动展开、多区室转运、货币代谢物静默删除、EC 自动映射到单一酶、表达“未检测”自动删反应。cell type 只能通过 descriptor、证据、选择规则与 boundary declaration 进入 `ProblemSpec`，不能自动制造初值、参数或边界；缺少 exact mapping 或 kinetic overlay 时不产生可执行模块，`simulate_ready=False`，不默认使用质量作用率。

@@ -1,0 +1,11 @@
+cell_line	gene	protein_change	variant_classification	hotspot
+ACH-000001	BRAF	p.V600E	Missense_Mutation	true
+ACH-000002	KRAS	p.G12D	Missense_Mutation	true
+ACH-000003	NRAS	p.Q61R	Missense_Mutation	true
+ACH-000004	BRAF	p.K601E	Missense_Mutation	true
+ACH-000005	KRAS	p.G12C	Missense_Mutation	true
+ACH-000005	NRAS	p.G13D	Missense_Mutation	true
+ACH-000006	KRAS	p.A59T	Missense_Mutation	false
+ACH-000007	BRAF	p.V600K	Missense_Mutation	true
+ACH-000009	TP53	p.R175H	Missense_Mutation	false
+ACH-000010	KRAS	p.Q61H	Missense_Mutation	true

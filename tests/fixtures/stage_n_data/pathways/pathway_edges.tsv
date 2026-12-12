@@ -1,0 +1,7 @@
+edge_id	source	target	sign	effect	is_feedback	mechanism	evidence
+EGFR_ACTIVATES_RAS_GTP	EGFR	RAS_GTP	1	activation	false	EGFR signalling promotes RAS guanine-nucleotide exchange.	structural_declaration:docs/design/stage-n-erk-mechanistic.md §2
+RAS_GTP_ACTIVATES_RAF	RAS_GTP	RAF	1	activation	false	RAS-GTP recruits and activates RAF.	structural_declaration:docs/design/stage-n-erk-mechanistic.md §2
+RAF_ACTIVATES_MEK	RAF	MEK	1	activation	false	RAF phosphorylates and activates MEK.	structural_declaration:docs/design/stage-n-erk-mechanistic.md §2
+MEK_ACTIVATES_ERK	MEK	ERK	1	activation	false	MEK phosphorylates and activates ERK.	structural_declaration:docs/design/stage-n-erk-mechanistic.md §2
+ERK_INDUCES_DUSP6	ERK	DUSP6	1	transcriptional_induction	false	ERK activity induces DUSP6 expression.	structural_declaration:docs/design/stage-n-erk-mechanistic.md §2
+DUSP6_INHIBITS_ERK	DUSP6	ERK	-1	inhibition	true	DUSP6 dephosphorylates and inactivates ERK (negative feedback).	structural_declaration:docs/design/stage-n-erk-mechanistic.md §2

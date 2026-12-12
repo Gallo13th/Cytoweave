@@ -1,0 +1,167 @@
+{
+  "attribution": "Self-authored deterministic synthetic Stage N-1 pathway/feature fixture. No DepMap, CCLE or PRISM data bytes are included or redistributed; gene symbols and pathway nomenclature are public identifiers only.",
+  "content_digest": "9f5f93521c6bcaeae3299b1b4ecfb22c6d14cfa1c13bfce7c5da00eb8c9e75de",
+  "counts": {
+    "activity_coefficients": 11,
+    "cell_lines": 10,
+    "copy_number_missing": 1,
+    "copy_number_rows": 70,
+    "expression_missing": 1,
+    "expression_rows": 70,
+    "hotspot_mutations": 8,
+    "mutations": 10,
+    "non_hotspot_mutations": 2,
+    "parameters": 20,
+    "pathway_edges": 6,
+    "pathway_nodes": 6
+  },
+  "created_at": "2026-12-12",
+  "data_provenance": "self_authored_deterministic_synthetic",
+  "files": [
+    {
+      "bytes": 570,
+      "columns": [
+        "node_id",
+        "label",
+        "entity_kind",
+        "role",
+        "member_genes",
+        "description"
+      ],
+      "path": "pathway_nodes.tsv",
+      "role": "pathway_node_table",
+      "rows": 6,
+      "schema": "cytoweave.stage_n.pathway_nodes/v1",
+      "sha256": "cba276eeecb17f1130d9fcf1089b25535a04b7e45fd247fcf1800cdb725e310a"
+    },
+    {
+      "bytes": 1042,
+      "columns": [
+        "edge_id",
+        "source",
+        "target",
+        "sign",
+        "effect",
+        "is_feedback",
+        "mechanism",
+        "evidence"
+      ],
+      "path": "pathway_edges.tsv",
+      "role": "pathway_edge_table",
+      "rows": 6,
+      "schema": "cytoweave.stage_n.pathway_edges/v1",
+      "sha256": "77017078f8640692875d977c18da7904fb6e4c2690c0a6ff4614ba76d540c0c9"
+    },
+    {
+      "bytes": 5166,
+      "columns": [
+        "name",
+        "unit",
+        "role",
+        "fixed",
+        "default_value",
+        "bounds_lower",
+        "bounds_upper",
+        "provenance_kind",
+        "provenance_reference",
+        "provenance_verified",
+        "citation"
+      ],
+      "path": "pathway_parameters.tsv",
+      "role": "parameter_registry_table",
+      "rows": 20,
+      "schema": "cytoweave.stage_n.pathway_parameters/v1",
+      "sha256": "661272a8ea4178696761a89255d5c83fb5123a49e5aba40b1b292e1805072ab7"
+    },
+    {
+      "bytes": 229,
+      "columns": [
+        "parameter",
+        "value"
+      ],
+      "path": "activity_coefficients.tsv",
+      "role": "example_activity_coefficients",
+      "rows": 11,
+      "schema": "cytoweave.stage_n.activity_coefficients/v1",
+      "sha256": "da9b576fbe80fa6b0107c777b8eaf4075bd3f5f9bdb643956929b98f77a3eb13"
+    },
+    {
+      "bytes": 536,
+      "columns": [
+        "depmap_id",
+        "ccle_name",
+        "tissue",
+        "lineage"
+      ],
+      "path": "cell_lines.tsv",
+      "role": "cell_line_manifest",
+      "rows": 10,
+      "schema": "cytoweave.stage_n.cell_lines/v1",
+      "sha256": "57176a69d7aeabdef6121014be87238cedc92d8de8227e78df588628be8346de"
+    },
+    {
+      "bytes": 527,
+      "columns": [
+        "cell_line",
+        "gene",
+        "protein_change",
+        "variant_classification",
+        "hotspot"
+      ],
+      "path": "mutations.tsv",
+      "role": "mutation_table",
+      "rows": 10,
+      "schema": "cytoweave.stage_n.mutations/v1",
+      "sha256": "4c0a023e79a883bfcc8ff89cacf07d0c0ff2a7c0cf2101d95ce47d15e64ece3a"
+    },
+    {
+      "bytes": 1825,
+      "columns": [
+        "cell_line",
+        "gene",
+        "log2_expression"
+      ],
+      "path": "expression.tsv",
+      "role": "expression_table",
+      "rows": 70,
+      "schema": "cytoweave.stage_n.expression/v1",
+      "sha256": "4d3946e1149d0bec44f498a20945cfbdf0b8ec90a5afe98107af8b2aa1bb4ba1"
+    },
+    {
+      "bytes": 1839,
+      "columns": [
+        "cell_line",
+        "gene",
+        "copy_number"
+      ],
+      "path": "copy_number.tsv",
+      "role": "copy_number_table",
+      "rows": 70,
+      "schema": "cytoweave.stage_n.copy_number/v1",
+      "sha256": "1bae0fa6219df2cad6ccfc6204dc30e5913f4c0e87c88862611cfe075ac6a62a"
+    },
+    {
+      "bytes": 1305,
+      "columns": [],
+      "path": "README.md",
+      "role": "documentation",
+      "rows": null,
+      "schema": null,
+      "sha256": "40d503b17a9fe52de20e017c22275b3d229b648a42db98402d5dc03a80319e5a"
+    }
+  ],
+  "fixture_id": "stage_n_pathways_synthetic",
+  "fixture_version": "1.0.0",
+  "license": "CC0-1.0",
+  "license_uri": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "network_used": false,
+  "real_data": false,
+  "schema": "cytoweave.stage_n.pathways_fixture/v1",
+  "semantics": {
+    "missing_token": "NA",
+    "mutation_absence": "not_called_mutated",
+    "zero_fill": false,
+    "zscore_rule": "cohort_population_std_ddof0",
+    "zscore_zero_variance_policy": "missing_z"
+  }
+}
