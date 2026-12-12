@@ -34,3 +34,7 @@
 - 仅 ERK 模块；未建模通路不得外推。
 - 真实数据依赖本地大文件；CI 只用合成夹具。
 - 文献 claim 的统计功效受验证集突变细胞数限制（NRAS 7 个）。
+
+## 5. 通路图
+
+ERK 模块图由 `src/cytoweave/pathway_diagram.py` 渲染：固定坐标、SBGN-inspired 字形、激活/抑制/反馈/转录边、质膜/cytosol 区室、图例；`erk_diagram_spec()` 与 Stage N 声明的 6 节点/边一致。`validate_diagram` 检查边界/重叠/端点，PNG/SVG 输出确定性；Notebook 与报告均使用该组件。选型与视觉规范见 [pathway-visualization.md](pathway-visualization.md)。

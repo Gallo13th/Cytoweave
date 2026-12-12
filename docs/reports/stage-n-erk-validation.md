@@ -25,6 +25,11 @@ AUC_cd = sigmoid(a_d + log(u_c) - logK_d)
 - 输出使用 PRISM AUC 的单调变换 `auc/(1+auc)`；原始 AUC 指标同时报告。
 - 由于数据只有终点剂量响应、无时间分辨动态，这是**稳态有效 AUC 模型**，不声称恢复 ODE 时间常数或绝对浓度。
 
+
+## 2.1 通路图
+
+ERK 模块图由 `src/cytoweave/pathway_diagram.py` 生成（固定坐标、SBGN-inspired、离线确定性；不嵌入 KEGG/Reactome 外部图片）。图见 [`assets/stage-n/erk_pathway.png`](assets/stage-n/erk_pathway.png)，Notebook 中由 `erk_diagram_spec()` + `draw_pathway_diagram()` 直接渲染。视觉规范与选型见 [pathway-visualization.md](../design/pathway-visualization.md)。
+
 ## 3. 真实结果
 
 ### 3.1 留出预测

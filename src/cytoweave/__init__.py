@@ -1538,3 +1538,13 @@ from .stage_n_drugs import (  # noqa: E402,F401
     load_prism_directory as load_stage_n_prism_directory,
     load_prism_pair as load_stage_n_prism_pair,
 )
+# Pathway visualization (deterministic SBGN-inspired renderer)
+from .pathway_diagram import (  # noqa: E402,F401
+    DiagramSpec as PathwayDiagramSpec,
+    DiagramNode as PathwayDiagramNode,
+    DiagramEdge as PathwayDiagramEdge,
+    draw_pathway_diagram,
+    render_pathway_diagram,
+    validate_diagram as validate_pathway_diagram,
+    erk_diagram_spec,
+)
