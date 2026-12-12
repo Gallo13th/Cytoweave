@@ -90,3 +90,10 @@ PYTHONPATH=src python3 tools/verify/verify_stage_l_catalog.py --offline --fixtur
 - 实现 O-2 四模块冻结结构（35 节点/38 边）、参数注册表、药物裁定与完整性门。
 - O-3 ERK 剂量级模型：18 admitted RAF/MEK 药、297/72 内层切分；真实 G2 **FAIL**：RMSE 0.8323 vs 基线 0.7874，宽度比 0.5414 vs 0.8028，尾差 1.5114 vs 1.4680。
 - 第二波（PI3K/CDK/DNA）按设计停止，未解锁；无黑箱、无事后调参。
+
+### 2026-12-12 Stage O-3b：两臂幅度修订
+
+- 逐节点 ERK 求解器（RAF/MEK 分别 clamp，DUSP6 反馈残差≤1e−9）与两臂 A/B 拟合。
+- 合成 G2b PASS：B 臂 R 0.0776 vs B0 0.1939/A 0.1194；D 0.0550 vs 0.1569/0.0749；T 0.0641 vs 0.2326/0.1284。
+- 真实数据：13 个 RAF/MEK 候选需 13 个独立锚；无锚 → Arm B/绝对 e_j `NOT_TESTABLE`，历史 A 也因覆盖不足不可评分；无真实 G2b 数字。
+- O-4 未解锁；要求维护者提供独立靶抑制锚与 K_ref/候选/阈值签署。

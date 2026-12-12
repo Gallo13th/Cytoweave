@@ -1,0 +1,41 @@
+name: stage-o-3b
+
+on:
+  push:
+    paths:
+      - 'src/cytoweave/stage_o_3b_*.py'
+      - 'src/cytoweave/stage_o_erk_solver.py'
+      - 'tests/test_stage_o_3b_*.py'
+      - 'tests/test_stage_o_erk_solver.py'
+      - 'tools/verify/verify_stage_o_3b.py'
+      - 'docs/reports/stage-o-3b-*.md'
+      - '.github/workflows/stage-o-3b.yml'
+  pull_request:
+    paths:
+      - 'src/cytoweave/stage_o_3b_*.py'
+      - 'src/cytoweave/stage_o_erk_solver.py'
+      - 'tests/test_stage_o_3b_*.py'
+      - 'tools/verify/verify_stage_o_3b.py'
+
+jobs:
+  validate-stage-o-3b:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[dev]'
+      - name: Stage O-3b unit tests
+        run: python -m unittest discover -s tests -p 'test_stage_o_3b_*.py' -v
+      - name: ERK solver tests
+        run: python -m unittest tests.test_stage_o_erk_solver -v
+      - name: G2b fixture verifier
+        run: PYTHONPATH=src python tools/verify/verify_stage_o_3b.py --fixture
+      - name: Docs links
+        run: python tools/verify/check_docs_links.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stage-o-3b-validation
+          path: validation-artifacts/

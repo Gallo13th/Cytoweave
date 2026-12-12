@@ -1577,3 +1577,23 @@ from .stage_o_dose import (  # noqa: E402,F401
     PilotReport as StageOPilotReport,
     AmplitudeGate as StageOAmplitudeGate,
 )
+# Stage O-3b: two-arm amplitude revision, node-level ERK solver and G2b
+from .stage_o_3b_contract import (  # noqa: E402,F401
+    build_contract_from_dataset as build_stage_o_3b_contract,
+    lock_contract as lock_stage_o_3b_contract,
+    verify_contract as verify_stage_o_3b_contract,
+    build_anchor_table as build_stage_o_3b_anchor_table,
+    admit_candidates as admit_stage_o_3b_candidates,
+)
+from .stage_o_erk_solver import (  # noqa: E402,F401
+    solve_erk_steady_state as solve_stage_o_erk_steady_state,
+)
+from .stage_o_3b_fit import (  # noqa: E402,F401
+    build_fit_dataset as build_stage_o_3b_fit_dataset,
+    fit_two_arms as fit_stage_o_3b_two_arms,
+)
+from .stage_o_3b_gate import (  # noqa: E402,F401
+    evaluate_g2b as evaluate_stage_o_3b_g2b,
+    evaluate_gate_from_fit as evaluate_stage_o_3b_gate,
+    G2bReport as StageOG2bReport,
+)

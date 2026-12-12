@@ -32,6 +32,7 @@ Cytoweave 是面向 AI 虚拟细胞（AIVC）的可组装、可审计数学约�
 | [Stage L：通路目录与细胞超类](design/stage-l-pathway-catalog-and-cell-superclasses.md)（[实现说明](design/stage-l-implementation.md)） | 离线 SQLite 结构目录（Reactome 98，仅 9606/4932）、SGD E0–E2 证据索引、`CellContextSpec` 与超类检索、人类 schema 骨架与机器可读拒绝、H/I/K 纯数据接缝 `NO_GO`；仅 `catalog_query_ready` 可开，真实数据读取与 `fit`/`identify`/`execute` 关闭 |
 | [Stage N-0 数据与参数审计](reports/stage-n-n0-data-audit.md) | 已接收 DepMap 19Q4 + PRISM 19Q4 原始包；剂量级 LFC/AUC/IC50、478 系组学交集、RAF/MEK 31 药；结论：可做稳态/有效剂量响应机理模型，不能声称恢复完整时变动力学 |
 | [通路图可视化规范](design/pathway-visualization.md) | 评估 KEGG/GO/Reactome/WikiPathways 后采用离线确定性 SBGN-inspired 渲染器；固定布局、字形/边语义、视觉验收与测试 |
+| [Stage O-3b 两臂幅度报告](reports/stage-o-3b-g2b-audit.md) | 逐节点 ERK 求解器 + Arm A/B；合成 G2b PASS；真实数据缺独立靶抑制锚 → B `NOT_TESTABLE`，O-4 未解锁 |
 | [Stage O 第一波 G2 失败审计](reports/stage-o-wave1-g2-audit.md) | O-1/O-2/O-3 已实现；ERK 剂量模型 G2 **FAIL**（RMSE 0.8323 vs 基线 0.7874、宽度比 0.5414 vs 0.8028、尾差 1.5114 vs 1.4680）；第二波未解锁 |
 | [Stage O 多模块通路设计](design/stage-o-multi-module-pathways.md) | 从 ERK 扩展到 PI3K/AKT、CDK4/6-RB1、DNA 损伤/凋亡；共享剂量级 viability/apoptosis 读出；先 G2 幅度门，再模块接入；无黑箱、结构完整才预测 |
 | [Stage N ERK 机理模型报告](reports/stage-n-erk-validation.md) 与 [Notebook](../notebooks/stage_n_erk_mechanistic.ipynb) | 真实 PRISM/DepMap：ERK 模块稳态 AUC 模型（无黑箱）；477 系/38 药、357/120 分组留出，RMSE 0.0501 vs 每药均值 0.0531；BRAF/KRAS 方向支持，NRAS NOT_TESTABLE |
