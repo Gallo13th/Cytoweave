@@ -32,6 +32,7 @@ Cytoweave 是面向 AI 虚拟细胞（AIVC）的可组装、可审计数学约�
 | [Stage L：通路目录与细胞超类](design/stage-l-pathway-catalog-and-cell-superclasses.md)（[实现说明](design/stage-l-implementation.md)） | 离线 SQLite 结构目录（Reactome 98，仅 9606/4932）、SGD E0–E2 证据索引、`CellContextSpec` 与超类检索、人类 schema 骨架与机器可读拒绝、H/I/K 纯数据接缝 `NO_GO`；仅 `catalog_query_ready` 可开，真实数据读取与 `fit`/`identify`/`execute` 关闭 |
 | [Stage N-0 数据与参数审计](reports/stage-n-n0-data-audit.md) | 已接收 DepMap 19Q4 + PRISM 19Q4 原始包；剂量级 LFC/AUC/IC50、478 系组学交集、RAF/MEK 31 药；结论：可做稳态/有效剂量响应机理模型，不能声称恢复完整时变动力学 |
 | [通路图可视化规范](design/pathway-visualization.md) | 评估 KEGG/GO/Reactome/WikiPathways 后采用离线确定性 SBGN-inspired 渲染器；固定布局、字形/边语义、视觉验收与测试 |
+| [Stage O 多模块通路设计](design/stage-o-multi-module-pathways.md) | 从 ERK 扩展到 PI3K/AKT、CDK4/6-RB1、DNA 损伤/凋亡；共享剂量级 viability/apoptosis 读出；先 G2 幅度门，再模块接入；无黑箱、结构完整才预测 |
 | [Stage N ERK 机理模型报告](reports/stage-n-erk-validation.md) 与 [Notebook](../notebooks/stage_n_erk_mechanistic.ipynb) | 真实 PRISM/DepMap：ERK 模块稳态 AUC 模型（无黑箱）；477 系/38 药、357/120 分组留出，RMSE 0.0501 vs 每药均值 0.0531；BRAF/KRAS 方向支持，NRAS NOT_TESTABLE |
 | [Stage M 真实 PRISM/DepMap 验证报告](reports/stage-m-real-prism-validation.md) 与 [Notebook](../notebooks/stage_m_real_validation.ipynb) | Zenodo 24386492（CC BY 4.0）：376 细胞系/544 药物真实 AUC；Ridge 留出 RMSE 0.175（药物均值 0.175）；BRAF/MEK、KRAS/MEK 数据关联支持，模型方向未恢复 |
 | [Stage M：细胞系多组学状态与药物响应回顾性检验](design/stage-m-cell-state-multiomics.md)（[实现说明](design/stage-m-implementation.md)） | DepMap Public 19Q4 v3 / PRISM Repurposing 19Q4 v4 合成夹具上的部分组学状态模型、按细胞系分组留出预测、四基线与五视图消融、七条预注册文献主张判定、负对照与部分数据恢复；真实全量矩阵 `local_only`、RPPA 排除，因果/绝对/临床主张关闭 |
