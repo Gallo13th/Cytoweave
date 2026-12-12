@@ -11,6 +11,15 @@
 | 建模子集 | **477** 个细胞系（有表达+突变）、**38** 个 RAF/MEK 药物、**16,623** 个 cell–drug AUC；多个 screen 行按中位数聚合，仅用 `passed_str_profiling=True` |
 | 切分 | 按细胞系分组、按 BRAF/KRAS/NRAS 分层：**357 train / 120 validation** |
 
+
+## 1.1 AUC 的定义
+
+本数据中的 `auc` 是 PRISM 对每个 cell line × drug 的**剂量–响应曲线下面积**（area under the dose-response curve），不是 ROC/AUPRC。PRISM 用 8 个剂量点（4 倍稀释，最高 10 µM）拟合约 4 参数剂量–响应曲线（`drc`），再输出 `auc`、`ec50`、`ic50`。
+
+- **方向**：AUC 越高 = 越不敏感/越抵抗；越低 = 越敏感。
+- 本模型在拟合时使用 `auc/(1+auc)` 保证数值稳定；报告同时给出原始 AUC 指标。RMSE 0.0501 是变换尺度，原始 AUC RMSE 为 0.1945。
+- 该 AUC 不是分类指标，不与 ROC AUC 混用。
+
 ## 2. 模型（无黑箱）
 
 ```text
@@ -47,6 +56,13 @@ ERK 模块图由 `src/cytoweave/pathway_diagram.py` 生成（固定坐标、SBGN
 - 相比每药均值基线，held-out RMSE 改善约 **5.6%**（Δ = −0.0030）。
 - 分层：RAF 类 RMSE 0.0455，MEK 类 RMSE 0.0534。
 
+
+### 3.1.1 预测/真实散点图
+
+全体验证点（120 个 held-out 细胞系 × RAF/MEK 药物）：[pred_vs_obs_scatter.png](assets/stage-n/pred_vs_obs_scatter.png)。
+
+每个 held-out 细胞系一个小面板（该细胞系全部药物的 observed vs predicted AUC）：[per_cell_scatter.png](assets/stage-n/per_cell_scatter.png)。
+
 ### 3.2 文献关系回顾
 
 | Claim | 验证集突变/野生型细胞 | 观测 AUC 差 [95% CI] | 模型预测差 | 判定 |
@@ -57,6 +73,9 @@ ERK 模块图由 `src/cytoweave/pathway_diagram.py` 生成（固定坐标、SBGN
 
 - 负对照（打乱细胞标签/突变/随机特征）全部通过，未产生假 SUPPORTED。
 - 原始 AUC 尺度上的观测差同样为负：N-C01 −0.166、N-C02 −0.073。
+
+
+散点图（[pred_vs_obs_scatter.png](assets/stage-n/pred_vs_obs_scatter.png)）显示模型预测范围明显窄于真实 AUC 范围（预测约 0.5–1.4，真实可达 2.7）：模型能捕捉排序/方向，但对极端抵抗细胞系的幅度预测不足。这是当前稳态 AUC link 的已知限制，不应把 RMSE 改善解读为幅度校准良好。
 
 ## 4. 结论与边界
 
