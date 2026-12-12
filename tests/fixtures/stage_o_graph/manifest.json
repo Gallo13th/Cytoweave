@@ -1,0 +1,77 @@
+{
+  "attribution": "Self-authored deterministic synthetic Stage O-2 module-graph, parameter, input and drug-adjudication fixture. No DepMap, PRISM or Reactome data bytes are included; Reactome identifiers are the design's entry locators, gene/drug identifiers are public nomenclature only and the cell lines/drugs are synthetic.",
+  "content_digest": "7e99c453d84fa66b75a5845f3a0be8a86bd315fc807ecf371d84fbe570f702e9",
+  "counts": {
+    "adjudicated_drugs": 7,
+    "cell_input_mappings": 25,
+    "cell_input_profiles": 4,
+    "closed_crosstalk": 1,
+    "crosstalk_candidates": 1,
+    "derived_parameters": 7,
+    "drugs": 15,
+    "edges": 38,
+    "enabled_crosstalk": 0,
+    "evidence_records": 30,
+    "fit_parameters": 13,
+    "fixed_parameters": 9,
+    "modules": 4,
+    "nodes": 35,
+    "parameters": 29,
+    "unadjudicated_drugs": 8
+  },
+  "created_at": "2026-12-12",
+  "data_provenance": "self_authored_synthetic_no_real_data",
+  "files": [
+    {
+      "bytes": 100096,
+      "path": "module_graphs.json",
+      "role": "module_graph_set",
+      "schema": "cytoweave.stage_o.module_set/v1",
+      "sha256": "e147c0e6e68797442862ee9bb0301e5df8d1308fb0bd1ddc6ff5ffe2b8e3e873"
+    },
+    {
+      "bytes": 23338,
+      "path": "parameters.json",
+      "role": "parameter_registry",
+      "schema": "cytoweave.stage_o.parameter_registry/v1",
+      "sha256": "2df04ac5618a30b472665b17af9d78a82aba031be5f628756e9ef34f8b7ca7f5"
+    },
+    {
+      "bytes": 16902,
+      "path": "inputs.json",
+      "role": "cell_input_mapping",
+      "schema": "cytoweave.stage_o.cell_input_mapping/v1",
+      "sha256": "7a6087e556830a99715551faf09118ccc59fd5a87f4db33bc501491d27778417"
+    },
+    {
+      "bytes": 20619,
+      "path": "drugs.json",
+      "role": "drug_mapping",
+      "schema": "cytoweave.stage_o.drug_mapping/v1",
+      "sha256": "9f900fe032af284953efb51c1f8033359b906e579e23977e12b22327c8d72d52"
+    },
+    {
+      "bytes": 1313,
+      "path": "README.md",
+      "role": "documentation",
+      "schema": "text/markdown",
+      "sha256": "f1f9f037bf08f288dddfe366d74e362b1aa85b39bbd30c3971837b415b6769b3"
+    }
+  ],
+  "fixture_id": "stage_o_graph_synthetic",
+  "fixture_version": "1.0.0",
+  "license": "CC0-1.0",
+  "license_uri": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "network_used": false,
+  "real_data": false,
+  "schema": "cytoweave.stage_o.graph_fixture/v1",
+  "semantics": {
+    "black_box": false,
+    "crosstalk_default_off": true,
+    "evidence_resolution": "unresolved_design_pointer",
+    "parameters_fitted": false,
+    "response_columns_read": false,
+    "scale_reestimated": false,
+    "synthetic_identifiers": true
+  }
+}

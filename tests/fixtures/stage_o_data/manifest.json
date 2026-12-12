@@ -1,0 +1,125 @@
+{
+  "attribution": "Self-authored deterministic synthetic Stage O-1 PRISM/DepMap-schema fixture. No PRISM or DepMap data bytes are included or redistributed; cell-line, DepMap, compound and gene identifiers are synthetic placeholders or public nomenclature.",
+  "content_digest": "82913c336465a7acfc9887dcf0bcd19e186d91f119b7f71b85fa92262b8b793a",
+  "counts": {
+    "cell_rows": 21,
+    "cell_rows_excluded": 2,
+    "cell_rows_included": 19,
+    "cell_split_train": 14,
+    "cell_split_validation": 5,
+    "cells": 19,
+    "collapsed_columns": 4,
+    "compounds": 10,
+    "conditions": 35,
+    "drug_split_train": 7,
+    "drug_split_validation": 3,
+    "long_rows": 665,
+    "matrix_points": 903,
+    "missing": 2,
+    "observed": 663,
+    "treatment_columns": 43,
+    "treatment_columns_included": 39
+  },
+  "created_at": "2026-12-12",
+  "data_provenance": "self-authored synthetic; no real PRISM/DepMap bytes",
+  "files": [
+    {
+      "bytes": 1498,
+      "columns": null,
+      "path": "README.md",
+      "role": "documentation",
+      "rows": null,
+      "sha256": "71fb8105804ad1df981554ad27c618a3b55fa63146a07b8c699a751356d5348f"
+    },
+    {
+      "bytes": 1581,
+      "columns": 9,
+      "path": "depmap/CCLE_expression.csv",
+      "role": "depmap_expression",
+      "rows": 18,
+      "sha256": "39a1eed82b98997e5cb2c2e49d7aa4c25d2d5a755005778ad3981d84daade0a1"
+    },
+    {
+      "bytes": 5094,
+      "columns": 35,
+      "path": "depmap/CCLE_mutations.csv",
+      "role": "depmap_mutations",
+      "rows": 28,
+      "sha256": "7d329488dcb857e66cda9d684bf172c1afda1993424b31f1734db2e1e1dc3d17"
+    },
+    {
+      "bytes": 81,
+      "columns": null,
+      "path": "depmap/README",
+      "role": "depmap_readme",
+      "rows": null,
+      "sha256": "a1922a15ccd35128f036c38684e4f572fa279d3b63d024249a933e09bc300862"
+    },
+    {
+      "bytes": 3251,
+      "columns": 24,
+      "path": "depmap/sample_info.csv",
+      "role": "depmap_sample_info",
+      "rows": 20,
+      "sha256": "35f4e1f9e87ed0e646cb4dbf3f2d300e918fadcab100f5d46d708e8042cb6f06"
+    },
+    {
+      "bytes": 1122,
+      "columns": 7,
+      "path": "prism/secondary-screen-cell-line-info.csv",
+      "role": "prism_cell_line_info",
+      "rows": 21,
+      "sha256": "8e64586feb73597c17a68a77459c0dfb9f7d6995a6286aa86cf89e1d6b52b309"
+    },
+    {
+      "bytes": 99,
+      "columns": null,
+      "path": "prism/secondary-screen-readme.txt",
+      "role": "prism_readme",
+      "rows": null,
+      "sha256": "77eff86041dd177eca4d6c4182817799766632fa4c5cfb0eff75aaa69152dad4"
+    },
+    {
+      "bytes": 10354,
+      "columns": 44,
+      "path": "prism/secondary-screen-replicate-collapsed-logfold-change.csv",
+      "role": "prism_logfold_change",
+      "rows": 21,
+      "sha256": "723f41e1be0d11f22d059a5129fe4d838b2a69988027efcfc78df09d3bf08d32"
+    },
+    {
+      "bytes": 7178,
+      "columns": 12,
+      "path": "prism/secondary-screen-replicate-collapsed-treatment-info.csv",
+      "role": "prism_treatment_info",
+      "rows": 43,
+      "sha256": "c5f0c0d47e8961d97894c65bb399bebec023a7fefd179683a1b78ba2a292dd2d"
+    }
+  ],
+  "fixture_id": "stage_o_data_synthetic",
+  "fixture_version": "1.0.0",
+  "license": "CC0-1.0",
+  "license_uri": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "network_used": false,
+  "real_data": false,
+  "schema": "cytoweave.stage_o.fixture/v1",
+  "semantics": {
+    "assay": "PRISM Repurposing secondary screen (synthetic schema replica)",
+    "cell_split": "depmap_id_grouped_stratified_by_tissue_and_frozen_gene_status",
+    "compound_identity": "Broad ID core (chemical entity); batch/salt/lot retained",
+    "drug_split": "canonical_compound_grouped_hash_holdout",
+    "expression_scale": "log2(TPM+1) CCLE scale; no second logarithm",
+    "long_table_key": [
+      "depmap_id",
+      "compound_id",
+      "screen_id",
+      "dose_uM"
+    ],
+    "missing_values": "NA/NaN preserved; never zero-filled",
+    "mutation_absence": "NO_RECORD, not wild type (no coverage table in 19Q4)",
+    "response": "log2 fold change relative to the same-plate negative control",
+    "screen_policy": "whole_curve_screen_priority_MTS010_first; screens are never pooled pointwise",
+    "seed": 20261212,
+    "validation_fraction": 0.25
+  }
+}

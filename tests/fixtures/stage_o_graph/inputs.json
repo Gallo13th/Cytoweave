@@ -1,0 +1,508 @@
+{
+  "admissible_dose_interval_uM": [
+    0.0,
+    100.0
+  ],
+  "cell_input_hash": "5fa0f8851710b7710c4774755442bf5a777af0f254930f24ba9d5d075777d0a9",
+  "mappings": [
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "dataset_column": "CCLE_expression",
+      "description": "EGFR expression proxy standardised on training cells; enters the EGFR availability node.",
+      "feature_kind": "expression",
+      "gating": false,
+      "gene": "EGFR",
+      "input_id": "erk_egfr_expression_z",
+      "missing_policy": "impute_training_median",
+      "module_id": "erk_mapk_cascade",
+      "reference_value": 0.5,
+      "transform": "zscore_bounded_sigmoid"
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "dataset_column": "CCLE_mutations",
+      "description": "Frozen BRAF hotspot call; absence means not_called_mutated (never wild-type).",
+      "feature_kind": "hotspot",
+      "gating": false,
+      "gene": "BRAF",
+      "input_id": "erk_braf_hotspot",
+      "missing_policy": "absence_means_not_mutated",
+      "module_id": "erk_mapk_cascade",
+      "reference_value": 0.0,
+      "transform": "hotspot_bool"
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "dataset_column": "CCLE_mutations",
+      "description": "Frozen KRAS hotspot call; absence means not_called_mutated (never wild-type).",
+      "feature_kind": "hotspot",
+      "gating": false,
+      "gene": "KRAS",
+      "input_id": "erk_kras_hotspot",
+      "missing_policy": "absence_means_not_mutated",
+      "module_id": "erk_mapk_cascade",
+      "reference_value": 0.0,
+      "transform": "hotspot_bool"
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "dataset_column": "CCLE_mutations",
+      "description": "Frozen NRAS hotspot call; absence means not_called_mutated (never wild-type).",
+      "feature_kind": "hotspot",
+      "gating": false,
+      "gene": "NRAS",
+      "input_id": "erk_nras_hotspot",
+      "missing_policy": "absence_means_not_mutated",
+      "module_id": "erk_mapk_cascade",
+      "reference_value": 0.0,
+      "transform": "hotspot_bool"
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "dataset_column": "CCLE_expression",
+      "description": "BRAF expression proxy; Stage N-1 fixed its v1 coefficient at zero and O keeps the proxy on the RAF node, not as a fitted coefficient.",
+      "feature_kind": "expression",
+      "gating": false,
+      "gene": "BRAF",
+      "input_id": "erk_braf_expression_z",
+      "missing_policy": "impute_training_median",
+      "module_id": "erk_mapk_cascade",
+      "reference_value": 0.5,
+      "transform": "zscore_bounded_sigmoid"
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "dataset_column": "CCLE_expression",
+      "description": "RAF1 expression proxy entering the merged RAF node.",
+      "feature_kind": "expression",
+      "gating": false,
+      "gene": "RAF1",
+      "input_id": "erk_raf1_expression_z",
+      "missing_policy": "impute_training_median",
+      "module_id": "erk_mapk_cascade",
+      "reference_value": 0.5,
+      "transform": "zscore_bounded_sigmoid"
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "dataset_column": "CCLE_expression",
+      "description": "MAP2K1 expression proxy entering the merged MEK node.",
+      "feature_kind": "expression",
+      "gating": false,
+      "gene": "MAP2K1",
+      "input_id": "erk_map2k1_expression_z",
+      "missing_policy": "impute_training_median",
+      "module_id": "erk_mapk_cascade",
+      "reference_value": 0.5,
+      "transform": "zscore_bounded_sigmoid"
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "dataset_column": "CCLE_expression",
+      "description": "MAPK1 expression proxy entering the merged ERK node.",
+      "feature_kind": "expression",
+      "gating": false,
+      "gene": "MAPK1",
+      "input_id": "erk_mapk1_expression_z",
+      "missing_policy": "impute_training_median",
+      "module_id": "erk_mapk_cascade",
+      "reference_value": 0.5,
+      "transform": "zscore_bounded_sigmoid"
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "dataset_column": "CCLE_expression",
+      "description": "MAPK3 expression proxy entering the merged ERK node.",
+      "feature_kind": "expression",
+      "gating": false,
+      "gene": "MAPK3",
+      "input_id": "erk_mapk3_expression_z",
+      "missing_policy": "impute_training_median",
+      "module_id": "erk_mapk_cascade",
+      "reference_value": 0.5,
+      "transform": "zscore_bounded_sigmoid"
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "dataset_column": "CCLE_expression",
+      "description": "DUSP6 expression proxy entering the negative-feedback node.",
+      "feature_kind": "expression",
+      "gating": false,
+      "gene": "DUSP6",
+      "input_id": "erk_dusp6_expression_z",
+      "missing_policy": "impute_training_median",
+      "module_id": "erk_mapk_cascade",
+      "reference_value": 0.5,
+      "transform": "zscore_bounded_sigmoid"
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "dataset_column": "CCLE_expression",
+      "description": "RTK expression proxy entering the RTK input node.",
+      "feature_kind": "expression",
+      "gating": false,
+      "gene": "EGFR",
+      "input_id": "pi3k_rtk_expression_z",
+      "missing_policy": "impute_training_median",
+      "module_id": "pi3k_akt_pathway",
+      "reference_value": 0.5,
+      "transform": "zscore_bounded_sigmoid"
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "dataset_column": "CCLE_mutations",
+      "description": "Frozen PIK3CA activating-hotspot call; absence means not_called_mutated.",
+      "feature_kind": "hotspot",
+      "gating": false,
+      "gene": "PIK3CA",
+      "input_id": "pi3k_pik3ca_activation",
+      "missing_policy": "absence_means_not_mutated",
+      "module_id": "pi3k_akt_pathway",
+      "reference_value": 0.0,
+      "transform": "hotspot_bool"
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "dataset_column": "CCLE_expression",
+      "description": "PIK3CB expression proxy for the evidence-gated beta branch.",
+      "feature_kind": "expression",
+      "gating": false,
+      "gene": "PIK3CB",
+      "input_id": "pi3k_pik3cb_expression_z",
+      "missing_policy": "impute_training_median",
+      "module_id": "pi3k_akt_pathway",
+      "reference_value": 0.5,
+      "transform": "zscore_bounded_sigmoid"
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "dataset_column": "derived_functional_state",
+      "description": "Declared PTEN functional state (loss-of-function / intact); a gating input that cannot be mean-imputed.",
+      "feature_kind": "functional_state",
+      "gating": true,
+      "gene": "PTEN",
+      "input_id": "pi3k_pten_functional_state",
+      "missing_policy": "refuse",
+      "module_id": "pi3k_akt_pathway",
+      "reference_value": null,
+      "transform": "functional_state_bool"
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "dataset_column": "CCLE_expression",
+      "description": "CCND1 expression proxy entering the Cyclin D availability node.",
+      "feature_kind": "expression",
+      "gating": false,
+      "gene": "CCND1",
+      "input_id": "cdk_ccnd1_expression_z",
+      "missing_policy": "impute_training_median",
+      "module_id": "cdk4_6_rb1_pathway",
+      "reference_value": 0.5,
+      "transform": "zscore_bounded_sigmoid"
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "dataset_column": "CCLE_expression",
+      "description": "CDK4 expression proxy entering the merged CDK4/6 node.",
+      "feature_kind": "expression",
+      "gating": false,
+      "gene": "CDK4",
+      "input_id": "cdk_cdk4_expression_z",
+      "missing_policy": "impute_training_median",
+      "module_id": "cdk4_6_rb1_pathway",
+      "reference_value": 0.5,
+      "transform": "zscore_bounded_sigmoid"
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "dataset_column": "CCLE_expression",
+      "description": "CDK6 expression proxy entering the merged CDK4/6 node.",
+      "feature_kind": "expression",
+      "gating": false,
+      "gene": "CDK6",
+      "input_id": "cdk_cdk6_expression_z",
+      "missing_policy": "impute_training_median",
+      "module_id": "cdk4_6_rb1_pathway",
+      "reference_value": 0.5,
+      "transform": "zscore_bounded_sigmoid"
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "dataset_column": "CCLE_expression",
+      "description": "CDKN2A expression proxy for p16; a gene proxy only, p14ARF is not distinguished.",
+      "feature_kind": "expression",
+      "gating": false,
+      "gene": "CDKN2A",
+      "input_id": "cdk_cdkn2a_expression_z",
+      "missing_policy": "impute_training_median",
+      "module_id": "cdk4_6_rb1_pathway",
+      "reference_value": 0.5,
+      "transform": "zscore_bounded_sigmoid"
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "dataset_column": "derived_functional_state",
+      "description": "Declared RB1 available pool; biallelic inactivation sets it to zero and it cannot be mean-imputed.",
+      "feature_kind": "functional_state",
+      "gating": true,
+      "gene": "RB1",
+      "input_id": "cdk_rb1_available_pool",
+      "missing_policy": "refuse",
+      "module_id": "cdk4_6_rb1_pathway",
+      "reference_value": null,
+      "transform": "functional_state_bool"
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "dataset_column": "CCLE_expression",
+      "description": "TOP1 expression proxy entering the TOP1 poison-complex node.",
+      "feature_kind": "expression",
+      "gating": false,
+      "gene": "TOP1",
+      "input_id": "dna_top1_expression_z",
+      "missing_policy": "impute_training_median",
+      "module_id": "dna_damage_apoptosis_pathway",
+      "reference_value": 0.5,
+      "transform": "zscore_bounded_sigmoid"
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "dataset_column": "CCLE_expression",
+      "description": "TOP2A expression proxy entering the TOP2 poison-complex node.",
+      "feature_kind": "expression",
+      "gating": false,
+      "gene": "TOP2A",
+      "input_id": "dna_top2a_expression_z",
+      "missing_policy": "impute_training_median",
+      "module_id": "dna_damage_apoptosis_pathway",
+      "reference_value": 0.5,
+      "transform": "zscore_bounded_sigmoid"
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "dataset_column": "CCLE_expression",
+      "description": "SLFN11 expression proxy that modulates replication stress; never a p53 bypass edge.",
+      "feature_kind": "expression",
+      "gating": false,
+      "gene": "SLFN11",
+      "input_id": "dna_slfn11_expression_z",
+      "missing_policy": "impute_training_median",
+      "module_id": "dna_damage_apoptosis_pathway",
+      "reference_value": 0.5,
+      "transform": "zscore_bounded_sigmoid"
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "dataset_column": "derived_functional_state",
+      "description": "Declared TP53 functional state; a gating input that cannot be mean-imputed.",
+      "feature_kind": "functional_state",
+      "gating": true,
+      "gene": "TP53",
+      "input_id": "dna_tp53_functional_state",
+      "missing_policy": "refuse",
+      "module_id": "dna_damage_apoptosis_pathway",
+      "reference_value": null,
+      "transform": "functional_state_bool"
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "dataset_column": "CCLE_expression",
+      "description": "BAX/BAK apoptotic-gate availability proxy; an optional non-gating modifier with a declared training reference.",
+      "feature_kind": "expression",
+      "gating": false,
+      "gene": "BAX",
+      "input_id": "dna_bax_bak_availability",
+      "missing_policy": "impute_training_median",
+      "module_id": "dna_damage_apoptosis_pathway",
+      "reference_value": 0.5,
+      "transform": "zscore_bounded_sigmoid"
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "dataset_column": "CCLE_expression",
+      "description": "BCL2 expression proxy entering the anti-apoptotic gate node.",
+      "feature_kind": "expression",
+      "gating": false,
+      "gene": "BCL2",
+      "input_id": "dna_bcl2_expression_z",
+      "missing_policy": "impute_training_median",
+      "module_id": "dna_damage_apoptosis_pathway",
+      "reference_value": 0.5,
+      "transform": "zscore_bounded_sigmoid"
+    }
+  ],
+  "profiles": [
+    {
+      "cell_line_id": "ACH-900001",
+      "values": {
+        "cdk_ccnd1_expression_z": 0.5,
+        "cdk_cdk4_expression_z": 0.5,
+        "cdk_cdk6_expression_z": 0.5,
+        "cdk_cdkn2a_expression_z": 0.5,
+        "cdk_rb1_available_pool": 1.0,
+        "dna_bax_bak_availability": 0.5,
+        "dna_bcl2_expression_z": 0.5,
+        "dna_slfn11_expression_z": 0.5,
+        "dna_top1_expression_z": 0.5,
+        "dna_top2a_expression_z": 0.5,
+        "dna_tp53_functional_state": 1.0,
+        "erk_braf_expression_z": 0.5,
+        "erk_braf_hotspot": 1.0,
+        "erk_dusp6_expression_z": 0.5,
+        "erk_egfr_expression_z": 0.5,
+        "erk_kras_hotspot": 0.0,
+        "erk_map2k1_expression_z": 0.5,
+        "erk_mapk1_expression_z": 0.5,
+        "erk_mapk3_expression_z": 0.5,
+        "erk_nras_hotspot": 0.0,
+        "erk_raf1_expression_z": 0.5,
+        "pi3k_pik3ca_activation": 0.0,
+        "pi3k_pik3cb_expression_z": 0.5,
+        "pi3k_pten_functional_state": 1.0,
+        "pi3k_rtk_expression_z": 0.5
+      }
+    },
+    {
+      "cell_line_id": "ACH-900002",
+      "values": {
+        "cdk_ccnd1_expression_z": 0.5,
+        "cdk_cdk4_expression_z": 0.5,
+        "cdk_cdk6_expression_z": 0.5,
+        "cdk_cdkn2a_expression_z": 0.5,
+        "cdk_rb1_available_pool": 1.0,
+        "dna_bax_bak_availability": 0.5,
+        "dna_bcl2_expression_z": 0.5,
+        "dna_slfn11_expression_z": 0.5,
+        "dna_top1_expression_z": 0.5,
+        "dna_top2a_expression_z": 0.5,
+        "dna_tp53_functional_state": 1.0,
+        "erk_braf_expression_z": 0.5,
+        "erk_braf_hotspot": 0.0,
+        "erk_dusp6_expression_z": 0.5,
+        "erk_egfr_expression_z": 0.5,
+        "erk_kras_hotspot": 1.0,
+        "erk_map2k1_expression_z": 0.5,
+        "erk_mapk1_expression_z": 0.5,
+        "erk_mapk3_expression_z": 0.5,
+        "erk_nras_hotspot": 0.0,
+        "erk_raf1_expression_z": 0.5,
+        "pi3k_pik3ca_activation": 0.0,
+        "pi3k_pik3cb_expression_z": 0.5,
+        "pi3k_pten_functional_state": 1.0,
+        "pi3k_rtk_expression_z": 0.5
+      }
+    },
+    {
+      "cell_line_id": "ACH-900003",
+      "values": {
+        "cdk_ccnd1_expression_z": 0.5,
+        "cdk_cdk4_expression_z": 0.5,
+        "cdk_cdk6_expression_z": 0.5,
+        "cdk_cdkn2a_expression_z": 0.5,
+        "cdk_rb1_available_pool": 0.0,
+        "dna_bax_bak_availability": 0.5,
+        "dna_bcl2_expression_z": 0.5,
+        "dna_slfn11_expression_z": 0.9,
+        "dna_top1_expression_z": 0.5,
+        "dna_top2a_expression_z": 0.5,
+        "dna_tp53_functional_state": 0.0,
+        "erk_braf_expression_z": 0.5,
+        "erk_braf_hotspot": 0.0,
+        "erk_dusp6_expression_z": 0.5,
+        "erk_egfr_expression_z": 0.5,
+        "erk_kras_hotspot": 0.0,
+        "erk_map2k1_expression_z": 0.5,
+        "erk_mapk1_expression_z": 0.5,
+        "erk_mapk3_expression_z": 0.5,
+        "erk_nras_hotspot": 0.0,
+        "erk_raf1_expression_z": 0.5,
+        "pi3k_pik3ca_activation": 1.0,
+        "pi3k_pik3cb_expression_z": 0.5,
+        "pi3k_pten_functional_state": 0.0,
+        "pi3k_rtk_expression_z": 0.5
+      }
+    },
+    {
+      "cell_line_id": "ACH-900004",
+      "values": {
+        "cdk_ccnd1_expression_z": 0.5,
+        "cdk_cdk4_expression_z": 0.5,
+        "cdk_cdk6_expression_z": 0.5,
+        "cdk_cdkn2a_expression_z": 0.5,
+        "cdk_rb1_available_pool": null,
+        "dna_bax_bak_availability": 0.5,
+        "dna_bcl2_expression_z": 0.5,
+        "dna_slfn11_expression_z": 0.5,
+        "dna_top1_expression_z": 0.5,
+        "dna_top2a_expression_z": 0.5,
+        "dna_tp53_functional_state": null,
+        "erk_braf_expression_z": 0.5,
+        "erk_braf_hotspot": 0.0,
+        "erk_dusp6_expression_z": 0.5,
+        "erk_egfr_expression_z": 0.5,
+        "erk_kras_hotspot": 0.0,
+        "erk_map2k1_expression_z": 0.5,
+        "erk_mapk1_expression_z": 0.5,
+        "erk_mapk3_expression_z": 0.5,
+        "erk_nras_hotspot": 1.0,
+        "erk_raf1_expression_z": 0.5,
+        "pi3k_pik3ca_activation": 0.0,
+        "pi3k_pik3cb_expression_z": 0.5,
+        "pi3k_pten_functional_state": null,
+        "pi3k_rtk_expression_z": 0.5
+      }
+    }
+  ],
+  "schema": "cytoweave.stage_o.cell_input_mapping/v1",
+  "version": "1.0.0"
+}

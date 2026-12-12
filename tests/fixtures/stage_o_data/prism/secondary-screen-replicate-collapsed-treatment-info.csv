@@ -1,0 +1,44 @@
+column_name,broad_id,dose,screen_id,compound_plate,name,moa,target,disease.area,indication,smiles,phase
+BRD-K90000001-001-01-1::0.01::HTS900,BRD-K90000001-001-01-1,0.01,HTS900,SYN_PLATE_1,syn-erk-inhibitor-1,MEK inhibitor,"MAP2K1, MAP2K2",oncology,synthetic indication,C,Launched
+BRD-K90000001-001-01-1::0.1::HTS900,BRD-K90000001-001-01-1,0.1,HTS900,SYN_PLATE_1,syn-erk-inhibitor-1,MEK inhibitor,"MAP2K1, MAP2K2",oncology,synthetic indication,C,Launched
+BRD-K90000001-001-01-1::1::HTS900,BRD-K90000001-001-01-1,1.0,HTS900,SYN_PLATE_1,syn-erk-inhibitor-1,MEK inhibitor,"MAP2K1, MAP2K2",oncology,synthetic indication,C,Launched
+BRD-K90000001-001-01-1::10::HTS900,BRD-K90000001-001-01-1,10.0,HTS900,SYN_PLATE_1,syn-erk-inhibitor-1,MEK inhibitor,"MAP2K1, MAP2K2",oncology,synthetic indication,C,Launched
+BRD-K90000001-002-01-1::0.01::HTS900,BRD-K90000001-002-01-1,0.01,HTS900,SYN_PLATE_2,syn-erk-inhibitor-1,MEK inhibitor,"MAP2K1, MAP2K2",oncology,synthetic indication,C,Launched
+BRD-K90000001-002-01-1::0.1::HTS900,BRD-K90000001-002-01-1,0.1,HTS900,SYN_PLATE_2,syn-erk-inhibitor-1,MEK inhibitor,"MAP2K1, MAP2K2",oncology,synthetic indication,C,Launched
+BRD-K90000001-002-01-1::1::HTS900,BRD-K90000001-002-01-1,1.0,HTS900,SYN_PLATE_2,syn-erk-inhibitor-1,MEK inhibitor,"MAP2K1, MAP2K2",oncology,synthetic indication,C,Launched
+BRD-K90000001-002-01-1::10::HTS900,BRD-K90000001-002-01-1,10.0,HTS900,SYN_PLATE_2,syn-erk-inhibitor-1,MEK inhibitor,"MAP2K1, MAP2K2",oncology,synthetic indication,C,Launched
+BRD-K90000002-001-01-1::0.01::HTS900,BRD-K90000002-001-01-1,0.01,HTS900,SYN_PLATE_1,syn-raf-inhibitor-1,RAF inhibitor,BRAF,oncology,synthetic indication,C,Launched
+BRD-K90000002-001-01-1::0.1::HTS900,BRD-K90000002-001-01-1,0.1,HTS900,SYN_PLATE_1,syn-raf-inhibitor-1,RAF inhibitor,BRAF,oncology,synthetic indication,C,Launched
+BRD-K90000002-001-01-1::1::HTS900,BRD-K90000002-001-01-1,1.0,HTS900,SYN_PLATE_1,syn-raf-inhibitor-1,RAF inhibitor,BRAF,oncology,synthetic indication,C,Launched
+BRD-K90000002-001-01-1::10::HTS900,BRD-K90000002-001-01-1,10.0,HTS900,SYN_PLATE_1,syn-raf-inhibitor-1,RAF inhibitor,BRAF,oncology,synthetic indication,C,Launched
+BRD-K90000003-001-01-1::0.01::HTS900,BRD-K90000003-001-01-1,0.01,HTS900,SYN_PLATE_1,syn-pi3k-inhibitor-1,PI3K inhibitor,PIK3CA,oncology,synthetic indication,C,Launched
+BRD-K90000003-001-01-1::0.1::HTS900,BRD-K90000003-001-01-1,0.1,HTS900,SYN_PLATE_1,syn-pi3k-inhibitor-1,PI3K inhibitor,PIK3CA,oncology,synthetic indication,C,Launched
+BRD-K90000003-001-01-1::1::HTS900,BRD-K90000003-001-01-1,1.0,HTS900,SYN_PLATE_1,syn-pi3k-inhibitor-1,PI3K inhibitor,PIK3CA,oncology,synthetic indication,C,Launched
+BRD-K90000003-001-01-1::10::HTS900,BRD-K90000003-001-01-1,10.0,HTS900,SYN_PLATE_1,syn-pi3k-inhibitor-1,PI3K inhibitor,PIK3CA,oncology,synthetic indication,C,Launched
+BRD-K90000004-001-01-1::0.01::HTS900,BRD-K90000004-001-01-1,0.01,HTS900,SYN_PLATE_1,syn-cdk-inhibitor-1,CDK4/6 inhibitor,"CDK4, CDK6",oncology,synthetic indication,C,Launched
+BRD-K90000004-001-01-1::0.1::HTS900,BRD-K90000004-001-01-1,0.1,HTS900,SYN_PLATE_1,syn-cdk-inhibitor-1,CDK4/6 inhibitor,"CDK4, CDK6",oncology,synthetic indication,C,Launched
+BRD-K90000004-001-01-1::1::HTS900,BRD-K90000004-001-01-1,1.0,HTS900,SYN_PLATE_1,syn-cdk-inhibitor-1,CDK4/6 inhibitor,"CDK4, CDK6",oncology,synthetic indication,C,Launched
+BRD-K90000004-001-01-1::10::HTS900,BRD-K90000004-001-01-1,10.0,HTS900,SYN_PLATE_1,syn-cdk-inhibitor-1,CDK4/6 inhibitor,"CDK4, CDK6",oncology,synthetic indication,C,Launched
+BRD-K90000005-001-01-1::0.01::HTS900,BRD-K90000005-001-01-1,0.01,HTS900,SYN_PLATE_1,syn-top1-inhibitor-1,TOP1 inhibitor,TOP1,oncology,synthetic indication,C,Launched
+BRD-K90000005-001-01-1::0.1::HTS900,BRD-K90000005-001-01-1,0.1,HTS900,SYN_PLATE_1,syn-top1-inhibitor-1,TOP1 inhibitor,TOP1,oncology,synthetic indication,C,Launched
+BRD-K90000005-001-01-1::1::HTS900,BRD-K90000005-001-01-1,1.0,HTS900,SYN_PLATE_1,syn-top1-inhibitor-1,TOP1 inhibitor,TOP1,oncology,synthetic indication,C,Launched
+BRD-K90000005-001-01-1::999::HTS900,BRD-K90000005-001-01-1,10.0,HTS900,SYN_PLATE_1,syn-top1-inhibitor-1,TOP1 inhibitor,TOP1,oncology,synthetic indication,C,Launched
+BRD-K90000006-001-01-1::0.01::HTS900,BRD-K90000006-001-01-1,0.01,HTS900,SYN_PLATE_3,syn-erk-inhibitor-2,MEK inhibitor,MAP2K1,oncology,synthetic indication,C,Launched
+BRD-K90000006-001-01-1::0.1::HTS900,BRD-K90000006-001-01-1,0.1,HTS900,SYN_PLATE_3,syn-erk-inhibitor-2,MEK inhibitor,MAP2K1,oncology,synthetic indication,C,Launched
+BRD-K90000006-001-01-1::1::HTS900,BRD-K90000006-001-01-1,1.0,HTS900,SYN_PLATE_3,syn-erk-inhibitor-2,MEK inhibitor,MAP2K1,oncology,synthetic indication,C,Launched
+BRD-K90000006-001-01-1::10::HTS900,BRD-K90000006-001-01-1,10.0,HTS900,SYN_PLATE_3,syn-erk-inhibitor-2,MEK inhibitor,MAP2K1,oncology,synthetic indication,C,Launched
+BRD-K90000006-001-02-2::0.01::MTS010::REDO_PLATE,BRD-K90000006-001-02-2,0.01,MTS010,REDO_PLATE,syn-erk-inhibitor-2,MEK inhibitor,MAP2K1,oncology,synthetic indication,C,Launched
+BRD-K90000006-001-02-2::0.1::MTS010::REDO_PLATE,BRD-K90000006-001-02-2,0.1,MTS010,REDO_PLATE,syn-erk-inhibitor-2,MEK inhibitor,MAP2K1,oncology,synthetic indication,C,Launched
+BRD-K90000006-001-02-2::1::MTS010::REDO_PLATE,BRD-K90000006-001-02-2,1.0,MTS010,REDO_PLATE,syn-erk-inhibitor-2,MEK inhibitor,MAP2K1,oncology,synthetic indication,C,Launched
+BRD-K90000006-001-02-2::10::MTS010::REDO_PLATE,BRD-K90000006-001-02-2,10.0,MTS010,REDO_PLATE,syn-erk-inhibitor-2,MEK inhibitor,MAP2K1,oncology,synthetic indication,C,Launched
+BRD-K90000007-001-01-1::0::HTS900,BRD-K90000007-001-01-1,0,HTS900,SYN_PLATE_4,syn-invalid-dose,MEK inhibitor,MAP2K1,oncology,synthetic indication,C,Launched
+BRD-K90000007-001-01-1::-1::HTS900,BRD-K90000007-001-01-1,-1,HTS900,SYN_PLATE_4,syn-invalid-dose,MEK inhibitor,MAP2K1,oncology,synthetic indication,C,Launched
+BRD-K90000007-001-01-1::NA::HTS900,BRD-K90000007-001-01-1,NA,HTS900,SYN_PLATE_4,syn-invalid-dose,MEK inhibitor,MAP2K1,oncology,synthetic indication,C,Launched
+BRD-K90000007-001-01-1::0.1::HTS900,BRD-K90000007-001-01-1,0.1,HTS900,SYN_PLATE_4,syn-invalid-dose,MEK inhibitor,MAP2K1,oncology,synthetic indication,C,Launched
+BRD-K90000008-001-01-1::0.1::HTS900,BRD-K90000008-001-01-1,0.1,HTS900,SYN_PLATE_5,syn-alias-compound,EGFR inhibitor,EGFR,oncology,synthetic indication,C,Launched
+BRD-K90000008-001-01-1::1::HTS900,BRD-K90000008-001-01-1,1.0,HTS900,SYN_PLATE_5,syn-alias-compound,EGFR inhibitor,EGFR,oncology,synthetic indication,C,Launched
+BRD-K90000009-001-01-1::0.1::HTS900,BRD-K90000009-001-01-1,0.1,HTS900,SYN_PLATE_6,syn-alias-compound,EGFR inhibitor,EGFR,oncology,synthetic indication,C,Launched
+BRD-K90000009-001-01-1::1::HTS900,BRD-K90000009-001-01-1,1.0,HTS900,SYN_PLATE_6,syn-alias-compound,EGFR inhibitor,EGFR,oncology,synthetic indication,C,Launched
+BRD-K90000010-001-01-1::0.1::HTS900,BRD-K90000010-001-01-1,0.1,HTS900,SYN_PLATE_7,syn-unannotated,NA,NA,oncology,synthetic indication,C,Launched
+BRD-K90000010-001-01-1::1::HTS900,BRD-K90000010-001-01-1,1.0,HTS900,SYN_PLATE_7,syn-unannotated,NA,NA,oncology,synthetic indication,C,Launched
+CONTROL_DMSO::10::HTS900,CONTROL_DMSO,10,HTS900,CONTROL_PLATE,syn-dmso-control,NA,NA,NA,NA,NA,NA

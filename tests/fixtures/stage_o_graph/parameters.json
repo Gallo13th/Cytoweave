@@ -1,0 +1,697 @@
+{
+  "parameters": [
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": null,
+      "depends_on": [],
+      "expression": "",
+      "freeze_hash": "e06dbafd69c2949af66480508a119d4eb0a9072a15a76b2fc23b3d07102af4df",
+      "module_id": "module_set",
+      "owner": "module_set:nodes",
+      "parameter_id": "reference_drive",
+      "role": "node_reference",
+      "source": {
+        "citation": null,
+        "kind": "preregistered_scale_convention",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.1-§3.2: declared scale convention (total pool and reference drive set to one; fixed constants are scale selections, not literature measurements)",
+        "verified": false
+      },
+      "status": "fixed",
+      "unit": "dimensionless",
+      "value": 1.0
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": null,
+      "depends_on": [],
+      "expression": "",
+      "freeze_hash": "83f3f11b87019d86396763b2efe30857643de3ebcf349ff8ed89dd854f3e8403",
+      "module_id": "module_set",
+      "owner": "module_set:edges",
+      "parameter_id": "edge_unit_stoichiometry",
+      "role": "edge_weight",
+      "source": {
+        "citation": null,
+        "kind": "preregistered_scale_convention",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.1-§3.2: declared scale convention (total pool and reference drive set to one; fixed constants are scale selections, not literature measurements)",
+        "verified": false
+      },
+      "status": "fixed",
+      "unit": "dimensionless",
+      "value": 1.0
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": null,
+      "depends_on": [],
+      "expression": "",
+      "freeze_hash": "5839c44876d6b79841211895cbb14e497c93ac8cf4a7cfd30e3033f9d9afc835",
+      "module_id": "module_set",
+      "owner": "module_set:drugs",
+      "parameter_id": "drug_hill_exponent",
+      "role": "drug_hill_exponent",
+      "source": {
+        "citation": null,
+        "kind": "preregistered_scale_convention",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.1-§3.2: declared scale convention (total pool and reference drive set to one; fixed constants are scale selections, not literature measurements)",
+        "verified": false
+      },
+      "status": "fixed",
+      "unit": "dimensionless",
+      "value": 1.0
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": [
+        0.0,
+        10.0
+      ],
+      "depends_on": [],
+      "expression": "",
+      "freeze_hash": "b373a3efb5e2449f71b083f63d8e03d3d5d13e46c54b3658bf8aa938a16ece09",
+      "module_id": "module_set",
+      "owner": "module_set:readouts",
+      "parameter_id": "readout_proliferation_amplitude",
+      "role": "readout_amplitude",
+      "source": {
+        "citation": null,
+        "kind": "fit_specification",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.2-§4: declared fit specification for an unmeasured effective quantity; estimated by O-3, not a default value",
+        "verified": false
+      },
+      "status": "fit",
+      "unit": "dimensionless",
+      "value": null
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": [
+        0.0,
+        10.0
+      ],
+      "depends_on": [],
+      "expression": "",
+      "freeze_hash": "734d72d21adc118d3711cad364d7779606ed6e07ee79c0a68c0a53cf771bb12a",
+      "module_id": "module_set",
+      "owner": "module_set:readouts",
+      "parameter_id": "readout_death_amplitude",
+      "role": "readout_amplitude",
+      "source": {
+        "citation": null,
+        "kind": "fit_specification",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.2-§4: declared fit specification for an unmeasured effective quantity; estimated by O-3, not a default value",
+        "verified": false
+      },
+      "status": "fit",
+      "unit": "dimensionless",
+      "value": null
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": null,
+      "depends_on": [],
+      "expression": "",
+      "freeze_hash": "3f8673e03ac3c60bf9341b6672be937f112382e2c9ab673f0e6e1ba0a47ae7e1",
+      "module_id": "module_set",
+      "owner": "module_set:readouts",
+      "parameter_id": "readout_death_threshold",
+      "role": "readout_threshold",
+      "source": {
+        "citation": null,
+        "kind": "preregistered_scale_convention",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.1-§3.2: declared scale convention (total pool and reference drive set to one; fixed constants are scale selections, not literature measurements)",
+        "verified": false
+      },
+      "status": "fixed",
+      "unit": "dimensionless",
+      "value": 0.0
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": null,
+      "depends_on": [],
+      "expression": "",
+      "freeze_hash": "22cbc961261483d105c508faaebd6e469e20f1ff9f023b6ac80ef09c858b5110",
+      "module_id": "dna_damage_apoptosis_pathway",
+      "owner": "readout:dna_damage_apoptosis_pathway:dna_checkpoint_arrest",
+      "parameter_id": "dna_checkpoint_threshold",
+      "role": "readout_threshold",
+      "source": {
+        "citation": null,
+        "kind": "preregistered_scale_convention",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.1-§3.2: declared scale convention (total pool and reference drive set to one; fixed constants are scale selections, not literature measurements)",
+        "verified": false
+      },
+      "status": "fixed",
+      "unit": "dimensionless",
+      "value": 0.5
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": null,
+      "depends_on": [],
+      "expression": "",
+      "freeze_hash": "bceb7a86a77016f99ff1df6d0a4c3a5b30deabf1da3f6f30def1e104e16d69ac",
+      "module_id": "dna_damage_apoptosis_pathway",
+      "owner": "readout:dna_damage_apoptosis_pathway:dna_apoptotic_execution",
+      "parameter_id": "dna_execution_threshold",
+      "role": "readout_threshold",
+      "source": {
+        "citation": null,
+        "kind": "preregistered_scale_convention",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.1-§3.2: declared scale convention (total pool and reference drive set to one; fixed constants are scale selections, not literature measurements)",
+        "verified": false
+      },
+      "status": "fixed",
+      "unit": "dimensionless",
+      "value": 0.5
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": null,
+      "depends_on": [],
+      "expression": "",
+      "freeze_hash": "37db5d30d7a7f1705d8e6e00b7c00453713e21c5a802191e36ac2b4566b21fcc",
+      "module_id": "pi3k_akt_pathway",
+      "owner": "node:pi3k_akt_pathway:PIP3",
+      "parameter_id": "pi3k_phospholipid_pool",
+      "role": "node_pool",
+      "source": {
+        "citation": null,
+        "kind": "preregistered_scale_convention",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.1-§3.2: declared scale convention (total pool and reference drive set to one; fixed constants are scale selections, not literature measurements)",
+        "verified": false
+      },
+      "status": "fixed",
+      "unit": "fraction_of_pool",
+      "value": 1.0
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": null,
+      "depends_on": [],
+      "expression": "",
+      "freeze_hash": "c05c859732a35543495e7391450e0347c051f23c207716ae9e7333f0499b7b0b",
+      "module_id": "cdk4_6_rb1_pathway",
+      "owner": "node:cdk4_6_rb1_pathway:RB_ACTIVE",
+      "parameter_id": "cdk_rb_pool_reference",
+      "role": "node_pool",
+      "source": {
+        "citation": null,
+        "kind": "preregistered_scale_convention",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.1-§3.2: declared scale convention (total pool and reference drive set to one; fixed constants are scale selections, not literature measurements)",
+        "verified": false
+      },
+      "status": "fixed",
+      "unit": "fraction_of_pool",
+      "value": 1.0
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": null,
+      "depends_on": [],
+      "expression": "",
+      "freeze_hash": "bb2ceae3a701674d7b3b83435b49e504fd1c941ac98aebab3aac979181a17014",
+      "module_id": "dna_damage_apoptosis_pathway",
+      "owner": "node:dna_damage_apoptosis_pathway:REPAIR",
+      "parameter_id": "dna_repair_flux_cap",
+      "role": "node_capacity",
+      "source": {
+        "citation": null,
+        "kind": "preregistered_scale_convention",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.1-§3.2: declared scale convention (total pool and reference drive set to one; fixed constants are scale selections, not literature measurements)",
+        "verified": false
+      },
+      "status": "fixed",
+      "unit": "dimensionless",
+      "value": 0.8
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": [
+        0.0,
+        10.0
+      ],
+      "depends_on": [],
+      "expression": "",
+      "freeze_hash": "34f8cd7c3a52fbb217637ac2c419a893de8f98c06cd8eaf59cb375859a744659",
+      "module_id": "erk_mapk_cascade",
+      "owner": "edge:erk_mapk_cascade:DUSP6_INHIBITS_ERK",
+      "parameter_id": "erk_dusp6_feedback_gain",
+      "role": "module_net_gain",
+      "source": {
+        "citation": null,
+        "kind": "fit_specification",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.2-§4: declared fit specification for an unmeasured effective quantity; estimated by O-3, not a default value",
+        "verified": false
+      },
+      "status": "fit",
+      "unit": "dimensionless",
+      "value": null
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": [
+        0.0,
+        10.0
+      ],
+      "depends_on": [],
+      "expression": "",
+      "freeze_hash": "4640050f0dcb21b38550280d67e72a6be5b86a06651b7de5b2246f9cd6660274",
+      "module_id": "pi3k_akt_pathway",
+      "owner": "edge:pi3k_akt_pathway:PTEN_REMOVES_PIP3",
+      "parameter_id": "pi3k_pten_consumption_gain",
+      "role": "module_net_gain",
+      "source": {
+        "citation": null,
+        "kind": "fit_specification",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.2-§4: declared fit specification for an unmeasured effective quantity; estimated by O-3, not a default value",
+        "verified": false
+      },
+      "status": "fit",
+      "unit": "dimensionless",
+      "value": null
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": [
+        0.0,
+        10.0
+      ],
+      "depends_on": [],
+      "expression": "",
+      "freeze_hash": "4d5a0eba55bab74801f746f8ebd3b1e3694a8549944e2f0cc96b08feac7d4a2e",
+      "module_id": "cdk4_6_rb1_pathway",
+      "owner": "edge:cdk4_6_rb1_pathway:CYCLIN_CDK_PHOSPHORYLATES_RB",
+      "parameter_id": "cdk_rb_phosphorylation_gain",
+      "role": "module_net_gain",
+      "source": {
+        "citation": null,
+        "kind": "fit_specification",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.2-§4: declared fit specification for an unmeasured effective quantity; estimated by O-3, not a default value",
+        "verified": false
+      },
+      "status": "fit",
+      "unit": "dimensionless",
+      "value": null
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": [
+        0.0,
+        10.0
+      ],
+      "depends_on": [],
+      "expression": "",
+      "freeze_hash": "3f7ee70bcb6b2fdabe20f7c08a690c760cda510f35ae6c5f706b01c5fdf8570b",
+      "module_id": "dna_damage_apoptosis_pathway",
+      "owner": "edge:dna_damage_apoptosis_pathway:REPAIR_REMOVES_DAMAGE",
+      "parameter_id": "dna_damage_clearance_gain",
+      "role": "module_net_gain",
+      "source": {
+        "citation": null,
+        "kind": "fit_specification",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.2-§4: declared fit specification for an unmeasured effective quantity; estimated by O-3, not a default value",
+        "verified": false
+      },
+      "status": "fit",
+      "unit": "dimensionless",
+      "value": null
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": [
+        -6.0,
+        2.0
+      ],
+      "depends_on": [],
+      "expression": "",
+      "freeze_hash": "14e003bddabe45e740aaa1b054a3d4e05b72209b9fb1c42dc33fba49bcb23791",
+      "module_id": "module_set",
+      "owner": "drug:SYN-RAF-1",
+      "parameter_id": "drug_log_potency_syn_raf_1",
+      "role": "drug_log_potency",
+      "source": {
+        "citation": null,
+        "kind": "fit_specification",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.2-§4: declared fit specification for an unmeasured effective quantity; estimated by O-3, not a default value",
+        "verified": false
+      },
+      "status": "fit",
+      "unit": "log10(uM)",
+      "value": null
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": null,
+      "depends_on": [
+        "drug_log_potency_syn_raf_1"
+      ],
+      "expression": "10 ** drug_log_potency_syn_raf_1",
+      "freeze_hash": "2c576ca8fb464c07172a3b4736ade43ae135e6b61b06bc097f2f4dd51ace37b8",
+      "module_id": "module_set",
+      "owner": "drug:SYN-RAF-1",
+      "parameter_id": "drug_potency_um_syn_raf_1",
+      "role": "drug_potency",
+      "source": {
+        "citation": null,
+        "kind": "derived_definition",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.2: declared deterministic derivation from other registry parameters",
+        "verified": false
+      },
+      "status": "derived",
+      "unit": "uM",
+      "value": null
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": [
+        -6.0,
+        2.0
+      ],
+      "depends_on": [],
+      "expression": "",
+      "freeze_hash": "bd02fdf2f6af520f2a3cec02d79a93ddff9cf4c31274d666802a945a59977451",
+      "module_id": "module_set",
+      "owner": "drug:SYN-MEK-1",
+      "parameter_id": "drug_log_potency_syn_mek_1",
+      "role": "drug_log_potency",
+      "source": {
+        "citation": null,
+        "kind": "fit_specification",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.2-§4: declared fit specification for an unmeasured effective quantity; estimated by O-3, not a default value",
+        "verified": false
+      },
+      "status": "fit",
+      "unit": "log10(uM)",
+      "value": null
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": null,
+      "depends_on": [
+        "drug_log_potency_syn_mek_1"
+      ],
+      "expression": "10 ** drug_log_potency_syn_mek_1",
+      "freeze_hash": "e2b741c1ea402702b809fc69dc938427dc5d59d4f652c16c7a8c1565778c9fd1",
+      "module_id": "module_set",
+      "owner": "drug:SYN-MEK-1",
+      "parameter_id": "drug_potency_um_syn_mek_1",
+      "role": "drug_potency",
+      "source": {
+        "citation": null,
+        "kind": "derived_definition",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.2: declared deterministic derivation from other registry parameters",
+        "verified": false
+      },
+      "status": "derived",
+      "unit": "uM",
+      "value": null
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": [
+        -6.0,
+        2.0
+      ],
+      "depends_on": [],
+      "expression": "",
+      "freeze_hash": "d57b0092ffba24e94144fba0b4ccba2b2125d8657d64a162e4ae4f33745f7d00",
+      "module_id": "module_set",
+      "owner": "drug:SYN-PI3KA-1",
+      "parameter_id": "drug_log_potency_syn_pi3ka_1",
+      "role": "drug_log_potency",
+      "source": {
+        "citation": null,
+        "kind": "fit_specification",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.2-§4: declared fit specification for an unmeasured effective quantity; estimated by O-3, not a default value",
+        "verified": false
+      },
+      "status": "fit",
+      "unit": "log10(uM)",
+      "value": null
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": null,
+      "depends_on": [
+        "drug_log_potency_syn_pi3ka_1"
+      ],
+      "expression": "10 ** drug_log_potency_syn_pi3ka_1",
+      "freeze_hash": "94ad5df89b447347cd4980b7b565ef06e95001637ecc642f8f8bb761325dfb5e",
+      "module_id": "module_set",
+      "owner": "drug:SYN-PI3KA-1",
+      "parameter_id": "drug_potency_um_syn_pi3ka_1",
+      "role": "drug_potency",
+      "source": {
+        "citation": null,
+        "kind": "derived_definition",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.2: declared deterministic derivation from other registry parameters",
+        "verified": false
+      },
+      "status": "derived",
+      "unit": "uM",
+      "value": null
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": [
+        -6.0,
+        2.0
+      ],
+      "depends_on": [],
+      "expression": "",
+      "freeze_hash": "de3e133eb9fbab25ef2a90354a58772b2f9dc44a9d5d034a530720c936d38865",
+      "module_id": "module_set",
+      "owner": "drug:SYN-CDK46-1",
+      "parameter_id": "drug_log_potency_syn_cdk46_1",
+      "role": "drug_log_potency",
+      "source": {
+        "citation": null,
+        "kind": "fit_specification",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.2-§4: declared fit specification for an unmeasured effective quantity; estimated by O-3, not a default value",
+        "verified": false
+      },
+      "status": "fit",
+      "unit": "log10(uM)",
+      "value": null
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": null,
+      "depends_on": [
+        "drug_log_potency_syn_cdk46_1"
+      ],
+      "expression": "10 ** drug_log_potency_syn_cdk46_1",
+      "freeze_hash": "cc8f30faad0b68249f69f287fa6e3e215ab1df8838150d57d5930bb1210f8f53",
+      "module_id": "module_set",
+      "owner": "drug:SYN-CDK46-1",
+      "parameter_id": "drug_potency_um_syn_cdk46_1",
+      "role": "drug_potency",
+      "source": {
+        "citation": null,
+        "kind": "derived_definition",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.2: declared deterministic derivation from other registry parameters",
+        "verified": false
+      },
+      "status": "derived",
+      "unit": "uM",
+      "value": null
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": [
+        -6.0,
+        2.0
+      ],
+      "depends_on": [],
+      "expression": "",
+      "freeze_hash": "c17e39b414cbe458cec1ff14b3f702e98d7d6fa6af485c253ac484ccff35b109",
+      "module_id": "module_set",
+      "owner": "drug:SYN-TOP1-1",
+      "parameter_id": "drug_log_potency_syn_top1_1",
+      "role": "drug_log_potency",
+      "source": {
+        "citation": null,
+        "kind": "fit_specification",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.2-§4: declared fit specification for an unmeasured effective quantity; estimated by O-3, not a default value",
+        "verified": false
+      },
+      "status": "fit",
+      "unit": "log10(uM)",
+      "value": null
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": null,
+      "depends_on": [
+        "drug_log_potency_syn_top1_1"
+      ],
+      "expression": "10 ** drug_log_potency_syn_top1_1",
+      "freeze_hash": "5d8cf13752864987e692f82928efccf6fb98917f6a5843d807622b833017b9ec",
+      "module_id": "module_set",
+      "owner": "drug:SYN-TOP1-1",
+      "parameter_id": "drug_potency_um_syn_top1_1",
+      "role": "drug_potency",
+      "source": {
+        "citation": null,
+        "kind": "derived_definition",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.2: declared deterministic derivation from other registry parameters",
+        "verified": false
+      },
+      "status": "derived",
+      "unit": "uM",
+      "value": null
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": [
+        -6.0,
+        2.0
+      ],
+      "depends_on": [],
+      "expression": "",
+      "freeze_hash": "2a22ff7c091e5b87954ccb3074aba65317c4d00cb50d6197e328af6d4b95564a",
+      "module_id": "module_set",
+      "owner": "drug:SYN-TOP2-1",
+      "parameter_id": "drug_log_potency_syn_top2_1",
+      "role": "drug_log_potency",
+      "source": {
+        "citation": null,
+        "kind": "fit_specification",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.2-§4: declared fit specification for an unmeasured effective quantity; estimated by O-3, not a default value",
+        "verified": false
+      },
+      "status": "fit",
+      "unit": "log10(uM)",
+      "value": null
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": null,
+      "depends_on": [
+        "drug_log_potency_syn_top2_1"
+      ],
+      "expression": "10 ** drug_log_potency_syn_top2_1",
+      "freeze_hash": "d6381f7d003552055b1dc968d3e7cf5617f77b15ec19c10ff8f3c4706003edb9",
+      "module_id": "module_set",
+      "owner": "drug:SYN-TOP2-1",
+      "parameter_id": "drug_potency_um_syn_top2_1",
+      "role": "drug_potency",
+      "source": {
+        "citation": null,
+        "kind": "derived_definition",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.2: declared deterministic derivation from other registry parameters",
+        "verified": false
+      },
+      "status": "derived",
+      "unit": "uM",
+      "value": null
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": [
+        -6.0,
+        2.0
+      ],
+      "depends_on": [],
+      "expression": "",
+      "freeze_hash": "b62285e19389d282568003c423adb4dc1847d2b2341072c43b7f2de96f6fe0ff",
+      "module_id": "module_set",
+      "owner": "drug:SYN-BCL2-1",
+      "parameter_id": "drug_log_potency_syn_bcl2_1",
+      "role": "drug_log_potency",
+      "source": {
+        "citation": null,
+        "kind": "fit_specification",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.2-§4: declared fit specification for an unmeasured effective quantity; estimated by O-3, not a default value",
+        "verified": false
+      },
+      "status": "fit",
+      "unit": "log10(uM)",
+      "value": null
+    },
+    {
+      "applicable_context": [
+        "generic"
+      ],
+      "bounds": null,
+      "depends_on": [
+        "drug_log_potency_syn_bcl2_1"
+      ],
+      "expression": "10 ** drug_log_potency_syn_bcl2_1",
+      "freeze_hash": "2491438e9c96145ff56ea381afc5d54af3dce5583854b7c5471e7d3b082f634c",
+      "module_id": "module_set",
+      "owner": "drug:SYN-BCL2-1",
+      "parameter_id": "drug_potency_um_syn_bcl2_1",
+      "role": "drug_potency",
+      "source": {
+        "citation": null,
+        "kind": "derived_definition",
+        "reference": "docs/design/stage-o-multi-module-pathways.md §3.2: declared deterministic derivation from other registry parameters",
+        "verified": false
+      },
+      "status": "derived",
+      "unit": "uM",
+      "value": null
+    }
+  ],
+  "schema": "cytoweave.stage_o.parameter_registry/v1",
+  "version": "1.0.0"
+}

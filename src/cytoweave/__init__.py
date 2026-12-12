@@ -1548,3 +1548,32 @@ from .pathway_diagram import (  # noqa: E402,F401
     validate_diagram as validate_pathway_diagram,
     erk_diagram_spec,
 )
+# Stage O: data/splits, frozen module graphs, ERK dose pilot
+from .stage_o_data import (  # noqa: E402,F401
+    load_real_dataset as load_stage_o_real_dataset,
+    load_fixture_dataset as load_stage_o_fixture_dataset,
+    audit_dataset as audit_stage_o_dataset,
+    build_splits as build_stage_o_splits,
+    plan_cell_split as plan_stage_o_cell_split,
+    plan_drug_split as plan_stage_o_drug_split,
+    canonical_compound_id as stage_o_canonical_compound_id,
+)
+from .stage_o_graph import (  # noqa: E402,F401
+    MODULE_IDS as STAGE_O_MODULE_IDS,
+    MODULE_MAP as STAGE_O_MODULE_MAP,
+    MODULE_SET as STAGE_O_MODULE_SET,
+    audit_module_set as audit_stage_o_module_set,
+)
+from .stage_o_registry import (  # noqa: E402,F401
+    PARAMETER_REGISTRY as STAGE_O_PARAMETER_REGISTRY,
+    adjudicate as adjudicate_stage_o_drug,
+    evaluate_gate as stage_o_completeness_gate,
+)
+from .stage_o_dose import (  # noqa: E402,F401
+    run_real_pilot as run_stage_o_erk_pilot,
+    run_synthetic_pilot as run_stage_o_synthetic_pilot,
+    fit_dose_model as fit_stage_o_dose_model,
+    evaluate_amplitude_gate as evaluate_stage_o_amplitude_gate,
+    PilotReport as StageOPilotReport,
+    AmplitudeGate as StageOAmplitudeGate,
+)

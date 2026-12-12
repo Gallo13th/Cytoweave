@@ -1,0 +1,2706 @@
+{
+  "crosstalk_candidates": [
+    {
+      "candidate_id": "erk_to_cyclin_d",
+      "context": "tissue_context_required",
+      "enabled": false,
+      "evidence_id": "erk_cyclin_d_crosstalk",
+      "evidence_verified": false,
+      "mechanism": "ERK signalling can induce Cyclin D in some tissue contexts.",
+      "required_comparison": "preregistered_train_only_on_off_with_module_isolation",
+      "sign": 1,
+      "source_module": "erk_mapk_cascade",
+      "source_node": "ERK",
+      "target_module": "cdk4_6_rb1_pathway",
+      "target_node": "CYCLIN_D"
+    }
+  ],
+  "crosstalk_policy": {
+    "allows_coexpression_only": false,
+    "default_off": true,
+    "requires_evidence": true,
+    "requires_module_isolation_negative_control": true,
+    "requires_preregistered_comparison": true
+  },
+  "evidence": [
+    {
+      "display_name": "ERK to Cyclin D crosstalk candidate",
+      "evidence_id": "erk_cyclin_d_crosstalk",
+      "kind": "structural_declaration",
+      "locator": "design §3.3: crosstalk candidates stay closed until evidence and a pre-registered on/off comparison exist",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.3",
+      "summary": "A cross-module ERK->Cyclin D edge is declared as a closed candidate only; co-expression or a fitting gain is never enough.",
+      "taxon": null,
+      "verified": false
+    },
+    {
+      "display_name": "EGFR signalling to RAS",
+      "evidence_id": "erk_egfr_ras",
+      "kind": "reactome_entry",
+      "locator": "design §3.1 ERK row; entry R-HSA-5673001 is a locator only",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "R-HSA-5673001",
+      "summary": "Receptor tyrosine kinase input promotes RAS guanine-nucleotide exchange.",
+      "taxon": 9606,
+      "verified": false
+    },
+    {
+      "display_name": "RAS recruits RAF",
+      "evidence_id": "erk_ras_raf",
+      "kind": "reactome_entry",
+      "locator": "design §3.1 ERK row; entry R-HSA-5673001 is a locator only",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "R-HSA-5673001",
+      "summary": "GTP-bound RAS recruits and activates RAF.",
+      "taxon": 9606,
+      "verified": false
+    },
+    {
+      "display_name": "RAF phosphorylates MEK",
+      "evidence_id": "erk_raf_mek",
+      "kind": "reactome_entry",
+      "locator": "design §3.1 ERK row; entry R-HSA-5673001 is a locator only",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "R-HSA-5673001",
+      "summary": "RAF kinase activity phosphorylates and activates MEK.",
+      "taxon": 9606,
+      "verified": false
+    },
+    {
+      "display_name": "MEK phosphorylates ERK",
+      "evidence_id": "erk_mek_erk",
+      "kind": "reactome_entry",
+      "locator": "design §3.1 ERK row; entry R-HSA-5673001 is a locator only",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "R-HSA-5673001",
+      "summary": "MEK kinase activity phosphorylates and activates ERK.",
+      "taxon": 9606,
+      "verified": false
+    },
+    {
+      "display_name": "ERK induces DUSP6",
+      "evidence_id": "erk_erk_dusp6",
+      "kind": "structural_declaration",
+      "locator": "design §3.1 ERK row: ERK→DUSP6 induction",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+      "summary": "ERK activity transcriptionally induces the DUSP6 phosphatase.",
+      "taxon": null,
+      "verified": false
+    },
+    {
+      "display_name": "DUSP6 inhibits ERK",
+      "evidence_id": "erk_dusp6_erk",
+      "kind": "structural_declaration",
+      "locator": "design §3.1 ERK row: DUSP6 -| ERK feedback",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+      "summary": "DUSP6 dephosphorylates ERK and closes the declared negative-feedback loop.",
+      "taxon": null,
+      "verified": false
+    },
+    {
+      "display_name": "Stage N-1 ERK parity",
+      "evidence_id": "stage_n_erk_parity",
+      "kind": "structural_declaration",
+      "locator": "Stage N-1 six nodes and edge signs are reused unchanged",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+      "summary": "O reuses the frozen Stage N-1 ERK module structure node-for-node and edge-for-edge.",
+      "taxon": null,
+      "verified": false
+    },
+    {
+      "display_name": "PI3K signalling entry",
+      "evidence_id": "pi3k_rtk_activates_pi3k",
+      "kind": "reactome_entry",
+      "locator": "design §3.1 PI3K/AKT row; entry R-HSA-109704 is a locator only",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "R-HSA-109704",
+      "summary": "RTK activity activates class-I PI3K at the membrane.",
+      "taxon": 9606,
+      "verified": false
+    },
+    {
+      "display_name": "PIP2 to PIP3 conversion",
+      "evidence_id": "pi3k_pip2_to_pip3",
+      "kind": "reactome_entry",
+      "locator": "design §3.1 PI3K/AKT row; reaction R-HSA-109699 is a locator only",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "R-HSA-109699",
+      "summary": "PI3K alpha/beta convert the membrane PIP2 pool to PIP3.",
+      "taxon": 9606,
+      "verified": false
+    },
+    {
+      "display_name": "PTEN reverse conversion",
+      "evidence_id": "pi3k_pten_reverse",
+      "kind": "structural_declaration",
+      "locator": "design §3.1 PI3K/AKT row: PTEN reverse conversion",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+      "summary": "PTEN dephosphorylates PIP3 back to PIP2; the declared total phospholipid pool is one.",
+      "taxon": null,
+      "verified": false
+    },
+    {
+      "display_name": "PI3K beta branch evidence gate",
+      "evidence_id": "pi3k_beta_branch_context",
+      "kind": "structural_declaration",
+      "locator": "design §3.1 PI3K/AKT row: beta branch opens only with evidence",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+      "summary": "The PI3K beta branch may open only in an evidence-supported cell context and never on a fitting residual.",
+      "taxon": null,
+      "verified": false
+    },
+    {
+      "display_name": "PIP3 recruitment of PDK1 and mTORC2",
+      "evidence_id": "pi3k_pip3_recruits",
+      "kind": "structural_declaration",
+      "locator": "design §3.1 PI3K/AKT row",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+      "summary": "PIP3 recruits AKT, PDK1 and mTORC2 to the membrane.",
+      "taxon": null,
+      "verified": false
+    },
+    {
+      "display_name": "PDK1 and mTORC2 jointly activate AKT",
+      "evidence_id": "pi3k_akt_joint_activation",
+      "kind": "structural_declaration",
+      "locator": "design §3.1 PI3K/AKT row",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+      "summary": "PDK1 and mTORC2 are jointly required for full AKT activation.",
+      "taxon": null,
+      "verified": false
+    },
+    {
+      "display_name": "G1/S transition entry",
+      "evidence_id": "cdk_g1s_entry",
+      "kind": "reactome_entry",
+      "locator": "design §3.1 CDK4/6-RB1 row; entry R-HSA-69206 is a locator only",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "R-HSA-69206",
+      "summary": "The G1/S transition is the declared module boundary.",
+      "taxon": 9606,
+      "verified": false
+    },
+    {
+      "display_name": "Cyclin D assembles with CDK4/6",
+      "evidence_id": "cdk_cyclin_cdk_assembly",
+      "kind": "structural_declaration",
+      "locator": "design §3.1 CDK4/6-RB1 row",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+      "summary": "Cyclin D and CDK4/6 form the active kinase complex.",
+      "taxon": null,
+      "verified": false
+    },
+    {
+      "display_name": "p16 inhibits the Cyclin D-CDK4/6 complex",
+      "evidence_id": "cdk_p16_inhibits_complex",
+      "kind": "structural_declaration",
+      "locator": "design §3.1 CDK4/6-RB1 row",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+      "summary": "p16 inhibits the active Cyclin D-CDK4/6 complex.",
+      "taxon": null,
+      "verified": false
+    },
+    {
+      "display_name": "CDK4/6 phosphorylates RB",
+      "evidence_id": "cdk_rb_phosphorylation",
+      "kind": "structural_declaration",
+      "locator": "design §3.1 CDK4/6-RB1 row",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+      "summary": "Complex kinase activity phosphorylates RB and lowers the active RB pool.",
+      "taxon": null,
+      "verified": false
+    },
+    {
+      "display_name": "Active RB inhibits E2F",
+      "evidence_id": "cdk_rb_e2f",
+      "kind": "structural_declaration",
+      "locator": "design §3.1 CDK4/6-RB1 row",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+      "summary": "Active RB restrains E2F-driven G1/S transcription.",
+      "taxon": null,
+      "verified": false
+    },
+    {
+      "display_name": "DNA damage response entry",
+      "evidence_id": "dna_damage_entry",
+      "kind": "reactome_entry",
+      "locator": "design §3.1 DNA damage/apoptosis row; entry R-HSA-73894 is a locator only",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "R-HSA-73894",
+      "summary": "DNA damage and checkpoint signalling are the declared upstream module boundary.",
+      "taxon": 9606,
+      "verified": false
+    },
+    {
+      "display_name": "Intrinsic apoptosis entry",
+      "evidence_id": "dna_apoptosis_entry",
+      "kind": "reactome_entry",
+      "locator": "design §3.1 DNA damage/apoptosis row; entry R-HSA-109606 is a locator only",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "R-HSA-109606",
+      "summary": "Intrinsic apoptosis is the declared execution exit boundary.",
+      "taxon": 9606,
+      "verified": false
+    },
+    {
+      "display_name": "TOP1 poison entry",
+      "evidence_id": "dna_top1_poison_entry",
+      "kind": "structural_declaration",
+      "locator": "design §3.1 DNA damage row: TOP1/2 poison entries are separate",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+      "summary": "TOP1 poisoning leads to replication stress and DNA damage.",
+      "taxon": null,
+      "verified": false
+    },
+    {
+      "display_name": "TOP2 poison entry",
+      "evidence_id": "dna_top2_poison_entry",
+      "kind": "structural_declaration",
+      "locator": "design §3.1 DNA damage row: TOP1 and TOP2 entries stay separate",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+      "summary": "TOP2 poisoning leads to DNA breaks and checkpoint signalling.",
+      "taxon": null,
+      "verified": false
+    },
+    {
+      "display_name": "SLFN11 and replication stress",
+      "evidence_id": "dna_slfn11_replication_stress",
+      "kind": "structural_declaration",
+      "locator": "design §3.1 DNA damage row: no mandatory SLFN11->p53 edge",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+      "summary": "SLFN11 and replication stress jointly increase replication block; no SLFN11->p53 edge is declared.",
+      "taxon": null,
+      "verified": false
+    },
+    {
+      "display_name": "Bounded merged repair flux",
+      "evidence_id": "dna_repair_flux",
+      "kind": "structural_declaration",
+      "locator": "design §3.1 DNA damage row: repair is a bounded merged flux",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+      "summary": "Repair is a bounded merged flux that removes residual damage.",
+      "taxon": null,
+      "verified": false
+    },
+    {
+      "display_name": "ATR/CHK1 checkpoint",
+      "evidence_id": "dna_atr_chk1",
+      "kind": "structural_declaration",
+      "locator": "design §3.1 DNA damage row",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+      "summary": "Replication stress and damage engage the ATR/CHK1 checkpoint.",
+      "taxon": null,
+      "verified": false
+    },
+    {
+      "display_name": "ATM/CHK2 checkpoint",
+      "evidence_id": "dna_atm_chk2",
+      "kind": "structural_declaration",
+      "locator": "design §3.1 DNA damage row",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+      "summary": "DNA breaks engage the ATM/CHK2 checkpoint.",
+      "taxon": null,
+      "verified": false
+    },
+    {
+      "display_name": "p53 stabilisation and p21 arrest",
+      "evidence_id": "dna_p53_arrest",
+      "kind": "structural_declaration",
+      "locator": "design §3.1 DNA damage row: p53->p21 arrest",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+      "summary": "Checkpoint signalling stabilises p53, which induces p21-mediated arrest.",
+      "taxon": null,
+      "verified": false
+    },
+    {
+      "display_name": "p53 induces PUMA and the execution arm",
+      "evidence_id": "dna_p53_apoptosis",
+      "kind": "structural_declaration",
+      "locator": "design §3.1 DNA damage row",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+      "summary": "p53 induces PUMA; PUMA activates BAX/BAK, MOMP, CASP9 and CASP3.",
+      "taxon": null,
+      "verified": false
+    },
+    {
+      "display_name": "BCL2 inhibits MOMP",
+      "evidence_id": "dna_bcl2_gate",
+      "kind": "structural_declaration",
+      "locator": "design §3.1 DNA damage row",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+      "summary": "BCL2 inhibits mitochondrial outer-membrane permeabilisation.",
+      "taxon": null,
+      "verified": false
+    }
+  ],
+  "evidence_hash": "6299c4a9e61c7b72ab085ba3b2e007ffdb3f011d382566c326e0d3debfa81de3",
+  "graph_hash": "84e9bee3ed621e132c2151e3ade006142ac11e0fc8313b9ad065a32109e3f874",
+  "modules": [
+    {
+      "cell_inputs": [
+        {
+          "description": "EGFR expression proxy standardised on training cells; enters the EGFR availability node.",
+          "feature_kind": "expression",
+          "gating": false,
+          "gene": "EGFR",
+          "input_id": "erk_egfr_expression_z"
+        },
+        {
+          "description": "Frozen BRAF hotspot call; absence means not_called_mutated (never wild-type).",
+          "feature_kind": "hotspot",
+          "gating": false,
+          "gene": "BRAF",
+          "input_id": "erk_braf_hotspot"
+        },
+        {
+          "description": "Frozen KRAS hotspot call; absence means not_called_mutated (never wild-type).",
+          "feature_kind": "hotspot",
+          "gating": false,
+          "gene": "KRAS",
+          "input_id": "erk_kras_hotspot"
+        },
+        {
+          "description": "Frozen NRAS hotspot call; absence means not_called_mutated (never wild-type).",
+          "feature_kind": "hotspot",
+          "gating": false,
+          "gene": "NRAS",
+          "input_id": "erk_nras_hotspot"
+        },
+        {
+          "description": "BRAF expression proxy; Stage N-1 fixed its v1 coefficient at zero and O keeps the proxy on the RAF node, not as a fitted coefficient.",
+          "feature_kind": "expression",
+          "gating": false,
+          "gene": "BRAF",
+          "input_id": "erk_braf_expression_z"
+        },
+        {
+          "description": "RAF1 expression proxy entering the merged RAF node.",
+          "feature_kind": "expression",
+          "gating": false,
+          "gene": "RAF1",
+          "input_id": "erk_raf1_expression_z"
+        },
+        {
+          "description": "MAP2K1 expression proxy entering the merged MEK node.",
+          "feature_kind": "expression",
+          "gating": false,
+          "gene": "MAP2K1",
+          "input_id": "erk_map2k1_expression_z"
+        },
+        {
+          "description": "MAPK1 expression proxy entering the merged ERK node.",
+          "feature_kind": "expression",
+          "gating": false,
+          "gene": "MAPK1",
+          "input_id": "erk_mapk1_expression_z"
+        },
+        {
+          "description": "MAPK3 expression proxy entering the merged ERK node.",
+          "feature_kind": "expression",
+          "gating": false,
+          "gene": "MAPK3",
+          "input_id": "erk_mapk3_expression_z"
+        },
+        {
+          "description": "DUSP6 expression proxy entering the negative-feedback node.",
+          "feature_kind": "expression",
+          "gating": false,
+          "gene": "DUSP6",
+          "input_id": "erk_dusp6_expression_z"
+        }
+      ],
+      "context_gates": [],
+      "derived_from": "cytoweave.stage_n_pathways.PATHWAY_MODULE",
+      "edges": [
+        {
+          "context": "generic",
+          "edge_id": "EGFR_ACTIVATES_RAS_GTP",
+          "evidence_id": "erk_egfr_ras",
+          "is_feedback": false,
+          "mechanism": "EGFR signalling promotes RAS guanine-nucleotide exchange.",
+          "mechanism_class": "activation",
+          "sign": 1,
+          "source": "EGFR",
+          "target": "RAS_GTP",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "RAS_GTP_ACTIVATES_RAF",
+          "evidence_id": "erk_ras_raf",
+          "is_feedback": false,
+          "mechanism": "RAS-GTP recruits and activates RAF.",
+          "mechanism_class": "activation",
+          "sign": 1,
+          "source": "RAS_GTP",
+          "target": "RAF",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "RAF_ACTIVATES_MEK",
+          "evidence_id": "erk_raf_mek",
+          "is_feedback": false,
+          "mechanism": "RAF phosphorylates and activates MEK.",
+          "mechanism_class": "activation",
+          "sign": 1,
+          "source": "RAF",
+          "target": "MEK",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "MEK_ACTIVATES_ERK",
+          "evidence_id": "erk_mek_erk",
+          "is_feedback": false,
+          "mechanism": "MEK phosphorylates and activates ERK.",
+          "mechanism_class": "activation",
+          "sign": 1,
+          "source": "MEK",
+          "target": "ERK",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "ERK_INDUCES_DUSP6",
+          "evidence_id": "erk_erk_dusp6",
+          "is_feedback": false,
+          "mechanism": "ERK activity induces DUSP6 expression.",
+          "mechanism_class": "transcriptional_induction",
+          "sign": 1,
+          "source": "ERK",
+          "target": "DUSP6",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "DUSP6_INHIBITS_ERK",
+          "evidence_id": "erk_dusp6_erk",
+          "is_feedback": true,
+          "mechanism": "DUSP6 dephosphorylates and inactivates ERK (negative feedback).",
+          "mechanism_class": "inhibition",
+          "sign": -1,
+          "source": "DUSP6",
+          "target": "ERK",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "erk_dusp6_feedback_gain"
+        }
+      ],
+      "evidence": [
+        {
+          "display_name": "EGFR signalling to RAS",
+          "evidence_id": "erk_egfr_ras",
+          "kind": "reactome_entry",
+          "locator": "design §3.1 ERK row; entry R-HSA-5673001 is a locator only",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "R-HSA-5673001",
+          "summary": "Receptor tyrosine kinase input promotes RAS guanine-nucleotide exchange.",
+          "taxon": 9606,
+          "verified": false
+        },
+        {
+          "display_name": "RAS recruits RAF",
+          "evidence_id": "erk_ras_raf",
+          "kind": "reactome_entry",
+          "locator": "design §3.1 ERK row; entry R-HSA-5673001 is a locator only",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "R-HSA-5673001",
+          "summary": "GTP-bound RAS recruits and activates RAF.",
+          "taxon": 9606,
+          "verified": false
+        },
+        {
+          "display_name": "RAF phosphorylates MEK",
+          "evidence_id": "erk_raf_mek",
+          "kind": "reactome_entry",
+          "locator": "design §3.1 ERK row; entry R-HSA-5673001 is a locator only",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "R-HSA-5673001",
+          "summary": "RAF kinase activity phosphorylates and activates MEK.",
+          "taxon": 9606,
+          "verified": false
+        },
+        {
+          "display_name": "MEK phosphorylates ERK",
+          "evidence_id": "erk_mek_erk",
+          "kind": "reactome_entry",
+          "locator": "design §3.1 ERK row; entry R-HSA-5673001 is a locator only",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "R-HSA-5673001",
+          "summary": "MEK kinase activity phosphorylates and activates ERK.",
+          "taxon": 9606,
+          "verified": false
+        },
+        {
+          "display_name": "ERK induces DUSP6",
+          "evidence_id": "erk_erk_dusp6",
+          "kind": "structural_declaration",
+          "locator": "design §3.1 ERK row: ERK→DUSP6 induction",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+          "summary": "ERK activity transcriptionally induces the DUSP6 phosphatase.",
+          "taxon": null,
+          "verified": false
+        },
+        {
+          "display_name": "DUSP6 inhibits ERK",
+          "evidence_id": "erk_dusp6_erk",
+          "kind": "structural_declaration",
+          "locator": "design §3.1 ERK row: DUSP6 -| ERK feedback",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+          "summary": "DUSP6 dephosphorylates ERK and closes the declared negative-feedback loop.",
+          "taxon": null,
+          "verified": false
+        },
+        {
+          "display_name": "Stage N-1 ERK parity",
+          "evidence_id": "stage_n_erk_parity",
+          "kind": "structural_declaration",
+          "locator": "Stage N-1 six nodes and edge signs are reused unchanged",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+          "summary": "O reuses the frozen Stage N-1 ERK module structure node-for-node and edge-for-edge.",
+          "taxon": null,
+          "verified": false
+        }
+      ],
+      "evidence_hash": "7ef83af7f327e44caed103f73d3e1d2974d0b6f07e0d26468f9b8455cd524f3d",
+      "feedback_solutions": [
+        {
+          "boundary_cases": [
+            "bounded_iteration_convergence_required",
+            "no_solution_returns_refusal",
+            "multiple_solutions_returns_refusal",
+            "residual_and_iteration_count_reported"
+          ],
+          "cycle_nodes": [
+            "ERK",
+            "DUSP6"
+          ],
+          "feedback_edges": [
+            "DUSP6_INHIBITS_ERK"
+          ],
+          "max_iterations": 100,
+          "method": "bounded_contraction_fixed_point",
+          "solution_id": "erk_dusp6_fixed_point",
+          "tolerance": 1e-09
+        }
+      ],
+      "graph_hash": "2c86c6b5db0ab911a213fe3f8eacba2edcf310fca4ce00e3e11e0da08e715e68",
+      "label": "ERK/MAPK module (Stage N-1 parity: EGFR-RAS-RAF-MEK-ERK with DUSP6 feedback)",
+      "module_id": "erk_mapk_cascade",
+      "nodes": [
+        {
+          "compartment": "plasma_membrane",
+          "description": "Receptor tyrosine kinase input; availability is the standardised expression proxy.",
+          "drug_target_eligible": false,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "cell",
+              "ref": "erk_egfr_expression_z",
+              "role": "modifier"
+            }
+          ],
+          "label": "EGFR",
+          "lost_information": "",
+          "merge_rationale": "",
+          "merged_members": [
+            "EGFR"
+          ],
+          "molecular_state": "receptor_activity",
+          "node_id": "EGFR",
+          "role": "receptor",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "direct_state"
+        },
+        {
+          "compartment": "cytosol",
+          "description": "Active GTP-bound RAS; HRAS is not mapped in the first version.",
+          "drug_target_eligible": false,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "node",
+              "ref": "EGFR",
+              "role": "activation"
+            },
+            {
+              "kind": "cell",
+              "ref": "erk_kras_hotspot",
+              "role": "modifier"
+            },
+            {
+              "kind": "cell",
+              "ref": "erk_nras_hotspot",
+              "role": "modifier"
+            }
+          ],
+          "label": "RAS-GTP",
+          "lost_information": "KRAS/NRAS allele-specific differences are not distinguished; no drug may rely on the distinction.",
+          "merge_rationale": "KRAS and NRAS share the active-GTP node in the frozen module.",
+          "merged_members": [
+            "KRAS",
+            "NRAS"
+          ],
+          "molecular_state": "gtpase_activity",
+          "node_id": "RAS_GTP",
+          "role": "gtpase",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "opposing_drive"
+        },
+        {
+          "compartment": "cytosol",
+          "description": "RAF family kinase node.",
+          "drug_target_eligible": true,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "node",
+              "ref": "RAS_GTP",
+              "role": "activation"
+            },
+            {
+              "kind": "cell",
+              "ref": "erk_braf_hotspot",
+              "role": "modifier"
+            },
+            {
+              "kind": "cell",
+              "ref": "erk_braf_expression_z",
+              "role": "modifier"
+            },
+            {
+              "kind": "cell",
+              "ref": "erk_raf1_expression_z",
+              "role": "modifier"
+            }
+          ],
+          "label": "RAF",
+          "lost_information": "BRAF-vs-RAF1 selectivity and RAF dimerisation are not distinguished; monomer-selective RAF drugs stop at the mapping gate.",
+          "merge_rationale": "BRAF and RAF1 are merged into the RAF kinase node of the frozen Stage N-1 graph.",
+          "merged_members": [
+            "BRAF",
+            "RAF1"
+          ],
+          "molecular_state": "kinase_activity",
+          "node_id": "RAF",
+          "role": "kinase",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "opposing_drive"
+        },
+        {
+          "compartment": "cytosol",
+          "description": "MEK1/MEK2 dual-specificity kinase node.",
+          "drug_target_eligible": true,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "node",
+              "ref": "RAF",
+              "role": "activation"
+            },
+            {
+              "kind": "cell",
+              "ref": "erk_map2k1_expression_z",
+              "role": "modifier"
+            }
+          ],
+          "label": "MEK",
+          "lost_information": "MEK1/MEK2 isoform differences are not distinguished.",
+          "merge_rationale": "MEK1 and MEK2 are merged into the MEK kinase node of the frozen Stage N-1 graph.",
+          "merged_members": [
+            "MAP2K1",
+            "MAP2K2"
+          ],
+          "molecular_state": "kinase_activity",
+          "node_id": "MEK",
+          "role": "kinase",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "opposing_drive"
+        },
+        {
+          "compartment": "cytosol",
+          "description": "ERK1/ERK2 terminal kinase node; module proliferation readout.",
+          "drug_target_eligible": false,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "node",
+              "ref": "MEK",
+              "role": "activation"
+            },
+            {
+              "kind": "node",
+              "ref": "DUSP6",
+              "role": "inhibition"
+            },
+            {
+              "kind": "cell",
+              "ref": "erk_mapk1_expression_z",
+              "role": "modifier"
+            },
+            {
+              "kind": "cell",
+              "ref": "erk_mapk3_expression_z",
+              "role": "modifier"
+            }
+          ],
+          "label": "ERK",
+          "lost_information": "ERK1/ERK2 isoform differences are not distinguished.",
+          "merge_rationale": "ERK1 and ERK2 are merged into the terminal ERK node of the frozen Stage N-1 graph.",
+          "merged_members": [
+            "MAPK1",
+            "MAPK3"
+          ],
+          "molecular_state": "kinase_activity",
+          "node_id": "ERK",
+          "role": "kinase",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "opposing_drive"
+        },
+        {
+          "compartment": "cytosol",
+          "description": "ERK-inducible dual-specificity phosphatase closing the negative-feedback loop.",
+          "drug_target_eligible": false,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "node",
+              "ref": "ERK",
+              "role": "production"
+            },
+            {
+              "kind": "cell",
+              "ref": "erk_dusp6_expression_z",
+              "role": "modifier"
+            }
+          ],
+          "label": "DUSP6",
+          "lost_information": "",
+          "merge_rationale": "",
+          "merged_members": [
+            "DUSP6"
+          ],
+          "molecular_state": "phosphatase_activity",
+          "node_id": "DUSP6",
+          "role": "phosphatase",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "linear_transcription"
+        }
+      ],
+      "readouts": [
+        {
+          "amplitude_parameter": "readout_proliferation_amplitude",
+          "applicable_context": "generic",
+          "description": "Terminal ERK node is the declared proliferation exit of the ERK module.",
+          "label": "ERK proliferation drive",
+          "nodes": [
+            "ERK"
+          ],
+          "readout_id": "erk_proliferation_drive",
+          "role": "proliferation",
+          "sign_convention": "higher ERK activity increases the relative proliferation drive"
+        }
+      ],
+      "schema": "cytoweave.stage_o.module_graph/v1",
+      "scope_exclusions": [
+        "time_resolved_dynamics_not_modelled",
+        "raf_dimerisation_not_modelled",
+        "absolute_concentration_not_claimed"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "cell_inputs": [
+        {
+          "description": "RTK expression proxy entering the RTK input node.",
+          "feature_kind": "expression",
+          "gating": false,
+          "gene": "EGFR",
+          "input_id": "pi3k_rtk_expression_z"
+        },
+        {
+          "description": "Frozen PIK3CA activating-hotspot call; absence means not_called_mutated.",
+          "feature_kind": "hotspot",
+          "gating": false,
+          "gene": "PIK3CA",
+          "input_id": "pi3k_pik3ca_activation"
+        },
+        {
+          "description": "PIK3CB expression proxy for the evidence-gated beta branch.",
+          "feature_kind": "expression",
+          "gating": false,
+          "gene": "PIK3CB",
+          "input_id": "pi3k_pik3cb_expression_z"
+        },
+        {
+          "description": "Declared PTEN functional state (loss-of-function / intact); a gating input that cannot be mean-imputed.",
+          "feature_kind": "functional_state",
+          "gating": true,
+          "gene": "PTEN",
+          "input_id": "pi3k_pten_functional_state"
+        }
+      ],
+      "context_gates": [
+        {
+          "context": "beta_branch_evidence_gated",
+          "default_enabled": false,
+          "description": "The PI3K beta branch is declared closed until a verified cell-context evidence record exists.",
+          "evidence_id": "pi3k_beta_branch_context",
+          "gate_id": "beta_branch_evidence",
+          "label": "PI3K beta branch evidence gate",
+          "required_verified_evidence": true
+        }
+      ],
+      "derived_from": "",
+      "edges": [
+        {
+          "context": "generic",
+          "edge_id": "RTK_ACTIVATES_PI3K_ALPHA",
+          "evidence_id": "pi3k_rtk_activates_pi3k",
+          "is_feedback": false,
+          "mechanism": "RTK activity activates PI3K alpha at the membrane.",
+          "mechanism_class": "activation",
+          "sign": 1,
+          "source": "RTK",
+          "target": "PI3K_ALPHA",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "beta_branch_evidence_gated",
+          "edge_id": "RTK_ACTIVATES_PI3K_BETA",
+          "evidence_id": "pi3k_beta_branch_context",
+          "is_feedback": false,
+          "mechanism": "RTK activity activates PI3K beta only inside the evidence-gated branch.",
+          "mechanism_class": "activation",
+          "sign": 1,
+          "source": "RTK",
+          "target": "PI3K_BETA",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "PI3K_ALPHA_PRODUCES_PIP3",
+          "evidence_id": "pi3k_pip2_to_pip3",
+          "is_feedback": false,
+          "mechanism": "PI3K alpha converts the PIP2 pool to PIP3.",
+          "mechanism_class": "production",
+          "sign": 1,
+          "source": "PI3K_ALPHA",
+          "target": "PIP3",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "beta_branch_evidence_gated",
+          "edge_id": "PI3K_BETA_PRODUCES_PIP3",
+          "evidence_id": "pi3k_beta_branch_context",
+          "is_feedback": false,
+          "mechanism": "PI3K beta converts the PIP2 pool to PIP3 inside the evidence-gated branch.",
+          "mechanism_class": "production",
+          "sign": 1,
+          "source": "PI3K_BETA",
+          "target": "PIP3",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "PTEN_REMOVES_PIP3",
+          "evidence_id": "pi3k_pten_reverse",
+          "is_feedback": false,
+          "mechanism": "PTEN dephosphorylates PIP3 back to PIP2 (reverse conversion).",
+          "mechanism_class": "removal",
+          "sign": -1,
+          "source": "PTEN",
+          "target": "PIP3",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "pi3k_pten_consumption_gain"
+        },
+        {
+          "context": "generic",
+          "edge_id": "PIP3_RECRUITS_PDK1",
+          "evidence_id": "pi3k_pip3_recruits",
+          "is_feedback": false,
+          "mechanism": "PIP3 recruits PDK1 to the membrane.",
+          "mechanism_class": "recruitment",
+          "sign": 1,
+          "source": "PIP3",
+          "target": "PDK1",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "PIP3_RECRUITS_MTORC2",
+          "evidence_id": "pi3k_pip3_recruits",
+          "is_feedback": false,
+          "mechanism": "PIP3 recruits mTORC2 to the membrane.",
+          "mechanism_class": "recruitment",
+          "sign": 1,
+          "source": "PIP3",
+          "target": "MTORC2",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "PIP3_RECRUITS_AKT",
+          "evidence_id": "pi3k_pip3_recruits",
+          "is_feedback": false,
+          "mechanism": "PIP3 recruits AKT to the membrane.",
+          "mechanism_class": "recruitment",
+          "sign": 1,
+          "source": "PIP3",
+          "target": "AKT",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "PDK1_ACTIVATES_AKT",
+          "evidence_id": "pi3k_akt_joint_activation",
+          "is_feedback": false,
+          "mechanism": "PDK1 phosphorylates and activates AKT.",
+          "mechanism_class": "activation",
+          "sign": 1,
+          "source": "PDK1",
+          "target": "AKT",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "MTORC2_ACTIVATES_AKT",
+          "evidence_id": "pi3k_akt_joint_activation",
+          "is_feedback": false,
+          "mechanism": "mTORC2 phosphorylates and activates AKT.",
+          "mechanism_class": "activation",
+          "sign": 1,
+          "source": "MTORC2",
+          "target": "AKT",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        }
+      ],
+      "evidence": [
+        {
+          "display_name": "PI3K signalling entry",
+          "evidence_id": "pi3k_rtk_activates_pi3k",
+          "kind": "reactome_entry",
+          "locator": "design §3.1 PI3K/AKT row; entry R-HSA-109704 is a locator only",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "R-HSA-109704",
+          "summary": "RTK activity activates class-I PI3K at the membrane.",
+          "taxon": 9606,
+          "verified": false
+        },
+        {
+          "display_name": "PIP2 to PIP3 conversion",
+          "evidence_id": "pi3k_pip2_to_pip3",
+          "kind": "reactome_entry",
+          "locator": "design §3.1 PI3K/AKT row; reaction R-HSA-109699 is a locator only",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "R-HSA-109699",
+          "summary": "PI3K alpha/beta convert the membrane PIP2 pool to PIP3.",
+          "taxon": 9606,
+          "verified": false
+        },
+        {
+          "display_name": "PTEN reverse conversion",
+          "evidence_id": "pi3k_pten_reverse",
+          "kind": "structural_declaration",
+          "locator": "design §3.1 PI3K/AKT row: PTEN reverse conversion",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+          "summary": "PTEN dephosphorylates PIP3 back to PIP2; the declared total phospholipid pool is one.",
+          "taxon": null,
+          "verified": false
+        },
+        {
+          "display_name": "PI3K beta branch evidence gate",
+          "evidence_id": "pi3k_beta_branch_context",
+          "kind": "structural_declaration",
+          "locator": "design §3.1 PI3K/AKT row: beta branch opens only with evidence",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+          "summary": "The PI3K beta branch may open only in an evidence-supported cell context and never on a fitting residual.",
+          "taxon": null,
+          "verified": false
+        },
+        {
+          "display_name": "PIP3 recruitment of PDK1 and mTORC2",
+          "evidence_id": "pi3k_pip3_recruits",
+          "kind": "structural_declaration",
+          "locator": "design §3.1 PI3K/AKT row",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+          "summary": "PIP3 recruits AKT, PDK1 and mTORC2 to the membrane.",
+          "taxon": null,
+          "verified": false
+        },
+        {
+          "display_name": "PDK1 and mTORC2 jointly activate AKT",
+          "evidence_id": "pi3k_akt_joint_activation",
+          "kind": "structural_declaration",
+          "locator": "design §3.1 PI3K/AKT row",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+          "summary": "PDK1 and mTORC2 are jointly required for full AKT activation.",
+          "taxon": null,
+          "verified": false
+        }
+      ],
+      "evidence_hash": "92841ee9d22d86e352c1f203bd8b9600046e83d53b0ee7d5afb6a4c1a66646ad",
+      "feedback_solutions": [],
+      "graph_hash": "180bbcf0e381e80c86bbbf8c5d66f7d4018970d357dd4029116ea2324608e987",
+      "label": "PI3K/AKT module (RTK-PI3K alpha/beta-PIP3-AKT with PTEN reverse conversion)",
+      "module_id": "pi3k_akt_pathway",
+      "nodes": [
+        {
+          "compartment": "plasma_membrane",
+          "description": "Receptor tyrosine kinase input at the plasma membrane.",
+          "drug_target_eligible": false,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "cell",
+              "ref": "pi3k_rtk_expression_z",
+              "role": "modifier"
+            }
+          ],
+          "label": "RTK",
+          "lost_information": "",
+          "merge_rationale": "",
+          "merged_members": [
+            "EGFR"
+          ],
+          "molecular_state": "receptor_activity",
+          "node_id": "RTK",
+          "role": "receptor",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "direct_state"
+        },
+        {
+          "compartment": "plasma_membrane",
+          "description": "PI3K alpha catalytic node; the only declared PI3K drug target of the first version.",
+          "drug_target_eligible": true,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "node",
+              "ref": "RTK",
+              "role": "activation"
+            },
+            {
+              "kind": "cell",
+              "ref": "pi3k_pik3ca_activation",
+              "role": "modifier"
+            }
+          ],
+          "label": "PI3K alpha",
+          "lost_information": "",
+          "merge_rationale": "",
+          "merged_members": [
+            "PIK3CA"
+          ],
+          "molecular_state": "kinase_activity",
+          "node_id": "PI3K_ALPHA",
+          "role": "kinase",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "opposing_drive"
+        },
+        {
+          "compartment": "plasma_membrane",
+          "description": "PI3K beta catalytic node of the evidence-gated branch; frozen closed in O-2.",
+          "drug_target_eligible": false,
+          "gate_id": "beta_branch_evidence",
+          "inputs": [
+            {
+              "kind": "node",
+              "ref": "RTK",
+              "role": "activation"
+            },
+            {
+              "kind": "cell",
+              "ref": "pi3k_pik3cb_expression_z",
+              "role": "modifier"
+            }
+          ],
+          "label": "PI3K beta",
+          "lost_information": "",
+          "merge_rationale": "",
+          "merged_members": [
+            "PIK3CB"
+          ],
+          "molecular_state": "kinase_activity",
+          "node_id": "PI3K_BETA",
+          "role": "kinase",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "opposing_drive"
+        },
+        {
+          "compartment": "plasma_membrane",
+          "description": "Membrane PIP3 fraction; the declared total phospholipid pool is one and PTEN consumes PIP3.",
+          "drug_target_eligible": false,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "node",
+              "ref": "PI3K_ALPHA",
+              "role": "production"
+            },
+            {
+              "kind": "node",
+              "ref": "PI3K_BETA",
+              "role": "production"
+            },
+            {
+              "kind": "node",
+              "ref": "PTEN",
+              "role": "removal"
+            }
+          ],
+          "label": "PIP3",
+          "lost_information": "",
+          "merge_rationale": "",
+          "merged_members": [],
+          "molecular_state": "second_messenger_pool",
+          "node_id": "PIP3",
+          "role": "signal",
+          "scale_parameter": "pi3k_phospholipid_pool",
+          "threshold_parameter": null,
+          "unit": "fraction_of_pool",
+          "update_rule": "production_removal_ratio"
+        },
+        {
+          "compartment": "plasma_membrane",
+          "description": "PTEN functional state; loss increases PIP3 by removing the reverse-conversion flux, not by a direct death edge.",
+          "drug_target_eligible": false,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "cell",
+              "ref": "pi3k_pten_functional_state",
+              "role": "functional_state"
+            }
+          ],
+          "label": "PTEN",
+          "lost_information": "",
+          "merge_rationale": "",
+          "merged_members": [
+            "PTEN"
+          ],
+          "molecular_state": "phosphatase_activity",
+          "node_id": "PTEN",
+          "role": "phosphatase",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "direct_state"
+        },
+        {
+          "compartment": "cytosol",
+          "description": "PDK1 recruited to the membrane by PIP3.",
+          "drug_target_eligible": false,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "node",
+              "ref": "PIP3",
+              "role": "recruitment"
+            }
+          ],
+          "label": "PDK1",
+          "lost_information": "",
+          "merge_rationale": "",
+          "merged_members": [
+            "PDPK1"
+          ],
+          "molecular_state": "kinase_activity",
+          "node_id": "PDK1",
+          "role": "kinase",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "opposing_drive"
+        },
+        {
+          "compartment": "cytosol",
+          "description": "mTORC2 complex recruited to the membrane by PIP3.",
+          "drug_target_eligible": false,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "node",
+              "ref": "PIP3",
+              "role": "recruitment"
+            }
+          ],
+          "label": "mTORC2",
+          "lost_information": "MTOR/rictor subunit stoichiometry and isoform composition are not distinguished.",
+          "merge_rationale": "The mTORC2 holoenzyme is represented as one active complex.",
+          "merged_members": [
+            "MTOR",
+            "RICTOR"
+          ],
+          "molecular_state": "kinase_complex_activity",
+          "node_id": "MTORC2",
+          "role": "complex",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "opposing_drive"
+        },
+        {
+          "compartment": "cytosol",
+          "description": "AKT survival node; joint PIP3/PDK1/mTORC2 activation is the declared survival exit.",
+          "drug_target_eligible": false,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "node",
+              "ref": "PIP3",
+              "role": "recruitment"
+            },
+            {
+              "kind": "node",
+              "ref": "PDK1",
+              "role": "activation"
+            },
+            {
+              "kind": "node",
+              "ref": "MTORC2",
+              "role": "activation"
+            }
+          ],
+          "label": "AKT",
+          "lost_information": "AKT isoform-specific pharmacology is not distinguished; a pan-AKT drug cannot be mapped onto the PI3K alpha node.",
+          "merge_rationale": "AKT1/2/3 are merged into the AKT survival node.",
+          "merged_members": [
+            "AKT1",
+            "AKT2",
+            "AKT3"
+          ],
+          "molecular_state": "kinase_activity",
+          "node_id": "AKT",
+          "role": "kinase",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "bounded_product"
+        }
+      ],
+      "readouts": [
+        {
+          "amplitude_parameter": "readout_proliferation_amplitude",
+          "applicable_context": "generic",
+          "description": "AKT node is the declared survival exit of the PI3K/AKT module.",
+          "label": "AKT survival drive",
+          "nodes": [
+            "AKT"
+          ],
+          "readout_id": "akt_survival_drive",
+          "role": "survival",
+          "sign_convention": "higher AKT activity increases the relative survival drive"
+        }
+      ],
+      "schema": "cytoweave.stage_o.module_graph/v1",
+      "scope_exclusions": [
+        "time_resolved_dynamics_not_modelled",
+        "beta_branch_closed_pending_verified_context_evidence",
+        "absolute_concentration_not_claimed"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "cell_inputs": [
+        {
+          "description": "CCND1 expression proxy entering the Cyclin D availability node.",
+          "feature_kind": "expression",
+          "gating": false,
+          "gene": "CCND1",
+          "input_id": "cdk_ccnd1_expression_z"
+        },
+        {
+          "description": "CDK4 expression proxy entering the merged CDK4/6 node.",
+          "feature_kind": "expression",
+          "gating": false,
+          "gene": "CDK4",
+          "input_id": "cdk_cdk4_expression_z"
+        },
+        {
+          "description": "CDK6 expression proxy entering the merged CDK4/6 node.",
+          "feature_kind": "expression",
+          "gating": false,
+          "gene": "CDK6",
+          "input_id": "cdk_cdk6_expression_z"
+        },
+        {
+          "description": "CDKN2A expression proxy for p16; a gene proxy only, p14ARF is not distinguished.",
+          "feature_kind": "expression",
+          "gating": false,
+          "gene": "CDKN2A",
+          "input_id": "cdk_cdkn2a_expression_z"
+        },
+        {
+          "description": "Declared RB1 available pool; biallelic inactivation sets it to zero and it cannot be mean-imputed.",
+          "feature_kind": "functional_state",
+          "gating": true,
+          "gene": "RB1",
+          "input_id": "cdk_rb1_available_pool"
+        }
+      ],
+      "context_gates": [],
+      "derived_from": "",
+      "edges": [
+        {
+          "context": "generic",
+          "edge_id": "CYCLIN_D_ASSEMBLES_COMPLEX",
+          "evidence_id": "cdk_cyclin_cdk_assembly",
+          "is_feedback": false,
+          "mechanism": "Cyclin D assembles with CDK4/6 into the active complex.",
+          "mechanism_class": "assembly",
+          "sign": 1,
+          "source": "CYCLIN_D",
+          "target": "CYCLIN_CDK_COMPLEX",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "CDK46_ASSEMBLES_COMPLEX",
+          "evidence_id": "cdk_cyclin_cdk_assembly",
+          "is_feedback": false,
+          "mechanism": "CDK4/6 assembles with Cyclin D into the active complex.",
+          "mechanism_class": "assembly",
+          "sign": 1,
+          "source": "CDK46",
+          "target": "CYCLIN_CDK_COMPLEX",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "P16_INHIBITS_COMPLEX",
+          "evidence_id": "cdk_p16_inhibits_complex",
+          "is_feedback": false,
+          "mechanism": "p16 inhibits the Cyclin D-CDK4/6 complex.",
+          "mechanism_class": "inhibition",
+          "sign": -1,
+          "source": "P16",
+          "target": "CYCLIN_CDK_COMPLEX",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "CYCLIN_CDK_PHOSPHORYLATES_RB",
+          "evidence_id": "cdk_rb_phosphorylation",
+          "is_feedback": false,
+          "mechanism": "Complex kinase activity phosphorylates RB and lowers the active RB pool.",
+          "mechanism_class": "inhibition",
+          "sign": -1,
+          "source": "CYCLIN_CDK_COMPLEX",
+          "target": "RB_ACTIVE",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "cdk_rb_phosphorylation_gain"
+        },
+        {
+          "context": "generic",
+          "edge_id": "RB_ACTIVE_INHIBITS_E2F",
+          "evidence_id": "cdk_rb_e2f",
+          "is_feedback": false,
+          "mechanism": "Active RB restrains E2F-driven G1/S transcription.",
+          "mechanism_class": "inhibition",
+          "sign": -1,
+          "source": "RB_ACTIVE",
+          "target": "E2F",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        }
+      ],
+      "evidence": [
+        {
+          "display_name": "G1/S transition entry",
+          "evidence_id": "cdk_g1s_entry",
+          "kind": "reactome_entry",
+          "locator": "design §3.1 CDK4/6-RB1 row; entry R-HSA-69206 is a locator only",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "R-HSA-69206",
+          "summary": "The G1/S transition is the declared module boundary.",
+          "taxon": 9606,
+          "verified": false
+        },
+        {
+          "display_name": "Cyclin D assembles with CDK4/6",
+          "evidence_id": "cdk_cyclin_cdk_assembly",
+          "kind": "structural_declaration",
+          "locator": "design §3.1 CDK4/6-RB1 row",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+          "summary": "Cyclin D and CDK4/6 form the active kinase complex.",
+          "taxon": null,
+          "verified": false
+        },
+        {
+          "display_name": "p16 inhibits the Cyclin D-CDK4/6 complex",
+          "evidence_id": "cdk_p16_inhibits_complex",
+          "kind": "structural_declaration",
+          "locator": "design §3.1 CDK4/6-RB1 row",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+          "summary": "p16 inhibits the active Cyclin D-CDK4/6 complex.",
+          "taxon": null,
+          "verified": false
+        },
+        {
+          "display_name": "CDK4/6 phosphorylates RB",
+          "evidence_id": "cdk_rb_phosphorylation",
+          "kind": "structural_declaration",
+          "locator": "design §3.1 CDK4/6-RB1 row",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+          "summary": "Complex kinase activity phosphorylates RB and lowers the active RB pool.",
+          "taxon": null,
+          "verified": false
+        },
+        {
+          "display_name": "Active RB inhibits E2F",
+          "evidence_id": "cdk_rb_e2f",
+          "kind": "structural_declaration",
+          "locator": "design §3.1 CDK4/6-RB1 row",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+          "summary": "Active RB restrains E2F-driven G1/S transcription.",
+          "taxon": null,
+          "verified": false
+        }
+      ],
+      "evidence_hash": "4c6c0557944f79668689c51a67a8ece8e5c6aa53dd8d01c44af494692ce7e4b6",
+      "feedback_solutions": [],
+      "graph_hash": "227c78527a1fd505bef6e1a6ad37b060709e4f1eead8b5de26adffec433e5251",
+      "label": "CDK4/6-RB1 module (Cyclin D-CDK4/6-RB-E2F with p16 inhibition)",
+      "module_id": "cdk4_6_rb1_pathway",
+      "nodes": [
+        {
+          "compartment": "cytosol",
+          "description": "Cyclin D availability node.",
+          "drug_target_eligible": false,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "cell",
+              "ref": "cdk_ccnd1_expression_z",
+              "role": "modifier"
+            }
+          ],
+          "label": "Cyclin D",
+          "lost_information": "",
+          "merge_rationale": "",
+          "merged_members": [
+            "CCND1"
+          ],
+          "molecular_state": "protein_availability",
+          "node_id": "CYCLIN_D",
+          "role": "protein",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "direct_state"
+        },
+        {
+          "compartment": "cytosol",
+          "description": "CDK4/CDK6 kinase node; the declared CDK4/6 drug target.",
+          "drug_target_eligible": true,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "cell",
+              "ref": "cdk_cdk4_expression_z",
+              "role": "modifier"
+            },
+            {
+              "kind": "cell",
+              "ref": "cdk_cdk6_expression_z",
+              "role": "modifier"
+            }
+          ],
+          "label": "CDK4/6",
+          "lost_information": "CDK4-vs-CDK6 selectivity is not distinguished; pan-CDK drugs are refused at the mapping gate.",
+          "merge_rationale": "CDK4 and CDK6 are merged into one kinase node.",
+          "merged_members": [
+            "CDK4",
+            "CDK6"
+          ],
+          "molecular_state": "kinase_activity",
+          "node_id": "CDK46",
+          "role": "kinase",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "opposing_drive"
+        },
+        {
+          "compartment": "cytosol",
+          "description": "p16 availability from the CDKN2A gene proxy; p14ARF is a different protein and is not modelled.",
+          "drug_target_eligible": false,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "cell",
+              "ref": "cdk_cdkn2a_expression_z",
+              "role": "modifier"
+            }
+          ],
+          "label": "p16",
+          "lost_information": "",
+          "merge_rationale": "",
+          "merged_members": [
+            "CDKN2A"
+          ],
+          "molecular_state": "protein_availability",
+          "node_id": "P16",
+          "role": "gate",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "direct_state"
+        },
+        {
+          "compartment": "cytosol",
+          "description": "Active Cyclin D-CDK4/6 complex; assembly requires Cyclin D and CDK4/6 and is inhibited by p16.",
+          "drug_target_eligible": false,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "node",
+              "ref": "CYCLIN_D",
+              "role": "assembly"
+            },
+            {
+              "kind": "node",
+              "ref": "CDK46",
+              "role": "assembly"
+            },
+            {
+              "kind": "node",
+              "ref": "P16",
+              "role": "inhibition"
+            }
+          ],
+          "label": "Cyclin D-CDK4/6 complex",
+          "lost_information": "Subunit stoichiometry and complex lifetime are not distinguished.",
+          "merge_rationale": "The assembled holoenzyme is represented as one active complex.",
+          "merged_members": [
+            "CCND1",
+            "CDK4",
+            "CDK6"
+          ],
+          "molecular_state": "kinase_complex_activity",
+          "node_id": "CYCLIN_CDK_COMPLEX",
+          "role": "complex",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "bounded_product"
+        },
+        {
+          "compartment": "nucleus",
+          "description": "Active RB pool: RB_active + RB_phosphorylated = RB_available; a zero pool cannot be phosphorylated.",
+          "drug_target_eligible": false,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "cell",
+              "ref": "cdk_rb1_available_pool",
+              "role": "available_pool"
+            },
+            {
+              "kind": "node",
+              "ref": "CYCLIN_CDK_COMPLEX",
+              "role": "inhibition"
+            }
+          ],
+          "label": "Active RB",
+          "lost_information": "",
+          "merge_rationale": "",
+          "merged_members": [
+            "RB1"
+          ],
+          "molecular_state": "pool_fraction",
+          "node_id": "RB_ACTIVE",
+          "role": "pool",
+          "scale_parameter": "cdk_rb_pool_reference",
+          "threshold_parameter": null,
+          "unit": "fraction_of_pool",
+          "update_rule": "pool_partition"
+        },
+        {
+          "compartment": "nucleus",
+          "description": "E2F transcription-factor node; active RB inhibition releases E2F-driven G1/S progression.",
+          "drug_target_eligible": false,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "node",
+              "ref": "RB_ACTIVE",
+              "role": "inhibition"
+            }
+          ],
+          "label": "E2F",
+          "lost_information": "E2F isoform-specific control is not distinguished.",
+          "merge_rationale": "E2F1/2/3 activator isoforms are merged into one E2F node.",
+          "merged_members": [
+            "E2F1",
+            "E2F2",
+            "E2F3"
+          ],
+          "molecular_state": "transcription_factor_activity",
+          "node_id": "E2F",
+          "role": "transcription_factor",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "release_from_inhibition"
+        }
+      ],
+      "readouts": [
+        {
+          "amplitude_parameter": "readout_proliferation_amplitude",
+          "applicable_context": "generic",
+          "description": "E2F node is the declared G1/S proliferation exit of the CDK4/6-RB1 module.",
+          "label": "E2F G1/S drive",
+          "nodes": [
+            "E2F"
+          ],
+          "readout_id": "e2f_g1s_drive",
+          "role": "proliferation",
+          "sign_convention": "higher E2F activity increases the relative G1/S drive"
+        }
+      ],
+      "schema": "cytoweave.stage_o.module_graph/v1",
+      "scope_exclusions": [
+        "time_resolved_dynamics_not_modelled",
+        "p14arf_and_cdkn2a_deletion_not_resolved_from_expression",
+        "absolute_concentration_not_claimed"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "cell_inputs": [
+        {
+          "description": "TOP1 expression proxy entering the TOP1 poison-complex node.",
+          "feature_kind": "expression",
+          "gating": false,
+          "gene": "TOP1",
+          "input_id": "dna_top1_expression_z"
+        },
+        {
+          "description": "TOP2A expression proxy entering the TOP2 poison-complex node.",
+          "feature_kind": "expression",
+          "gating": false,
+          "gene": "TOP2A",
+          "input_id": "dna_top2a_expression_z"
+        },
+        {
+          "description": "SLFN11 expression proxy that modulates replication stress; never a p53 bypass edge.",
+          "feature_kind": "expression",
+          "gating": false,
+          "gene": "SLFN11",
+          "input_id": "dna_slfn11_expression_z"
+        },
+        {
+          "description": "Declared TP53 functional state; a gating input that cannot be mean-imputed.",
+          "feature_kind": "functional_state",
+          "gating": true,
+          "gene": "TP53",
+          "input_id": "dna_tp53_functional_state"
+        },
+        {
+          "description": "BAX/BAK apoptotic-gate availability proxy; an optional non-gating modifier with a declared training reference.",
+          "feature_kind": "expression",
+          "gating": false,
+          "gene": "BAX",
+          "input_id": "dna_bax_bak_availability"
+        },
+        {
+          "description": "BCL2 expression proxy entering the anti-apoptotic gate node.",
+          "feature_kind": "expression",
+          "gating": false,
+          "gene": "BCL2",
+          "input_id": "dna_bcl2_expression_z"
+        }
+      ],
+      "context_gates": [],
+      "derived_from": "",
+      "edges": [
+        {
+          "context": "generic",
+          "edge_id": "TOP1_POISON_CAUSES_REPLICATION_STRESS",
+          "evidence_id": "dna_slfn11_replication_stress",
+          "is_feedback": false,
+          "mechanism": "TOP1 poisoning stalls replication and creates replication stress.",
+          "mechanism_class": "activation",
+          "sign": 1,
+          "source": "TOP1_POISON",
+          "target": "REPLICATION_STRESS",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "TOP1_POISON_CAUSES_DAMAGE",
+          "evidence_id": "dna_top1_poison_entry",
+          "is_feedback": false,
+          "mechanism": "TOP1 poisoning produces DNA damage.",
+          "mechanism_class": "production",
+          "sign": 1,
+          "source": "TOP1_POISON",
+          "target": "DNA_DAMAGE",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "TOP2_POISON_CAUSES_DAMAGE",
+          "evidence_id": "dna_top2_poison_entry",
+          "is_feedback": false,
+          "mechanism": "TOP2 poisoning produces DNA breaks.",
+          "mechanism_class": "production",
+          "sign": 1,
+          "source": "TOP2_POISON",
+          "target": "DNA_DAMAGE",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "DAMAGE_INDUCES_REPAIR",
+          "evidence_id": "dna_repair_flux",
+          "is_feedback": false,
+          "mechanism": "Residual damage induces the bounded repair flux.",
+          "mechanism_class": "production",
+          "sign": 1,
+          "source": "DNA_DAMAGE",
+          "target": "REPAIR",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "REPAIR_REMOVES_DAMAGE",
+          "evidence_id": "dna_repair_flux",
+          "is_feedback": true,
+          "mechanism": "Repair removes residual damage (negative feedback).",
+          "mechanism_class": "removal",
+          "sign": -1,
+          "source": "REPAIR",
+          "target": "DNA_DAMAGE",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "dna_damage_clearance_gain"
+        },
+        {
+          "context": "generic",
+          "edge_id": "REPLICATION_STRESS_ACTIVATES_ATR",
+          "evidence_id": "dna_atr_chk1",
+          "is_feedback": false,
+          "mechanism": "Replication stress activates ATR/CHK1.",
+          "mechanism_class": "activation",
+          "sign": 1,
+          "source": "REPLICATION_STRESS",
+          "target": "ATR_CHK1",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "DAMAGE_ACTIVATES_ATR",
+          "evidence_id": "dna_atr_chk1",
+          "is_feedback": false,
+          "mechanism": "DNA damage also engages ATR/CHK1.",
+          "mechanism_class": "activation",
+          "sign": 1,
+          "source": "DNA_DAMAGE",
+          "target": "ATR_CHK1",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "DAMAGE_ACTIVATES_ATM",
+          "evidence_id": "dna_atm_chk2",
+          "is_feedback": false,
+          "mechanism": "DNA breaks activate ATM/CHK2.",
+          "mechanism_class": "activation",
+          "sign": 1,
+          "source": "DNA_DAMAGE",
+          "target": "ATM_CHK2",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "ATR_ACTIVATES_P53",
+          "evidence_id": "dna_p53_arrest",
+          "is_feedback": false,
+          "mechanism": "ATR/CHK1 checkpoint signalling stabilises p53.",
+          "mechanism_class": "activation",
+          "sign": 1,
+          "source": "ATR_CHK1",
+          "target": "P53",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "ATM_ACTIVATES_P53",
+          "evidence_id": "dna_p53_apoptosis",
+          "is_feedback": false,
+          "mechanism": "ATM/CHK2 checkpoint signalling stabilises p53.",
+          "mechanism_class": "activation",
+          "sign": 1,
+          "source": "ATM_CHK2",
+          "target": "P53",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "P53_INDUCES_P21",
+          "evidence_id": "dna_p53_arrest",
+          "is_feedback": false,
+          "mechanism": "p53 transcriptionally induces p21 and arrest.",
+          "mechanism_class": "transcriptional_induction",
+          "sign": 1,
+          "source": "P53",
+          "target": "P21",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "P53_INDUCES_PUMA",
+          "evidence_id": "dna_p53_apoptosis",
+          "is_feedback": false,
+          "mechanism": "p53 transcriptionally induces PUMA and the apoptotic arm.",
+          "mechanism_class": "transcriptional_induction",
+          "sign": 1,
+          "source": "P53",
+          "target": "PUMA",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "PUMA_ACTIVATES_BAX_BAK",
+          "evidence_id": "dna_p53_apoptosis",
+          "is_feedback": false,
+          "mechanism": "PUMA activates BAX/BAK.",
+          "mechanism_class": "activation",
+          "sign": 1,
+          "source": "PUMA",
+          "target": "BAX_BAK",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "BAX_BAK_CAUSES_MOMP",
+          "evidence_id": "dna_p53_apoptosis",
+          "is_feedback": false,
+          "mechanism": "BAX/BAK activation causes MOMP.",
+          "mechanism_class": "activation",
+          "sign": 1,
+          "source": "BAX_BAK",
+          "target": "MOMP",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "BCL2_INHIBITS_MOMP",
+          "evidence_id": "dna_bcl2_gate",
+          "is_feedback": false,
+          "mechanism": "BCL2 inhibits MOMP.",
+          "mechanism_class": "inhibition",
+          "sign": -1,
+          "source": "BCL2",
+          "target": "MOMP",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "MOMP_ACTIVATES_CASP9",
+          "evidence_id": "dna_apoptosis_entry",
+          "is_feedback": false,
+          "mechanism": "MOMP activates caspase-9.",
+          "mechanism_class": "activation",
+          "sign": 1,
+          "source": "MOMP",
+          "target": "CASP9",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        },
+        {
+          "context": "generic",
+          "edge_id": "CASP9_ACTIVATES_CASP3",
+          "evidence_id": "dna_apoptosis_entry",
+          "is_feedback": false,
+          "mechanism": "Caspase-9 activates execution caspase-3.",
+          "mechanism_class": "activation",
+          "sign": 1,
+          "source": "CASP9",
+          "target": "CASP3",
+          "transfer_rule": "signed_stoichiometric_contribution",
+          "weight_parameter": "edge_unit_stoichiometry"
+        }
+      ],
+      "evidence": [
+        {
+          "display_name": "DNA damage response entry",
+          "evidence_id": "dna_damage_entry",
+          "kind": "reactome_entry",
+          "locator": "design §3.1 DNA damage/apoptosis row; entry R-HSA-73894 is a locator only",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "R-HSA-73894",
+          "summary": "DNA damage and checkpoint signalling are the declared upstream module boundary.",
+          "taxon": 9606,
+          "verified": false
+        },
+        {
+          "display_name": "Intrinsic apoptosis entry",
+          "evidence_id": "dna_apoptosis_entry",
+          "kind": "reactome_entry",
+          "locator": "design §3.1 DNA damage/apoptosis row; entry R-HSA-109606 is a locator only",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "R-HSA-109606",
+          "summary": "Intrinsic apoptosis is the declared execution exit boundary.",
+          "taxon": 9606,
+          "verified": false
+        },
+        {
+          "display_name": "TOP1 poison entry",
+          "evidence_id": "dna_top1_poison_entry",
+          "kind": "structural_declaration",
+          "locator": "design §3.1 DNA damage row: TOP1/2 poison entries are separate",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+          "summary": "TOP1 poisoning leads to replication stress and DNA damage.",
+          "taxon": null,
+          "verified": false
+        },
+        {
+          "display_name": "TOP2 poison entry",
+          "evidence_id": "dna_top2_poison_entry",
+          "kind": "structural_declaration",
+          "locator": "design §3.1 DNA damage row: TOP1 and TOP2 entries stay separate",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+          "summary": "TOP2 poisoning leads to DNA breaks and checkpoint signalling.",
+          "taxon": null,
+          "verified": false
+        },
+        {
+          "display_name": "SLFN11 and replication stress",
+          "evidence_id": "dna_slfn11_replication_stress",
+          "kind": "structural_declaration",
+          "locator": "design §3.1 DNA damage row: no mandatory SLFN11->p53 edge",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+          "summary": "SLFN11 and replication stress jointly increase replication block; no SLFN11->p53 edge is declared.",
+          "taxon": null,
+          "verified": false
+        },
+        {
+          "display_name": "Bounded merged repair flux",
+          "evidence_id": "dna_repair_flux",
+          "kind": "structural_declaration",
+          "locator": "design §3.1 DNA damage row: repair is a bounded merged flux",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+          "summary": "Repair is a bounded merged flux that removes residual damage.",
+          "taxon": null,
+          "verified": false
+        },
+        {
+          "display_name": "ATR/CHK1 checkpoint",
+          "evidence_id": "dna_atr_chk1",
+          "kind": "structural_declaration",
+          "locator": "design §3.1 DNA damage row",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+          "summary": "Replication stress and damage engage the ATR/CHK1 checkpoint.",
+          "taxon": null,
+          "verified": false
+        },
+        {
+          "display_name": "ATM/CHK2 checkpoint",
+          "evidence_id": "dna_atm_chk2",
+          "kind": "structural_declaration",
+          "locator": "design §3.1 DNA damage row",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+          "summary": "DNA breaks engage the ATM/CHK2 checkpoint.",
+          "taxon": null,
+          "verified": false
+        },
+        {
+          "display_name": "p53 stabilisation and p21 arrest",
+          "evidence_id": "dna_p53_arrest",
+          "kind": "structural_declaration",
+          "locator": "design §3.1 DNA damage row: p53->p21 arrest",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+          "summary": "Checkpoint signalling stabilises p53, which induces p21-mediated arrest.",
+          "taxon": null,
+          "verified": false
+        },
+        {
+          "display_name": "p53 induces PUMA and the execution arm",
+          "evidence_id": "dna_p53_apoptosis",
+          "kind": "structural_declaration",
+          "locator": "design §3.1 DNA damage row",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+          "summary": "p53 induces PUMA; PUMA activates BAX/BAK, MOMP, CASP9 and CASP3.",
+          "taxon": null,
+          "verified": false
+        },
+        {
+          "display_name": "BCL2 inhibits MOMP",
+          "evidence_id": "dna_bcl2_gate",
+          "kind": "structural_declaration",
+          "locator": "design §3.1 DNA damage row",
+          "release": "unresolved_design_pointer",
+          "resolution": "design_pointer",
+          "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.1",
+          "summary": "BCL2 inhibits mitochondrial outer-membrane permeabilisation.",
+          "taxon": null,
+          "verified": false
+        }
+      ],
+      "evidence_hash": "ba4ac01310f9a544a81e5167545efc997b133e5165b25b5e9b18c7db6e72b470",
+      "feedback_solutions": [
+        {
+          "boundary_cases": [
+            "bounded_iteration_convergence_required",
+            "no_solution_returns_refusal",
+            "multiple_solutions_returns_refusal",
+            "residual_and_iteration_count_reported"
+          ],
+          "cycle_nodes": [
+            "DNA_DAMAGE",
+            "REPAIR"
+          ],
+          "feedback_edges": [
+            "REPAIR_REMOVES_DAMAGE"
+          ],
+          "max_iterations": 100,
+          "method": "bounded_contraction_fixed_point",
+          "solution_id": "dna_damage_repair_fixed_point",
+          "tolerance": 1e-09
+        }
+      ],
+      "graph_hash": "28732caafa7482059517ddbe4161f238b42bcdb6aa5eb8a7629dbfd4e2cb29a1",
+      "label": "DNA damage/apoptosis module (TOP1/TOP2 poison, ATR/ATM checkpoints, p53 arrest and MOMP-CASP3 execution)",
+      "module_id": "dna_damage_apoptosis_pathway",
+      "nodes": [
+        {
+          "compartment": "nucleus",
+          "description": "TOP1 poison-complex occupancy; drug perturbation acts as occupancy x available target, not as a catalytic inhibition.",
+          "drug_target_eligible": true,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "cell",
+              "ref": "dna_top1_expression_z",
+              "role": "modifier"
+            }
+          ],
+          "label": "TOP1 poison complex",
+          "lost_information": "",
+          "merge_rationale": "",
+          "merged_members": [
+            "TOP1"
+          ],
+          "molecular_state": "poison_complex_occupancy",
+          "node_id": "TOP1_POISON",
+          "role": "drug_target",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "direct_state"
+        },
+        {
+          "compartment": "nucleus",
+          "description": "TOP2 poison-complex occupancy; catalytic TOP inhibitors are not mapped here.",
+          "drug_target_eligible": true,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "cell",
+              "ref": "dna_top2a_expression_z",
+              "role": "modifier"
+            }
+          ],
+          "label": "TOP2 poison complex",
+          "lost_information": "",
+          "merge_rationale": "",
+          "merged_members": [
+            "TOP2A"
+          ],
+          "molecular_state": "poison_complex_occupancy",
+          "node_id": "TOP2_POISON",
+          "role": "drug_target",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "direct_state"
+        },
+        {
+          "compartment": "nucleus",
+          "description": "Replication-stress gate; SLFN11 alone cannot create stress without a poison entry.",
+          "drug_target_eligible": false,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "node",
+              "ref": "TOP1_POISON",
+              "role": "activation"
+            },
+            {
+              "kind": "cell",
+              "ref": "dna_slfn11_expression_z",
+              "role": "modifier"
+            }
+          ],
+          "label": "Replication stress",
+          "lost_information": "",
+          "merge_rationale": "",
+          "merged_members": [],
+          "molecular_state": "replication_stress",
+          "node_id": "REPLICATION_STRESS",
+          "role": "signal",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "bounded_product"
+        },
+        {
+          "compartment": "nucleus",
+          "description": "Residual DNA-damage signal; production and bounded repair removal define the ratio.",
+          "drug_target_eligible": false,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "node",
+              "ref": "TOP1_POISON",
+              "role": "production"
+            },
+            {
+              "kind": "node",
+              "ref": "TOP2_POISON",
+              "role": "production"
+            },
+            {
+              "kind": "node",
+              "ref": "REPAIR",
+              "role": "removal"
+            }
+          ],
+          "label": "DNA damage",
+          "lost_information": "",
+          "merge_rationale": "",
+          "merged_members": [],
+          "molecular_state": "damage_signal",
+          "node_id": "DNA_DAMAGE",
+          "role": "signal",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "fraction_of_pool",
+          "update_rule": "production_removal_ratio"
+        },
+        {
+          "compartment": "nucleus",
+          "description": "Bounded merged repair flux, capped by a declared design scale constant.",
+          "drug_target_eligible": false,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "node",
+              "ref": "DNA_DAMAGE",
+              "role": "production"
+            }
+          ],
+          "label": "Bounded repair flux",
+          "lost_information": "Individual repair pathways and their kinetics are not distinguished; only the bounded net flux is modelled.",
+          "merge_rationale": "DNA repair is merged into one bounded flux so no individual repair enzyme claims a fitted edge.",
+          "merged_members": [
+            "PARP1",
+            "XRCC1",
+            "RAD51"
+          ],
+          "molecular_state": "repair_flux",
+          "node_id": "REPAIR",
+          "role": "signal",
+          "scale_parameter": "dna_repair_flux_cap",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "linear_transcription"
+        },
+        {
+          "compartment": "nucleus",
+          "description": "ATR/CHK1 checkpoint; a fixed endpoint threshold converts drive into a checkpoint decision.",
+          "drug_target_eligible": false,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "node",
+              "ref": "REPLICATION_STRESS",
+              "role": "activation"
+            },
+            {
+              "kind": "node",
+              "ref": "DNA_DAMAGE",
+              "role": "activation"
+            }
+          ],
+          "label": "ATR/CHK1 checkpoint",
+          "lost_information": "Checkpoint kinase kinetics and partial activation states are not distinguished.",
+          "merge_rationale": "ATR and CHK1 are merged into one checkpoint decision node.",
+          "merged_members": [
+            "ATR",
+            "CHEK1"
+          ],
+          "molecular_state": "checkpoint_activity",
+          "node_id": "ATR_CHK1",
+          "role": "checkpoint",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": "dna_checkpoint_threshold",
+          "unit": "dimensionless",
+          "update_rule": "threshold_gate"
+        },
+        {
+          "compartment": "nucleus",
+          "description": "ATM/CHK2 checkpoint; the same declared endpoint threshold decision as ATR/CHK1.",
+          "drug_target_eligible": false,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "node",
+              "ref": "DNA_DAMAGE",
+              "role": "activation"
+            }
+          ],
+          "label": "ATM/CHK2 checkpoint",
+          "lost_information": "Checkpoint kinase kinetics and partial activation states are not distinguished.",
+          "merge_rationale": "ATM and CHK2 are merged into one checkpoint decision node.",
+          "merged_members": [
+            "ATM",
+            "CHEK2"
+          ],
+          "molecular_state": "checkpoint_activity",
+          "node_id": "ATM_CHK2",
+          "role": "checkpoint",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": "dna_checkpoint_threshold",
+          "unit": "dimensionless",
+          "update_rule": "threshold_gate"
+        },
+        {
+          "compartment": "nucleus",
+          "description": "Checkpoint-stabilised p53 gated by the declared TP53 functional state; p53-independent apoptosis is out of scope.",
+          "drug_target_eligible": false,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "node",
+              "ref": "ATR_CHK1",
+              "role": "activation"
+            },
+            {
+              "kind": "node",
+              "ref": "ATM_CHK2",
+              "role": "activation"
+            },
+            {
+              "kind": "cell",
+              "ref": "dna_tp53_functional_state",
+              "role": "gate"
+            }
+          ],
+          "label": "p53",
+          "lost_information": "",
+          "merge_rationale": "",
+          "merged_members": [
+            "TP53"
+          ],
+          "molecular_state": "transcription_factor_activity",
+          "node_id": "P53",
+          "role": "transcription_factor",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "gated_sum"
+        },
+        {
+          "compartment": "nucleus",
+          "description": "p21 transcript arm of the arrest exit.",
+          "drug_target_eligible": false,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "node",
+              "ref": "P53",
+              "role": "production"
+            }
+          ],
+          "label": "p21",
+          "lost_information": "",
+          "merge_rationale": "",
+          "merged_members": [
+            "CDKN1A"
+          ],
+          "molecular_state": "transcript_level",
+          "node_id": "P21",
+          "role": "transcription_factor",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "linear_transcription"
+        },
+        {
+          "compartment": "cytosol",
+          "description": "PUMA transcript arm of the apoptotic exit.",
+          "drug_target_eligible": false,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "node",
+              "ref": "P53",
+              "role": "production"
+            }
+          ],
+          "label": "PUMA",
+          "lost_information": "",
+          "merge_rationale": "",
+          "merged_members": [
+            "BBC3"
+          ],
+          "molecular_state": "transcript_level",
+          "node_id": "PUMA",
+          "role": "signal",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "linear_transcription"
+        },
+        {
+          "compartment": "mitochondrion",
+          "description": "BAX/BAK activation requires PUMA and the declared apoptotic-gate availability proxy.",
+          "drug_target_eligible": false,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "node",
+              "ref": "PUMA",
+              "role": "activation"
+            },
+            {
+              "kind": "cell",
+              "ref": "dna_bax_bak_availability",
+              "role": "modifier"
+            }
+          ],
+          "label": "BAX/BAK apoptotic gate",
+          "lost_information": "BAX/BAK isoform and oligomerisation states are not distinguished.",
+          "merge_rationale": "BAX and BAK are merged into one apoptotic-gate effector.",
+          "merged_members": [
+            "BAX",
+            "BAK1"
+          ],
+          "molecular_state": "apoptotic_gate",
+          "node_id": "BAX_BAK",
+          "role": "effector",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "bounded_product"
+        },
+        {
+          "compartment": "mitochondrion",
+          "description": "Mitochondrial outer-membrane permeabilisation; BCL2 opposes the BAX/BAK drive.",
+          "drug_target_eligible": false,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "node",
+              "ref": "BAX_BAK",
+              "role": "activation"
+            },
+            {
+              "kind": "node",
+              "ref": "BCL2",
+              "role": "inhibition"
+            }
+          ],
+          "label": "MOMP",
+          "lost_information": "",
+          "merge_rationale": "",
+          "merged_members": [],
+          "molecular_state": "permeabilization",
+          "node_id": "MOMP",
+          "role": "signal",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "opposing_drive"
+        },
+        {
+          "compartment": "mitochondrion",
+          "description": "Anti-apoptotic BCL2 gate; the declared BCL2 inhibitor target.",
+          "drug_target_eligible": true,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "cell",
+              "ref": "dna_bcl2_expression_z",
+              "role": "modifier"
+            }
+          ],
+          "label": "BCL2",
+          "lost_information": "",
+          "merge_rationale": "",
+          "merged_members": [
+            "BCL2"
+          ],
+          "molecular_state": "protein_availability",
+          "node_id": "BCL2",
+          "role": "gate",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "direct_state"
+        },
+        {
+          "compartment": "cytosol",
+          "description": "Apoptosome-initiated caspase-9 activity.",
+          "drug_target_eligible": false,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "node",
+              "ref": "MOMP",
+              "role": "activation"
+            }
+          ],
+          "label": "CASP9",
+          "lost_information": "",
+          "merge_rationale": "",
+          "merged_members": [
+            "CASP9"
+          ],
+          "molecular_state": "caspase_activity",
+          "node_id": "CASP9",
+          "role": "effector",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": null,
+          "unit": "dimensionless",
+          "update_rule": "opposing_drive"
+        },
+        {
+          "compartment": "cytosol",
+          "description": "Execution caspase gate; a fixed endpoint threshold converts caspase-9 drive into an execution decision.",
+          "drug_target_eligible": false,
+          "gate_id": null,
+          "inputs": [
+            {
+              "kind": "node",
+              "ref": "CASP9",
+              "role": "activation"
+            }
+          ],
+          "label": "CASP3",
+          "lost_information": "",
+          "merge_rationale": "",
+          "merged_members": [
+            "CASP3"
+          ],
+          "molecular_state": "execution_activity",
+          "node_id": "CASP3",
+          "role": "effector",
+          "scale_parameter": "reference_drive",
+          "threshold_parameter": "dna_execution_threshold",
+          "unit": "dimensionless",
+          "update_rule": "threshold_gate"
+        }
+      ],
+      "readouts": [
+        {
+          "amplitude_parameter": "readout_proliferation_amplitude",
+          "applicable_context": "generic",
+          "description": "p21 transcript is the declared arrest exit of the DNA-damage module.",
+          "label": "DNA-damage checkpoint arrest",
+          "nodes": [
+            "P21"
+          ],
+          "readout_id": "dna_checkpoint_arrest",
+          "role": "arrest",
+          "sign_convention": "higher p21 activity increases the relative arrest drive"
+        },
+        {
+          "amplitude_parameter": "readout_death_amplitude",
+          "applicable_context": "generic",
+          "description": "CASP3 execution activity is the declared death exit of the DNA-damage module.",
+          "label": "Apoptotic execution",
+          "nodes": [
+            "CASP3"
+          ],
+          "readout_id": "dna_apoptotic_execution",
+          "role": "death",
+          "sign_convention": "higher CASP3 activity increases the relative death propensity"
+        }
+      ],
+      "schema": "cytoweave.stage_o.module_graph/v1",
+      "scope_exclusions": [
+        "time_resolved_dynamics_not_modelled",
+        "p53_independent_apoptosis_not_modelled",
+        "other_cell_death_modes_not_modelled",
+        "absolute_concentration_not_claimed"
+      ],
+      "version": "1.0.0"
+    }
+  ],
+  "schema": "cytoweave.stage_o.module_set/v1",
+  "scope": {
+    "black_box": false,
+    "crosstalk_default_off": true,
+    "frozen_structure": true,
+    "network_access": false,
+    "per_cell_free_parameters": false,
+    "time_resolved": false
+  },
+  "set_evidence": [
+    {
+      "display_name": "ERK to Cyclin D crosstalk candidate",
+      "evidence_id": "erk_cyclin_d_crosstalk",
+      "kind": "structural_declaration",
+      "locator": "design §3.3: crosstalk candidates stay closed until evidence and a pre-registered on/off comparison exist",
+      "release": "unresolved_design_pointer",
+      "resolution": "design_pointer",
+      "stable_id": "docs/design/stage-o-multi-module-pathways.md §3.3",
+      "summary": "A cross-module ERK->Cyclin D edge is declared as a closed candidate only; co-expression or a fitting gain is never enough.",
+      "taxon": null,
+      "verified": false
+    }
+  ],
+  "version": "1.0.0"
+}

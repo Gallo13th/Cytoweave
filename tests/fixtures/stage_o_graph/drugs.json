@@ -1,0 +1,756 @@
+{
+  "admissible_dose_interval_uM": [
+    0.0,
+    100.0
+  ],
+  "annotations": [
+    {
+      "action": "inhibition",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "apparent_selectivity": "isoform_selective",
+      "broad_id": "BRD-K9000001",
+      "canonical_id": "SYN-RAF-1",
+      "dimer_paradox_risk": false,
+      "dose_interval_uM": [
+        0.001,
+        30.0
+      ],
+      "evidence_id": "drug_raf_inhibitor_review",
+      "moa": "RAF inhibitor",
+      "name": "synthetic selective RAF inhibitor",
+      "target_genes": [
+        "BRAF"
+      ]
+    },
+    {
+      "action": "inhibition",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "apparent_selectivity": "isoform_selective",
+      "broad_id": "BRD-K9000002",
+      "canonical_id": "SYN-MEK-1",
+      "dimer_paradox_risk": false,
+      "dose_interval_uM": [
+        0.0005,
+        10.0
+      ],
+      "evidence_id": "drug_mek_inhibitor_review",
+      "moa": "MEK inhibitor",
+      "name": "synthetic selective MEK inhibitor",
+      "target_genes": [
+        "MAP2K1",
+        "MAP2K2"
+      ]
+    },
+    {
+      "action": "inhibition",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "apparent_selectivity": "isoform_selective",
+      "broad_id": "BRD-K9000003",
+      "canonical_id": "SYN-PI3KA-1",
+      "dimer_paradox_risk": false,
+      "dose_interval_uM": [
+        0.01,
+        30.0
+      ],
+      "evidence_id": "drug_pi3k_alpha_review",
+      "moa": "PI3K alpha inhibitor",
+      "name": "synthetic selective PI3K alpha inhibitor",
+      "target_genes": [
+        "PIK3CA"
+      ]
+    },
+    {
+      "action": "inhibition",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "apparent_selectivity": "isoform_selective",
+      "broad_id": "BRD-K9000004",
+      "canonical_id": "SYN-CDK46-1",
+      "dimer_paradox_risk": false,
+      "dose_interval_uM": [
+        0.01,
+        10.0
+      ],
+      "evidence_id": "drug_cdk4_6_review",
+      "moa": "CDK4/6 inhibitor",
+      "name": "synthetic selective CDK4/6 inhibitor",
+      "target_genes": [
+        "CDK4",
+        "CDK6"
+      ]
+    },
+    {
+      "action": "poison",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "apparent_selectivity": "isoform_selective",
+      "broad_id": "BRD-K9000005",
+      "canonical_id": "SYN-TOP1-1",
+      "dimer_paradox_risk": false,
+      "dose_interval_uM": [
+        0.001,
+        10.0
+      ],
+      "evidence_id": "drug_top1_poison_review",
+      "moa": "TOP1 poison",
+      "name": "synthetic TOP1 poison",
+      "target_genes": [
+        "TOP1"
+      ]
+    },
+    {
+      "action": "poison",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "apparent_selectivity": "isoform_selective",
+      "broad_id": "BRD-K9000006",
+      "canonical_id": "SYN-TOP2-1",
+      "dimer_paradox_risk": false,
+      "dose_interval_uM": [
+        0.01,
+        100.0
+      ],
+      "evidence_id": "drug_top2_poison_review",
+      "moa": "TOP2 poison",
+      "name": "synthetic TOP2 poison",
+      "target_genes": [
+        "TOP2A"
+      ]
+    },
+    {
+      "action": "inhibition",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "apparent_selectivity": "isoform_selective",
+      "broad_id": "BRD-K9000007",
+      "canonical_id": "SYN-BCL2-1",
+      "dimer_paradox_risk": false,
+      "dose_interval_uM": [
+        0.01,
+        10.0
+      ],
+      "evidence_id": "drug_bcl2_review",
+      "moa": "BCL2 inhibitor",
+      "name": "synthetic selective BCL2 inhibitor",
+      "target_genes": [
+        "BCL2"
+      ]
+    },
+    {
+      "action": "inhibition",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "apparent_selectivity": "pan_family",
+      "broad_id": "BRD-K9000008",
+      "canonical_id": "SYN-PANCDK-1",
+      "dimer_paradox_risk": false,
+      "dose_interval_uM": [
+        0.001,
+        30.0
+      ],
+      "evidence_id": "drug_pan_cdk_review",
+      "moa": "CDK4/6 inhibitor",
+      "name": "synthetic pan-CDK inhibitor",
+      "target_genes": [
+        "CDK1",
+        "CDK2",
+        "CDK4",
+        "CDK6",
+        "CDK9"
+      ]
+    },
+    {
+      "action": "inhibition",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "apparent_selectivity": "multi_target",
+      "broad_id": "BRD-K9000009",
+      "canonical_id": "SYN-DUALPI3K-1",
+      "dimer_paradox_risk": false,
+      "dose_interval_uM": [
+        0.001,
+        30.0
+      ],
+      "evidence_id": "drug_dual_pi3k_mtor_review",
+      "moa": "PI3K alpha inhibitor",
+      "name": "synthetic dual PI3K/mTOR inhibitor",
+      "target_genes": [
+        "PIK3CA",
+        "MTOR"
+      ]
+    },
+    {
+      "action": "inhibition",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "apparent_selectivity": "isoform_selective",
+      "broad_id": "BRD-K9000010",
+      "canonical_id": "SYN-AKT-1",
+      "dimer_paradox_risk": false,
+      "dose_interval_uM": [
+        0.001,
+        30.0
+      ],
+      "evidence_id": "drug_akt_review",
+      "moa": "AKT inhibitor",
+      "name": "synthetic pan-AKT inhibitor",
+      "target_genes": [
+        "AKT1",
+        "AKT2",
+        "AKT3"
+      ]
+    },
+    {
+      "action": "inhibition",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "apparent_selectivity": "isoform_selective",
+      "broad_id": "BRD-K9000011",
+      "canonical_id": "SYN-PI3KA-2",
+      "dimer_paradox_risk": false,
+      "dose_interval_uM": [
+        0.001,
+        30.0
+      ],
+      "evidence_id": "drug_pi3k_alpha_akt_annotation_review",
+      "moa": "PI3K alpha inhibitor",
+      "name": "synthetic PI3K alpha inhibitor with AKT annotation",
+      "target_genes": [
+        "PIK3CA",
+        "AKT1"
+      ]
+    },
+    {
+      "action": "inhibition",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "apparent_selectivity": "isoform_selective",
+      "broad_id": "BRD-K9000012",
+      "canonical_id": "SYN-RAF-2",
+      "dimer_paradox_risk": true,
+      "dose_interval_uM": [
+        0.001,
+        30.0
+      ],
+      "evidence_id": "drug_raf_dimer_review",
+      "moa": "RAF inhibitor",
+      "name": "synthetic monomer-selective RAF inhibitor",
+      "target_genes": [
+        "BRAF"
+      ]
+    },
+    {
+      "action": "inhibition",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "apparent_selectivity": "isoform_selective",
+      "broad_id": "BRD-K9000013",
+      "canonical_id": "SYN-TOPCAT-1",
+      "dimer_paradox_risk": false,
+      "dose_interval_uM": [
+        0.001,
+        30.0
+      ],
+      "evidence_id": "drug_top_catalytic_review",
+      "moa": "topoisomerase catalytic inhibitor",
+      "name": "synthetic topoisomerase catalytic inhibitor",
+      "target_genes": [
+        "TOP1"
+      ]
+    },
+    {
+      "action": "poison",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "apparent_selectivity": "isoform_selective",
+      "broad_id": "BRD-K9000014",
+      "canonical_id": "SYN-TOP1-2",
+      "dimer_paradox_risk": false,
+      "dose_interval_uM": [
+        100.0,
+        1000.0
+      ],
+      "evidence_id": "drug_top1_poison_review",
+      "moa": "TOP1 poison",
+      "name": "synthetic TOP1 poison above the dose window",
+      "target_genes": [
+        "TOP1"
+      ]
+    },
+    {
+      "action": "activation",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "apparent_selectivity": "isoform_selective",
+      "broad_id": "BRD-K9000015",
+      "canonical_id": "SYN-RAF-3",
+      "dimer_paradox_risk": false,
+      "dose_interval_uM": [
+        0.001,
+        30.0
+      ],
+      "evidence_id": "drug_raf_action_conflict_review",
+      "moa": "RAF inhibitor",
+      "name": "synthetic RAF activator annotation",
+      "target_genes": [
+        "BRAF"
+      ]
+    }
+  ],
+  "drug_mapping_hash": "93c9226e5db52e9d1ec151053ce21be90e6a2f8441a2554db04829ab046f26bf",
+  "drugs": [
+    {
+      "action": "inhibition",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "applicable_contexts": [
+        "generic"
+      ],
+      "black_box": false,
+      "broad_id": "BRD-K9000001",
+      "canonical_id": "SYN-RAF-1",
+      "dose_interval_uM": [
+        0.001,
+        30.0
+      ],
+      "drug_class": "raf_inhibitor",
+      "evidence_id": "drug_raf_inhibitor_review",
+      "evidence_verified": false,
+      "moa": "RAF inhibitor",
+      "module_id": "erk_mapk_cascade",
+      "name": "synthetic selective RAF inhibitor",
+      "reasons": [],
+      "selectivity": "isoform_selective",
+      "status": "ADJUDICATED",
+      "target_genes": [
+        "BRAF"
+      ],
+      "target_node": "RAF"
+    },
+    {
+      "action": "inhibition",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "applicable_contexts": [
+        "generic"
+      ],
+      "black_box": false,
+      "broad_id": "BRD-K9000002",
+      "canonical_id": "SYN-MEK-1",
+      "dose_interval_uM": [
+        0.0005,
+        10.0
+      ],
+      "drug_class": "mek_inhibitor",
+      "evidence_id": "drug_mek_inhibitor_review",
+      "evidence_verified": false,
+      "moa": "MEK inhibitor",
+      "module_id": "erk_mapk_cascade",
+      "name": "synthetic selective MEK inhibitor",
+      "reasons": [],
+      "selectivity": "isoform_selective",
+      "status": "ADJUDICATED",
+      "target_genes": [
+        "MAP2K1",
+        "MAP2K2"
+      ],
+      "target_node": "MEK"
+    },
+    {
+      "action": "inhibition",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "applicable_contexts": [
+        "generic"
+      ],
+      "black_box": false,
+      "broad_id": "BRD-K9000003",
+      "canonical_id": "SYN-PI3KA-1",
+      "dose_interval_uM": [
+        0.01,
+        30.0
+      ],
+      "drug_class": "pi3k_alpha_inhibitor",
+      "evidence_id": "drug_pi3k_alpha_review",
+      "evidence_verified": false,
+      "moa": "PI3K alpha inhibitor",
+      "module_id": "pi3k_akt_pathway",
+      "name": "synthetic selective PI3K alpha inhibitor",
+      "reasons": [],
+      "selectivity": "isoform_selective",
+      "status": "ADJUDICATED",
+      "target_genes": [
+        "PIK3CA"
+      ],
+      "target_node": "PI3K_ALPHA"
+    },
+    {
+      "action": "inhibition",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "applicable_contexts": [
+        "generic"
+      ],
+      "black_box": false,
+      "broad_id": "BRD-K9000004",
+      "canonical_id": "SYN-CDK46-1",
+      "dose_interval_uM": [
+        0.01,
+        10.0
+      ],
+      "drug_class": "cdk4_6_inhibitor",
+      "evidence_id": "drug_cdk4_6_review",
+      "evidence_verified": false,
+      "moa": "CDK4/6 inhibitor",
+      "module_id": "cdk4_6_rb1_pathway",
+      "name": "synthetic selective CDK4/6 inhibitor",
+      "reasons": [],
+      "selectivity": "isoform_selective",
+      "status": "ADJUDICATED",
+      "target_genes": [
+        "CDK4",
+        "CDK6"
+      ],
+      "target_node": "CDK46"
+    },
+    {
+      "action": "poison",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "applicable_contexts": [
+        "generic"
+      ],
+      "black_box": false,
+      "broad_id": "BRD-K9000005",
+      "canonical_id": "SYN-TOP1-1",
+      "dose_interval_uM": [
+        0.001,
+        10.0
+      ],
+      "drug_class": "top1_poison",
+      "evidence_id": "drug_top1_poison_review",
+      "evidence_verified": false,
+      "moa": "TOP1 poison",
+      "module_id": "dna_damage_apoptosis_pathway",
+      "name": "synthetic TOP1 poison",
+      "reasons": [],
+      "selectivity": "isoform_selective",
+      "status": "ADJUDICATED",
+      "target_genes": [
+        "TOP1"
+      ],
+      "target_node": "TOP1_POISON"
+    },
+    {
+      "action": "poison",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "applicable_contexts": [
+        "generic"
+      ],
+      "black_box": false,
+      "broad_id": "BRD-K9000006",
+      "canonical_id": "SYN-TOP2-1",
+      "dose_interval_uM": [
+        0.01,
+        100.0
+      ],
+      "drug_class": "top2_poison",
+      "evidence_id": "drug_top2_poison_review",
+      "evidence_verified": false,
+      "moa": "TOP2 poison",
+      "module_id": "dna_damage_apoptosis_pathway",
+      "name": "synthetic TOP2 poison",
+      "reasons": [],
+      "selectivity": "isoform_selective",
+      "status": "ADJUDICATED",
+      "target_genes": [
+        "TOP2A"
+      ],
+      "target_node": "TOP2_POISON"
+    },
+    {
+      "action": "inhibition",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "applicable_contexts": [
+        "generic"
+      ],
+      "black_box": false,
+      "broad_id": "BRD-K9000007",
+      "canonical_id": "SYN-BCL2-1",
+      "dose_interval_uM": [
+        0.01,
+        10.0
+      ],
+      "drug_class": "bcl2_inhibitor",
+      "evidence_id": "drug_bcl2_review",
+      "evidence_verified": false,
+      "moa": "BCL2 inhibitor",
+      "module_id": "dna_damage_apoptosis_pathway",
+      "name": "synthetic selective BCL2 inhibitor",
+      "reasons": [],
+      "selectivity": "isoform_selective",
+      "status": "ADJUDICATED",
+      "target_genes": [
+        "BCL2"
+      ],
+      "target_node": "BCL2"
+    },
+    {
+      "action": "inhibition",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "applicable_contexts": [
+        "generic"
+      ],
+      "black_box": false,
+      "broad_id": "BRD-K9000008",
+      "canonical_id": "SYN-PANCDK-1",
+      "dose_interval_uM": [
+        0.001,
+        30.0
+      ],
+      "drug_class": "cdk4_6_inhibitor",
+      "evidence_id": "drug_pan_cdk_review",
+      "evidence_verified": false,
+      "moa": "CDK4/6 inhibitor",
+      "module_id": "cdk4_6_rb1_pathway",
+      "name": "synthetic pan-CDK inhibitor",
+      "reasons": [
+        "pan_family_out_of_scope",
+        "target_class_conflict"
+      ],
+      "selectivity": "pan_family",
+      "status": "UNADJUDICATED",
+      "target_genes": [
+        "CDK1",
+        "CDK2",
+        "CDK4",
+        "CDK6",
+        "CDK9"
+      ],
+      "target_node": "CDK46"
+    },
+    {
+      "action": "inhibition",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "applicable_contexts": [
+        "generic"
+      ],
+      "black_box": false,
+      "broad_id": "BRD-K9000009",
+      "canonical_id": "SYN-DUALPI3K-1",
+      "dose_interval_uM": [
+        0.001,
+        30.0
+      ],
+      "drug_class": "pi3k_alpha_inhibitor",
+      "evidence_id": "drug_dual_pi3k_mtor_review",
+      "evidence_verified": false,
+      "moa": "PI3K alpha inhibitor",
+      "module_id": "pi3k_akt_pathway",
+      "name": "synthetic dual PI3K/mTOR inhibitor",
+      "reasons": [
+        "multi_target_unclosed_paths",
+        "target_class_conflict"
+      ],
+      "selectivity": "multi_target",
+      "status": "UNADJUDICATED",
+      "target_genes": [
+        "PIK3CA",
+        "MTOR"
+      ],
+      "target_node": "PI3K_ALPHA"
+    },
+    {
+      "action": "inhibition",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "applicable_contexts": [
+        "generic"
+      ],
+      "black_box": false,
+      "broad_id": "BRD-K9000010",
+      "canonical_id": "SYN-AKT-1",
+      "dose_interval_uM": [
+        0.001,
+        30.0
+      ],
+      "drug_class": null,
+      "evidence_id": "drug_akt_review",
+      "evidence_verified": false,
+      "moa": "AKT inhibitor",
+      "module_id": null,
+      "name": "synthetic pan-AKT inhibitor",
+      "reasons": [
+        "moa_not_declared"
+      ],
+      "selectivity": "isoform_selective",
+      "status": "UNADJUDICATED",
+      "target_genes": [
+        "AKT1",
+        "AKT2",
+        "AKT3"
+      ],
+      "target_node": null
+    },
+    {
+      "action": "inhibition",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "applicable_contexts": [
+        "generic"
+      ],
+      "black_box": false,
+      "broad_id": "BRD-K9000011",
+      "canonical_id": "SYN-PI3KA-2",
+      "dose_interval_uM": [
+        0.001,
+        30.0
+      ],
+      "drug_class": "pi3k_alpha_inhibitor",
+      "evidence_id": "drug_pi3k_alpha_akt_annotation_review",
+      "evidence_verified": false,
+      "moa": "PI3K alpha inhibitor",
+      "module_id": "pi3k_akt_pathway",
+      "name": "synthetic PI3K alpha inhibitor with AKT annotation",
+      "reasons": [
+        "target_class_conflict"
+      ],
+      "selectivity": "isoform_selective",
+      "status": "UNADJUDICATED",
+      "target_genes": [
+        "PIK3CA",
+        "AKT1"
+      ],
+      "target_node": "PI3K_ALPHA"
+    },
+    {
+      "action": "inhibition",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "applicable_contexts": [
+        "generic"
+      ],
+      "black_box": false,
+      "broad_id": "BRD-K9000012",
+      "canonical_id": "SYN-RAF-2",
+      "dose_interval_uM": [
+        0.001,
+        30.0
+      ],
+      "drug_class": "raf_inhibitor",
+      "evidence_id": "drug_raf_dimer_review",
+      "evidence_verified": false,
+      "moa": "RAF inhibitor",
+      "module_id": "erk_mapk_cascade",
+      "name": "synthetic monomer-selective RAF inhibitor",
+      "reasons": [
+        "raf_dimer_mechanism_missing"
+      ],
+      "selectivity": "isoform_selective",
+      "status": "UNADJUDICATED",
+      "target_genes": [
+        "BRAF"
+      ],
+      "target_node": "RAF"
+    },
+    {
+      "action": "inhibition",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "applicable_contexts": [
+        "generic"
+      ],
+      "black_box": false,
+      "broad_id": "BRD-K9000013",
+      "canonical_id": "SYN-TOPCAT-1",
+      "dose_interval_uM": [
+        0.001,
+        30.0
+      ],
+      "drug_class": null,
+      "evidence_id": "drug_top_catalytic_review",
+      "evidence_verified": false,
+      "moa": "topoisomerase catalytic inhibitor",
+      "module_id": null,
+      "name": "synthetic topoisomerase catalytic inhibitor",
+      "reasons": [
+        "moa_not_declared"
+      ],
+      "selectivity": "isoform_selective",
+      "status": "UNADJUDICATED",
+      "target_genes": [
+        "TOP1"
+      ],
+      "target_node": null
+    },
+    {
+      "action": "poison",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "applicable_contexts": [
+        "generic"
+      ],
+      "black_box": false,
+      "broad_id": "BRD-K9000014",
+      "canonical_id": "SYN-TOP1-2",
+      "dose_interval_uM": [
+        100.0,
+        1000.0
+      ],
+      "drug_class": "top1_poison",
+      "evidence_id": "drug_top1_poison_review",
+      "evidence_verified": false,
+      "moa": "TOP1 poison",
+      "module_id": "dna_damage_apoptosis_pathway",
+      "name": "synthetic TOP1 poison above the dose window",
+      "reasons": [
+        "dose_interval_out_of_range"
+      ],
+      "selectivity": "isoform_selective",
+      "status": "UNADJUDICATED",
+      "target_genes": [
+        "TOP1"
+      ],
+      "target_node": "TOP1_POISON"
+    },
+    {
+      "action": "activation",
+      "adjudication_version": "1.0.0",
+      "adjudicator": "Stage O-2 fixture adjudicator",
+      "applicable_contexts": [
+        "generic"
+      ],
+      "black_box": false,
+      "broad_id": "BRD-K9000015",
+      "canonical_id": "SYN-RAF-3",
+      "dose_interval_uM": [
+        0.001,
+        30.0
+      ],
+      "drug_class": "raf_inhibitor",
+      "evidence_id": "drug_raf_action_conflict_review",
+      "evidence_verified": false,
+      "moa": "RAF inhibitor",
+      "module_id": "erk_mapk_cascade",
+      "name": "synthetic RAF activator annotation",
+      "reasons": [
+        "action_sign_conflict"
+      ],
+      "selectivity": "isoform_selective",
+      "status": "UNADJUDICATED",
+      "target_genes": [
+        "BRAF"
+      ],
+      "target_node": "RAF"
+    }
+  ],
+  "schema": "cytoweave.stage_o.drug_mapping/v1",
+  "version": "1.0.0"
+}

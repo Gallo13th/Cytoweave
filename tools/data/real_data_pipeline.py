@@ -87,6 +87,8 @@ MANAGED_GROUPS = (
     "stage_m_data",
     "stage_m_sources",
     "stage_n_data",
+    "stage_o_data",
+    "stage_o_graph",
     "kegg_like_cc0",
 )
 CATALOG_FIXTURES = {

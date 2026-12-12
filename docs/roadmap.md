@@ -90,6 +90,10 @@
 
 设计与结果见 [Stage N 设计](design/stage-n-erk-mechanistic.md)、[N-0 审计](reports/stage-n-n0-data-audit.md)、[真实验证报告](reports/stage-n-erk-validation.md)。范围：ERK 模块（EGFR→RAS→RAF→MEK→ERK + DUSP6 反馈），RAF/MEK 38 药、477 细胞系、16,623 AUC；357/120 细胞系分组留出。无黑箱稳态 AUC 模型 held-out RMSE **0.0501** vs 每药均值 0.0531（约 5.6%），Spearman 0.657；BRAF→RAF/MEK、KRAS/NRAS→MEK 方向 `SUPPORTED`，NRAS 单独 `NOT_TESTABLE`；负对照通过。边界：稳态有效参数，不恢复 ODE 时间常数/绝对浓度；仅 ERK 模块，PI3K/CDK/topo 未纳入。
 
+### 3.1i Stage O：多模块机理网络（第一波完成，G2 FAIL，第二波未解锁）
+
+设计见 [Stage O 设计](design/stage-o-multi-module-pathways.md)，第一波审计见 [Stage O G2 报告](reports/stage-o-wave1-g2-audit.md)。O-1 数据/双切分、O-2 四模块冻结结构/药物裁定、O-3 ERK 剂量级模型已实现；真实 G2 三项均 FAIL（模型 RMSE 0.8323 > 每药剂量均值 0.7874；宽度比 0.5414 vs 0.8028；尾差 1.5114 > 1.4680），因此 PI3K/CDK/DNA 与死亡通道未启动。失败原因是共享 gP + ERK-only 读出的结构性 under-dispersion，需先修订设计（药物级有效幅度或独立死亡通道）再开第二波；不采用黑箱补洞。
+
 ### 3.2 KEGG E4 结构扩展（synthetic + local-only）
 
 真实 KEGG 不进入自动下载与再分发管线；首个切片使用项目自制、CC0 的 synthetic KEGG-like 夹具，真实 KEGG 由用户本地提供并固定 release/摘要/许可证。第一版只支持 organism-specific pathway、compound、精确 entity/reaction 映射、方程/方向/化学计量、pathway membership 与独立 kinetic overlay；以下必须阻断或显式记录：可逆反应无方向决定、KGML 调控弧自动变反应、KO/glycan/drug 自动展开、多区室转运、货币代谢物静默删除、EC 自动映射到单一酶、表达“未检测”自动删反应。cell type 只能通过 descriptor、证据、选择规则与 boundary declaration 进入 `ProblemSpec`，不能自动制造初值、参数或边界；缺少 exact mapping 或 kinetic overlay 时不产生可执行模块，`simulate_ready=False`，不默认使用质量作用率。

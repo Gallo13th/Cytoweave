@@ -1,0 +1,21 @@
+DepMap_ID,stripped_cell_line_name,CCLE_Name,alias,COSMIC_ID,lineage,lineage_subtype,lineage_sub_subtype,lineage_molecular_subtype,sex,source,Achilles_n_replicates,cell_line_NNMD,culture_type,culture_medium,cas9_activity,RRID,sample_collection_site,primary_or_metastasis,disease,disease_subtype,age,Sanger_model_ID,additional_info
+ACH-900001,LUNG_01,SYN_LUNG_01,NA,0,lung,synthetic_subtype,NA,NA,Female,ATCC,0,NA,NA,NA,NA,NA,NA,Primary,synthetic lung carcinoma,NA,40,NA,NA
+ACH-900002,LUNG_02,SYN_LUNG_02,NA,0,lung,synthetic_subtype,NA,NA,Female,ATCC,0,NA,NA,NA,NA,NA,NA,Primary,synthetic lung carcinoma,NA,40,NA,NA
+ACH-900003,LUNG_03,SYN_LUNG_03,NA,0,lung,synthetic_subtype,NA,NA,Female,ATCC,0,NA,NA,NA,NA,NA,NA,Primary,synthetic lung carcinoma,NA,40,NA,NA
+ACH-900004,LUNG_04,SYN_LUNG_04,NA,0,lung,synthetic_subtype,NA,NA,Female,ATCC,0,NA,NA,NA,NA,NA,NA,Primary,synthetic lung carcinoma,NA,40,NA,NA
+ACH-900005,SKIN_01,SYN_SKIN_01,NA,0,skin,synthetic_subtype,NA,NA,Female,ATCC,0,NA,NA,NA,NA,NA,NA,Primary,synthetic melanoma,NA,40,NA,NA
+ACH-900006,SKIN_02,SYN_SKIN_02,NA,0,skin,synthetic_subtype,NA,NA,Female,ATCC,0,NA,NA,NA,NA,NA,NA,Primary,synthetic melanoma,NA,40,NA,NA
+ACH-900007,SKIN_03,SYN_SKIN_03,NA,0,skin,synthetic_subtype,NA,NA,Female,ATCC,0,NA,NA,NA,NA,NA,NA,Primary,synthetic melanoma,NA,40,NA,NA
+ACH-900008,COLON_01,SYN_COLON_01,NA,0,colorectal,synthetic_subtype,NA,NA,Female,ATCC,0,NA,NA,NA,NA,NA,NA,Primary,synthetic colorectal carcinoma,NA,40,NA,NA
+ACH-900009,COLON_02,SYN_COLON_02,NA,0,colorectal,synthetic_subtype,NA,NA,Female,ATCC,0,NA,NA,NA,NA,NA,NA,Primary,synthetic colorectal carcinoma,NA,40,NA,NA
+ACH-900010,LUNG_05,SYN_LUNG_05,NA,0,lung,synthetic_subtype,NA,NA,Female,ATCC,0,NA,NA,NA,NA,NA,NA,Primary,synthetic lung carcinoma,NA,40,NA,NA
+ACH-900011,LUNG_06,SYN_LUNG_06,NA,0,lung,synthetic_subtype,NA,NA,Female,ATCC,0,NA,NA,NA,NA,NA,NA,Primary,synthetic lung carcinoma,NA,40,NA,NA
+ACH-900012,PANCREAS_01,SYN_PANCREAS_01,NA,0,pancreas,synthetic_subtype,NA,NA,Female,ATCC,0,NA,NA,NA,NA,NA,NA,Primary,synthetic pancreatic carcinoma,NA,40,NA,NA
+ACH-900013,PANCREAS_02,SYN_PANCREAS_02,NA,0,pancreas,synthetic_subtype,NA,NA,Female,ATCC,0,NA,NA,NA,NA,NA,NA,Primary,synthetic pancreatic carcinoma,NA,40,NA,NA
+ACH-900014,OVARY_01,SYN_OVARY_01,NA,0,ovary,synthetic_subtype,NA,NA,Female,ATCC,0,NA,NA,NA,NA,NA,NA,Primary,synthetic ovarian carcinoma,NA,40,NA,NA
+ACH-900015,CNS_01,SYN_CNS_01,NA,0,central_nervous_system,synthetic_subtype,NA,NA,Female,ATCC,0,NA,NA,NA,NA,NA,NA,Primary,synthetic glioma,NA,40,NA,NA
+ACH-900016,BREAST_01,SYN_BREAST_01,NA,0,breast,synthetic_subtype,NA,NA,Female,ATCC,0,NA,NA,NA,NA,NA,NA,Primary,synthetic breast carcinoma,NA,40,NA,NA
+ACH-900017,LUNG_07,SYN_LUNG_07,NA,0,lung,synthetic_subtype,NA,NA,Female,ATCC,0,NA,NA,NA,NA,NA,NA,Primary,synthetic lung carcinoma,NA,40,NA,NA
+ACH-900018,COLON_03,SYN_COLON_03,NA,0,colorectal,synthetic_subtype,NA,NA,Female,ATCC,0,NA,NA,NA,NA,NA,NA,Primary,synthetic colorectal carcinoma,NA,40,NA,NA
+ACH-900019,LUNG_08,SYN_LUNG_08,NA,0,lung,synthetic_subtype,NA,NA,Female,ATCC,0,NA,NA,NA,NA,NA,NA,Primary,synthetic lung carcinoma,NA,40,NA,NA
+ACH-900099,EXTRA_01,SYN_EXTRA_01,NA,0,breast,synthetic_subtype,NA,NA,Female,ATCC,0,NA,NA,NA,NA,NA,NA,Primary,synthetic carcinoma,NA,40,NA,NA

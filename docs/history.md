@@ -83,3 +83,10 @@ PYTHONPATH=src python3 tools/verify/verify_stage_l_catalog.py --offline --fixtur
 - 真实 held-out：477 系/38 药/16,623 AUC，357/120 分组切分；RMSE 0.0501 vs 每药均值 0.0531，Spearman 0.657。
 - BRAF/KRAS 文献方向支持；NRAS 单独因验证样本不足 `NOT_TESTABLE`；负对照通过。
 - 报告/Notebook/verifier/CI 已接入；仍不声称完整时变动力学或绝对浓度。
+
+### 2026-12-12 Stage O 第一波：ERK 剂量模型与 G2
+
+- 实现 O-1 PRISM/DepMap 长表与双切分（480 系、6.19M 行、369/111 细胞折、1087/362 药物折）。
+- 实现 O-2 四模块冻结结构（35 节点/38 边）、参数注册表、药物裁定与完整性门。
+- O-3 ERK 剂量级模型：18 admitted RAF/MEK 药、297/72 内层切分；真实 G2 **FAIL**：RMSE 0.8323 vs 基线 0.7874，宽度比 0.5414 vs 0.8028，尾差 1.5114 vs 1.4680。
+- 第二波（PI3K/CDK/DNA）按设计停止，未解锁；无黑箱、无事后调参。
