@@ -1,0 +1,49 @@
+{
+  "accession": "P06744",
+  "entry": {
+    "accession": "P06744",
+    "catalytic_activity": {
+      "equation": "alpha-D-glucose 6-phosphate = beta-D-fructose 6-phosphate",
+      "evidence_codes": [
+        "ECO:0000269"
+      ],
+      "master_reaction_id": "RHEA:11816",
+      "physiological_reaction_ids": [
+        "RHEA:11817",
+        "RHEA:11818"
+      ],
+      "reaction_cross_references": [
+        {
+          "database": "ChEBI",
+          "id": "CHEBI:57634"
+        },
+        {
+          "database": "ChEBI",
+          "id": "CHEBI:58225"
+        },
+        {
+          "database": "Rhea",
+          "id": "RHEA:11816"
+        }
+      ]
+    },
+    "entry_type": "UniProtKB reviewed (Swiss-Prot)",
+    "entry_version": 256,
+    "gene_names": [
+      "GPI"
+    ],
+    "organism": {
+      "scientific_name": "Homo sapiens",
+      "taxon_id": 9606
+    },
+    "protein_name": "Glucose-6-phosphate isomerase"
+  },
+  "projection_note": "Minimal projection of a UniProtKB reviewed human entry: identity, organism, gene, recommended protein name and the single CATALYTIC ACTIVITY annotation whose Rhea master reaction matches this fixture, with its physiological Rhea reactions, evidence codes and cross-references. The full entry JSON is not redistributed; response_sha256 pins the acquisition-time raw response bytes.",
+  "release": "2026_04",
+  "response_bytes": 93158,
+  "response_sha256": "1a4ae090809fe0fb4a91d14ef25df48073b5038c522af926a35dc42b379e473f",
+  "retrieved_at": "2026-12-09",
+  "schema": "cytoweave.uniprot.enzyme_evidence_projection/v1",
+  "source": "UniProtKB",
+  "source_url": "https://rest.uniprot.org/uniprotkb/P06744.json"
+}

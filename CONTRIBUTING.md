@@ -25,6 +25,8 @@ python tools/verify/verify_audit_fixes.py
 
 调整 Notebook 内容时，请修改 `tools/build_notebooks.py` 后重新构建并执行对应 Notebook；不要手工编辑 `.ipynb` 的代码单元。
 
+新增或修改数学建模示例时，脚本和 Notebook 应共同链接一份简短的数学说明。写明所求量、状态和参数单位、方程与初边值、观测及干预、近似假设、误差判据和不能推出的结论。给出一条可复现命令，核对文档与执行输出。示例见 [P1.1 数学说明](docs/design/reference-cell.md)。
+
 ## 3. 代码约定
 
 - 新代码统一使用 `import cytoweave as cw`；`src/aivc` 仅为兼容别名，不新增实现。

@@ -1,0 +1,60 @@
+{
+  "accession": "P19367",
+  "entry": {
+    "accession": "P19367",
+    "catalytic_activity": {
+      "equation": "D-glucose + ATP = D-glucose 6-phosphate + ADP + H(+)",
+      "evidence_codes": [
+        "ECO:0000250"
+      ],
+      "master_reaction_id": "RHEA:17825",
+      "physiological_reaction_ids": [
+        "RHEA:17826"
+      ],
+      "reaction_cross_references": [
+        {
+          "database": "ChEBI",
+          "id": "CHEBI:15378"
+        },
+        {
+          "database": "ChEBI",
+          "id": "CHEBI:30616"
+        },
+        {
+          "database": "ChEBI",
+          "id": "CHEBI:4167"
+        },
+        {
+          "database": "ChEBI",
+          "id": "CHEBI:456216"
+        },
+        {
+          "database": "ChEBI",
+          "id": "CHEBI:61548"
+        },
+        {
+          "database": "Rhea",
+          "id": "RHEA:17825"
+        }
+      ]
+    },
+    "entry_type": "UniProtKB reviewed (Swiss-Prot)",
+    "entry_version": 264,
+    "gene_names": [
+      "HK1"
+    ],
+    "organism": {
+      "scientific_name": "Homo sapiens",
+      "taxon_id": 9606
+    },
+    "protein_name": "Hexokinase-1"
+  },
+  "projection_note": "Minimal projection of a UniProtKB reviewed human entry: identity, organism, gene, recommended protein name and the single CATALYTIC ACTIVITY annotation whose Rhea master reaction matches this fixture, with its physiological Rhea reactions, evidence codes and cross-references. The full entry JSON is not redistributed; response_sha256 pins the acquisition-time raw response bytes.",
+  "release": "2026_04",
+  "response_bytes": 118528,
+  "response_sha256": "985ee4021e3d7a3a56dcebd19203f18b29d12e059cbe3d203c6a96ece4c1f4f8",
+  "retrieved_at": "2026-12-09",
+  "schema": "cytoweave.uniprot.enzyme_evidence_projection/v1",
+  "source": "UniProtKB",
+  "source_url": "https://rest.uniprot.org/uniprotkb/P19367.json"
+}

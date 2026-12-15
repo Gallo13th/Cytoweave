@@ -658,3 +658,52 @@ def _observation_table(
         responses=np.asarray(responses, dtype=np.float64),
         weights=np.asarray(weights, dtype=np.float64),
     )
+
+
+def test_masked_custody_order_and_integrity(synthetic_dataset, synthetic_gate, tmp_path):
+    from cytoweave.stage_o_3b_custody import AlreadyOpened, Custody
+
+    table = synthetic_dataset.holdout
+    masked = replace(table, responses=np.zeros_like(table.responses))
+    dataset = replace(synthetic_dataset, holdout=masked)
+    fit = fit_module.fit_two_arms(dataset, config=FAST_FIT_CONFIG)
+    custody = Custody(tmp_path, dataset.digest, masked.digest, module.build_observations(table).digest)
+
+    def run(source, config=GATE_CONFIG):
+        return module.evaluate_gate_from_fit(
+            dataset, fit, config=config, ledger=module.UnsealLedger(), custody=source
+        )
+
+    with pytest.raises(ContractError):
+        run(replace(custody, support="0" * 64))
+    with pytest.raises(ContractError):
+        run(custody, replace(GATE_CONFIG, minimum_holdout_cells=10**6))
+    assert not list(tmp_path.glob("*.receipt.json"))
+    labels = tmp_path / "responses.json"
+    labels.write_text(json.dumps(table.responses.tolist()))
+    report = run(custody)
+    assert report.status == synthetic_gate["report"].status
+    assert report.observations_digest == custody.observations
+    receipt, = tmp_path.glob("*.receipt.json")
+    record = json.loads(receipt.read_text())
+    assert record["predictions"] == synthetic_gate["predictions"].digest
+    assert record["rule"] == report.rule_digest
+    # A distinct synthetic custodian simulates corruption on a first read.
+    corrupt = tmp_path / "corrupt"
+    corrupt.mkdir()
+    (corrupt / "responses.json").write_text(json.dumps([1.0] * len(table.responses)))
+    with pytest.raises(ContractError):
+        run(replace(custody, root=corrupt))
+    with pytest.raises(AlreadyOpened):
+        run(replace(custody, root=corrupt))
+    labels.unlink()
+    with pytest.raises(AlreadyOpened):
+        run(custody, replace(GATE_CONFIG, bootstrap_seed=77))
+
+
+def test_raw_real_profile_cannot_score(synthetic_gate):
+    with pytest.raises(ContractError):
+        module.evaluate_g2b(
+            synthetic_gate["rule"], synthetic_gate["observations"], synthetic_gate["predictions"],
+            profile=contract_module.PROFILE_REAL, ledger=module.UnsealLedger(),
+        )

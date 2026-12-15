@@ -913,6 +913,12 @@ compile_problem = compile
 def _compiled(compiled: Any) -> CompiledProblem:
     if not isinstance(compiled, CompiledProblem):
         raise contract_error("E-SCHEMA-001", "/compiled", "CompiledProblem", type(compiled).__name__, stage="run")
+    from .mechanism import declared
+    if declared(compiled.problem.model):
+        validate_problem(compiled.problem).raise_on_error()
+        if compiled.problem_digest != compiled.problem.problem_digest:
+            raise contract_error("E-REF-001", "/compiled/problem", "unchanged policy-bound problem",
+                                 "digest mismatch", stage="run")
     return compiled
 
 

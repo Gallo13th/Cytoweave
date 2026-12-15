@@ -15,3 +15,8 @@
 # Markdown uses two trailing spaces as a hard line break; do not flag them as
 # whitespace errors in `git diff --check`.
 *.md whitespace=-blank-at-eol
+
+# Preserve the original bytes of the SHA-256 pinned evidence documents.
+tests/fixtures/stage_h_human_glycolysis/source/* -text
+tests/fixtures/stage_h_human_glycolysis/source/rhea_license.html -whitespace
+tests/fixtures/stage_h_human_glycolysis/source/uniprot_release_notes.txt -whitespace

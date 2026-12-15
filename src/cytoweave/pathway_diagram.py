@@ -21,11 +21,19 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Literal, Mapping
 
-import matplotlib
 
-matplotlib.rcParams["svg.hashsalt"] = "cytoweave-pathway-diagram"
-import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
+def _pyplot():
+    try:
+        import matplotlib.pyplot as plt
+    except ModuleNotFoundError as exc:
+        if exc.name not in {"matplotlib", "matplotlib.pyplot"}:
+            raise
+        raise ModuleNotFoundError(
+            'Pathway plotting requires Matplotlib. Run pip install "cytoweave[notebooks]"',
+            name=exc.name,
+        ) from exc
+    return plt
+
 
 NODE_KINDS = frozenset({"receptor", "gtpase", "kinase", "phosphatase", "drug", "input"})
 EDGE_KINDS = frozenset({"activation", "inhibition", "feedback", "transcription", "transport"})
@@ -164,6 +172,8 @@ def validate_diagram(spec: DiagramSpec, *, margin: float = 0.15, padding: float 
 
 
 def _draw_node(ax, node: DiagramNode) -> None:
+    from matplotlib.patches import FancyBboxPatch
+
     style = KIND_STYLE[node.kind]
     patch = FancyBboxPatch(
         (node.x, node.y),
@@ -210,6 +220,8 @@ def _draw_inhibition_cap(ax, start: tuple[float, float], end: tuple[float, float
 
 
 def _draw_edge(ax, spec: DiagramSpec, edge: DiagramEdge) -> None:
+    from matplotlib.patches import FancyArrowPatch
+
     style = EDGE_STYLE[edge.kind]
     source, target = spec.node(edge.source), spec.node(edge.target)
     start = _clip_point(source, target.center)
@@ -243,6 +255,9 @@ def draw_pathway_diagram(spec: DiagramSpec, *, ax=None, show_legend: bool = True
     errors = validate_diagram(spec)
     if errors:
         raise ValueError("invalid diagram: " + "; ".join(errors))
+    plt = _pyplot()
+    from matplotlib.patches import Rectangle
+
     if ax is None:
         fig, ax = plt.subplots(figsize=(spec.width, spec.height))
     else:
@@ -294,8 +309,12 @@ def render_pathway_diagram(spec: DiagramSpec, path: str | Path, *, dpi: int = 18
         raise ValueError("only .png and .svg outputs are supported")
     fig, _ = draw_pathway_diagram(spec)
     metadata = {"Software": "Cytoweave pathway_diagram"} if suffix == ".png" else {"Creator": "Cytoweave pathway_diagram", "Date": None}
-    fig.savefig(output, dpi=dpi, metadata=metadata, bbox_inches=None, facecolor="white")
-    plt.close(fig)
+    plt = _pyplot()
+    try:
+        with plt.rc_context({"svg.hashsalt": "cytoweave-pathway-diagram"}):
+            fig.savefig(output, dpi=dpi, metadata=metadata, bbox_inches=None, facecolor="white")
+    finally:
+        plt.close(fig)
     return output
 
 

@@ -347,6 +347,9 @@ def fit(
 
     if not isinstance(problem, ProblemSpec):
         _fail("E-SCHEMA-001", "/problem", "ProblemSpec", type(problem).__name__)
+    from .mechanism import declared
+    if declared(problem.model):
+        _fail("E-CLAIM-001", "/model/provenance/mechanism_policy", "simulation only", "fit")
     if not isinstance(data, Mapping):
         _fail("E-SCHEMA-001", "/data", "a count-data mapping", type(data).__name__)
     if not isinstance(inference_spec, Mapping):

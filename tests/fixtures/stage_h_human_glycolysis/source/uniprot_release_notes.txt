@@ -1,0 +1,19 @@
+UniProt Release 2026_04
+
+The UniProt consortium European Bioinformatics Institute (EBI), SIB Swiss 
+Institute of Bioinformatics and Protein Information Resource (PIR), 
+is pleased to announce UniProt Knowledgebase (UniProtKB) Release 
+2026_04 (04-Nov-2026). UniProt (Universal Protein Resource) is a 
+comprehensive catalog of information on proteins.
+
+UniProtKB Release 2026_04 consists of 154,222,205 entries (UniProtKB/Swiss-Prot: 
+576,073 entries and UniProtKB/TrEMBL: 153,646,132 entries)
+UniRef100 Release 2026_04 consists of 227,086,028 entries
+UniRef90 Release 2026_04 consists of 125,724,408 entries
+UniRef50 Release 2026_04 consists of 41,243,524 entries
+UniParc Release 2026_04 consists of M,ULT entries, where M,ULT are active and M,ULT inactive
+UniProt databases can be accessed from the web at http://www.uniprot.org and 
+downloaded from http://www.uniprot.org/downloads. Detailed release 
+statistics for TrEMBL and Swiss-Prot sections of the UniProt Knowledgebase 
+can be viewed at http://www.ebi.ac.uk/uniprot/TrEMBLstats/ and 
+http://web.expasy.org/docs/relnotes/relstat.html respectively.

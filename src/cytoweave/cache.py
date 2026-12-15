@@ -453,6 +453,9 @@ def _decode_problem_text(text: Any, path: str, *, code: str, origin: Any) -> tup
         reencoded = canonical_json(problem)
     except ContractError as error:
         raise _origin(error, path, origin) from None
+    from .mechanism import declared
+    if declared(problem.model):
+        _specs.validate_problem(problem).raise_on_error()
     if reencoded != text:
         _fail(
             code,

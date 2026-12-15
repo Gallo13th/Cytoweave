@@ -461,7 +461,27 @@ def validate_claims(
     Missing or ``False`` evidence is never turned into ``ALLOW``.
     """
 
+    return _gate_requests(requests, evidence, policy, problem=None)
+
+
+def validate_mechanism_claims(
+    problem: Any, requests: Iterable[ClaimRequest], evidence: Mapping[str, bool],
+    policy: ClaimPolicy | Mapping[str, Any] | None = None,
+) -> ClaimGateReport:
+    """Check model scope before the ordinary evidence gate. No permissions are inferred."""
+    from .mechanism import require_simulation
+    require_simulation(problem)
+    return _gate_requests(requests, evidence, policy, problem=problem)
+
+
+def _gate_requests(requests, evidence, policy, *, problem) -> ClaimGateReport:
     normalized_requests = _normalize_requests(requests)
+    for request in normalized_requests:
+        names = set(request.intended_claims or (request.claim_id,))
+        if problem is not None and names != {"synthetic_simulation"}:
+            raise _claim_error("/requests", "synthetic_simulation only", sorted(names))
+        if problem is None and "synthetic_simulation" in names | {request.claim_id}:
+            raise _claim_error("/problem", "a policy-bound ProblemSpec", None)
     normalized_evidence = _normalize_evidence(evidence)
     resolved_policy = _normalize_policy(policy)
     decisions = tuple(

@@ -42,6 +42,8 @@ validation-artifacts/
 # ---------------------------------------------------------------------------
 local-data/
 source/
+# Pinned public Stage H fixture only.
+!tests/fixtures/stage_h_human_glycolysis/source/
 private/
 
 # ---------------------------------------------------------------------------

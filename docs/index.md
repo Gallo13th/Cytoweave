@@ -1,8 +1,28 @@
 # Cytoweave 文档导航
 
+> 当前开发入口为[机制优先规范](design/mechanism-first.md)与[现状审计、优先级和验收计划](audit/mechanism-first.md)。
+
 Cytoweave 是面向 AI 虚拟细胞（AIVC）的可组装、可审计数学约束与反应系统。本页为文档体系总入口；设计文档与代码契约一一对应，凡已写入设计但尚未实现的内容，文档中均显式标为 `NOT_IMPLEMENTED`。
 
+[阶段总结 · 机制约束、跨研究验证与通路覆盖（2026-12-15）](reports/mechanism-and-transfer-2026-12.md)
+
 ## 从这里开始
+
+**跨研究验证**　[随机动力学](math/11-stochastic.md) · [噪声与失拟](math/12-lack-of-fit.md) · [迁移条件](math/13-transfer.md) · [独立数据清单](math/14-study-screen.md) · [IFN‑β 外部预测实测](math/15-ifn-transfer.md) · [GO 与 KEGG 全面板评价](math/16-knowledge.md)
+
+**预测理论**　[均值与可改善空间](math/07-risk.md) · [非线性可识别性](math/08-inverse.md) · [观测设计与共享](math/09-design.md) · [真实案例诊断](math/10-diagnostics.md)
+
+**重复测量与误差**　[供体留出、曲线插值与验证噪声](math/06-replicates.md) · [评分约定](math/05-protocol.md)
+
+**第一卷**　[虚拟细胞数学基础](math/README.md) · [实测算例](math/04-egfr.md)
+
+**数学入口**　[实验观测与边界条件审计](audit/observation-boundaries.md) · [AIVC 数据与科学问题](design/aivc-questions.md)
+
+**实测主例**　[HeLa EGFR 实测数据与数学说明](design/egfr-demo.md) · [评分脚本](../tools/analysis/egfr_demo.py) · [本地 Notebook](../tools/analysis/build_egfr_demo.py)
+
+**P1.1 合成参考细胞**　[数学说明](design/reference-cell.md) · [脚本](../src/cytoweave/reference_cell.py) · [可执行 Notebook](../notebooks/reference_cell.ipynb)
+
+**P1.2 通路收支与反馈**　[数学说明](design/pathway-reference.md) · [脚本](../src/cytoweave/pathway_reference.py) · [可执行 Notebook](../notebooks/pathway_reference.ipynb)
 
 1. [项目 README](../README.md) — 定位、安装、快速开始、Notebook 索引、科学边界。
 2. [架构与模块地图](architecture.md) — 编译链、包结构、模块职责、门禁与错误契约。
@@ -38,7 +58,7 @@ Cytoweave 是面向 AI 虚拟细胞（AIVC）的可组装、可审计数学约�
 | [Stage N ERK 机理模型报告](reports/stage-n-erk-validation.md) 与 [Notebook](../notebooks/stage_n_erk_mechanistic.ipynb) | 真实 PRISM/DepMap：ERK 模块稳态 AUC 模型（无黑箱）；477 系/38 药、357/120 分组留出，RMSE 0.0501 vs 每药均值 0.0531；BRAF/KRAS 方向支持，NRAS NOT_TESTABLE |
 | [Stage M 真实 PRISM/DepMap 验证报告](reports/stage-m-real-prism-validation.md) 与 [Notebook](../notebooks/stage_m_real_validation.ipynb) | Zenodo 24386492（CC BY 4.0）：376 细胞系/544 药物真实 AUC；Ridge 留出 RMSE 0.175（药物均值 0.175）；BRAF/MEK、KRAS/MEK 数据关联支持，模型方向未恢复 |
 | [Stage M：细胞系多组学状态与药物响应回顾性检验](design/stage-m-cell-state-multiomics.md)（[实现说明](design/stage-m-implementation.md)） | DepMap Public 19Q4 v3 / PRISM Repurposing 19Q4 v4 合成夹具上的部分组学状态模型、按细胞系分组留出预测、四基线与五视图消融、七条预注册文献主张判定、负对照与部分数据恢复；真实全量矩阵 `local_only`、RPPA 排除，因果/绝对/临床主张关闭 |
-| [Stage K 真实数据验证 Notebook](../notebooks/stage_k_real_data_validation.ipynb) 与 [报告](reports/stage-k-pxd062515-validation.md) | 从 R2HaPpY rep1–4/1–5 min 预测 rep5–6、15 min 与独立 FeIMAC 批；重复留出 r=0.882、时间留出 r=0.773、跨批方向一致率 0.90–1.00；只支持相对时序程序与已知 EGFR→ERK 顺序，不声称绝对/因果 |
+| [Stage K 真实数据验证 Notebook](../notebooks/stage_k_real_data_validation.ipynb) 与 [报告](reports/stage-k-pxd062515-validation.md) | 同时间重复对照、早期均值外推与同研究跨富集方法比较。历史口径见观测审计 |
 | [Stage L 目录与上下文查询 Notebook](../notebooks/stage_l_catalog_demo.ipynb) | 合成夹具上的 SQLite 完整性/查询计数、酵母 E2/E1/E0 候选、人类 schema 与拒绝、超类扩展标志、解释/冲突、H/I/K `NO_GO` 与关闭就绪；记录离线全量 L-2/L-4 聚合规模但不在 Notebook 中查询真实数据 |
 | [Stage M 细胞状态与药物响应 Notebook](../notebooks/stage_m_cell_state.ipynb) | 合成夹具上的来源锁/预注册主张表、多组学视图与分组切分、留出预测/校准/消融与基线对照、七条文献主张判定、负对照与部分数据恢复；记录 DepMap/PRISM local-only 与未解析下载 URL 边界，因果/绝对主张关闭 |
 | [真实研究回顾性检验](reports/control-retrospective.md) | 固定对照数据、38 h 留出、重复列核对和不支持的解释 |

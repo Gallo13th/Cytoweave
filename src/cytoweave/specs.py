@@ -843,6 +843,14 @@ def validate_model(model: ModelSpec, strict: bool = True) -> ValidationReport:
     if not _model_collections_are_traversable(v, model):
         return v.report()
 
+    from . import mechanism
+    try:
+        mechanism.check_model(model)
+        if mechanism.declared(model):
+            mechanism.check_data(model)
+    except ValueError as exc:
+        v.error("E-CLAIM-001", mechanism.PATH, f"explicit mechanism policy v1: {exc}", "invalid")
+
     for index, entity in enumerate(model.entities):
         if not isinstance(entity, EntitySpec):
             v.error("E-SCHEMA-001", _pointer("entities", index), "EntitySpec", type(entity).__name__)
@@ -1714,6 +1722,21 @@ def validate_problem(problem: ProblemSpec, strict: bool = True) -> ValidationRep
         return v.report()
     model_report = validate_model(problem.model, strict=strict)
     v.diagnostics.extend(model_report.diagnostics)
+    from . import mechanism
+    if mechanism.declared(problem.model):
+        if (not isinstance(problem.context, Mapping)
+                or problem.context.get("is_experimental_data") is not False
+                or problem.context.get("data_role") not in ("synthetic", "demonstration_only")):
+            v.error("E-CLAIM-001", "/context", "explicit non-experimental synthetic context",
+                    "missing or incompatible context", stage="problem")
+        try:
+            for item in fields(problem):
+                if item.name != "model":
+                    mechanism.check_data(getattr(problem, item.name))
+            canonical_json(problem)
+        except (ValueError, ContractError):
+            v.error("E-CLAIM-001", mechanism.PATH, "pure data without callbacks",
+                    "unserializable problem", stage="problem")
 
     # An invalid or non-traversable model is reported once and never
     # dereferenced below; problem-level fields that do not depend on it are

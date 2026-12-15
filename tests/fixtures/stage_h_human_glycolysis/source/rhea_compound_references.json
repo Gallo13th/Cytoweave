@@ -1,0 +1,112 @@
+{
+  "head" : {
+    "vars" : [
+      "chebi",
+      "name"
+    ]
+  },
+  "results" : {
+    "bindings" : [
+      {
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_15378"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "H(+)"
+        }
+      },
+      {
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_30616"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "ATP"
+        }
+      },
+      {
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_32966"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "beta-D-fructose 1,6-bisphosphate"
+        }
+      },
+      {
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_4167"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "D-glucose"
+        }
+      },
+      {
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_43474"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "phosphate"
+        }
+      },
+      {
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_456215"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "AMP"
+        }
+      },
+      {
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_456216"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "ADP"
+        }
+      },
+      {
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_57634"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "beta-D-fructose 6-phosphate"
+        }
+      },
+      {
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_58225"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "alpha-D-glucose 6-phosphate"
+        }
+      },
+      {
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_61548"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "D-glucose 6-phosphate"
+        }
+      }
+    ]
+  }
+}

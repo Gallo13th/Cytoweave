@@ -13,6 +13,14 @@
 >
 > 模型结构、问题初值、观测、干预、近似和证据分别记录；任何科学结论都必须通过对应门禁。
 
+**从真实数据开始**　[HeLa EGFR 时间序列与预测检验](docs/design/egfr-demo.md) · [脚本](tools/analysis/egfr_demo.py) · [Notebook 生成器](tools/analysis/build_egfr_demo.py)。本机打开 local-data/egfr-demo/index.html 可查询两张完整原表和逐位点预测。
+
+**均值何时能被超越？**　[单细胞与碳同化实测例](docs/math/06-replicates.md) · [脚本](tools/analysis/replicate_study.py) · [Notebook 生成器](tools/analysis/build_replicate_study.py)。本地报告在 local-data/replicate-study/index.html。
+
+**数学基础**　[从观测到可识别结论](docs/math/README.md) · [EGFR 时段增量检验](docs/math/04-egfr.md)
+
+[阶段总结 · 机制约束、跨研究验证与通路覆盖（2026-12-15）](docs/reports/mechanism-and-transfer-2026-12.md)
+
 ## 特性概览
 
 - **规格与生命周期**：不可变（含嵌套字段）的 `ModelSpec` / `ProblemSpec`、类型检查、确定性摘要、干预与观测绑定。
@@ -88,7 +96,7 @@ print(result.states[-1])  # 趋近平稳值 k_birth / k_death = 4.0
 |---|---|
 | `src/cytoweave/` | 唯一实现：规格、反应数学、后端、约束、观测、推断、Stage E/F 与真实组学适配 |
 | `tests/` | 1000+ 项单元/性质/回归测试与固定真实数据夹具 |
-| `notebooks/` | 25 个含执行输出的可执行实例（教材定位与数值结果） |
+| `notebooks/` | 27 个含执行输出的可执行实例（教材定位与数值结果） |
 | `docs/` | 设计规范、教材数学骨架、审计记录、发布与数据文档 |
 | `tools/` | 数据管线、Notebook 构建、文档与安装验证脚本 |
 | `LICENSES/` | 文档与第三方材料的许可证文本 |
@@ -99,6 +107,8 @@ print(result.states[-1])  # 趋近平稳值 k_birth / k_death = 4.0
 
 | 阶段 | Notebook | 内容 |
 |---|---|---|
+| P1.1 | [合成参考细胞](notebooks/reference_cell.ipynb) | [数学说明](docs/design/reference-cell.md) · [脚本](src/cytoweave/reference_cell.py) · ODE、SSA、CLE、干预与计数观测 |
+| P1.2 | [通路收支与反馈](notebooks/pathway_reference.ipynb) | [数学说明](docs/design/pathway-reference.md) · [脚本](src/cytoweave/pathway_reference.py) · 开闭边界、ERK 解析解与双实现对照 |
 | A | [出生—死亡过程](notebooks/birth_death.ipynb) | CME、SSA 与精确稳态对照 |
 | A | [自抑制基因](notebooks/self_repressing_gene.ipynb) | 基因表达反应核心与跨后端语义 |
 | B | [约束与推断](notebooks/stage_b_inference.ipynb) | 合成数据回拟合、后验预测与约束诊断 |

@@ -1,0 +1,213 @@
+{
+  "head" : {
+    "vars" : [
+      "reaction",
+      "accession",
+      "equation",
+      "status",
+      "balanced",
+      "transport",
+      "substrates",
+      "products",
+      "subclasses",
+      "citations",
+      "bidirectionals"
+    ]
+  },
+  "results" : {
+    "bindings" : [
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/11817"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:11817"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "alpha-D-glucose 6-phosphate => beta-D-fructose 6-phosphate"
+        },
+        "status" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Approved"
+        },
+        "balanced" : {
+          "datatype" : "http://www.w3.org/2001/XMLSchema#boolean",
+          "type" : "literal",
+          "value" : "true"
+        },
+        "transport" : {
+          "datatype" : "http://www.w3.org/2001/XMLSchema#boolean",
+          "type" : "literal",
+          "value" : "false"
+        },
+        "substrates" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/11816_L"
+        },
+        "products" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/11816_R"
+        },
+        "subclasses" : {
+          "type" : "literal",
+          "value" : "http://rdf.rhea-db.org/DirectionalReaction"
+        },
+        "citations" : {
+          "type" : "literal",
+          "value" : "http://rdf.ncbi.nlm.nih.gov/pubmed/13314642 http://rdf.ncbi.nlm.nih.gov/pubmed/13538944 http://rdf.ncbi.nlm.nih.gov/pubmed/8417789 http://rdf.ncbi.nlm.nih.gov/pubmed/13685918 http://rdf.ncbi.nlm.nih.gov/pubmed/14299604 http://rdf.ncbi.nlm.nih.gov/pubmed/1730590 http://rdf.ncbi.nlm.nih.gov/pubmed/14655001 http://rdf.ncbi.nlm.nih.gov/pubmed/2709006 http://rdf.ncbi.nlm.nih.gov/pubmed/14189891 http://rdf.ncbi.nlm.nih.gov/pubmed/15290326 http://rdf.ncbi.nlm.nih.gov/pubmed/14551194 http://rdf.ncbi.nlm.nih.gov/pubmed/39208883"
+        },
+        "bidirectionals" : {
+          "type" : "literal",
+          "value" : ""
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/11818"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:11818"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "beta-D-fructose 6-phosphate => alpha-D-glucose 6-phosphate"
+        },
+        "status" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Approved"
+        },
+        "balanced" : {
+          "datatype" : "http://www.w3.org/2001/XMLSchema#boolean",
+          "type" : "literal",
+          "value" : "true"
+        },
+        "transport" : {
+          "datatype" : "http://www.w3.org/2001/XMLSchema#boolean",
+          "type" : "literal",
+          "value" : "false"
+        },
+        "substrates" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/11816_R"
+        },
+        "products" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/11816_L"
+        },
+        "subclasses" : {
+          "type" : "literal",
+          "value" : "http://rdf.rhea-db.org/DirectionalReaction"
+        },
+        "citations" : {
+          "type" : "literal",
+          "value" : "http://rdf.ncbi.nlm.nih.gov/pubmed/13314642 http://rdf.ncbi.nlm.nih.gov/pubmed/13538944 http://rdf.ncbi.nlm.nih.gov/pubmed/8417789 http://rdf.ncbi.nlm.nih.gov/pubmed/13685918 http://rdf.ncbi.nlm.nih.gov/pubmed/14299604 http://rdf.ncbi.nlm.nih.gov/pubmed/1730590 http://rdf.ncbi.nlm.nih.gov/pubmed/14655001 http://rdf.ncbi.nlm.nih.gov/pubmed/2709006 http://rdf.ncbi.nlm.nih.gov/pubmed/14189891 http://rdf.ncbi.nlm.nih.gov/pubmed/15290326 http://rdf.ncbi.nlm.nih.gov/pubmed/14551194 http://rdf.ncbi.nlm.nih.gov/pubmed/39208883"
+        },
+        "bidirectionals" : {
+          "type" : "literal",
+          "value" : ""
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/16110"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:16110"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "beta-D-fructose 6-phosphate + ATP => beta-D-fructose 1,6-bisphosphate + ADP + H(+)"
+        },
+        "status" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Approved"
+        },
+        "balanced" : {
+          "datatype" : "http://www.w3.org/2001/XMLSchema#boolean",
+          "type" : "literal",
+          "value" : "true"
+        },
+        "transport" : {
+          "datatype" : "http://www.w3.org/2001/XMLSchema#boolean",
+          "type" : "literal",
+          "value" : "false"
+        },
+        "substrates" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/16109_L"
+        },
+        "products" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/16109_R"
+        },
+        "subclasses" : {
+          "type" : "literal",
+          "value" : "http://rdf.rhea-db.org/DirectionalReaction"
+        },
+        "citations" : {
+          "type" : "literal",
+          "value" : "http://rdf.ncbi.nlm.nih.gov/pubmed/4224472 http://rdf.ncbi.nlm.nih.gov/pubmed/4248230 http://rdf.ncbi.nlm.nih.gov/pubmed/12981037 http://rdf.ncbi.nlm.nih.gov/pubmed/23729568 http://rdf.ncbi.nlm.nih.gov/pubmed/26205495 http://rdf.ncbi.nlm.nih.gov/pubmed/4237772"
+        },
+        "bidirectionals" : {
+          "type" : "literal",
+          "value" : ""
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/17826"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:17826"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "D-glucose + ATP => D-glucose 6-phosphate + ADP + H(+)"
+        },
+        "status" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Approved"
+        },
+        "balanced" : {
+          "datatype" : "http://www.w3.org/2001/XMLSchema#boolean",
+          "type" : "literal",
+          "value" : "true"
+        },
+        "transport" : {
+          "datatype" : "http://www.w3.org/2001/XMLSchema#boolean",
+          "type" : "literal",
+          "value" : "false"
+        },
+        "substrates" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/17825_L"
+        },
+        "products" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/17825_R"
+        },
+        "subclasses" : {
+          "type" : "literal",
+          "value" : "http://rdf.rhea-db.org/DirectionalReaction http://rdf.rhea-db.org/22741"
+        },
+        "citations" : {
+          "type" : "literal",
+          "value" : "http://rdf.ncbi.nlm.nih.gov/pubmed/7150605 http://rdf.ncbi.nlm.nih.gov/pubmed/4312464 http://rdf.ncbi.nlm.nih.gov/pubmed/8392329 http://rdf.ncbi.nlm.nih.gov/pubmed/17082186 http://rdf.ncbi.nlm.nih.gov/pubmed/30641049"
+        },
+        "bidirectionals" : {
+          "type" : "literal",
+          "value" : ""
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "baseline_error": 2.0027648368988853,
+  "causal_refusal": "E-CLAIM-001",
+  "checks": {
+    "causal_refused": true,
+    "complete_cle": true,
+    "native_cle": true,
+    "nonclosure": true,
+    "ode": true,
+    "restoration": true,
+    "ssa": true,
+    "synthetic_gate": true
+  },
+  "cle": [
+    {
+      "exit_rate": 0.0,
+      "exits": 0,
+      "formal_mean": 13.613122104667127,
+      "formal_variance": 9.608409283573083,
+      "rms_vs_coarser": null,
+      "sample_mean": 13.643936030226328,
+      "sample_variance": 9.92872055659108,
+      "steps": 8
+    },
+    {
+      "exit_rate": 0.0,
+      "exits": 0,
+      "formal_mean": 13.593158786271712,
+      "formal_variance": 9.379589791876189,
+      "rms_vs_coarser": 0.08281572390550368,
+      "sample_mean": 13.623057934207116,
+      "sample_variance": 9.724867466810387,
+      "steps": 16
+    },
+    {
+      "exit_rate": 0.0,
+      "exits": 0,
+      "formal_mean": 13.58343541615323,
+      "formal_variance": 9.268414402532862,
+      "rms_vs_coarser": 0.04940507417937839,
+      "sample_mean": 13.610281542570974,
+      "sample_variance": 9.616787226053308,
+      "steps": 32
+    }
+  ],
+  "cle_paths": 512,
+  "environment": {
+    "numpy": "1.26.4",
+    "python": "3.12.2",
+    "scipy": "1.15.3"
+  },
+  "forecast": {
+    "q_hat": 0.6471264367816092,
+    "treated_prediction": 6.747019641332525,
+    "unchanged_baseline": 8.784014836898885
+  },
+  "forecast_digest": "7c3a5f0c741f321b36a96cd7e5e40c16029456d302b256f80d261b4d8aeb083b",
+  "formal_third_gap": 0.7668009991284073,
+  "hard_checked_trajectories": 260,
+  "holdout_digest": "1b29c08b4c3e05f4e884601057937eca7be26d6de6e5a11fe7cf4fb0c24d1d53",
+  "native_cle_terminal": 12.560220920430544,
+  "nonlinear": {
+    "drift_at_mean": 5.0,
+    "mean_drift": 6.0
+  },
+  "observed_mean": 6.78125,
+  "observed_se": 0.1865749820241793,
+  "ode": [
+    [
+      12.0,
+      12.884797013555387,
+      13.57387727904446
+    ],
+    [
+      12.0,
+      11.115202997848876,
+      10.426122713959675
+    ]
+  ],
+  "ode_digests": [
+    "88453e8e1769b36df58e2ce3b421ec801d5b5aae15d2a4af78df4fa5bbafc424",
+    "445a5f41f88af99510b64a92800dcbffc0eedd1bece356324adff19cf4885f7c",
+    "88453e8e1769b36df58e2ce3b421ec801d5b5aae15d2a4af78df4fa5bbafc424"
+  ],
+  "ode_max_error": 1.4584100682668577e-07,
+  "parameters": {
+    "birth_per_s": 8.0,
+    "capture": 0.65,
+    "death_per_s": 0.5,
+    "initial": 12,
+    "treated_birth_per_s": 4.0
+  },
+  "prediction_error": 0.03423035866747526,
+  "problem_digests": [
+    "c54c6ecb3236cad39746910797bcbbb3f9d06b8efb9f7d0565316ee29600fee8",
+    "61895ae87ac52c92b7987fc4836a138d036bef5f3189bdfb79dd3e0c43f45dcb"
+  ],
+  "profile": "quick",
+  "schema": "reference-cell/v1",
+  "seed": 20261214,
+  "solver": {
+    "cle": {
+      "atol": null,
+      "dt": 0.03125,
+      "max_steps": 1000000,
+      "method": "euler_maruyama",
+      "rtol": null
+    },
+    "ode": {
+      "atol": 1e-09,
+      "max_step": null,
+      "method": "RK45",
+      "rtol": 1e-07
+    }
+  },
+  "spawn_keys": {
+    "cle": [
+      4
+    ],
+    "test_x": [
+      2
+    ],
+    "test_y": [
+      3
+    ],
+    "train_x": [
+      0
+    ],
+    "train_y": [
+      1
+    ]
+  },
+  "ssa": {
+    "expected": [
+      [
+        12.88479686771438,
+        13.573877361149467
+      ],
+      [
+        5.606428951162779,
+        9.159324067092157
+      ]
+    ],
+    "observed": [
+      [
+        12.6875,
+        13.59375
+      ],
+      [
+        5.003769804009907,
+        9.054105859274872
+      ]
+    ],
+    "passed": true,
+    "radius": [
+      [
+        4.185700714621589,
+        5.350036234425239
+      ],
+      [
+        14.397675208506731,
+        23.240928452241945
+      ]
+    ]
+  },
+  "ssa_members_per_group": 128,
+  "status": "PASS",
+  "synthetic_only": true,
+  "time_s": [
+    0.0,
+    0.5,
+    1.0
+  ],
+  "train_digest": "5e4d05e48161a543c23ac6225515298525699f50f07758b701c5f4e60d6ebf6c"
+}

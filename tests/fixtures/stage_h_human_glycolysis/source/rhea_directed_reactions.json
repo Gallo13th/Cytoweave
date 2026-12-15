@@ -1,0 +1,495 @@
+{
+  "head" : {
+    "vars" : [
+      "reaction",
+      "accession",
+      "equation",
+      "role",
+      "participant",
+      "coefficient",
+      "compound",
+      "chebi",
+      "name"
+    ]
+  },
+  "results" : {
+    "bindings" : [
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/11817"
+        },
+        "role" : {
+          "type" : "literal",
+          "value" : "product"
+        },
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_57634"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "alpha-D-glucose 6-phosphate => beta-D-fructose 6-phosphate"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:11817"
+        },
+        "compound" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Compound_5371"
+        },
+        "participant" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Participant_11816_compound_5371"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "beta-D-fructose 6-phosphate"
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/11817"
+        },
+        "role" : {
+          "type" : "literal",
+          "value" : "reactant"
+        },
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_58225"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "alpha-D-glucose 6-phosphate => beta-D-fructose 6-phosphate"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:11817"
+        },
+        "compound" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Compound_1043"
+        },
+        "participant" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Participant_11816_compound_1043"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "alpha-D-glucose 6-phosphate"
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/11818"
+        },
+        "role" : {
+          "type" : "literal",
+          "value" : "product"
+        },
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_58225"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "beta-D-fructose 6-phosphate => alpha-D-glucose 6-phosphate"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:11818"
+        },
+        "compound" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Compound_1043"
+        },
+        "participant" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Participant_11816_compound_1043"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "alpha-D-glucose 6-phosphate"
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/11818"
+        },
+        "role" : {
+          "type" : "literal",
+          "value" : "reactant"
+        },
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_57634"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "beta-D-fructose 6-phosphate => alpha-D-glucose 6-phosphate"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:11818"
+        },
+        "compound" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Compound_5371"
+        },
+        "participant" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Participant_11816_compound_5371"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "beta-D-fructose 6-phosphate"
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/16110"
+        },
+        "role" : {
+          "type" : "literal",
+          "value" : "product"
+        },
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_15378"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "beta-D-fructose 6-phosphate + ATP => beta-D-fructose 1,6-bisphosphate + ADP + H(+)"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:16110"
+        },
+        "compound" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Compound_3249"
+        },
+        "participant" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Participant_16109_compound_3249"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "H(+)"
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/16110"
+        },
+        "role" : {
+          "type" : "literal",
+          "value" : "product"
+        },
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_32966"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "beta-D-fructose 6-phosphate + ATP => beta-D-fructose 1,6-bisphosphate + ADP + H(+)"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:16110"
+        },
+        "compound" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Compound_14161"
+        },
+        "participant" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Participant_16109_compound_14161"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "beta-D-fructose 1,6-bisphosphate"
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/16110"
+        },
+        "role" : {
+          "type" : "literal",
+          "value" : "product"
+        },
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_456216"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "beta-D-fructose 6-phosphate + ATP => beta-D-fructose 1,6-bisphosphate + ADP + H(+)"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:16110"
+        },
+        "compound" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Compound_2710"
+        },
+        "participant" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Participant_16109_compound_2710"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "ADP"
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/16110"
+        },
+        "role" : {
+          "type" : "literal",
+          "value" : "reactant"
+        },
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_30616"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "beta-D-fructose 6-phosphate + ATP => beta-D-fructose 1,6-bisphosphate + ADP + H(+)"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:16110"
+        },
+        "compound" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Compound_6372"
+        },
+        "participant" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Participant_16109_compound_6372"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "ATP"
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/16110"
+        },
+        "role" : {
+          "type" : "literal",
+          "value" : "reactant"
+        },
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_57634"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "beta-D-fructose 6-phosphate + ATP => beta-D-fructose 1,6-bisphosphate + ADP + H(+)"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:16110"
+        },
+        "compound" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Compound_5371"
+        },
+        "participant" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Participant_16109_compound_5371"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "beta-D-fructose 6-phosphate"
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/17826"
+        },
+        "role" : {
+          "type" : "literal",
+          "value" : "product"
+        },
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_15378"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "D-glucose + ATP => D-glucose 6-phosphate + ADP + H(+)"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:17826"
+        },
+        "compound" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Compound_3249"
+        },
+        "participant" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Participant_17825_compound_3249"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "H(+)"
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/17826"
+        },
+        "role" : {
+          "type" : "literal",
+          "value" : "product"
+        },
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_456216"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "D-glucose + ATP => D-glucose 6-phosphate + ADP + H(+)"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:17826"
+        },
+        "compound" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Compound_2710"
+        },
+        "participant" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Participant_17825_compound_2710"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "ADP"
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/17826"
+        },
+        "role" : {
+          "type" : "literal",
+          "value" : "product"
+        },
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_61548"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "D-glucose + ATP => D-glucose 6-phosphate + ADP + H(+)"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:17826"
+        },
+        "compound" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Compound_6501"
+        },
+        "participant" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Participant_17825_compound_6501"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "D-glucose 6-phosphate"
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/17826"
+        },
+        "role" : {
+          "type" : "literal",
+          "value" : "reactant"
+        },
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_30616"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "D-glucose + ATP => D-glucose 6-phosphate + ADP + H(+)"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:17826"
+        },
+        "compound" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Compound_6372"
+        },
+        "participant" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Participant_17825_compound_6372"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "ATP"
+        }
+      },
+      {
+        "reaction" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/17826"
+        },
+        "role" : {
+          "type" : "literal",
+          "value" : "reactant"
+        },
+        "chebi" : {
+          "type" : "uri",
+          "value" : "http://purl.obolibrary.org/obo/CHEBI_4167"
+        },
+        "equation" : {
+          "type" : "literal",
+          "value" : "D-glucose + ATP => D-glucose 6-phosphate + ADP + H(+)"
+        },
+        "accession" : {
+          "type" : "literal",
+          "value" : "RHEA:17826"
+        },
+        "compound" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Compound_5529"
+        },
+        "participant" : {
+          "type" : "uri",
+          "value" : "http://rdf.rhea-db.org/Participant_17825_compound_5529"
+        },
+        "name" : {
+          "type" : "literal",
+          "value" : "D-glucose"
+        }
+      }
+    ]
+  }
+}

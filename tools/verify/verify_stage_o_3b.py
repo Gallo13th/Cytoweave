@@ -50,7 +50,7 @@ Run from the repository root (offline):
     PYTHONPATH=src python3 tools/verify/verify_stage_o_3b.py --fixture
     PYTHONPATH=src python3 tools/verify/verify_stage_o_3b.py --fixture --out /tmp/o3b.json
     PYTHONPATH=src python3 tools/verify/verify_stage_o_3b.py \
-        --root /path/to/local/snapshot --lock /path/to/contract_artifact.json --out /tmp/o3b_gate.json
+        --root ~/.cytoweave/stage-o-3b/masked --lock ~/.cytoweave/stage-o-3b/contract.json --out /tmp/o3b_gate.json
 
 The ``--root/--lock/--out`` mode is a local, offline, one-shot pilot: it never
 writes into the repository and never resolves a URL.  Without a signed
@@ -75,6 +75,7 @@ import cytoweave.stage_o_3b_contract as contract_module
 import cytoweave.stage_o_3b_fit as fit_module
 import cytoweave.stage_o_3b_gate as gate_module
 from cytoweave import stage_o_data as data_module
+from cytoweave.stage_o_3b_custody import AlreadyOpened, Custody, REAL_ROOT, write_once
 from cytoweave import stage_o_dose as dose_module
 from cytoweave.errors import ContractError, contract_fail
 from cytoweave.specs import stable_digest
@@ -968,7 +969,7 @@ def _local_contract(
 
 def _write_local_outputs(path: Path, payload: dict[str, Any]) -> None:
     text = json.dumps(payload, indent=2, sort_keys=True)
-    path.write_text(text + "\n", encoding="utf-8")
+    write_once(path, text + "\n")
     markdown = [
         "# Stage O-3b local G2b report",
         "",
@@ -987,7 +988,7 @@ def _write_local_outputs(path: Path, payload: dict[str, Any]) -> None:
             f"vsA={criterion['improvement_vs_a']:+.6f} "
             f"pass={criterion['pass_all']}"
         )
-    path.with_suffix(".md").write_text("\n".join(markdown) + "\n", encoding="utf-8")
+    write_once(path.with_suffix(".md"), "\n".join(markdown) + "\n")
 
 
 def _run_local(root: Path, lock: Path | None, out: Path | None) -> tuple[dict[str, Any], int]:
@@ -1001,20 +1002,11 @@ def _run_local(root: Path, lock: Path | None, out: Path | None) -> tuple[dict[st
         "bootstrap": None,
         "ledger_count": 0,
     }
-    if out is not None and out.exists():
-        try:
-            previous = json.loads(out.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError):
-            previous = {}
-        if int(previous.get("ledger_count") or 0) > 0:
-            out_payload.update(
-                {
-                    "status": "REFUSED",
-                    "reasons": ["one_shot_already_unsealed"],
-                    "exit_code": EXIT_REPLAY,
-                }
-            )
-            return out_payload, EXIT_REPLAY
+    if out is not None and (out.exists() or out.with_suffix(".md").exists()
+                            or out.suffix == ".md" or REAL_ROOT.resolve() in out.parents):
+        out_payload.update(status="REFUSED", reasons=["report_path_unavailable"],
+                           exit_code=EXIT_REPLAY)
+        return out_payload, EXIT_REPLAY
     if lock is None or not lock.is_file():
         out_payload.update(
             {
@@ -1028,6 +1020,9 @@ def _run_local(root: Path, lock: Path | None, out: Path | None) -> tuple[dict[st
             }
         )
         return out_payload, EXIT_REFUSAL
+    if REAL_ROOT.resolve() in lock.parents and lock != REAL_ROOT / "contract.json":
+        out_payload.update(status="REFUSED", reasons=["invalid_custody_path"], exit_code=EXIT_SCHEMA)
+        return out_payload, EXIT_SCHEMA
     try:
         artifact = _artifact_payload(lock)
     except ContractError as error:
@@ -1045,7 +1040,7 @@ def _run_local(root: Path, lock: Path | None, out: Path | None) -> tuple[dict[st
             }
         )
         return out_payload, EXIT_SCHEMA
-    profile = artifact["profile"]
+    profile = artifact.get("profile")
     out_payload["profile"] = profile
     if not artifact.get("anchors"):
         out_payload.update(
@@ -1056,9 +1051,24 @@ def _run_local(root: Path, lock: Path | None, out: Path | None) -> tuple[dict[st
             }
         )
         return out_payload, EXIT_REFUSAL
+    custody = None
+    if profile not in contract_module.PROFILES:
+        out_payload.update(status="REFUSED", reasons=["invalid_profile"], exit_code=EXIT_SCHEMA)
+        return out_payload, EXIT_SCHEMA
+    if profile == contract_module.PROFILE_REAL:
+        if (root != REAL_ROOT / "masked" or lock != REAL_ROOT / "contract.json"
+                or not (REAL_ROOT / "responses.json").is_file()):
+            out_payload["reasons"] = ["missing_separate_custody"]
+            return out_payload, EXIT_REFUSAL
     try:
         dataset = _local_dataset(root, profile)
         contract = _local_contract(root, artifact, dataset)
+        if profile == contract_module.PROFILE_REAL:
+            training = set(contract.split.revision_fit_cell_ids)
+            for cell, row in zip(dataset.table.cell_ids, dataset.table.values, strict=True):
+                if cell not in training and any(v != 0 and math.isfinite(v) for v in row):
+                    out_payload["reasons"] = ["unmasked_nontraining_rows"]
+                    return out_payload, EXIT_REFUSAL
         fit_dataset = fit_module.build_fit_dataset(
             dataset,
             panel=dose_module.load_erk_expression_panel(dataset, root),
@@ -1066,6 +1076,13 @@ def _run_local(root: Path, lock: Path | None, out: Path | None) -> tuple[dict[st
             contract=contract,
             config=fit_module.FitConfig(profile_grid=0, n_starts=3),
         )
+        if profile == contract_module.PROFILE_REAL:
+            expected = artifact["expected"]
+            custody = Custody(REAL_ROOT, contract.digest, expected["masked_support_digest"],
+                              expected["observations_digest"])
+            if custody.support != fit_dataset.holdout.digest or fit_dataset.holdout.responses.any():
+                out_payload["reasons"] = ["invalid_masked_support"]
+                return out_payload, EXIT_REFUSAL
         two_arm = fit_module.fit_two_arms(
             fit_dataset, config=fit_module.FitConfig(profile_grid=0, n_starts=3)
         )
@@ -1075,7 +1092,12 @@ def _run_local(root: Path, lock: Path | None, out: Path | None) -> tuple[dict[st
             two_arm,
             config=gate_module.G2bConfig(),
             ledger=ledger,
+            custody=custody,
         )
+    except AlreadyOpened:
+        out_payload.update(status="REFUSED", reasons=["one_shot_already_unsealed"],
+                           exit_code=EXIT_REPLAY)
+        return out_payload, EXIT_REPLAY
     except ContractError as error:
         code = (
             error.report.errors[0].code
@@ -1092,6 +1114,10 @@ def _run_local(root: Path, lock: Path | None, out: Path | None) -> tuple[dict[st
             }
         )
         return out_payload, status
+    except (OSError, ValueError, KeyError, TypeError, OverflowError):
+        out_payload.update(status="REFUSED", reasons=["invalid_or_unavailable_custody_input"],
+                           exit_code=EXIT_SCHEMA)
+        return out_payload, EXIT_SCHEMA
     exit_code = {
         gate_module.STATUS_PASS: EXIT_OK,
         gate_module.STATUS_FAIL: EXIT_GATE,
@@ -1135,7 +1161,7 @@ def _parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--root", default=None,
-        help="local PRISM/DepMap snapshot root for the one-shot local pilot",
+        help="custodian-provisioned masked snapshot root (no sealed labels)",
     )
     parser.add_argument(
         "--lock", default=None,
@@ -1164,10 +1190,12 @@ def main(argv: list[str] | None = None) -> int:
             )
             payload["exit_code"] = exit_code
             text = json.dumps(payload, indent=2, sort_keys=True)
-            if args.out is not None:
-                _write_local_outputs(
-                    Path(args.out).expanduser().resolve(), payload
-                )
+            if args.out is not None and exit_code != EXIT_REPLAY:
+                try:
+                    _write_local_outputs(Path(args.out).expanduser().resolve(), payload)
+                except FileExistsError:
+                    print("report collision, existing files preserved", file=sys.stderr)
+                    return EXIT_REPLAY
             if not args.quiet:
                 print(text)
             print(
@@ -1223,7 +1251,13 @@ def main(argv: list[str] | None = None) -> int:
     }
     text = json.dumps(payload, indent=2, sort_keys=True)
     if args.out is not None and args.fixture:
-        Path(args.out).expanduser().resolve().write_text(text + "\n", encoding="utf-8")
+        try:
+            output = Path(args.out).expanduser().resolve()
+            if REAL_ROOT.resolve() in output.parents:
+                return EXIT_REPLAY
+            write_once(output, text + "\n")
+        except FileExistsError:
+            return EXIT_REPLAY
     if not args.quiet:
         print(text)
     print(

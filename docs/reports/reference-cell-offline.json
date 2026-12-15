@@ -1,0 +1,175 @@
+{
+  "baseline_error": 1.9317074197930495,
+  "causal_refusal": "E-CLAIM-001",
+  "checks": {
+    "causal_refused": true,
+    "complete_cle": true,
+    "native_cle": true,
+    "nonclosure": true,
+    "ode": true,
+    "restoration": true,
+    "ssa": true,
+    "synthetic_gate": true
+  },
+  "cle": [
+    {
+      "exit_rate": 0.0,
+      "exits": 0,
+      "formal_mean": 13.613122104667127,
+      "formal_variance": 9.608409283573083,
+      "rms_vs_coarser": null,
+      "sample_mean": 13.587939263323369,
+      "sample_variance": 9.526916754151546,
+      "steps": 8
+    },
+    {
+      "exit_rate": 0.0,
+      "exits": 0,
+      "formal_mean": 13.593158786271712,
+      "formal_variance": 9.379589791876189,
+      "rms_vs_coarser": 0.08623430055119502,
+      "sample_mean": 13.567995040094749,
+      "sample_variance": 9.305324113174564,
+      "steps": 16
+    },
+    {
+      "exit_rate": 0.0,
+      "exits": 0,
+      "formal_mean": 13.58343541615323,
+      "formal_variance": 9.268414402532862,
+      "rms_vs_coarser": 0.04993995612761112,
+      "sample_mean": 13.55806107360435,
+      "sample_variance": 9.196930298492642,
+      "steps": 32
+    }
+  ],
+  "cle_paths": 8192,
+  "environment": {
+    "numpy": "1.26.4",
+    "python": "3.12.2",
+    "scipy": "1.15.3"
+  },
+  "forecast": {
+    "q_hat": 0.6430067075983958,
+    "treated_prediction": 6.7040668393200615,
+    "unchanged_baseline": 8.72809413854305
+  },
+  "forecast_digest": "56acf51aeb0e5d14e49bc454d4cc5912f01b4de3837635e9020112ccd436bed0",
+  "formal_third_gap": 0.7668009991284073,
+  "hard_checked_trajectories": 4100,
+  "holdout_digest": "91121a14cb9994d6d49e32c3f52bd2c494100c2582920323b84e39487fdf91e7",
+  "native_cle_terminal": 12.560220920430544,
+  "nonlinear": {
+    "drift_at_mean": 5.0,
+    "mean_drift": 6.0
+  },
+  "observed_mean": 6.79638671875,
+  "observed_se": 0.049557836255408036,
+  "ode": [
+    [
+      12.0,
+      12.884797013555387,
+      13.57387727904446
+    ],
+    [
+      12.0,
+      11.115202997848876,
+      10.426122713959675
+    ]
+  ],
+  "ode_digests": [
+    "88453e8e1769b36df58e2ce3b421ec801d5b5aae15d2a4af78df4fa5bbafc424",
+    "445a5f41f88af99510b64a92800dcbffc0eedd1bece356324adff19cf4885f7c",
+    "88453e8e1769b36df58e2ce3b421ec801d5b5aae15d2a4af78df4fa5bbafc424"
+  ],
+  "ode_max_error": 1.4584100682668577e-07,
+  "parameters": {
+    "birth_per_s": 8.0,
+    "capture": 0.65,
+    "death_per_s": 0.5,
+    "initial": 12,
+    "treated_birth_per_s": 4.0
+  },
+  "prediction_error": 0.09231987942993847,
+  "problem_digests": [
+    "c54c6ecb3236cad39746910797bcbbb3f9d06b8efb9f7d0565316ee29600fee8",
+    "61895ae87ac52c92b7987fc4836a138d036bef5f3189bdfb79dd3e0c43f45dcb"
+  ],
+  "profile": "offline",
+  "schema": "reference-cell/v1",
+  "seed": 20261214,
+  "solver": {
+    "cle": {
+      "atol": null,
+      "dt": 0.03125,
+      "max_steps": 1000000,
+      "method": "euler_maruyama",
+      "rtol": null
+    },
+    "ode": {
+      "atol": 1e-09,
+      "max_step": null,
+      "method": "RK45",
+      "rtol": 1e-07
+    }
+  },
+  "spawn_keys": {
+    "cle": [
+      4
+    ],
+    "test_x": [
+      2
+    ],
+    "test_y": [
+      3
+    ],
+    "train_x": [
+      0
+    ],
+    "train_y": [
+      1
+    ]
+  },
+  "ssa": {
+    "expected": [
+      [
+        12.88479686771438,
+        13.573877361149467
+      ],
+      [
+        5.606428951162779,
+        9.159324067092157
+      ]
+    ],
+    "observed": [
+      [
+        12.9521484375,
+        13.75830078125
+      ],
+      [
+        5.514941774418855,
+        9.123542704287209
+      ]
+    ],
+    "passed": true,
+    "radius": [
+      [
+        1.0464251786553973,
+        1.3375090586063096
+      ],
+      [
+        3.599418802126683,
+        5.810232113060486
+      ]
+    ]
+  },
+  "ssa_members_per_group": 2048,
+  "status": "PASS",
+  "synthetic_only": true,
+  "time_s": [
+    0.0,
+    0.5,
+    1.0
+  ],
+  "train_digest": "58bdb5b05e1f88fbdfee1d3f22683c4eb4b48c8d79bd56163bc9d225d7ed8ac3"
+}

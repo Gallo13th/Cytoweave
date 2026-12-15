@@ -41,13 +41,10 @@ decision.
 
 One-shot unlock and no post-hoc
 -------------------------------
-``evaluate_g2b`` and :func:`evaluate_gate_from_fit` require an
-:class:`UnsealLedger`; the first evaluation of a ``(contract, holdout, rule)``
-identity is recorded and any second evaluation of the same identity is refused
-(``E-CLAIM-001``), so the sealed side can be opened exactly once.  The report
-freezes the holdout digest, the rule digest, the metric values and the decision;
-a different holdout, a changed rule or a changed observation support is a hard
-refusal, never a re-run.
+The in-memory ledger tracks synthetic replay and report provenance only.
+Real scoring requires a redacted fit dataset and a durable custody reservation
+keyed by study and sealed cells before the response vector is read.
+
 
 Boundaries
 ----------
@@ -72,7 +69,7 @@ Fixed public API: :data:`MODULE_ID`, :data:`GATE_SCHEMA`,
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import partial
 import hashlib
 import math
@@ -83,6 +80,7 @@ import numpy as np
 
 from . import stage_o_3b_contract as contract_module
 from . import stage_o_3b_fit as fit_module
+from .stage_o_3b_custody import Custody, REAL_ROOT
 from . import stage_o_dose as dose_module
 from .errors import ContractError, contract_fail
 from .specs import stable_digest
@@ -1128,7 +1126,15 @@ def evaluate_g2b(
     contract_identity: str = "",
     profile: str = contract_module.PROFILE_SYNTHETIC,
 ) -> G2bReport:
-    """Score the one pre-registered G2b decision on the sealed holdout."""
+    """Score synthetic observations. Real inputs require the custody path."""
+    if profile == contract_module.PROFILE_REAL:
+        _fail("E-CLAIM-001", "gate/profile", "custodian-mediated real evaluation", profile)
+    return _score_g2b(rule, observations, predictions, config=config, ledger=ledger,
+                      contract_identity=contract_identity, profile=profile)
+
+
+def _score_g2b(rule, observations, predictions, *, config, ledger,
+               contract_identity, profile) -> G2bReport:
 
     validated_rule = _validated_rule(rule)
     if not isinstance(observations, G2bObservations):
@@ -1348,13 +1354,14 @@ def evaluate_gate_from_fit(
     config: G2bConfig = DEFAULT_CONFIG,
     ledger: UnsealLedger | None = None,
     profile: str | None = None,
+    custody: Custody | None = None,
 ) -> G2bReport:
     """One-shot G2b evaluation of the frozen two-arm fit on the sealed holdout.
 
     The gate refuses a fit that was not produced from the same frozen dataset
     (``fit_contract_mismatch``), refuses to open the sealed side when admission
     or either arm is not testable, and consumes the one-shot unseal ledger on
-    the first successful evaluation only.
+    scoring path. A persistent reservation survives any failure after opening.
     """
 
     if not isinstance(dataset, fit_module.FitDataset):
@@ -1366,6 +1373,19 @@ def evaluate_gate_from_fit(
               two_arm.dataset_digest,
               remedy="A fit from another dataset is post-hoc and refused.")
     declared_profile = dataset.profile if profile is None else profile
+    if declared_profile != dataset.profile or dataset.split.profile != dataset.profile:
+        _fail("E-CLAIM-001", "gate_fit/profile", dataset.profile, declared_profile)
+    if declared_profile == contract_module.PROFILE_REAL and (
+        type(custody) is not Custody or custody.root != REAL_ROOT
+        or config != DEFAULT_CONFIG or dataset.synthetic_only
+    ):
+        _fail("E-CLAIM-001", "gate_fit/custody", "persistent custody", None)
+    if custody is not None:
+        if (not isinstance(custody, Custody) or not isinstance(ledger, UnsealLedger)
+                or ledger.count or not isinstance(config, G2bConfig)
+                or not config.require_ledger or custody.support != dataset.holdout.digest
+                or np.any(dataset.holdout.responses != 0)):
+            _fail("E-CLAIM-001", "gate_fit/custody", "fresh ledger and frozen masked support", None)
     observations = build_observations(dataset.holdout)
     means = b0_drug_dose_means(dataset.train)
     try:
@@ -1437,7 +1457,21 @@ def evaluate_gate_from_fit(
             ),
         }
     )
-    report = evaluate_g2b(
+    if custody is not None:
+        _validated_rule(rule)
+        if (len(observations) < config.minimum_holdout_observations
+                or observations.n_cells < config.minimum_holdout_cells
+                or predictions.size != len(observations)):
+            _fail("E-EVIDENCE-001", "gate_fit/support", "sufficient frozen support", None)
+        responses = custody.unseal(
+            study="stage-o-3b/" + declared_profile,
+            holdout=stable_digest(sorted(dataset.split.revision_sealed_cell_ids)),
+            rule=rule.digest, config=config.digest, predictions=predictions.digest,
+        )
+        observations = replace(observations, observed=np.asarray(responses, dtype=np.float64))
+        if observations.digest != custody.observations:
+            _fail("E-CLAIM-001", "gate_fit/observations", "sealed observation digest", None)
+    report = _score_g2b(
         rule,
         observations,
         predictions,

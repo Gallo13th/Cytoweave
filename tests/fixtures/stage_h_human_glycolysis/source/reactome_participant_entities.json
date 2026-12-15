@@ -1,0 +1,122 @@
+{
+  "entries": [
+    {
+      "compartment": "cytosol",
+      "displayName": "ATP [cytosol]",
+      "reference_entity": {
+        "chebi_id": "CHEBI:30616",
+        "database": "ChEBI",
+        "displayName": "ATP(4-) [ChEBI:30616]",
+        "identifier": "30616"
+      },
+      "response_sha256": "0364e1d0cd1189d394c6257577d9af448159dd3afe136976940610512863fe9e",
+      "role": "currency_buffer",
+      "schemaClass": "SimpleEntity",
+      "source_url": "https://reactome.org/ContentService/data/query/R-ALL-113592",
+      "stId": "R-ALL-113592",
+      "stIdVersion": "R-ALL-113592.6"
+    },
+    {
+      "compartment": "cytosol",
+      "displayName": "ADP [cytosol]",
+      "reference_entity": {
+        "chebi_id": "CHEBI:456216",
+        "database": "ChEBI",
+        "displayName": "ADP(3-) [ChEBI:456216]",
+        "identifier": "456216"
+      },
+      "response_sha256": "070335f0823402d663fda0ffc6bf1442707e952ad0c9dca4b640cc1ad94aa1fc",
+      "role": "currency_buffer",
+      "schemaClass": "SimpleEntity",
+      "source_url": "https://reactome.org/ContentService/data/query/R-ALL-29370",
+      "stId": "R-ALL-29370",
+      "stIdVersion": "R-ALL-29370.6"
+    },
+    {
+      "compartment": "cytosol",
+      "displayName": "Fru(6)P [cytosol]",
+      "reference_entity": {
+        "chebi_id": "CHEBI:57634",
+        "database": "ChEBI",
+        "displayName": "beta-D-fructofuranose 6-phosphate(2-) [ChEBI:57634]",
+        "identifier": "57634"
+      },
+      "response_sha256": "6edaa9dd74cccfc3014be9d82d18064e60e50f333cefb4b8075d734a149cb12f",
+      "role": "state",
+      "schemaClass": "SimpleEntity",
+      "source_url": "https://reactome.org/ContentService/data/query/R-ALL-29512",
+      "stId": "R-ALL-29512",
+      "stIdVersion": "R-ALL-29512.7"
+    },
+    {
+      "compartment": "cytosol",
+      "displayName": "F1,6PP [cytosol]",
+      "reference_entity": {
+        "chebi_id": "CHEBI:32966",
+        "database": "ChEBI",
+        "displayName": "beta-D-fructofuranose 1,6-bisphosphate(4-) [ChEBI:32966]",
+        "identifier": "32966"
+      },
+      "response_sha256": "71b453522bea31c22b2d015c0cfd1871c34625a35aae9231340479bd14e0ad04",
+      "role": "state",
+      "schemaClass": "SimpleEntity",
+      "source_url": "https://reactome.org/ContentService/data/query/R-ALL-30014",
+      "stId": "R-ALL-30014",
+      "stIdVersion": "R-ALL-30014.6"
+    },
+    {
+      "compartment": "cytosol",
+      "displayName": "G6P [cytosol]",
+      "reference_entity": {
+        "chebi_id": "CHEBI:58225",
+        "database": "ChEBI",
+        "displayName": "alpha-D-glucose 6-phosphate(2-) [ChEBI:58225]",
+        "identifier": "58225"
+      },
+      "response_sha256": "b47f154157b452c268dc81b24aa13dca9d8f87971385d5bee1b24dbabed6bdb1",
+      "role": "state",
+      "schemaClass": "SimpleEntity",
+      "source_url": "https://reactome.org/ContentService/data/query/R-ALL-30537",
+      "stId": "R-ALL-30537",
+      "stIdVersion": "R-ALL-30537.6"
+    },
+    {
+      "compartment": "cytosol",
+      "displayName": "H+ [cytosol]",
+      "reference_entity": {
+        "chebi_id": "CHEBI:15378",
+        "database": "ChEBI",
+        "displayName": "hydron [ChEBI:15378]",
+        "identifier": "15378"
+      },
+      "response_sha256": "417591cf205cc02de753a356c1800b4c12686762ea2546106b6f72bda79ea3eb",
+      "role": "excluded_buffered",
+      "schemaClass": "SimpleEntity",
+      "source_url": "https://reactome.org/ContentService/data/query/R-ALL-70106",
+      "stId": "R-ALL-70106",
+      "stIdVersion": "R-ALL-70106.5"
+    },
+    {
+      "compartment": "cytosol",
+      "displayName": "Glc [cytosol]",
+      "reference_entity": {
+        "chebi_id": "CHEBI:4167",
+        "database": "ChEBI",
+        "displayName": "D-glucopyranose [ChEBI:4167]",
+        "identifier": "4167"
+      },
+      "response_sha256": "3816cb0f086ca3e9d043b167ee1483e574071018ea79474bb65a2fdf78cb07c9",
+      "role": "state",
+      "schemaClass": "SimpleEntity",
+      "source_url": "https://reactome.org/ContentService/data/query/R-ALL-70113",
+      "stId": "R-ALL-70113",
+      "stIdVersion": "R-ALL-70113.5"
+    }
+  ],
+  "projection_note": "Minimal projection: only the SimpleEntity referenceEntity ChEBI identifier, compartment, stable ID/version and role are retained. Raw response bytes are not committed; response_sha256 records the acquisition-time digest. Third-party compound cross-references present in the raw responses are not redistributed.",
+  "release": "98",
+  "retrieved_at": "2026-12-09",
+  "schema": "cytoweave.reactome.participant_entity_projection/v1",
+  "source": "Reactome Content Service",
+  "source_url_template": "https://reactome.org/ContentService/data/query/{stId}"
+}

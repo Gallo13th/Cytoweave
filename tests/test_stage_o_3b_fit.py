@@ -751,3 +751,15 @@ def test_huber_downweights_positive_outliers(
         assert np.all(weights[heavy] < 1.0)
         assert np.allclose(weights[heavy], FAST_CONFIG.huber_delta / absolute[heavy])
 
+
+
+@pytest.mark.parametrize("backend", ["solver", "vectorised"])
+@pytest.mark.parametrize("log_k", [400., -400.])
+def test_predict_rejects_unrepresentable_potency(dataset, two_arm, backend, log_k):
+    params = two_arm.arm_a.parameters
+    potency = dict(params.log10_potency)
+    potency[dataset.holdout.compound_ids[0]] = log_k
+    invalid = replace(params, log10_potency=potency)
+    with pytest.raises(ContractError) as exc:
+        module.predict_table(dataset, invalid, dataset.holdout, backend=backend)
+    assert exc.value.report.errors[0].code == "E-NUM-001"

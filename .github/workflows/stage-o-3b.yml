@@ -25,11 +25,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install -e '.[dev]'
+      - run: python -m pip install -e '.[dev]' pytest
       - name: Stage O-3b unit tests
-        run: python -m unittest discover -s tests -p 'test_stage_o_3b_*.py' -v
+        run: python -m pytest -q tests/test_stage_o_3b_*.py
       - name: ERK solver tests
-        run: python -m unittest tests.test_stage_o_erk_solver -v
+        run: python -m pytest -q tests/test_stage_o_erk_solver.py
       - name: G2b fixture verifier
         run: PYTHONPATH=src python tools/verify/verify_stage_o_3b.py --fixture
       - name: Docs links

@@ -116,6 +116,7 @@ from dataclasses import dataclass, replace
 from functools import partial
 import hashlib
 import math
+from pathlib import Path
 from types import MappingProxyType
 from typing import Any, Mapping, Sequence
 
@@ -1628,7 +1629,12 @@ def _solve_fixed_point(
         positive = residual > 0.0
         upper = np.where(positive, middle, upper)
         lower = np.where(positive, lower, middle)
-    return 0.5 * (lower + upper)
+    root = 0.5 * (lower + upper)
+    residual = root - _clip(mek_drive + mapk_drive - feedback_gain * _clip(root + dusp6_expression))
+    if not np.isfinite(residual).all() or np.any(np.abs(residual) > solver.FEEDBACK_RESIDUAL_LIMIT):
+        _wrong("E-APPROX-001", "vectorised/feedback_residual",
+               "finite absolute residual <= 1e-9", "unclosed feedback")
+    return root
 
 
 def _forward_readout(
@@ -3207,6 +3213,21 @@ def predict_table(
             _wrong("E-REF-001", "predict/compound",
                    "an admitted drug with a fitted amplitude", compound_id)
     drug_map = {drug.compound_id: drug for drug in dataset.drugs}
+    # Both paths must accept the same registered feedback and drug support.
+    scales = solver.ERKNodeScales(dusp6_inhibits_erk=parameters.feedback_gain)
+    if set(parameters.e_max) != set(drug_map):
+        _wrong("E-REF-001", "predict/drug", "parameters for exactly the admitted drugs",
+               sorted(parameters.e_max))
+    for compound, kind in zip(table.compound_ids, table.drug_classes, strict=True):
+        if drug_map[compound].drug_class != kind:
+            _wrong("E-MAP-001", "predict/drug_class", drug_map[compound].drug_class, kind)
+    for log_k in parameters.log10_potency.values():
+        try:
+            k = 10.0 ** log_k
+        except OverflowError:
+            k = math.inf
+        if not math.isfinite(k) or k <= 0:
+            _wrong("E-NUM-001", "predict/log10_potency", "finite positive K", log_k)
     if backend == "vectorised":
         context = _build_context(
             dataset.features,
@@ -3233,7 +3254,6 @@ def predict_table(
         cell_id: _cell_state_from_activities(activities[position])
         for position, cell_id in enumerate(cell_ids)
     }
-    scales = solver.ERKNodeScales(dusp6_inhibits_erk=float(parameters.feedback_gain))
     cache: dict[tuple[str, str, float], float] = {}
     predictions = np.empty(len(table), dtype=np.float64)
     for position in range(len(table)):
@@ -3761,6 +3781,7 @@ def _synthetic_anchors(
 
 def simulate_synthetic_study(
     spec: SyntheticSpec = DEFAULT_SYNTHETIC_SPEC,
+    *, fixture_root: str | Path | None = None,
 ) -> SyntheticStudy:
     """Build a deterministic offline synthetic O-3b study with a known truth."""
 
@@ -3868,7 +3889,7 @@ def simulate_synthetic_study(
         audit=dict(skeleton.audit),
     )
     snapshot = contract_module.freeze_data_snapshot(
-        stage_o_data.FIXTURE_ROOT,
+        stage_o_data.FIXTURE_ROOT if fixture_root is None else fixture_root,
         profile=contract_module.PROFILE_SYNTHETIC,
         dataset_digest=dataset.digest,
     )

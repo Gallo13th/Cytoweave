@@ -125,6 +125,12 @@ def _state_axis(model: ModelSpec) -> tuple[str, ...]:
 
 def _reaction_channels(model: ModelSpec) -> tuple[ReactionSpec, ...]:
     _state_axis(model)
+    from .mechanism import check_model
+    try:
+        check_model(model)
+    except ValueError as exc:
+        _fail("E-CLAIM-001", "/model/provenance/mechanism_policy",
+              "explicit mechanism policy v1", str(exc), stage="model")
     by_id: dict[str, ReactionSpec] = {}
     for index, channel in enumerate(model.channels):
         if not isinstance(channel, ReactionSpec):

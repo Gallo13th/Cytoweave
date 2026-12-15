@@ -362,6 +362,9 @@ def _incomplete_rd(compiled: CompiledProblem, times: Sequence[float], states: An
 
 
 def simulate_rd(compiled: CompiledProblem, metadata: Mapping[str, Any]) -> RDResult | IncompleteResult:
+    from .mechanism import declared, require_simulation
+    if declared(compiled.problem.model):
+        require_simulation(compiled.problem)
     problem = compiled.problem
     coordinates, unit, weights = _grid(problem)
     initial = _field(problem, problem.initial.values)

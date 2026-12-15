@@ -350,6 +350,9 @@ def validate_dae_compilation(problem: ProblemSpec, solver: Any = None) -> Valida
 def simulate_dae(compiled: CompiledProblem, metadata: Mapping[str, Any]) -> DAEResult | IncompleteResult:
     """Integrate dynamic states while solving ``g(x,z)=0`` at every evaluation."""
 
+    from .mechanism import declared, require_simulation
+    if declared(compiled.problem.model):
+        require_simulation(compiled.problem)
     problem = compiled.problem
     x0, z0 = _arrays(problem, problem.initial.x0, problem.initial.z0)
     theta = _bound_theta(problem)

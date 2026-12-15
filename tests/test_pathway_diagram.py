@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import tempfile
+from unittest.mock import patch
 import unittest
 from pathlib import Path
 
@@ -84,6 +85,17 @@ class ErkDiagramTests(unittest.TestCase):
             one = render_pathway_diagram(spec, Path(tmp) / "a.svg")
             two = render_pathway_diagram(spec, Path(tmp) / "b.svg")
             self.assertEqual(one.read_bytes(), two.read_bytes())
+
+    def test_save_failure_restores_style_and_closes_figure(self) -> None:
+        import matplotlib.pyplot as plt
+
+        before = plt.get_fignums()
+        with matplotlib.rc_context({"svg.hashsalt": "caller"}):
+            with patch("matplotlib.figure.Figure.savefig", side_effect=OSError("save failed")):
+                with self.assertRaisesRegex(OSError, "save failed"):
+                    render_pathway_diagram(erk_diagram_spec(), "failed.svg")
+            self.assertEqual(matplotlib.rcParams["svg.hashsalt"], "caller")
+        self.assertEqual(plt.get_fignums(), before)
 
     def test_draw_returns_figure_and_axis(self) -> None:
         import matplotlib.pyplot as plt

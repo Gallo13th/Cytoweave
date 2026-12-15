@@ -1,0 +1,60 @@
+{
+  "accession": "P08237",
+  "entry": {
+    "accession": "P08237",
+    "catalytic_activity": {
+      "equation": "beta-D-fructose 6-phosphate + ATP = beta-D-fructose 1,6-bisphosphate + ADP + H(+)",
+      "evidence_codes": [
+        "ECO:0000255"
+      ],
+      "master_reaction_id": "RHEA:16109",
+      "physiological_reaction_ids": [
+        "RHEA:16110"
+      ],
+      "reaction_cross_references": [
+        {
+          "database": "ChEBI",
+          "id": "CHEBI:15378"
+        },
+        {
+          "database": "ChEBI",
+          "id": "CHEBI:30616"
+        },
+        {
+          "database": "ChEBI",
+          "id": "CHEBI:32966"
+        },
+        {
+          "database": "ChEBI",
+          "id": "CHEBI:456216"
+        },
+        {
+          "database": "ChEBI",
+          "id": "CHEBI:57634"
+        },
+        {
+          "database": "Rhea",
+          "id": "RHEA:16109"
+        }
+      ]
+    },
+    "entry_type": "UniProtKB reviewed (Swiss-Prot)",
+    "entry_version": 255,
+    "gene_names": [
+      "PFKM"
+    ],
+    "organism": {
+      "scientific_name": "Homo sapiens",
+      "taxon_id": 9606
+    },
+    "protein_name": "ATP-dependent 6-phosphofructokinase, muscle type"
+  },
+  "projection_note": "Minimal projection of a UniProtKB reviewed human entry: identity, organism, gene, recommended protein name and the single CATALYTIC ACTIVITY annotation whose Rhea master reaction matches this fixture, with its physiological Rhea reactions, evidence codes and cross-references. The full entry JSON is not redistributed; response_sha256 pins the acquisition-time raw response bytes.",
+  "release": "2026_04",
+  "response_bytes": 74507,
+  "response_sha256": "a10d6afcc5c39e2764e1deae7c01a45fb1434e736970ce2b75ffbcdeea48de2c",
+  "retrieved_at": "2026-12-09",
+  "schema": "cytoweave.uniprot.enzyme_evidence_projection/v1",
+  "source": "UniProtKB",
+  "source_url": "https://rest.uniprot.org/uniprotkb/P08237.json"
+}

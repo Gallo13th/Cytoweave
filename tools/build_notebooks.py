@@ -3958,10 +3958,186 @@ def real_metabolome_time_series() -> nbformat.NotebookNode:
     return notebook(cells)
 
 
+def reference_cell() -> nbformat.NotebookNode:
+    return notebook([
+        markdown(r"""
+            # 一个分子池能解释什么？
+            **P1.1 · 无神经网络的合成参考模型**　[数学说明](../docs/design/reference-cell.md) · [可执行模块](../src/cytoweave/reference_cell.py)
+
+            固定每个模拟细胞的初值 $X_0=12$。从 $t=0$ 起把出生强度从每秒 8 降到 4，
+            单分子死亡率保持 $0.5\,\mathrm{s}^{-1}$。一秒后，平均能捕获多少个分子？
+
+            先检验潜在过程，再评估观测。下列所有结果都来自一次 `run("quick")`。
+        """),
+        code(SETUP),
+        code("""
+            from cytoweave import reference_cell as ref
+            report = ref.run("quick")
+            assert report["status"] == "PASS", report["checks"]
+            print("Checks:", ", ".join(k for k, ok in report["checks"].items() if ok))
+            print("Seed:", report["seed"], "| independent SSA paths per arm:", report["ssa_members_per_group"])
+            print("Intervention changed the problem:", report["problem_digests"][0] != report["problem_digests"][1])
+        """),
+        markdown(r"""
+            ## 1 · 从反应到均值与涨落
+
+            $\varnothing\xrightarrow{b}X$，$X\xrightarrow{\mu X}\varnothing$。死亡倾向在零处消失。
+            令 $p=e^{-\mu t}$，则 $m=12p+(b/\mu)(1-p)$，$v=12p(1-p)+(b/\mu)(1-p)$。
+
+            下图的曲线是解析值。空心圆来自 ODE；实心点来自对照组 SSA。方差用相对于**已知均值**的平方偏差估计。
+        """),
+        code("""
+            teal, orange, navy = "#007C78", "#C85625", "#213B56"
+            t = np.linspace(0, 1, 201)
+            grid = np.array(report["time_s"])
+            fig, ax = plt.subplots(1, 2, figsize=(10, 3.6), layout="constrained")
+            for i, (b, color) in enumerate([(8, teal), (4, orange)]):
+                ax[0].plot(t, ref.moments(t, b)[0], color=color, label=f"Exact, b = {b}")
+                ax[0].scatter(grid, report["ode"][i], facecolor="white", edgecolor=color,
+                              zorder=3, s=60, label="ODE" if i == 0 else None)
+            ax[1].plot(t, ref.moments(t)[1], color=teal, label="Exact, b = 8")
+            for j, title in enumerate(["A   Mean count", "B   Count variance"]):
+                ax[j].scatter(grid[1:], report["ssa"]["observed"][j], color=navy, label="SSA, b = 8", zorder=4)
+                ax[j].set(xlabel="Time (s)", ylabel=["Molecules", "Molecules²"][j])
+                ax[j].set_title(title, loc="left", fontweight="bold")
+                ax[j].legend(frameon=False, fontsize=8)
+                ax[j].grid(axis="y", alpha=.18)
+            plt.show()
+            print("Max ODE absolute error:", f"{report['ode_max_error']:.3g}")
+            print("Simultaneous SSA tolerances (mean, squared deviation):")
+            print(np.round(report["ssa"]["radius"], 3))
+        """),
+        markdown(r"""
+            ## 2 · 分开检查步长和模型近似
+
+            CLE 的两个独立噪声项是 $\sqrt b\,dW_1-\sqrt{\mu X}\,dW_2$。粗网格增量由细网格求和。
+            RMS 比较同一布朗路径上的相邻离散解。若任一路径越域，涉及该层的全样本统计量留空。
+
+            即便步长趋零，连续扩散也不会恢复离散跳跃的全部统计量。下面的三阶矩差是忽略边界项的形式结果。
+        """),
+        code("""
+            print("Steps | exits | formal EM mean | formal EM variance | RMS vs coarser")
+            for row in report["cle"]:
+                rms = row["rms_vs_coarser"]
+                print(f"{row['steps']:5} | {row['exits']:5} | {row['formal_mean']:14.5f} |"
+                      f" {row['formal_variance']:18.5f} |", "—" if rms is None else round(rms, 5))
+            print("Formal third central moment gap:", round(report["formal_third_gap"], 4))
+            print("Native CLE agrees with independent fine path:", report["checks"]["native_cle"])
+        """),
+        markdown(r"""
+            ## 3 · 只用对照组校准，再预测干预组
+
+            $Y\mid X\sim\mathrm{Binomial}(X,q)$。合成对照组提供配对的 $X,Y$，
+            用 $\hat q=\sum Y/\sum X$ 估计捕获率。两个预测共用这个估计；基线继续沿用原出生强度。
+            先固定预测，再生成独立干预组。图中误差棒只表示留出组均值的一个标准误。
+        """),
+        code("""
+            f = report["forecast"]
+            values = [f["unchanged_baseline"], f["treated_prediction"], report["observed_mean"]]
+            fig, ax = plt.subplots(figsize=(8.6, 2.8), layout="constrained")
+            ax.axvline(values[2], color=navy, alpha=.25, linestyle="--")
+            for j, (value, color) in enumerate(zip(values, [orange, teal, navy])):
+                ax.errorbar(value, j, xerr=report["observed_se"] if j == 2 else None,
+                            fmt="o", color=color, capsize=5, ms=8)
+                ax.text(value + .35, j, f"{value:.3f}", va="center", color=color, fontweight="bold")
+            ax.set(yticks=range(3), yticklabels=["Unchanged baseline", "Intervention prediction", "Held-out mean"],
+                   xlabel="Captured molecules at 1 s", xlim=(5.5, 10), ylim=(2.5, -.5))
+            ax.set_title("One capture estimate, two predictions", loc="left", fontweight="bold")
+            plt.show()
+            print(f"Estimated capture: {f['q_hat']:.4f}")
+            print(f"Absolute errors: model {report['prediction_error']:.3f}, baseline {report['baseline_error']:.3f}")
+        """),
+        markdown(r"""
+            ## 4 · 均值闭合的反例
+
+            自抑制基因的合成速率为 $f(P)=10/(1+(P/20)^2)$。当蛋白数以相同概率取 0 或 40，
+            $E[f(P)]=6$，而 $f(E[P])=5$。出生–死亡模型的均值结论依赖线性速率。
+            本例只能检验已声明的合成机制和数值实现，无法推断真实细胞的因果关系。
+        """),
+        code("""
+            print(report["nonlinear"])
+            print("Causal claim refused:", report["causal_refusal"])
+            assert report["causal_refusal"] == "E-CLAIM-001"
+        """),
+    ])
+
+
+def pathway_reference() -> nbformat.NotebookNode:
+    return notebook([
+        markdown(r"""
+            # 通路的收支和反馈能否独立核对？
+            **P1.2**　[数学说明](../docs/design/pathway-reference.md) · [可执行模块](../src/cytoweave/pathway_reference.py)
+
+            H 用固定结构和合成速率检验浓度收支。O-3b 用合成输入检验 ERK 的无量纲稳态。
+            两者独立运行，共享验收报告，没有跨通路的物质传递。
+        """),
+        code(SETUP),
+        code("""
+            from cytoweave import pathway_reference as ref
+            report = ref.run(ROOT / "tests" / "fixtures")
+            assert report["status"] == "PASS"
+            h, erk = report["h"], report["erk"]
+            print(h["checks"], erk["checks"], sep="\\n")
+        """),
+        markdown(r"""
+            ## 1 · 开边界的总量变化去了哪里？
+            令 $S=\sum_i x_i$。移除两个端口后 $S$ 守恒。开放时应有
+            $S(t)-S(0)=\int_0^t(j-kx_4)\,ds$。
+            右图圆点用全网格梯形积分得到，每十点显示一个。下方三档间隔只改变积分采样。
+        """),
+        code("""
+            t = np.array(h["time_s"])
+            x, closed = np.array(h["open_mM"]), np.array(h["closed_mM"])
+            fig, axes = plt.subplots(1, 2, figsize=(10, 3.5), constrained_layout=True)
+            for name, values in zip(h["states"], x.T):
+                axes[0].plot(t, values, label=name)
+            axes[0].set(title="Open pathway", xlabel="Time (s)", ylabel="Pool (mM)")
+            axes[1].plot(t, x.sum(1)-x[0].sum(), label="Open total change")
+            axes[1].plot(t, h["net_integral_mM"], "o", ms=4, mfc="none", label="Integrated net flux")
+            axes[1].plot(t, closed.sum(1)-closed[0].sum(), "--", label="Closed total change")
+            axes[1].set(title="Balance", xlabel="Time (s)", ylabel="Change (mM)")
+            for ax in axes:
+                ax.legend(frameon=False)
+            plt.show()
+            for dt, err in zip(h["dt_s"], h["open_errors"]):
+                print(f"{dt:.1f} s   max error {err:.3e} mM")
+        """),
+        markdown(r"""
+            ## 2 · 同样的剂量，阻断哪个节点？
+            在这组输入中，RAF 下游还有 0.2 的独立 MEK 驱动。直接抑制 MEK 会同时削弱这部分。
+            曲线取 $g=0.5$，纵轴为相对零剂量的 ERK 活性差。零剂量和 $10^{12}$ 倍探针单独核验。
+        """),
+        code("""
+            fig, ax = plt.subplots(figsize=(6, 3.4), constrained_layout=True)
+            for target in ("RAF", "MEK"):
+                rows = [r for r in erk["probes"] if r["target"] == target and r["gain"] == .5]
+                assert rows[0]["delta"] == rows[0]["vector_delta"] == 0
+                mid = rows[1:-1]
+                ratios = [r["dose_ratio"] for r in mid]
+                line, = ax.semilogx(ratios, [r["delta"] for r in mid], label=target+" solver")
+                ax.plot(ratios, [r["vector_delta"] for r in mid], "o", mfc="none",
+                        color=line.get_color(), label=target+" vectorised")
+                print(target, "near saturation", round(rows[-1]["delta"], 6))
+            ax.set(xlabel="Dose / K", ylabel="ERK change", title="Steady state at feedback gain 0.5")
+            ax.legend(frameon=False)
+            plt.show()
+            print("Max probe error", max(r["error"] for r in erk["probes"]))
+            print("Synthetic holdout per arm", erk["holdout_per_arm"], erk["errors"])
+            print("Invalid edge", erk["edge_rejection"], "Invalid gain", erk["refusals"])
+        """),
+        markdown(r"""
+            解析解、逐节点和向量化结果的一致性只检验实现。留出部分比较两条预测路径的差异，
+            没有据此估计真实药效或判定参数可辨识性。
+        """),
+    ])
+
+
 def build(only: str | None = None) -> None:
     NOTEBOOKS.mkdir(parents=True, exist_ok=True)
     targets = {
         "self_repressing_gene.ipynb": self_repressing_gene(),
+        "reference_cell.ipynb": reference_cell(),
+        "pathway_reference.ipynb": pathway_reference(),
         "birth_death.ipynb": birth_death(),
         "stage_b_inference.ipynb": stage_b_inference(),
         "stage_c_dde_stability.ipynb": stage_c_dde_stability(),

@@ -29,11 +29,44 @@ jobs:
           cache: pip
           cache-dependency-path: pyproject.toml
 
+      - name: Build wheel and verify metadata
+        run: |
+          set -o pipefail
+          mkdir -p validation-artifacts
+          python -m pip install --upgrade pip build
+          python -m build --wheel --outdir dist 2>&1 | tee validation-artifacts/wheel-build.txt
+          python - <<'PY' 2>&1 | tee -a validation-artifacts/wheel-build.txt
+          import email.parser
+          import glob
+          import hashlib
+          from pathlib import Path
+          import zipfile
+          wheel, = glob.glob("dist/*.whl")
+          print("sha256:", hashlib.sha256(Path(wheel).read_bytes()).hexdigest())
+          with zipfile.ZipFile(wheel) as archive:
+              names = archive.namelist()
+              print(*sorted(names), sep="\n")
+              sources = {p.relative_to("src").as_posix(): p for p in Path("src/cytoweave").rglob("*.py")}
+              assert sorted(n for n in names if n.endswith(".py")) == sorted(sources)
+              for name, source in sources.items():
+                  assert archive.read(name) == source.read_bytes(), name
+              assert any(name.endswith("cytoweave/__init__.py") for name in names), names[:5]
+              assert not any(name.endswith("aivc/__init__.py") for name in names), names[:5]
+              metadata_name = next(name for name in names if name.endswith("METADATA"))
+              message = email.parser.Parser().parsestr(archive.read(metadata_name).decode("utf-8"))
+          assert message["Name"] == "cytoweave", message["Name"]
+          assert message["Version"] == "0.1.0", message["Version"]
+          assert message["License-Expression"] == "Apache-2.0", message["License-Expression"]
+          assert "LICENSE" in (message.get_all("License-File") or []), message.get_all("License-File")
+          print("wheel:", wheel)
+          print("name:", message["Name"], "version:", message["Version"])
+          print("license:", message["License-Expression"], "files:", message.get_all("License-File"))
+          PY
+
       - name: Install project and notebook dependencies
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install ".[notebooks]"
-          mkdir -p validation-artifacts
+          wheel=(dist/*.whl)
+          python -m pip install "${wheel[0]}[notebooks]" pytest h5py pandas
           {
             echo "commit: ${GITHUB_SHA}"
             echo "python: $(python --version)"
@@ -43,6 +76,7 @@ jobs:
       - name: Run unit and regression tests
         run: |
           set -o pipefail
+          PYTHONPATH=src python -m pytest -q tests/test_knowledge_graph.py tests/test_ifn_transfer.py tests/test_study_screen.py tests/test_replicate_checks.py tests/test_prediction_bounds.py tests/test_replicate_risk.py tests/test_estimability.py tests/test_relative_forecast.py tests/test_pathway_reference.py
           PYTHONPATH=src python -m unittest discover -s tests -v 2>&1 | tee validation-artifacts/unittest.txt
 
       - name: Compile Python sources
@@ -119,41 +153,27 @@ jobs:
             --markdown validation-artifacts/stage-j-demo.md 2>&1 \
             | tee validation-artifacts/stage-j-demo.txt
 
-      - name: Build wheel and verify metadata
-        run: |
-          set -o pipefail
-          python -m pip install --quiet build
-          python -m build --wheel --outdir dist 2>&1 | tee validation-artifacts/wheel-build.txt
-          python - <<'PY' 2>&1 | tee -a validation-artifacts/wheel-build.txt
-          import email.parser
-          import glob
-          import zipfile
-          wheel = sorted(glob.glob("dist/*.whl"))[-1]
-          with zipfile.ZipFile(wheel) as archive:
-              names = archive.namelist()
-              assert any(name.endswith("cytoweave/__init__.py") for name in names), names[:5]
-              assert not any(name.endswith("aivc/__init__.py") for name in names), names[:5]
-              metadata_name = next(name for name in names if name.endswith("METADATA"))
-              message = email.parser.Parser().parsestr(archive.read(metadata_name).decode("utf-8"))
-          assert message["Name"] == "cytoweave", message["Name"]
-          assert message["Version"] == "0.1.0", message["Version"]
-          assert message["License-Expression"] == "Apache-2.0", message["License-Expression"]
-          assert "LICENSE" in (message.get_all("License-File") or []), message.get_all("License-File")
-          print("wheel:", wheel)
-          print("name:", message["Name"], "version:", message["Version"])
-          print("license:", message["License-Expression"], "files:", message.get_all("License-File"))
-          PY
-
-      - name: Smoke-test independent installation outside repository
+      - name: Smoke-test the same wheel with and without plotting dependencies
         shell: bash
         run: |
-          set -o pipefail
-          smoke_root="${RUNNER_TEMP}/cytoweave-install-smoke"
-          rm -rf "${smoke_root}"
-          mkdir -p "${smoke_root}"
-          python -m pip install --no-deps --target "${smoke_root}/site" .
-          cd "${smoke_root}"
-          python -I "${GITHUB_WORKSPACE}/tools/verify/verify_install.py" --site "${smoke_root}/site" 2>&1 | tee "${GITHUB_WORKSPACE}/validation-artifacts/install-smoke.txt"
+          set -euo pipefail
+          smoke_root=$(mktemp -d)
+          python -m venv "$smoke_root/core"
+          core="$smoke_root/core/bin/python"
+          "$core" -m pip install dist/*.whl
+          site=$("$core" -I -c 'import sysconfig; print(sysconfig.get_path("purelib"))')
+          cd "$smoke_root"
+          "$core" -I -m cytoweave.reference_cell > "$GITHUB_WORKSPACE/validation-artifacts/reference-cell.json"
+          "$core" -I -m cytoweave.pathway_reference --fixtures "$GITHUB_WORKSPACE/tests/fixtures" > "$GITHUB_WORKSPACE/validation-artifacts/pathway-reference.json"
+          "$core" -I "$GITHUB_WORKSPACE/tools/verify/verify_install.py" --site "$site" 2>&1 | tee "$GITHUB_WORKSPACE/validation-artifacts/install-smoke.txt"
+          "$core" -I -c 'import importlib.util; assert importlib.util.find_spec("matplotlib") is None; from cytoweave import stage_o_erk_solver'
+          python -I - <<'PYTHON'
+          import cytoweave as cw
+          spec = cw.erk_diagram_spec()
+          a = cw.render_pathway_diagram(spec, "a.svg")
+          b = cw.render_pathway_diagram(spec, "b.svg")
+          assert a.read_bytes() == b.read_bytes()
+          PYTHON
 
       - name: Upload validation report
         if: always()

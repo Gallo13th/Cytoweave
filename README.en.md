@@ -13,6 +13,12 @@ It organizes genes, proteins, metabolites, reactions, regulation, observations, 
 >
 > Model structure, initial conditions, observations, interventions, approximations, and evidence are recorded separately, and every scientific claim must pass its corresponding gate.
 
+**Start with measured data**　[HeLa EGFR time series and held-out forecasts](docs/design/egfr-demo.md) · [Script](tools/analysis/egfr_demo.py) · [Notebook builder](tools/analysis/build_egfr_demo.py). Open local-data/egfr-demo/index.html after local replay to inspect both source tables and individual forecasts.
+
+**Beyond the mean**　[Donor holdout and curve reconstruction](docs/math/06-replicates.md) · [Script](tools/analysis/replicate_study.py) · [Notebook builder](tools/analysis/build_replicate_study.py)
+
+**Mathematical foundations**　[Observation and identifiability](docs/math/README.md) · [EGFR temporal contrasts](docs/math/04-egfr.md) (Chinese)
+
 ## Highlights
 
 - **Specifications and lifecycle** — deeply immutable `ModelSpec` / `ProblemSpec`, type checking, deterministic digests, and intervention and observation binding.
@@ -88,7 +94,7 @@ Start at [`docs/index.md`](docs/index.md). The authoritative design documents ar
 |---|---|
 | `src/cytoweave/` | Sole implementation: specifications, reaction mathematics, backends, constraints, observations, inference, Stage E/F, and real-omics adapters |
 | `tests/` | 1000+ unit/property/regression tests and deterministic real-data fixtures |
-| `notebooks/` | 25 executable examples with saved outputs |
+| `notebooks/` | 27 executable examples with saved outputs |
 | `docs/` | Design documents, textbook mathematics, audit records, and release and data documentation |
 | `tools/` | Data pipeline, notebook builder, and verification scripts |
 | `LICENSES/` | License texts for documentation and third-party material |
@@ -99,6 +105,8 @@ New code should use `import cytoweave as cw`. The full module map is in the [arc
 
 | Stage | Notebook | Content |
 |---|---|---|
+| P1.1 | [Synthetic reference cell](notebooks/reference_cell.ipynb) | [Mathematical guide (Chinese)](docs/design/reference-cell.md) · [Script](src/cytoweave/reference_cell.py) · ODE, SSA, CLE and held-out count prediction |
+| P1.2 | [Pathway balance and feedback](notebooks/pathway_reference.ipynb) | [Mathematical guide (Chinese)](docs/design/pathway-reference.md) · [Script](src/cytoweave/pathway_reference.py) · Open and closed boundaries, ERK fixed point and solver parity |
 | A | [Birth–death process](notebooks/birth_death.ipynb) | CME, SSA, and exact steady-state comparison |
 | A | [Self-repressing gene](notebooks/self_repressing_gene.ipynb) | Gene-expression reaction core across backends |
 | B | [Constraints and inference](notebooks/stage_b_inference.ipynb) | Refitting on synthetic data, posterior predictive checks, and constraint diagnostics |
