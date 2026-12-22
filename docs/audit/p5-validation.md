@@ -4,7 +4,7 @@
 
 ## 独立性及冻结
 
-基于 [GSE207924](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE207924) 的 P4 早期读数构造两组，未用 NASC 的实测幅度重标定。留出 [GSE268768](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE268768) 由北京大学唐富酬团队发布，与 P4 的 NASC 同团队、同联系人。其六个 BioSample 与三个旧系列的 316 个无交集。旧清单已有题名，先读元数据，未用半衰期表。属于已发表独立实验的回顾性假设检验，不能声称前瞻性新发现或多实验室重复。
+基于 [GSE207924](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE207924) 的 P4 早期读数构造两组，未用 NASC 的实测幅度重标定。留出 [GSE268768](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE268768) 由北京大学 Fuchou Tang 团队发布，与 P4 的 NASC 同团队、同联系人。其六个 BioSample 与三个旧系列的 316 个无交集。旧清单已有题名，先读元数据，未用半衰期表。属于已发表独立实验的回顾性假设检验，不能声称前瞻性新发现或多实验室重复。
 
 在 2026-12-22 09:36:22 UTC 生成预测，下载处理表前以 c8e0340 本地提交保存协议、程序与预测。内部日志不能替代独立时间戳。训练的 D 为 .723686，两个重复固定分组后分别为 .635996 和 .840075。
 
@@ -16,6 +16,8 @@
 | 均匀随机 | — | — | .16052 |
 
 选择 6 h。只取 GSM8298662、663、666、667 对应四份人源处理表。3 h 未读。成本、先验、漂移与误差尺度都是设计假设。效用优势不代表实测优于未打开的时间点。
+
+署名勘误依据两份 GEO 原始记录的 Series_contact_laboratory 字段，统一使用 Fuchou Tang。冻结提交 c8e0340 保留原件。重放时仅在独立目录中读取原版协议，当前协议另校验摘要。无 Git 历史的部署可将该提交的 docs/audit/p5-protocol.md 原件存入 p5/protocol.c8e0340。
 
 ## 留出裁决
 
