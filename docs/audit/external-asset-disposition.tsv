@@ -1,0 +1,22 @@
+id	name	priority	mode	scope	source	verification	revision	license	toolchain	build	tests
+EXT-01	Mathlib	P0	DEPEND	通用形式化数学	https://github.com/leanprover-community/mathlib4	VERIFIED	5ed2965256430c3649e86755f9576b54eca72435	Apache-2.0	Lean 4.34.0	PASS	PASS
+EXT-02	CRNT-Lean	P0	DEPEND	化学反应网络形式化	https://github.com/marpaia/crnt-lean	VERIFIED	7386777488a41efd92e6abc2bccf889fb611660e	MIT	Lean 4.34.0 + Mathlib v4.34.0	PASS	PASS
+EXT-03	CRNT-Gym 0.0.1+cytoweave.1	P0	ADAPT/PORT	Python–Lean 验证桥接	https://github.com/marpaia/crnt-gym	VERIFIED	6ced89ff32a58661df96f47f1a9e5ee3e0373d25	MIT	Python 3.12 + gymnasium 1.4.0 / 仅适配版，原版 186/190	PASS	PASS
+EXT-04	GRN-Lean	P1	ADAPT/PORT	调控网络与反馈结构	https://github.com/marpaia/grn-lean	VERIFIED	070ba8da6a09bdc4b0550396c61611668768bc0b	MIT	Lean 4.31.0	PASS	PASS
+EXT-05	Leanamics	P2	DEPEND/PORT	有限随机过程	https://github.com/formal-dynamics/leanamics	CANDIDATE	-	-	-	NOT_RUN	NOT_RUN
+EXT-06	BIOCHAM	P1	ADAPT	生物网络多语义与模型检验	https://lifeware.inria.fr/biocham4/	CANDIDATE	-	-	-	NOT_RUN	NOT_RUN
+EXT-07	StructuralIdentifiability.jl	P0	ADAPT	符号可识别性	https://github.com/SciML/StructuralIdentifiability.jl	VERIFIED	af9f6cef55b084627356aa0cf798576cbf382d87	MIT	Julia 1.11.7 / 0.6.1	PASS	PASS
+EXT-08	STRIKE-GOLDD	P2	BENCHMARK/ADAPT	可观测性与可识别性	https://github.com/afvillaverde/strike-goldd	CANDIDATE	-	-	-	NOT_RUN	NOT_RUN
+EXT-09	libSBML	P0	DEPEND	动力学模型交换	https://github.com/sbmlteam/libsbml	PINNED	d9314bee6a258ad1d89b4e2592466ef50a21fa43	LGPL-2.1-or-later and bundled notices	python-libsbml 5.22.0 / CPython 3.12	NOT_RUN	NOT_RUN
+EXT-10	PEtab	P0	ADAPT	参数估计问题标准	https://github.com/PEtab-dev/PEtab	PINNED	c3d51d6ce98a533c686243dd9ba163276785fc44	MIT	PEtab v1 / libpetab-python 0.11.0 / CPython 3.12	NOT_RUN	NOT_RUN
+EXT-11	AMICI	P1	ADAPT	动力学与灵敏度求解	https://github.com/AMICI-dev/AMICI	VERIFIED	cb5d425ea515722bd3aa47e217b14b110392114f	BSD-3-Clause	CPython 3.12 / 0.34.2	PASS	PASS
+EXT-12	pyPESTO	P1	ADAPT	参数估计与不确定性	https://github.com/ICB-DCM/pyPESTO	VERIFIED	2789dc6bd9a34af1e9981356eaa196586175dd6a	BSD-3-Clause	CPython 3.12 / 0.8.0	PASS	PASS
+EXT-13	PEtab Select	P1	ADAPT	候选模型空间与选择	https://github.com/PEtab-dev/petab_select	VERIFIED	2870b6be12cc1865578b9cda3d2fc858b56d0224	BSD-3-Clause	CPython 3.12 / 0.4.0	PASS	PASS
+EXT-14	BioModels	P0	BENCHMARK	已发表动力学模型	https://www.ebi.ac.uk/biomodels/	CANDIDATE	-	-	-	NOT_RUN	NOT_RUN
+EXT-15	BioSimulations	P2	BENCHMARK	可复现模拟	https://run.biosimulations.org/	CANDIDATE	-	-	-	NOT_RUN	NOT_RUN
+EXT-16	Vivarium / Process Bigraph	P3	ADAPT	多过程、多尺度执行	https://github.com/vivarium-collective/process-bigraph	CANDIDATE	-	-	-	NOT_RUN	NOT_RUN
+EXT-17	CellNOpt	P1	BENCHMARK/ADAPT	先验通路约束下的模型推断	https://saezlab.github.io/cellnopt/	CANDIDATE	-	-	-	NOT_RUN	NOT_RUN
+EXT-18	CARNIVAL	P1	BENCHMARK/ADAPT	有符号信号子网络推断	https://github.com/saezlab/CARNIVAL	CANDIDATE	-	-	-	NOT_RUN	NOT_RUN
+EXT-19	LeanChemicalTheories	P3	DEFER	化学物理形式化	https://atomslab.github.io/LeanChemicalTheories/	CANDIDATE	-	-	-	NOT_RUN	NOT_RUN
+EXT-20	PDEAtlas	P3	DEFER	PDE 数学形式化	https://reservoir.lean-lang.org/@lean-dojo/PDEAtlas	CANDIDATE	-	-	-	NOT_RUN	NOT_RUN
+EXT-21	Lean Computational Mathematics	P3	DEFER	数值分析形式化	https://github.com/the-numerical-proving-ground/lean-computational-mathematics	CANDIDATE	-	-	-	NOT_RUN	NOT_RUN

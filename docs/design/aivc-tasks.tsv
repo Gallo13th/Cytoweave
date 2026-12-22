@@ -1,0 +1,31 @@
+id	depends	status	owner	scope	evidence	acceptance
+P0.1		DONE	LEAD	保护工作树	docs/audit/local-capability-inventory.md	登记提交与未提交状态，远端文件逐项比对
+P0.2	P0.1	DONE	LEAD	清点能力、实验与缺口	docs/audit/local-capability-inventory.md	记录 wheel 内容、测试范围、失败及复用决策
+P0.3	P0.2	DONE	LEAD	建立外部资产矩阵	docs/audit/external-asset-disposition.tsv	21 项来源、优先级、处置和核验状态齐全
+P0.4	P0.3	DONE	LEAD	冻结首批上游输入	docs/audit/local-capability-inventory.md	核对 EXT-01 至 03 的提交、顶层许可和工具链声明，独立构建另验
+P1.1	P0.4	DONE	FLASH	独立验证 CRNT-Lean 和 CRNT-Gym	docs/audit/crnt-preflight.md	固定环境重建，两端原测、跨端调用、示例和公理审计附日志
+P1.2	P1.1	DONE	FLASH	分离求值与证明	docs/audit/p1-validation.md	同输入两路对照，负例、版本错配、超时、缓存污染分别测试
+P1.3	P1.2	DONE	FLASH	CRN 语义投影	docs/audit/p1-validation.md	逐通道核对两侧复合物、区室、零复合物和净计量，检查重命名
+P1.4	P1.3	DONE	FLASH	定理适用域与证据统一	docs/audit/p1-validation.md	核验 Stage L 重建与完整性，限定动力学假设和证书，旧 Claim 门禁拒绝越界结论
+P1.5	P0.4	DONE	FLASH	SBML 与 PEtab 受限交换	docs/audit/exchange-preflight.md	先锁 EXT-09/10，往返核对单位、初值、事件、噪声与缺失，拒绝有损转换
+P1.6	P1.4	DONE	FLASH	GRN 图接口	docs/audit/p1-validation.md	符号随状态变换、未知边与反馈反例通过，环不直接推出动力学
+P2.1	P1.5	DONE	FLASH	独立验证 StructuralIdentifiability.jl	docs/audit/p2-validation.md	锁 EXT-07，解析样例涵盖全局、局部与不可识别
+P2.2	P2.1	DONE	FLASH	导出观测与参数符号	docs/audit/p2-validation.md	可逆符号映射，保留输入、未知初值、共享组，域外问题显式拒绝
+P2.3	P1.4,P2.2	DONE	FLASH	形式化观测不变性	docs/audit/p2-validation.md	比例观测对称性及锚点条件有可核查证明、反例和公理清单
+P2.4	P1.5	DONE	FLASH	接入 AMICI 与 pyPESTO	docs/audit/p2-validation.md	固定求解设置，核对似然、梯度、灵敏度和不可收敛记录
+P2.5	P2.4	DONE	FLASH	接入 PEtab Select	docs/audit/p2-validation.md	同一候选集合、数据划分与复杂度预算可重放，选择过程不读测试集
+P2.6	P2.2,P2.3,P2.5	DONE	LEAD	原生与外部推断对照	docs/audit/p2-validation.md	预先固定容差，分离结构识别、有限样本误差与后端差异
+P3.1	P1.4,P1.6	DONE	FLASH	类型化机制假设	docs/audit/p3-validation.md	复用现有发现模块，实体、上下文、证据和可证伪预测可追溯
+P3.2	P3.1,P1.5	DONE	FLASH	候选变换与编译	docs/audit/p3-validation.md	增删及替换有变换记录，重放后量纲、守恒与边界一致
+P3.3	P3.2,P2.6	DONE	FLASH	数学筛选	docs/audit/p3-validation.md	区分数学矛盾、条件不足与工具失败，真候选不被误删
+P3.4	P3.3	DONE	FLASH	跨机制等价与风险界	docs/audit/p3-validation.md	给出等价见证或区分设计，逐目标报告不可消除误差与有限样本不确定性
+P3.5	P3.4	DONE	LEAD	隐藏机制与负对照	docs/audit/p3-validation.md	复核 Stage I–K 跨环境判定，解析与发表模型模拟均含等价、缺真和错先验，记录错误唯一率
+P4.1	P0.2	DONE	LEAD	筛选真实研究系统	docs/audit/p4-validation.md	按实验室、干预、时间、读出和已曝光标签登记准入与淘汰，独立性可查
+P4.2	P4.1,P3.5	DONE	LEAD	冻结真实机制恢复评测	docs/audit/p4-validation.md	封存留出、先验版本、隐藏关系、评分器、阈值与泄漏审计
+P4.3	P4.2	DONE	FLASH	对照 CellNOpt 与 CARNIVAL	docs/audit/p4-validation.md	核对输入公平性及可比目标，保留简单基线和不适用理由
+P4.4	P4.3	DONE	FLASH	预测独立干预	docs/audit/p4-validation.md	先存预测摘要再揭盲，按研究报告定量、半定量、方向、排序和分布
+P4.5	P4.4	DONE	LEAD	核验错误唯一与拒答	docs/audit/p4-validation.md	报告分母、覆盖率、区间、无法裁决比例与逐例失败库
+P5.1	P3.4,P4.5	TODO	FLASH	设计区分机制的实验		给出候选分布、成本、预期信息增益，与随机设计和无信息设计比较
+P5.2	P5.1	TODO	LEAD	冻结新假设与预测		记录替代机制、差异预测、否证条件、数据可见性和时间戳
+P5.3	P5.2	TODO	LEAD	独立验证		仅用未见外部研究或独立实验，证据不足时保留未决
+P5.4	P5.3	TODO	LEAD	更新机制网络与证据		区分支持、反驳和未决，保留来源、旧版本、适用域及可撤销记录

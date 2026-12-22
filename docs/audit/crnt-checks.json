@@ -1,0 +1,85 @@
+{
+  "oracle": {
+    "remote_log_sha256": "fd618219f1875b26a780d5a356ffcec7ab8a2b6b753fbce5a369f828435bb627",
+    "result": {
+      "analyzer_sha256": "dc3de77df05c494307bc6edaec34af706157ff0a10ad83a9679765ba5e7d4b4d",
+      "failures": [],
+      "fields": 9,
+      "networks": 516,
+      "proof": false,
+      "version": 19
+    }
+  },
+  "probe": {
+    "remote_log_sha256": "4373fe39794f51a263a05a188307f0752784a0d46690e959c8a6ceaffacbad18",
+    "result": {
+      "cases": [
+        {
+          "case": "reversible",
+          "fields_match": true,
+          "status": "protocol_mismatch",
+          "version": 19
+        },
+        {
+          "case": "irreversible",
+          "fields_match": true,
+          "status": "protocol_mismatch",
+          "version": 19
+        },
+        {
+          "case": "parallel_net",
+          "fields_match": true,
+          "status": "protocol_mismatch",
+          "version": 19
+        }
+      ],
+      "ok": false,
+      "probe": "crnt",
+      "proof": false
+    }
+  },
+  "pair-minimal": {
+    "remote_log_sha256": "61e3da69504b37fed259525d68d6b51f3b5e5a90a7ff783843f2432f6f75367c",
+    "result": {
+      "adapted": {
+        "axioms": {
+          "CRNT.Generated.Net.deficiency_zero_cert": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "CRNT.Generated.Net.weakly_reversible_cert": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ]
+        },
+        "exit": 0,
+        "gym_accepts_missing": true,
+        "gym_accepts_renamed": true,
+        "sha256": "36745754c499c219fba749341f467806da7f41bf7b458c4da3d69c2c949532c0",
+        "status": "passed",
+        "stderr": "",
+        "stdout": "'CRNT.Generated.Net.weakly_reversible_cert' depends on axioms: [propext, Classical.choice, Quot.sound]\n'CRNT.Generated.Net.deficiency_zero_cert' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+      },
+      "baseline": {
+        "exit": 1,
+        "sha256": "967ce26a5af79a9be0b7e9e61663e950e77cbc9eed7f23ee5459640182d865c6",
+        "status": "lean_failed",
+        "stderr": "",
+        "error_lines": [
+          "Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+          "Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+        ],
+        "axiom_lines": [
+          "'CRNT.Generated.Net.weakly_reversible_cert' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]",
+          "'CRNT.Generated.Net.deficiency_zero_cert' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]"
+        ]
+      },
+      "commit": "7386777488a41efd92e6abc2bccf889fb611660e",
+      "imports": "minimal",
+      "original_sha256": "e9ad4f5d665fab7b0aaffd0b0b76e4c184450ed922e1108a5dee0baee9f5e34d",
+      "toolchain": "leanprover/lean4:v4.34.0"
+    }
+  }
+}

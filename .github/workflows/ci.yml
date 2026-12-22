@@ -9,6 +9,18 @@ permissions:
   contents: read
 
 jobs:
+  exchange:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install pytest scipy petab==0.11.0 python-libsbml==5.22.0
+      - run: PYTHONPATH=src python -m pytest -q tests/test_exchange_*.py tests/test_boehm_*.py tests/test_p3.py
+      - run: PYTHONPATH=src python -m tools.verify.exchange_native
+
   validate:
     name: Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
@@ -66,7 +78,7 @@ jobs:
       - name: Install project and notebook dependencies
         run: |
           wheel=(dist/*.whl)
-          python -m pip install "${wheel[0]}[notebooks]" pytest h5py pandas
+          python -m pip install "${wheel[0]}[notebooks]" pytest h5py pandas openpyxl
           {
             echo "commit: ${GITHUB_SHA}"
             echo "python: $(python --version)"
@@ -76,7 +88,7 @@ jobs:
       - name: Run unit and regression tests
         run: |
           set -o pipefail
-          PYTHONPATH=src python -m pytest -q tests/test_knowledge_graph.py tests/test_ifn_transfer.py tests/test_study_screen.py tests/test_replicate_checks.py tests/test_prediction_bounds.py tests/test_replicate_risk.py tests/test_estimability.py tests/test_relative_forecast.py tests/test_pathway_reference.py
+          PYTHONPATH=src python -m pytest -q tests/test_symbolic.py tests/test_transfer_inference.py tests/test_crn_*.py tests/test_crnt_witness.py tests/test_grn_certificate.py tests/test_hill_sign.py tests/test_signed_graph.py tests/test_gym_compat.py tests/test_crnt_cert_audit.py tests/test_crnt_oracle.py tests/test_check_crnt_probe.py tests/test_roadmap.py tests/test_k562_calibration.py tests/test_k562_external.py tests/test_k562_kinetics.py tests/test_evidence.py tests/test_parameter_transfer.py tests/test_transfer.py tests/test_comparators.py tests/test_response_baselines.py tests/test_identification.py tests/test_task_geometry.py tests/test_response_audit.py tests/test_phase2.py tests/test_panel_support.py tests/test_paper_support.py tests/test_structured_mean.py tests/test_knowledge_graph.py tests/test_ifn_transfer.py tests/test_study_screen.py tests/test_replicate_checks.py tests/test_prediction_bounds.py tests/test_replicate_risk.py tests/test_estimability.py tests/test_relative_forecast.py tests/test_pathway_reference.py tests/test_channel_edit.py tests/test_mechanism_screen.py tests/test_mechanism_risk.py tests/test_p3.py tests/test_p4.py tests/test_p4_score.py
           PYTHONPATH=src python -m unittest discover -s tests -v 2>&1 | tee validation-artifacts/unittest.txt
 
       - name: Compile Python sources

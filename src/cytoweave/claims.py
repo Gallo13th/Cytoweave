@@ -715,7 +715,15 @@ def evidence_from_intensity_binding(binding: DataBinding) -> dict[str, bool]:
     return _ordered_evidence(evidence)
 
 
+def validate_structural_claim(model, record, predicate, truth, root, timeout=60) -> ClaimGateReport:
+    """Replay one structural theorem in a trusted project, outside the boolean vocabulary."""
+    from .crn_evidence import admit
+
+    return admit(model, record, predicate, truth, root, timeout)
+
+
 __all__ = [
+    "validate_structural_claim",
     "CLAIM_REPORT_VERSION",
     "CLAIM_STATUSES",
     "ClaimDecision",

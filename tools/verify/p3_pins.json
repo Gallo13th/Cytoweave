@@ -1,0 +1,20 @@
+{
+  "stage_i_synthetic/main.npz": "810aa8c08a21e64828ccaf6e4122314d77381387a6ce89600c6bfdfc6f3fe0c0",
+  "stage_i_synthetic/manifest.json": "80bffa380cd1d9c4637f50ff7c80154c12f78d9d18857e8a677acb245db95c93",
+  "stage_i_synthetic/n0.npz": "911426ef418b482b634eac36baddb38f63c61361722e2f692a6291b0ccb35096",
+  "stage_i_synthetic/n1.npz": "37fc4558db2522a133ac28f60ab7cbb1f9ffea30bf43146ef619d7d7c4248040",
+  "stage_j_synthetic/README.md": "7d39693c523c4e68bf039b2d5ebe6704ffe1e0d997f0148c2c73b5eca42873f4",
+  "stage_j_synthetic/calibration.json": "6c5f14093ad65d84eb0c051eadfc680c4eb812ddfd9967cab5de6bf8a4886d7f",
+  "stage_j_synthetic/design.json": "37850e04c719522a48a7cd2199352ec61edaf11402c975bfbf576723ef233dbf",
+  "stage_j_synthetic/manifest.json": "cbfa29656c547297dcecf677961baa56361e965a9e0ec696f7a626547a7117ce",
+  "stage_j_synthetic/observations.tsv": "cbc986946daa1c049b5452288339219b9f24589b62a13fb0234815a285dc9db4",
+  "stage_j_synthetic/parameters.json": "7b1e83b2638e5101f2c318c21874de839a2ea3c816fe59bd7bfed619c9a77747",
+  "stage_j_synthetic/preregistration.json": "3556aa63bad81d7b796b0962c08e797375bab2575965c323311b8fb3a44bc04f",
+  "stage_k_network/README.md": "15ad3e7811599f49b865b1cc302d407a667d8202160a26d8ba28fe0258a7307d",
+  "stage_k_network/manifest.json": "eb1a0566e6a4015fa5884a9bbabc9d3de5ce98a34b0da727de50b4ca24acc842",
+  "stage_k_network/network.json": "c5a87b936f8d0943c4c6329b836f0892dde159f9303970ac5aa15f3ba7d434d8",
+  "stage_k_network/observations.tsv": "2ff8c075cb0efc0ccec5d015a9a57164b218b71ee1f0d9e69e41ced56ddcc10a",
+  "stage_k_network/samples.tsv": "26004f9c848cf9ce99d2a7bfefc2c861d6270a233a0729e77e9d8b8f9ff53e43",
+  "stage_k_network/training_view.json": "39b71c238ace1f4d0251105176bb92880e8e925dd21e4a1647074bba0d0a1b92",
+  "stage_k_network/validation_edges.tsv": "61d32031dd77e200470066db2e8e2a093df2dce4e4ea848b7c0db794790c00bf"
+}

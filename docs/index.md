@@ -1,5 +1,43 @@
 # Cytoweave 文档导航
 
+**P4 真实 RNA 标记实验**　[跨研究评分与失败记录](audit/p4-validation.md) · [标记池边界与速率等价](math/43-p4.md)
+
+**P3 受约束机制发现**　[负对照与跨环境验收](audit/p3-validation.md) · [机制等价与逐目标风险界](math/42-p3.md)
+
+**P2 观测与推断**　[版本、实测误差与重放](audit/p2-validation.md) · [观测等价、锚点和参数推断](math/41-p2.md)
+
+**P1 部署验收**　[任务、版本与重放](audit/p1-validation.md) · [结构证明、反馈与交换等价](math/40-p1.md)
+
+**真实通路与后端核验**　[Boehm STAT5 的 48 条观测](audit/boehm-replay.md) · [SBML 与 PEtab 交换](audit/exchange-preflight.md) · [Lean 与 Gym 审计](audit/crnt-preflight.md)
+
+**可控 AIVC 研发**　[阶段与验收规则](design/aivc-roadmap.md) · [任务表](design/aivc-tasks.tsv) · [现有能力](audit/local-capability-inventory.md) · [外部资产](audit/external-asset-disposition.tsv)
+
+**K-562 读数校准**　[观测校准验证](audit/k562-calibration.md) · [三十九、读数校准与可识别性](math/39-k562-calibration.md)
+
+**K-562 外部检验**　[独立终点与洗脱实验](audit/k562-external.md) · [三十八、更换观测算子后的外部检验](math/38-k562-external.md)
+
+**K-562 时间外推**　[第三研究、预测与失败案例](audit/k562-kinetics.md) · [三十七、RNA 更新比例与边界偏差](math/37-k562-kinetics.md)
+
+**人 K-562 多层证据**　[来源、隔离与通路留出](audit/k562-evidence.md) · [三十六、跨研究读出的约束](math/36-k562.md)
+
+**2026-12-18 · 参数迁移**　[三十三、约束与更新](math/33-parameter-transfer.md) · [三十四、共享判据](math/34-sharing.md) · [三十五、未见扰动时序](math/35-perturbation.md) · [三组数据实测](audit/parameter-transfer.md)
+
+**2026-12-18 · 多来源模型**　[论文基线、增量试验与生产条件](audit/transfer-results.md) · [三十二、终点响应迁移](math/32-transfer.md)
+
+**2026-12-18 · 真实留出对照**　[H1 Test、Norman 论文模型与外部供体](audit/comparators.md) · [三十一、训练内标定与身份错配检验](math/31-comparators.md)
+
+**第二阶段 · 2026-12-17**　[真实数据、官方评分与失败案例](audit/phase2-results.md) · [三十、预测优势与误差分解](math/30-validation.md)
+
+**实证阶段**　[论文与公开数据首批复核](audit/paper-support.md) · [二十九、哪些改进能由数据支持](math/29-evidence.md)
+
+**理论阶段验收 · 2026-12-16**　[27 项任务与反例](audit/challenge-coverage.md) · [二十八、从观测界限判断能否超过基线](math/28-decision.md)
+
+**按任务查阅**　[扰动、剂量与反馈](math/22-response.md) · [谱系与命运](math/23-fate.md) · [空间与邻域](math/24-space.md) · [多模态与成像](math/25-modalities.md) · [预处理与表征](math/26-representation.md) · [调控与逆向目标](math/27-control.md)
+
+**统一推导**　[十九、定义任务与可见记录](math/19-task.md) · [二十、由观测求目标界限](math/20-identification.md) · [二十一、同细胞配对实测](math/21-pairing.md)
+
+[十七、JAK‑STAT 结构假设](math/17-jak.md) · [十八、挑战任务可识别性](math/18-challenges.md)
+
 > 当前开发入口为[机制优先规范](design/mechanism-first.md)与[现状审计、优先级和验收计划](audit/mechanism-first.md)。
 
 Cytoweave 是面向 AI 虚拟细胞（AIVC）的可组装、可审计数学约束与反应系统。本页为文档体系总入口；设计文档与代码契约一一对应，凡已写入设计但尚未实现的内容，文档中均显式标为 `NOT_IMPLEMENTED`。

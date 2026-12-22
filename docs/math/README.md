@@ -1,5 +1,39 @@
 # 虚拟细胞数学基础
 
+**P4 真实 RNA 标记实验**　[跨研究评分与失败记录](../audit/p4-validation.md) · [标记池边界与速率等价](../math/43-p4.md)
+
+**P3 受约束机制发现**　[负对照与跨环境验收](../audit/p3-validation.md) · [机制等价与逐目标风险界](../math/42-p3.md)
+
+**P2 观测与推断**　[版本、实测误差与重放](../audit/p2-validation.md) · [观测等价、锚点和参数推断](../math/41-p2.md)
+
+**P1 部署验收**　[任务、版本与重放](../audit/p1-validation.md) · [结构证明、反馈与交换等价](../math/40-p1.md)
+
+**K-562 读数校准**　[观测校准验证](../audit/k562-calibration.md) · [三十九、读数校准与可识别性](39-k562-calibration.md)
+
+**K-562 外部检验**　[独立终点与洗脱实验](../audit/k562-external.md) · [三十八、更换观测算子后的外部检验](38-k562-external.md)
+
+**K-562 时间外推**　[第三研究、预测与失败案例](../audit/k562-kinetics.md) · [三十七、RNA 更新比例与边界偏差](37-k562-kinetics.md)
+
+**人 K-562 多层证据**　[来源、隔离与通路留出](../audit/k562-evidence.md) · [三十六、跨研究读出的约束](36-k562.md)
+
+**2026-12-18 · 参数迁移**　[三十三、约束与更新](33-parameter-transfer.md) · [三十四、共享判据](34-sharing.md) · [三十五、未见扰动时序](35-perturbation.md) · [三组数据实测](../audit/parameter-transfer.md)
+
+**2026-12-18 · 多来源模型**　[论文基线、增量试验与生产条件](../audit/transfer-results.md) · [三十二、终点响应迁移](32-transfer.md)
+
+**2026-12-18 · 真实留出对照**　[H1 Test、Norman 论文模型与外部供体](../audit/comparators.md) · [三十一、训练内标定与身份错配检验](31-comparators.md)
+
+**第二阶段 · 2026-12-17**　[真实数据、官方评分与失败案例](../audit/phase2-results.md) · [三十、预测优势与误差分解](30-validation.md)
+
+**实证阶段**　[论文与公开数据首批复核](../audit/paper-support.md) · [二十九、哪些改进能由数据支持](29-evidence.md)
+
+**理论阶段验收 · 2026-12-16**　[27 项任务与反例](../audit/challenge-coverage.md) · [二十八、从观测界限判断能否超过基线](28-decision.md)
+
+**按任务查阅**　[扰动、剂量与反馈](22-response.md) · [谱系与命运](23-fate.md) · [空间与邻域](24-space.md) · [多模态与成像](25-modalities.md) · [预处理与表征](26-representation.md) · [调控与逆向目标](27-control.md)
+
+**统一推导**　[十九、定义任务与可见记录](19-task.md) · [二十、由观测求目标界限](20-identification.md) · [二十一、同细胞配对实测](21-pairing.md)
+
+[十七、JAK‑STAT 结构假设](17-jak.md) · [十八、挑战任务可识别性](18-challenges.md)
+
 **先问一个量是否由实验决定，再问能否精确估计它。** 本卷从实际采样单位出发。每一节给出能推出的命题、必要假设、反例和可复核的计算。首个贯穿实例为人 HeLa 的 [EGFR 时间序列](../design/egfr-demo.md)。
 
 | 科学问题 | 数学对象 | 本卷结论 |
@@ -52,4 +86,4 @@ $$
 
 [原表与边界审计](../audit/observation-boundaries.md) · [AIVC 研究问题分类](../design/aivc-questions.md) · [精确计算模块](../../src/cytoweave/estimability.py) · [回归测试](../../tests/test_estimability.py)
 
-当前程序可判定小型有理线性设计的目标可估性、二元边缘的联合界限和共同参照误差分解。一般非线性方程、带不等式约束的逆问题和未知采样机制仍需单独证明。下文数学命题不授予真实机制拟合权限。
+当前程序可判定小型有理线性设计的目标可估性，计算[有限观测约束下的可行区间](../../src/cytoweave/identification.py)、联合配对界限和共同参照误差分解。一般非线性方程、带不等式约束的逆问题和未知采样机制仍需单独证明。下文数学命题不授予真实机制拟合权限。
