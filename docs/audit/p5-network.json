@@ -1,0 +1,146 @@
+{
+  "prior": {
+    "version": 0,
+    "parent": null,
+    "scope": "human K562 / GSE207924 pulse strata / GSE268768 ActD / 6 h group contrast",
+    "edges": [
+      {
+        "source": "early_turnover_stratum",
+        "target": "relative_RNA_loss",
+        "claim": "direction",
+        "status": "unresolved"
+      },
+      {
+        "source": "early_turnover_stratum",
+        "target": "relative_RNA_loss",
+        "claim": "null",
+        "status": "unresolved"
+      },
+      {
+        "source": "early_turnover_stratum",
+        "target": "relative_RNA_loss",
+        "claim": "half",
+        "status": "unresolved"
+      },
+      {
+        "source": "early_turnover_stratum",
+        "target": "relative_RNA_loss",
+        "claim": "full",
+        "status": "unresolved"
+      },
+      {
+        "source": "early_turnover_stratum",
+        "target": "relative_RNA_loss",
+        "claim": "absolute_degradation",
+        "status": "unresolved"
+      }
+    ],
+    "evidence": null
+  },
+  "current": {
+    "version": 1,
+    "parent": "ea9b1fbe0fb682b5a9b7cd0d57410b37ef58090fbd505960dc8b6cc9d0106cee",
+    "scope": "human K562 / GSE207924 pulse strata / GSE268768 ActD / 6 h group contrast",
+    "edges": [
+      {
+        "source": "early_turnover_stratum",
+        "target": "relative_RNA_loss",
+        "claim": "direction",
+        "status": "supported"
+      },
+      {
+        "source": "early_turnover_stratum",
+        "target": "relative_RNA_loss",
+        "claim": "null",
+        "status": "contradicted"
+      },
+      {
+        "source": "early_turnover_stratum",
+        "target": "relative_RNA_loss",
+        "claim": "half",
+        "status": "supported"
+      },
+      {
+        "source": "early_turnover_stratum",
+        "target": "relative_RNA_loss",
+        "claim": "full",
+        "status": "contradicted"
+      },
+      {
+        "source": "early_turnover_stratum",
+        "target": "relative_RNA_loss",
+        "claim": "absolute_degradation",
+        "status": "unresolved"
+      }
+    ],
+    "evidence": {
+      "prediction": "a5787075cf47c58b272d9eca4d0b39a1f86de05bbe861f4a94179a151b666ee2",
+      "outcomes": "db375361fa52153bd8e6bcd8f326b90a18e5f4fe48be156f90af70ed7742f258",
+      "result": "747bacedd2865546792ffb2bfba3634175781ca0a94a30eb2441c5b2acd64520",
+      "protocol": "8b57c234e0697dacb42f9d8a0de3a8ad8221878c94700ec352a622892d166e39"
+    },
+    "level": "retrospective_independent_experiment"
+  },
+  "results": {
+    "coverage": [
+      {
+        "fast": 2736,
+        "middle": 5701,
+        "slow": 2713
+      },
+      {
+        "fast": 2749,
+        "middle": 5712,
+        "slow": 2714
+      }
+    ],
+    "values": [
+      -1.991276144910075,
+      -1.9914898950347264
+    ],
+    "average": -1.9913830199724007,
+    "posterior": [
+      3.0487294641867414e-06,
+      0.9961430190085345,
+      0.0038539322620012705
+    ],
+    "direction": "supported",
+    "points": {
+      "null": "contradicted",
+      "half": "supported",
+      "full": "contradicted"
+    }
+  },
+  "files": {
+    "GSM8298662_FPKM_of_K562_ActD_0h_rep1.tsv.gz": "ebae18935818f26c3af542c29b942079a7b5253c7c4cda430cc9cd0389f79ebd",
+    "GSM8298663_FPKM_of_K562_ActD_0h_rep2.tsv.gz": "31e6e3c95814b696a376524d56fb5b9bbc096ce6157e0fb85acc71df91ea961a",
+    "GSM8298666_FPKM_of_K562_ActD_6h_rep1.tsv.gz": "3e3ca48aa4a1c19cb1c3fb00a62a10ea4eda203a2afc1d971c60731d97731958",
+    "GSM8298667_FPKM_of_K562_ActD_6h_rep2.tsv.gz": "509a9adaeedc3b7255dac72134773bb689717d7d6a062a6b4f2cf7437896bcde"
+  },
+  "sensitivity": {
+    "all_10": [
+      -1.9410340622541207,
+      -1.9592163529692
+    ],
+    "all_30": [
+      -1.991276144910075,
+      -1.9914898950347264
+    ],
+    "all_100": [
+      -2.0789097317682517,
+      -2.055626444257297
+    ],
+    "canonical_10": [
+      -2.0568658629814207,
+      -2.057556378548598
+    ],
+    "canonical_30": [
+      -2.1792492338575737,
+      -2.1422640136826896
+    ],
+    "canonical_100": [
+      -2.2817745602296515,
+      -2.265767786591328
+    ]
+  }
+}
