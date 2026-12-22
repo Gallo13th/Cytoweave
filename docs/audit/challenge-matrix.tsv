@@ -1,0 +1,28 @@
+task	status	scope
+arc25	full_test	H1 100 个操作，三项原始分数，缺原榜归一化锚点
+arc26	reference_only	三个留出细胞系未取得真值，禁止替换为 H1
+transfer	related	IFN 跨来源 5 位供体，非 VCBench 同切分
+benchmark	related	单数据集复算，缺跨数据集统一切分
+dose	related	K562 标记浓度外推与 sci-Plex 干预不同
+combination	matched	Norman 同组合、同划分的作者损失
+feedback	related	P3 MAPK 模拟和 P4 交换方向不能替代 EGF 真实轨迹
+fate	unscored	无原任务同切分的预测与真值，不计算差距
+distribution	related	W1 仅边缘，缺完整群体联合分布
+spatial	unscored	无原任务同切分的预测与真值，不计算差距
+grn	related	有符号图证明未提供 BEELINE 测试预测
+inverse	unscored	无原任务同切分的预测与真值，不计算差距
+morphology	unscored	无原任务同切分的预测与真值，不计算差距
+batch_integration	unscored	无原任务同切分的预测与真值，不计算差距
+cell_cell_communication	unscored	无原任务同切分的预测与真值，不计算差距
+cyto_batch_integration	unscored	无原任务同切分的预测与真值，不计算差距
+denoising	unscored	无原任务同切分的预测与真值，不计算差距
+dimensionality_reduction	unscored	无原任务同切分的预测与真值，不计算差距
+foundation_models	unscored	无原任务同切分的预测与真值，不计算差距
+ist_preprocessing	unscored	无原任务同切分的预测与真值，不计算差距
+label_projection	unscored	无原任务同切分的预测与真值，不计算差距
+match_modalities	unscored	无原任务同切分的预测与真值，不计算差距
+perturbation_prediction	related	基因干预不可替代原题小分子留出
+predict_modality	unscored	无原任务同切分的预测与真值，不计算差距
+spatial_decomposition	unscored	无原任务同切分的预测与真值，不计算差距
+spatial_simulators	unscored	无原任务同切分的预测与真值，不计算差距
+spatially_variable_genes	unscored	无原任务同切分的预测与真值，不计算差距

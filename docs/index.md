@@ -1,5 +1,7 @@
 # Cytoweave 文档导航
 
+**挑战更新**　[H1 完整测试与七种外部模型](audit/challenge-refresh.md) · [逐题状态](audit/challenge-matrix.tsv)
+
 **P4 真实 RNA 标记实验**　[跨研究评分与失败记录](audit/p4-validation.md) · [标记池边界与速率等价](math/43-p4.md)
 
 **P3 受约束机制发现**　[负对照与跨环境验收](audit/p3-validation.md) · [机制等价与逐目标风险界](math/42-p3.md)
