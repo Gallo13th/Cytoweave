@@ -1,0 +1,88 @@
+{
+  "options": [
+    {
+      "hours": 0,
+      "mu": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sd": [
+        0.25,
+        0.25,
+        0.25
+      ],
+      "nats": 0.0,
+      "cost": 2,
+      "utility": 0.0
+    },
+    {
+      "hours": 3,
+      "mu": [
+        -0.0,
+        -1.0855290274726697,
+        -2.1710580549453393
+      ],
+      "sd": [
+        0.29154759474226505,
+        0.32928256927098776,
+        0.4227387392974666
+      ],
+      "nats": 0.9067833667654698,
+      "cost": 4,
+      "utility": 0.22669584169136744
+    },
+    {
+      "hours": 6,
+      "mu": [
+        -0.0,
+        -2.1710580549453393,
+        -4.342116109890679
+      ],
+      "sd": [
+        0.39051248379533277,
+        0.4961935526614704,
+        0.7261764019928254
+      ],
+      "nats": 1.019478986163255,
+      "cost": 4,
+      "utility": 0.25486974654081374
+    }
+  ],
+  "random": 0.1605218627440604,
+  "chosen": {
+    "hours": 6,
+    "mu": [
+      -0.0,
+      -2.1710580549453393,
+      -4.342116109890679
+    ],
+    "sd": [
+      0.39051248379533277,
+      0.4961935526614704,
+      0.7261764019928254
+    ],
+    "nats": 1.019478986163255,
+    "cost": 4,
+    "utility": 0.25486974654081374
+  },
+  "delta": 0.723686018315113,
+  "rep_delta": [
+    0.6359964877256779,
+    0.840074949437302
+  ],
+  "timestamp": "2026-12-22T09:36:22.007066+00:00",
+  "urls": [
+    "ftp.ncbi.nlm.nih.gov/geo/samples/GSM8298nnn/GSM8298662/suppl/GSM8298662_FPKM_of_K562_ActD_0h_rep1.tsv.gz",
+    "ftp.ncbi.nlm.nih.gov/geo/samples/GSM8298nnn/GSM8298663/suppl/GSM8298663_FPKM_of_K562_ActD_0h_rep2.tsv.gz",
+    "ftp.ncbi.nlm.nih.gov/geo/samples/GSM8298nnn/GSM8298664/suppl/GSM8298664_FPKM_of_K562_ActD_3h_rep1.tsv.gz",
+    "ftp.ncbi.nlm.nih.gov/geo/samples/GSM8298nnn/GSM8298665/suppl/GSM8298665_FPKM_of_K562_ActD_3h_rep2.tsv.gz",
+    "ftp.ncbi.nlm.nih.gov/geo/samples/GSM8298nnn/GSM8298666/suppl/GSM8298666_FPKM_of_K562_ActD_6h_rep1.tsv.gz",
+    "ftp.ncbi.nlm.nih.gov/geo/samples/GSM8298nnn/GSM8298667/suppl/GSM8298667_FPKM_of_K562_ActD_6h_rep2.tsv.gz"
+  ],
+  "order": [
+    "null",
+    "half",
+    "full"
+  ]
+}
