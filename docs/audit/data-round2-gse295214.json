@@ -13,7 +13,21 @@
   },
   "archive": {
     "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE295nnn/GSE295214/suppl/GSE295214_RAW.tar",
-    "bytes": 8340520960
+    "bytes": 8340520960,
+    "sha256": "a925b04a1aafe8657cb91c232fe1f21cdb0dd9b35409462cd7667bddb5609787",
+    "downloaded": true,
+    "extracted_h5_files": 85
+  },
+  "matrix_totals": {
+    "cells": 1521921,
+    "nnz": 5986817338,
+    "cells_min": 1858,
+    "cells_max": 63014,
+    "gene_expression_features_per_file": 38606,
+    "guide_capture_features_per_file": 6638,
+    "non_targeting_guide_features_per_file": 370,
+    "target_genes_union": 2978,
+    "gene_expression_features_identical_across_files": true
   },
   "sample_checked": {
     "name": "GSM8943725_jan_12_GEX_F8_sg_C5_filtered_feature_bc_matrix.h5",
@@ -28,6 +42,8 @@
     "non_targeting_guide_features": 370,
     "vcc_gene_symbol_overlap": 17701
   },
+  "reported_analysis_cells_approx": 930000,
+  "reported_analysis_cells_source": "arXiv:2611.37759 table; not equal to GEO matrix barcode total",
   "vcc_target_overlap": {
     "vcc2025_training": 62,
     "vcc2025_validation": 26,
