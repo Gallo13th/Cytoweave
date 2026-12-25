@@ -1,6 +1,6 @@
 # AIVC 增补数据调研 · 第二轮
 
-2026-12-25 · [上一轮 VCC 2026 接入](vcc26/README.md) · [D/F 校准审计](benchmarks/df-calibration.md) · [候选表](data-round2-candidates.tsv) · [GSE295214 机读记录](data-round2-gse295214.json) · [数据访问](../vcc-access.md)
+2026-12-25 · [上一轮 VCC 2026 接入](vcc26/README.md) · [D/F 校准审计](benchmarks/df-calibration.md) · [候选表](data-round2-candidates.tsv) · [GSE295214 机读记录](data-round2-gse295214.json) · [H1-screen 测试结果](h1screen-test.md) · [数据访问](../vcc-access.md)
 
 ## 0 结论
 

@@ -14,6 +14,8 @@
 
 **AIVC 增补数据第二轮**　[H1 全基因组 Perturb-seq、供体/背景资源与泄漏清单](audit/data-round2.md)
 
+**H1-screen 参数更新测试**　[冻结 D/F 与接入新数据的同口径评测](audit/h1screen-test.md)
+
 **AIVC 评测基准调研**　[公开模型论文的 benchmark、指标与可执行矩阵](audit/aivc-benchmarks.md) · [Cytoweave 横评 v1](audit/benchmarks/README.md) · [性能报表](audit/benchmarks/report.md)
 
 **两届 VCC**　[评分与能力边界](math/45-challenge-bounds.md) · [H1 与跨平台实测](audit/challenge-bounds.md)

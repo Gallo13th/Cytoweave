@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-25",
+  "dataset": "GSE295214",
+  "filter": "at least 500 detected gene features; exactly one sgRNA feature with >=20 counts",
+  "filtered_cells_total": 928267,
+  "filtered_arms_total": 2979,
+  "clean_targets_excluding_vcc2025_vcc2026": 2790,
+  "clean_targets_with_annotation": 2489,
+  "test_targets": 261,
+  "test_design_patterns": 200,
+  "test_cells_sampled": 65488,
+  "test_target_cells_min": 27,
+  "test_target_cells_median": 243,
+  "test_target_cells_max": 400,
+  "test_genes": 17701,
+  "test_median_depth": 8641.5,
+  "prediction_depth": 8642,
+  "train_new_targets": 2228,
+  "train_new_design_patterns": 1865,
+  "old_train_targets": 150,
+  "fit_cells": 817906,
+  "fit_design_rows": 2008,
+  "fit_design_rank": 1756,
+  "fit_steps": 1024,
+  "fit_tail": 256,
+  "fit_rate": 0.04,
+  "fit_seed": 20261226,
+  "fit_seconds": 297.17676485097036,
+  "ridge_extension_lambda": 10.0,
+  "train_controls": [
+    "non-targeting__vcc",
+    "non-targeting__screen"
+  ],
+  "batch_feature": "__BATCH_SCREEN__",
+  "split_seed": 20261226,
+  "notes": [
+    "Test targets are disjoint from VCC 2025 Training/Validation/Test and VCC 2026 targets by target symbol.",
+    "Test design patterns are held out; no test target pattern occurs in the new training targets.",
+    "The 379 VCC symbols not found in the screen feature names are zero for screen-derived rows during the 18,080-gene-axis D/F fit.",
+    "The 2,008 unique design rows have rank 1,756; this is why a ridge-10 extrapolation is used for augmented predictions.",
+    "The original frozen baseline is evaluated twice under different extension rules; the augmented comparison uses the same ridge-10 extension as its main control."
+  ]
+}
