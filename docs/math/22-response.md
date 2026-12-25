@@ -1,5 +1,7 @@
 # 二十二、在什么条件下能预测缺失的响应？
 
+[两届评分器的精确定义与边界推导](45-challenge-bounds.md)
+
 [任务定义](19-task.md) · [阶段验收](../audit/challenge-coverage.md) · [计算](../../src/cytoweave/task_geometry.py)
 
 ## 22.1 先定义要补的格子

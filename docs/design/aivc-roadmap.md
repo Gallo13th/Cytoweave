@@ -1,5 +1,7 @@
 # 从真实观测到可证伪机制的开发计划
 
+**当前开发依据**　[AIVC 数学规范 v1](../math/aivc-spec.md) · [数学阶段 M 验收](../math/aivc-stage-m.md) · [模型输入输出手册](../aivc-model.md) · [D/F 数据、训练与校准结果](../audit/df/README.md)
+
 **P5 独立实验验证**　[转录抑制与证据更新](../audit/p5-validation.md) · [设计信息增益与周转差异](../math/44-p5.md)
 
 **P4 真实 RNA 标记实验**　[跨研究评分与失败记录](../audit/p4-validation.md) · [标记池边界与速率等价](../math/43-p4.md)

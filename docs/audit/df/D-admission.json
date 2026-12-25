@@ -1,0 +1,15 @@
+{
+  "rank": 143,
+  "features": 4446,
+  "fit_cells": 140858,
+  "missing": [
+    "LAD1",
+    "SMAGP",
+    "TAZ"
+  ],
+  "max_weight_l1": 14.848667298758212,
+  "map_sha256": "c7b74993d5744e48033b1acd4b5885f63851e1421c8d4bc8e5483c085acbfc2c",
+  "audit_sha256": "6afc4de6b272c544672c0ac83b8feb36be3dba3aebc128e1ae6148645ad0cf31",
+  "support_sha256": "91a989685f5a73d7d3da0319087c6212971ff43beb914d825344e9cc4632ea84",
+  "external_sha256": "38dbb271104e423baec41daabcae5ba181c6863c29beb0be55a7f171540e188f"
+}

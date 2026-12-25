@@ -1,0 +1,124 @@
+{
+  "protocol": "cytoweave-vcc2026-controls-audit-1",
+  "pins_sha256": "ab6d54b8c0f0ee698a4fbec66315a077914a9508987b1739a51cbfb48fb421ac",
+  "manifest": {
+    "season": "2026",
+    "partition": "val",
+    "panel_id": "vcc2026-val-1",
+    "contexts": [
+      "A",
+      "B",
+      "C"
+    ],
+    "pert_col": "target_gene",
+    "context_col": "context",
+    "control_label": "non-targeting",
+    "n_genes": 18533,
+    "n_constructs": 300,
+    "per_context": {
+      "A": {
+        "n_perturbations": 300,
+        "control_cells": 18400,
+        "ground_truth_cells": 138400,
+        "n_ntc_ids": 46
+      },
+      "B": {
+        "n_perturbations": 300,
+        "control_cells": 18400,
+        "ground_truth_cells": 138400,
+        "n_ntc_ids": 46
+      },
+      "C": {
+        "n_perturbations": 300,
+        "control_cells": 18400,
+        "ground_truth_cells": 138400,
+        "n_ntc_ids": 46
+      }
+    },
+    "cells_per_pert": 400
+  },
+  "files": {
+    "context_A.h5ad": {
+      "bytes": 224973316,
+      "sha256": "f22e71968487d3da9402769dcd0c73a47851fad4cd7dd25510283c923031fe3e"
+    },
+    "context_B.h5ad": {
+      "bytes": 210966111,
+      "sha256": "41557555b3febf6db19fd930b4dd7db88941840077bf985d14dfff959c782380"
+    },
+    "context_C.h5ad": {
+      "bytes": 226056691,
+      "sha256": "e090e7c7cfdd0006f689214ba38ba0cd2669578e89c9bc325b65f0bd940c02e0"
+    },
+    "gene_names.csv": {
+      "bytes": 119295,
+      "sha256": "25bfa66715e186bebabce7ac788bbcea47e2bf59ca70be1f8f3a06f2f0e47201"
+    },
+    "pert_counts.csv": {
+      "bytes": 1906,
+      "sha256": "f57edd7b912ebd718efc7ee9d0f334772513e7cc418d133ce525470e373b3276"
+    },
+    "manifest.json": {
+      "bytes": 715,
+      "sha256": "2c2b5d425df817ca35e9edf08282d12494ce42913ba824375bf0f98a1cc676f5"
+    }
+  },
+  "gene_axis": {
+    "n": 18533,
+    "unique": 18533,
+    "first": "TSPAN6",
+    "last": "PRH1"
+  },
+  "perturbations": {
+    "n": 300,
+    "unique": 300,
+    "all_in_gene_axis": true
+  },
+  "contexts": {
+    "A": {
+      "cells": 18400,
+      "genes": 18533,
+      "nnz": 109910478,
+      "median_depth": 20109.0,
+      "min_depth": 3275,
+      "max_depth": 52420,
+      "mean_depth": 21133.53581521739,
+      "max_count": 977,
+      "n_ntc_ids": 46,
+      "cells_per_ntc_id": [
+        400,
+        400
+      ]
+    },
+    "B": {
+      "cells": 18400,
+      "genes": 18533,
+      "nnz": 101546777,
+      "median_depth": 19946.0,
+      "min_depth": 710,
+      "max_depth": 42666,
+      "mean_depth": 19989.939891304348,
+      "max_count": 1753,
+      "n_ntc_ids": 46,
+      "cells_per_ntc_id": [
+        400,
+        400
+      ]
+    },
+    "C": {
+      "cells": 18400,
+      "genes": 18533,
+      "nnz": 108213983,
+      "median_depth": 20034.0,
+      "min_depth": 3447,
+      "max_depth": 50965,
+      "mean_depth": 21156.536304347825,
+      "max_count": 2462,
+      "n_ntc_ids": 46,
+      "cells_per_ntc_id": [
+        400,
+        400
+      ]
+    }
+  }
+}

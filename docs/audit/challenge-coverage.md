@@ -16,8 +16,8 @@
 
 | ID | 来源 | 目标及单位 | 可见样本与观测操作 | 初边条件与限制 | 留出 | 评分与比较 | 推导和最小反例 |
 |---|---|---|---|---|---|---|---|
-| arc25 | [Arc 2025](https://arcinstitute.org/news/virtual-cell-challenge-2025-wrap-up) | H1 操作组表达谱、差异集与名次 | 同背景其他操作与对照计数，分组聚合 | 端点，新操作无训练边 | 操作身份 | MAE、L1 判别、差异命中，对照及训练均值和中位数 | [22](../math/22-response.md) test_discrimination test_holdout |
-| arc26 | [Arc 2026 规则 3](https://github.com/ArcInstitute/cell-eval2/blob/main/docs/vcc2026_metrics/vcc2026-metrics-brief.md) | 每操作预测细胞组计数与背景面板六分量 | 源响应、目标对照，组和与逐细胞 CPM 分流 | 端点，逐指标去靶，评价锚点隔离 | 整背景，另分操作是否已见 | PDS、MSE、NMAE、FIDELITY、REACH、JACCARD，对照和源平均效应 | [22](../math/22-response.md) test_mask test_holdout |
+| arc25 | [Arc 2025](https://arcinstitute.org/news/virtual-cell-challenge-2025-wrap-up) | H1 操作组表达谱、差异集与名次 | 同背景其他操作与对照计数，分组聚合 | 端点，新操作无训练边 | 操作身份 | [cell-eval 0.8.2、pdex 0.3.0](../math/aivc-spec.md) 的 MAE、PDS、DES，对照及训练均值和中位数 | [22](../math/22-response.md) test_discrimination test_holdout |
+| arc26 | [Arc 2026 规则 3](https://github.com/ArcInstitute/cell-eval2/blob/main/docs/vcc2026_metrics/vcc2026-metrics-brief.md) | 每操作预测细胞组计数与背景面板六分量 | 源响应、获准的目标对照，组和与逐细胞 CPM 分流 | 端点，逐指标去靶，评价锚点隔离 | 整背景，另分操作是否已见 | [cell-eval2 0.15.0](../math/aivc-spec.md) 的 PDS、MSE、NMAE、FIDELITY、REACH、JACCARD，对照和源平均效应 | [22](../math/22-response.md) test_mask test_holdout |
 | transfer | [VCBench 预印本](https://arxiv.org/abs/2604.27646) | 跨来源组均值差，统一变换单位 | 来源、操作、供体、许可对照及源臂差 | 端点，需支持与尺度相容 | 来源、背景、操作及交集 | 配对 MSE 增益，零效应与源收缩估计 | [13](../math/13-transfer.md) [22](../math/22-response.md) test_holdout test_regret |
 | benchmark | [Fu 等跨数据集评测](https://pubmed.ncbi.nlm.nih.gov/41381899/) | 每数据集风险差和等权总差 | 冻结预测与各自实测组，评价端配对 | 端点，缺失面板不得按零填充 | 整数据集及来源 | 分层平方误差、方向与排名，训练均值和加性 | [28](../math/28-decision.md) test_regret test_discrimination |
 | dose | [sci-Plex](https://pmc.ncbi.nlm.nih.gov/articles/PMC7289078/) | 指定名义剂量、时间的变换均值 | 已见剂量组计数与标签，实际暴露未知 | 端点，斜率界为假设 | 剂量区间或化合物 | MAE、界宽与覆盖，最近剂量及线性插值 | [22](../math/22-response.md) test_dose |

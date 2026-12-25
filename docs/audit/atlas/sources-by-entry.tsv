@@ -1,0 +1,933 @@
+panel	rank	team	model	description	mentions	organizer	entry
+25_final	1	BM_xTVC	xTVCM_v01	True		scFoundation_variant;protein_embeddings;public_perturbation_subset	5nlHn4bxAwMJzROi4pUq
+25_final	2	XLearning Lab	X	False		ESM2;control;UMI	AMPeMjIYuGjYPTyVe9xs
+25_final	3	Outlier	TransPert	False		reference_pseudobulk;Wilcoxon	0I2MTbteL84tpppqlMHY
+25_final	4	CaiLab	PertsPredictor	False			A8E2sAIoUhbFkcnZmlJT
+25_final	5	V	VCC	False			sKHRCQTxfGFF4xThoS6u
+25_final	6	SIMON	Naive	False			DhfuAgQZDPC4sCJhbD4t
+25_final	7	BioCai	InferPerts	False			5suCNt43BcUSlpuJ5uRc
+25_final	8	vcdd	ensemble_2000_v4	False			LAo1OJhBNmPb9rV4Ohll
+25_final	9	Cellamander	Axolotl	False			MsmP3R5zWrzqqqEjIQ7l
+25_final	10	rooooy	5f	False			roIMFauDzR4Pd7EaNavD
+25_final	11	XCompas	XCELL	False			gIorxPgqqXa6tSACjaXs
+25_final	12	Very Bad	Kwisatz Haderach	True			yIWqBKfE7qK1eqh00VSQ
+25_final	13	xBio	PertVC	False			B9DGFwzzJxhG8YYIQQFE
+25_final	14	Saezitos	submission_03	False			TWm0oSkJ6YaVUBNO1bBS
+25_final	15	Mean Predictors	final-v1	False			rjSB5AeDzUIfFtef70MO
+25_final	16	WIND	final dance	False			AQv7rxL0CWXuXTiWFEgq
+25_final	17	Shippers	Final	False			4HoalNcPJfrf8hDh2hB0
+25_final	18	dpdg3157	i2hec	False			7mXPWlbh9SSb6jtA0sVm
+25_final	19	NetPhar	DAMShine	False			256emjPxUf5sAKJISGBs
+25_final	20	TF_Boys	Game Over	False			ToIvUPeDO1aPtm6CmqqF
+25_final	21	rdbs	cellcontender-2	False			NAgBMARAhT6QCpNV4Ffg
+25_final	22	Cellock Holmes	sub	False			ww05MU1KCHZsGd2DwWJt
+25_final	23	Anyone	final-v1	False			euEi4Pt15CP9Sl60Js4r
+25_final	24	cleopatra	go with the flow	False			bwiEvqr2091WxEs2eWqx
+25_final	25	Momo_ycnxg	KimJU	False			3YYSNQEeb6RomBlfTYEX
+25_final	26	xinheng	End	False			fHprB9kozKWXlR2JxZdk
+25_final	27	VCC	test	False			c7XUtu3hKZDAh7v3VZiM
+25_final	28	vegansnail	vegansnail	False			gab3s1ZEAawWlnYj6JMS
+25_final	29	Ekin Deniz Aksu	Terminus	False			ymofQQQcM1vy0mAUGMFY
+25_final	30	MTFer	PolPot	False			e5sDJ0UHjmxUdOkTsk2S
+25_final	31	Margery Lyo	's husband	False			IB74BrKbFfUwZOiMAZ4f
+25_final	32	BRAID	vcc	False			9lzjvNeTVqtgy7Mu1G5V
+25_final	33	Turtle	cc	False			5onofvpIu8Zn7QTUjOEo
+25_final	34	Gavin	one last kiss	False			sLhcrEf7kh3avm0mUzZO
+25_final	35	Zhiyuan Weng	GLM	False			rUcMEiPM5m3bwSoWOMvn
+25_final	36	LIUtest	liuliuliuggg	False			0rG2EWisCDGAx7llaJQg
+25_final	37	StatCell	StatCell	False			XiyCje1twS0OU6qS8Xzh
+25_final	38	Nathan LaPierre	rt_pwm_kd50_test	False			qwkRksCpvWldQby3uM5g
+25_final	39	Dr Cooper	Tars	False			mRxw5zi2FKgELuIwFjT2
+25_final	40	GreyDog	hachimi	False			QHZ5k6Jfr2xC5Mls7e8g
+25_final	41	Zebulon Chow	Peter_Martin_Ray	False			7MTBRzp2J7Zl0OPGxyUM
+25_final	42	ttt	GLM	False			U5QHHHxhuT5Fk62v6TQy
+25_final	43	INTERSTELLAR	zwdmd_final	False			0SufCp8HqSEKfINxA6gN
+25_final	44	BHJP5RLL21	scPEC	False			IL934gtrsY4qNLZ6GfBQ
+25_final	45	chocoloate	trail85	False			smP1HPjP7LMZZilgbAly
+25_final	46	4vcc	vcc_final	False			q8fSTCkVCo8d2zoUp3yj
+25_final	47	CellSpace	cc	False			j0R4W1iVcxtfyusaSQBB
+25_final	48	unPerturbed	NormLog02	False			yxCftwyMp6EV2KIOpK5U
+25_final	49	Shien	kilington	False			bLOC0RsbnY6lZ9QnhFxZ
+25_final	50	fighter123	01_pred	False			ar1n6Zk8NSGbTpZNdeLi
+25_final	51	Bin	linear model	False			obkq8yf5Ef7R3BPtKF00
+25_final	52	tststs	0001_pred	False			p6fVTu3y8pdxYhwyoiqU
+25_final	53	Leo	final	False			k0uIG3gPylKMSuGEUs81
+25_final	54	Alex123	2	False			y2E8zr3qktSr90GaAUOR
+25_final	55	MI	01_cal	False			JmSRW6ZasELvt1sJzbSC
+25_final	56	pauline	van	False			GmQX0iokMJgbfGlZA44S
+25_final	57	SnowLeopard	Final	False			UgjcHMBMBoyjvny8XyDC
+25_final	58	cfybasil	baseline	False			n96CUBb6vaHD7tyd1neY
+25_final	59	x Lu	3	False			4gi37LE2xtDuyNQqV3rT
+25_final	60	Hubert	final submission	False			kpg6YTAcvTXa71kXJmm3
+25_final	61	LLL	X	False			MpOuVsbRKDKmTJut65pZ
+25_final	62	puppy	0001_cal	False			nssDv8UAwpCg6hYDgMXg
+25_final	63	AIV	FT	False			ykeGLj7gCAtXEV4UF9xA
+25_final	64	stef	final_bulk_model	True			atPHTWHzNTpFNPOHZyaz
+25_final	65	Myllia+BBD	MILAN	False			tdNZcPgoh6wdZvThcVaT
+25_final	66	dream	dream	False			pJyYmRb7DqdqZr7IaYiF
+25_final	67	Nobal	nkd-baseline-model	False			Yg8shubH2zVjbAgPpIdD
+25_final	68	TBD8	vcc	False			e8vX9dWKjNhCDIPfWL6H
+25_final	69	Team_EL	test-pred-314159	True			n0UVQEdjdijcVU9aIoVc
+25_final	70	Rajdeep Mondal	vcc-rm	False			cVyQcw2rT24quyyrcsrs
+25_final	71	Kanupriya Tiwari	vcc_3	False			HiuVBIsVrF050kLtgvyZ
+25_final	72	pcode	lmcp	False			QJ2oQUzVMkqSmgA76mBg
+25_final	73	Rajdeep	rc-gm-pm	False			YvVr5MNkRePN42hO1cfR
+25_final	74	DeSCOPE	final test	False			u4UL9DamhK9nnjE9n4d7
+25_final	75	Zihao	ensmble_308ep_24pds_float64_gears	False			iD6dBtLvalzEjk62EJRb
+25_final	76	livzzl	FT	False			inidtt6h56Y8pZ9YvFmJ
+25_final	77	duck	duckling_1	False			Wo2ojKkPhhqWnQyMcVHK
+25_final	78	Young	Simple	False			ocrIoSmhuadjzqopVVIe
+25_final	79	ratm	ensemble	False			MxkqDxqUjIoZJnqIhSZE
+25_final	80	Good	little GenoVerse 	False			j1GZ8FX9m5gjXWfYawBD
+25_final	81	xiaosuyu	des_hackin	False			fGuthQxWt1J4FLzPXdeq
+25_final	82	wakey wakey	Final submission 1	False			HQbEZEXpVUDKNTGPtVhL
+25_final	83	mdsim	207482477	False			zPZwgFQHNNhtlIluHiXn
+25_final	84	lexical-g	vcc-test-001	True			Oaouv80PCWkY2wXBPDfh
+25_final	85	Yuetong Wang	308ep_float64_gears_14	False			ZkXEmPpBXtky7kHYp6Jw
+25_final	86	Marquis	marquis	False			h2mcaCfXyejlrBCoXZRa
+25_final	87	Harlan Stevens	20_mean_test	False			S5bzhGEvpnReYlQGlJuN
+25_final	88	Tom Berry	simple-neighbors	False			0k2uesGIDw8XhEKcrUQL
+25_final	89	BB	xyz	False			0bSWZHlSoausfzQLPn8a
+25_final	90	Ingenix	F-001	False			RLuPym4JZlaAqaRo6M57
+25_final	91	Zhaojun	308ep_pds_float64_14_nogear	False			JvasjCjIjplOa3L65dGL
+25_final	92	bbbbaseline	308ep_80duan_14	False			q9QtX9YGOu6BXiONXJt4
+25_final	93	KT	vcc_4	False			l6AZbxe9BtGY2p8jmasi
+25_final	94	nanan	ns94	False			7CHBpXgCTwDkB1wJ86iN
+25_final	95	KS	Gemax#1 submission	True			Rjhha7sem3CcNQx5OgKp
+25_final	96	Xiaomei	baseline	False			s1VAH0Heuxw6JCDxdKoK
+25_final	97	na	 sh1	False			NGjy5jmNRHsq9cOi23db
+25_final	98	Haohang	gears	False			DvAJbuJf1tmFXQNW6UcG
+25_final	99	poseidonchogowang	chowo	False			OPR4CnPrtcQ3VdCjrP5t
+25_final	100	ATeam	Submit	False			joFbgJySBJeCoRrwOA5k
+25_generalist	1	cleopatra	Generalist Submission	False		public;VCC25_training;internal_screens	ipkeD1CZVIVEtaZIBvIQ
+25_generalist	2	xBio	Generalist Submission	False			9AhWvdhDAW3wLAB8Maqr
+25_generalist	3	Mean Predictors	Generalist Submission	False			PerwiMQkz5MfcVBtLeWq
+25_generalist	4	Shippers	Generalist Submission	False			LUE5OjG3s24OSLi5Rq4e
+25_generalist	5	Cellock Holmes	Generalist Submission	False			Hp20t60WibHNc40xlRAz
+25_generalist	6	rdbs	Generalist Submission	False			D7ReLoKRykHViC5tldaG
+25_generalist	7	LIUtest	Generalist Submission	False			oF1WSzwq6Bu7a2kRee73
+25_generalist	8	Outlier	Generalist Submission	False			1v8PdyOg2qTI1EWZR874
+25_generalist	9	WIND	Generalist Submission	False			5uXsVjO4ED1M1wIPAzDn
+25_generalist	10	Nathan LaPierre	Generalist Submission	False			MPc6U51oR4vWcRdoevhW
+25_generalist	11	vegansnail	Generalist Submission	False			jQRvcH7zfeCc2unpkexg
+25_generalist	12	xinheng	Generalist Submission	False			kYXn4XOdnXanz4b9ZHjQ
+25_generalist	13	NetPhar	Generalist Submission	False			YAR9a0wnq1LBWfap4LSl
+25_generalist	14	VCC	Generalist Submission	False			ILxOLyFpG9gwZCbTJJcy
+25_generalist	15	Anyone	Generalist Submission	False			pNLOj1DSgnB4q1fZvYCj
+25_generalist	16	TF_Boys	Generalist Submission	False			zC2Hq8Psq6IJy0jPhGvZ
+25_generalist	17	XCompas	Generalist Submission	False			DCsxMQkoPceI3sWyexMd
+25_generalist	18	Turtle	Generalist Submission	False			tIPPuhTskaor92Iu36w4
+25_generalist	19	BM_xTVC	Generalist Submission	False			hJiwEC59KWcHgDUx9e3y
+25_generalist	20	dpdg3157	Generalist Submission	False			uPWh7Xd6GLwxb1x9bP9J
+25_generalist	21	Gavin	Generalist Submission	False			xHFLkQwJN9RrUq4uFVDK
+25_generalist	22	XLearning Lab	Generalist Submission	False			1VRxRH55jmmRuErCE2bl
+25_generalist	23	SIMON	Generalist Submission	False			RwI62X1yJCkO6hBOrB2s
+25_generalist	24	4vcc	Generalist Submission	False			f11MBOyt0EXvBINxaqY9
+25_generalist	25	BioCai	Generalist Submission	False			59rhYQIV6yEQHf3yZcSd
+26_test	1	Illumina AI	CellularAI	False		Illumina;Nourreddine;Feng;Zhu	CrOQRAAqeBKsls7urv2P
+26_test	2	FlowState	flowstate	False		Replogle;Adamson;Nadig;Orion;HipSci;VIPerturb;IGVF;VCC25;ENCODE;LINCS;PerturbAtlas;KnockTF;ARCHS4	MgE1QyIatdfbmuVlUcZN
+26_test	3	X-team	X-101	False		X-Atlas_Pisces;internal;external_screens;reference_CRISPRi	edrZilgl3tvF29A5A4QA
+26_test	4	Obradovic Lab	bd03e0bea1cdf4c7	False			ziCCUhYVctKuB7XIV1LA
+26_test	5	C-team	The_Way57	False			bX8NwZUfesIz0ruPSWuN
+26_test	6	Aginglab.com	VirtualOmics	False			vCoTlwXV2Ne3q3fLMjIs
+26_test	7	TAO	final-v2	False			pUvfefgPbYxdVQQ0Rsd1
+26_test	8	Hyde Park, Chicago	F105.4	False			sCfcZrCeEP5u16NIARYd
+26_test	9	Testh	test	False			nEgaSXy0kFIcDAys3NLo
+26_test	10	null_hypothesis	null_hypothesis-20261028	False			CN4Hy1X1aY2GwjGycmjs
+26_test	11	roxs	halcyonF6	False			UHvyKh8ir2Vg0fdvxmiA
+26_test	12	WCK	genoguessr	False			m3aFlYjFnJnzk0GrLhgA
+26_test	13	kriagr	STEER	False			ZjgQnkzgjYIQZuLIyD6o
+26_test	14	William	transfer-protocol-f1a	True			DzgMitYXYukNTpfQtuJV
+26_test	15	Lin Jiaen	P33	True			G7vkha0IekHilF8rai63
+26_test	16	42	Ramanujan	False			Rbu2NhOjqTCK3oVIJvuK
+26_test	17	Simula	simula-v20	True			ygp0LAby9rDHJyw4kAeh
+26_test	18	TR[AI]L	Frankenstein	False			YSHTt1QZp83rdT4T4t16
+26_test	19	Cloudberry	model-10220455	False			7YUDhgSVjKeNWfxNkoqj
+26_test	20	小刀牛试	v67	False			IFjQvo44HJG1Ym741qck
+26_test	21	Hongjian Zhou	pm-r17b	False			pwcyx2dfuS1yuxbGxswn
+26_test	22	Theo Botella	scv137	False			pw3y59jD4oquA4v3HTZ1
+26_test	23	Skadi's Seaborn Farm	20261102-def-cand-g12-compelled-to-adapt	False			RfCxXrRgKJGSrh4999NJ
+26_test	24	haojie Wang	xdef06	False			UsFPXpODsQJzaUFb7MO6
+26_test	25	f15	f15-r1101	False			4f5UNYwyKQZpyTEnzwqc
+26_test	26	em2.bio	FUNCTIONFIRST	True			jcDDawOuqs301Olb4Cw4
+26_test	27	need internship	v72	False			oHbdHHIVAEm4NJkTTJbY
+26_test	28	KevHelNyl	kh-30	False			JmHWfcLc3jYgiYfufanU
+26_test	29	Trans_or_Cis	Model7-h8p	False			hBNFDM8Dvw2R7CmnTHgQ
+26_test	30	Haoran Xu	Ripple	False			fPEf9ymUTBnSL0u5d6g1
+26_test	31	xD	final_v6	True			iVBhxyUPIBSs9361CvW6
+26_test	32	HaveFun	CellShift	False			0OLpjnzD3IbNsx1RSza8
+26_test	33	huanglinn	submit	False			RgzS3QaADNt84p4j1AQh
+26_test	34	Bill M	f24a	False			EwXQGc8TYMUitqOUwQB5
+26_test	35	兰花草	junwei hou-v5.2.2	True			IDXH10AhiYzr21FboMhX
+26_test	36	Alexander Azarov	tinkering	False			43mRbGC4Cbv2dt2gxUGa
+26_test	37	Swamy Vijayan	Zafrens V137-01	False			GmIAMd1JFaY0jpAH7jrm
+26_test	38	Braxton Mensah	FIN22LIVE	True			0E3bTOzp7uTjfG6DbHQ5
+26_test	39	Myllia+BBD	Milan_blend	False			feqoGwF8D8Su1VoFRGjF
+26_test	40	Avantika Utam	atlas-final-v5	True			O2dQLCmtxCQ1hzFrsT7Z
+26_test	41	Li Meng	Spirited	False			Mjt8IFgK89cEpxx7Nf9c
+26_test	42	Xinyu He	tern_0412	False			2Smz2YpWQd9Sa6pUT2iD
+26_test	43	Qihao Duan	JanusPerturb	False			MJGVV8vZqYT8MCOr5sq2
+26_test	44	Sidechain	Sidechain CYS-6	True			v84gm66XaepUC2zr0n5r
+26_test	45	Ruizhi Yang	c93_gran_aml_opta_xatlas_scz_h050_ef_only	False			NjmpMoPUtgcDdl45wl5Q
+26_test	46	PinaWJ	TaGa	False			CuSwS6S1V4ESAfRVwI2r
+26_test	47	Nabi	nabi_L247_M15_DEF	False			cxwKueeJ3JyX4YDmOjGe
+26_test	48	Celsius	run-3883e8	False			E78dO0mRV31NxNDahP9S
+26_test	49	Saarufer	flens10221804	False			I95UZIcpdWtsRJzT84Gt
+26_test	50	San	060.1	False			rJQXgrshE2zho6zVFsmn
+26_test	51	ASCENDER	model	False			wFoifaxPuWySj9SOvIZI
+26_test	52	Manuel Fernández Burda	r3f617b	False			0W4sHeteCaevluVLptiA
+26_test	53	ZJU_FangGroup	FangGroupAI	False			m7gyAydVmTuchYlhX4aX
+26_test	54	ZC	vcc26-e3cbcd30	True			rBPzt1kopSS5GJ5P4lda
+26_test	55	Jan Höfer	flow	False			40WwzQovg1Ogqu99mC1h
+26_test	56	Veracell.ai	Hippocrates v2	True			gkhHPwfLacl4HBSlFYaK
+26_test	57	Wonmin Kim	b24-0c2a01	False			oYO6WAS8x4FgQt9ypgmq
+26_test	58	Yangyi Liu	s-3b1f6338	False			AP84UtbqJeMeE2mbh5tH
+26_test	59	Ahmet Dedeler	LACK OF COURAGE IN THE MODERN SOFT WORLD IS A VERY BIG OPPORTUNITY.	False			S5RxOrm4ZbqtnPRIX8NX
+26_test	60	CellDelta-XC	F1	False			rUyzy1m3heJ3NElR0PzY
+26_test	61	Lei Zheng3	kestrel-4b	False			wxls6Q4GqMESErSnCiEG
+26_test	62	CSBL2	v118	False			ApsDNQRHnyzsEEy4wknz
+26_test	63	Register	vcc sample pipeline test	False			dzkRF1bwFwiiI4vyK1qE
+26_test	64	Deepcells	Brindle_22	False			xedr9yWycB4VTt9dSLKw
+26_test	65	Sabik (Eta Ophiuchi)	MHVCC_26_1101_95	False			i04kPMOO4aK64Tita74o
+26_test	66	Jonny	pt5qw0_pub	False			B0P9i6YkPPpagIjWRItd
+26_test	67	Raphael C	015_final_013	False			vCjJzElAef23HBOVif3g
+26_test	68	mimikyu	mimikyu v19	False			680K9F7dDBDUY5EjnXH5
+26_test	69	Gusev Lab	nl-pm-v0.13_max_final	False			kZr06Bf4Bt8hktZKnRU3
+26_test	70	Eternal Existence	stCell	False			YtrHmXJNsvQx1giUb8VA
+26_test	71	Daniel Murray	F1-EchoHorizonSolve	False			E9l4E7WGaRzpApoMWbPs
+26_test	72	Reilly Lab	vcc-cf13c748	False			8VqpVaMy5dHTv16hcUXe
+26_test	73	CSBL	s_ver_13	False			eZKg6nws5fQpEOc9BN7P
+26_test	74	XRW	run-1103-a	False			4RY0lNbFdrUJY9tfWj49
+26_test	75	The Interventionists	gp-mlp-v2-final	False			yVoDWvPPh0DGY7WL1x9f
+26_test	76	CCCC	C-Cell-v2	False			Uk7WxY6XtpYXFBBhl7uL
+26_test	77	yunie	final_pred	False			Rq4mZoJeu4UtprSkt4kZ
+26_test	78	Yuxiang Li	final_stack_names	True			wJ9cqaLMk4GS55OMKcUV
+26_test	79	enough1	enough1-9cc1c9ef	False			T4bv7MFFaLJYbcXwBcof
+26_test	80	Res	sub-1.29	False			R5tETEAUOeB5nqEV3Jbz
+26_test	81	Michael Timbs	2026-11-01-final-tiered-lfc	False			bV2XpnT2cWMdQpxYaYwj
+26_test	82	Rafael	H042 final-test engine-S CD4-all DEF	True	CD4_context		z2CFRZCu9OEeZPvNcnzL
+26_test	83	Shi Chuanqi	yxg_final_v2_final	False			3MRBwid9LlfFr0oFUsz5
+26_test	84	liang zuan	f2: v10a recipe (zsum calls, str_pow 1, no shared channel), D K562 weight 2	False			nuCS9aiTwpKSA3KpOx72
+26_test	85	Dongmei Cui	dc-107	False			bvFr9LUjvl1qeBkU5ciV
+26_test	86	Team SEPO	pairxfer_t20_test	False			ZVsJS4ttaTbFX18lLCYz
+26_test	87	Nailong Queen	model V77-data v7	False			ak1S90aZDVUH8MsJriYC
+26_test	88	Yixiang Mao	BJVB-3ZLC	False			0VoafEvutVpypxzOfEQr
+26_test	89	Zhengyuan Xue	final_v1 = v11 recipe: transfer+XGB 1:1, PC shrink k3 f0.25, ratio 0.95, decoupled emission	False			lVfPdLb1AFAkWikYKSam
+26_test	90	PumpkinChicken	v103	False			KvNZwT6M4pB0vUdEclAO
+26_test	91	石 岳峰	PRISM: Perturbation Response Inference for Single-cell Modeling (v2.01)	False			4fy7cZ1nw9Na8xgvisnG
+26_test	92	Garrrbage	geekoh	False			yDRrOMI7yO6av8ykXCG2
+26_test	93	Regulatory Accelerators	SETIA v1	False			GWBkHpxdpMXE10e4EZZR
+26_test	94	NTU_JHLab	gm_final_v5	True	H1_context;KOLF		9uhqF2Pvw5jKXcjLlpkB
+26_test	95	Purkinje	final_v3_full_dld_dmix	True			Yqw5NvKQAcjgFjuD6FGX
+26_test	96	qxd	zs-final-fit2	True			cMBd14UX7INIZcfTPyvd
+26_test	97	Dmytro Krasnienkov	pp5s050	True			zdpvkKMWXmMwIjsHdCN0
+26_test	98	Ming-Chang Chiu	final-exp061-insurance	True			HgSxieSCPAhBkZ2L1gEN
+26_test	99	TreeNew	TreeNew-F2 transfer plus LightGBM correction	True			C89U14YcJzFYATqip5mw
+26_test	100	CarlosVM	cvm-v27	False			ns5bruiZvyWiTX5tulLH
+26_test	101	The RL team	rl-20261025-final	False			okMomCRRsdBfEEqUne56
+26_test	102	VenusCell	VenusCell final t9x16R (t9_x16 + exact per-cell realisation)	False			xN5Ltu3pb0sLi20wsYLV
+26_test	103	JQ	zs-v21	True	ESM;DepMap;STRING		WZnRWIWA3LtwIkoA7MzF
+26_test	104	Perfechoice	pc-f07-txf-a4	False			TiONjE78DcvumID0yedZ
+26_test	105	下xue天	C03_ELEMFusion_DEF	True			JwpAyryY1ZVDxuhBy0eK
+26_test	106	KASA	S7	False			xpRS3i2EuotZqhTzYqD9
+26_test	107	Kaipeng Zheng	Atlas-FinalConditional-VIP-HipSci-v5	True	HipSci;VIPerturb		2OIZ6FLPgy2Q0rTqqB3B
+26_test	108	GISL	GISL f2	False			21ulopMdl6BLk4d4Tq6n
+26_test	109	Slurm Shadi	Cellulation	True			3uJKqPg8TB1yh7pN4xku
+26_test	110	BBbb	ash-def	False			fXBeEZteL2mTdROmkk0z
+26_test	111	Houlin Yu	celltics-1	False			96oRTCFRq9tYkxtQKgVx
+26_test	112	Ian Driver	geoatlas-FINAL1	True			GzHKAvVlOqZmHaj4g70r
+26_test	113	Carson Rodrigues	kolf-lgbm-v8c	True	Replogle;CD4_context;H1_context;K562_context;KOLF		xfxh6PhGguuJwTdgWkCB
+26_test	114	tktkymym	w31_THP1_T1_N3500	False			46ufLMVEvCDH6278u6HQ
+26_test	115	Hugo Hakem	run-009	False			XyhzpkWY4TE4OIUli3mN
+26_test	116	SIG26	sig26-1022b	False			KRDgljd49KXPqfUiWp2v
+26_test	117	Dieter Schoening	final-v1	False			sT0DhXhKuRLyc9sMElkZ
+26_test	118	Intercontinental	LL-20261104-final	False			wzHUYIi6F6n0Ex7lnp0q
+26_test	119	miaowoo	LL-20261030-final	False			d2ysgFFyBXchQfBZxXBw
+26_test	120	Carlos Galicia	final_v9_champion	True			YThd80LQqTeRAkHxqJBd
+26_test	121	Sam Duan	sd-final1	True	DepMap		BP9uYwhaoefPR7kZncd3
+26_test	122	Bohdan Діденко Богдан Сергійович	f14a: v14a recipe refit for D/E/F (blend3 lgbm500+g7+ridge on 7 lines, centred-sign DE, kappa 0.8)	False			PsxhfeeDFb7kI0qL0kCU
+26_test	123	Boltimator	v38	True			UKaKc8ntnEWYSqkPQp8b
+26_test	124	Mykola Kolesnykov	TAYA-DEF-01	False			jE9xDg5yvDlREZb0pdRu
+26_test	125	Homingen	T4-PDS-CD4-v1	False			LytmJfV20KEGVaMWsRe0
+26_test	126	Javier Villela Castrejon	JaviCell	True			x6hjOSVe0MxQQeZKP1CU
+26_test	127	odat	prediction_hfVC5cbS05skS50cmT92P53v2w10Hw05ns_2026-11-04-12-43	False			yHSHyA8INgn8rx1jem8E
+26_test	128	Hosein Fooladi	final-claim-matched-2	True	CD4_context;H1_context;K562_context		yqfp41XOrGJSdm7R5qQS
+26_test	129	BioCosmos X	biocosmosx-S050	True	CD4_context;H1_context;K562_context		swywtcKpnHUIPHswarhT
+26_test	130	Dana A	tax_final	False			XsGc3BjMmfMpvVpNvrIX
+26_test	131	AI Omics Center	fin2	False			lVsNNTvp2aExy23ing3l
+26_test	132	Sulgi Kim	final-multi-cd4-gse5-s145-rs07	True	Orion;CD4_context;H1_context;K562_context		nibFJM7aHHcARMknwqNB
+26_test	133	Qydra	Qydra	False			SEm1kTWFp1qmuymlwR9W
+26_test	134	Jason Jowu	S154-DN3-TREL-C08	True	CD4_context;H1_context;K562_context		12GRWWZXymUtMcVzwOi7
+26_test	135	lulu	v13	True	H1_context		heB7EyAlWAkWf5EDIvd6
+26_test	136	Jiaxin Han	mango	False			f3WkaXmpDwVMA3FPtDQm
+26_test	137	Span AI	Transfer model final7	True	Replogle;Orion;CD4_context;H1_context;K562_context		9Gy9OGC7qkx3FO0m65Ka
+26_test	138	Grant Prater	v14	False			Zrkl0XnSTvP8AXTCW562
+26_test	139	Richard Wu	rapid-falcon-10	False			SKAXwAr8PZVePRE58Nw7
+26_test	140	CLei	c101_sa50mx	False			arOfaMTTNOcwSYgvucnz
+26_test	141	123	FinalV410Frozen	False			i80Me0yJSb02oUqu0sYE
+26_test	142	Chaos	fnall_h1z_xbo_M_final3	True			tmwxHmj1JQCoZmuB2ny0
+26_test	143	XT-aivc	atlas-p2-final-b2-sourcecomplete-v1	True	H1_context		Fwh8Ydji3coMvJHax0Vv
+26_test	144	vinraja	run-035	False			GrBXEmWA0qPPul0ZDjoz
+26_test	145	ElricBrothers	vcc2026-36-20261104T1944Z	False			Tf2WlH4hOVDZDf5GrQaU
+26_test	146	newlife	NewLife-final-1	True			802wtCDwNsPDRWevScOz
+26_test	147	ASK SATHVIK	ask_sathvik	True			opjTZVKBLuiGKo8vkYxu
+26_test	148	Xinyu Guo	final75gsk	True			zQfoImsljmkUUOJC999f
+26_test	149	wjq	Tiga	False			fKLMiMIl4KktexMDiLwl
+26_test	150	PRIME	final_st_pie	False			QweY58UF6uOeJ3CMY1Np
+26_test	151	GenomeLab	research_vcc_k1_r1_b06_sim05_pool1	False			dmPU81LNUFi5SPvm1XUb
+26_test	152	Noias	c1105b	False			4UpRzbdY7XWJii6wTVU1
+26_test	153	binyu-salvectors	k3-final2	False			5oCjMILwv6CX9lvYkrIo
+26_test	154	NiuLai	VCC2026_Final	False			2n8LkitTo9Jdefumen1w
+26_test	155	ReimuReimu	g3_f1_mcfaline_3line	False			Ulp4VZTZ7TMJrBIw3ceL
+26_test	156	Cell-Top	F1_CD4_ALL_rho01	False			OvjyBTZQv5MEF22Lftgt
+26_test	157	secondbiology	sb-v2-final	False			LSRYQF0L3gUeHUo8O0Ba
+26_test	158	Leonid_Klarov	i042_bstar_fallback_U	False			rYGuoi0NrquKm3UmSYTz
+26_test	159	Belu	b1104i	False			KrNrVDREUqno9mLyhqNm
+26_test	160	Jurassic Park	final-jp173	False			p9JHVvyeNr3lh2Oh6fhM
+26_test	161	OmicsMan	R122_CD4AuthorPrimary_Final_KOLF2_20261022	True	CD4_context		Cm1nbMFds2Ofagj7W8uP
+26_test	162	Kristjan Reba	PTE v4	True	Replogle;Orion;CD4_context;H1_context;K562_context		TqGga4DLct4AXTGQxgmz
+26_test	163	RAISE	response-transfer-final	True			ZE6P0vQnSKdqvncg2wub
+26_test	164	CW100	cw100-f1	False			o1V0qN7nfgtz5L4JcJzE
+26_test	165	DangerouslyFree	final_ord_sp_20261022	True	CD4_context		pBd7og9ClLpbdviDTpJ2
+26_test	166	XUJING YAO	mx-f1	False			31pW39thETdXZJfONtXc
+26_test	167	flyingfog won	Calder-58	False			9lLnZnWlIh4MS5p1f2u9
+26_test	168	HG	v12-final-kche-transfer-nodeflate	True	CD4_context;K562_context		3OGce85RUVXhGdhyim0K
+26_test	169	Cell Rules	261104_cell_rules_v2	False			tVqTVX2Isoa66l8wK5Av
+26_test	170	spnev	atlasshift_betx85_knee	True	Replogle;Orion;VIPerturb;CD4_context;H1_context;K562_context;KOLF		cTHn9i6FEEG1iPfVzIDV
+26_test	171	bird	v16	False			HiJM6hToG0RLWMYNHuC3
+26_test	172	Petty	P053 final c32cg15h1 D2.95 E2.47 F2.87 (pinned budget)	False			AbgNr0N6qnPYr1UZCQaf
+26_test	173	Rafitas Soler	pedrito-amor-v14-DEF	False			dtGpj7kTny12rMndXgc9
+26_test	174	TJUBD	SUB-0119	False			dDxJwembHyesML7rHUHN
+26_test	175	Chi Zhang	S5-test-V410-pie	True			WRQIUgCmSh7rE316Bfx0
+26_test	176	N M	12th Sub	False			110pBQVw3INScUGCQotx
+26_test	177	Jae	P50	True			x1c8eDgYb53XHLXQWvye
+26_test	178	Nichlu	nl-final-4	False			fCcbOBsh66GQcoGVkhky
+26_test	179	cqawesome	m1035f	False			AyfRUAKYw9K0HIsSmFjX
+26_test	180	KSE-A	kse-run-1105	False			sYr2Y5u8rIoO1ThXi3zL
+26_test	181	Mitosis	v17	False			5NOOZpbzJlVlNPQnxI3M
+26_test	182	Silver Labs	vCell	False			eRrplZFpagStNObcp7CT
+26_test	183	huoguo.ai	huoguo lookup-transfer DEF10	True			HYpFPK0FaKVFyvznjt9I
+26_test	184	XDD	FINAL_L25a@55e390b	True			WxdoY0zjrz0bTf6mwfho
+26_test	185	SpicyFriedChildren	CytoByte	False			ua3C6LvNu3two8alqgrM
+26_test	186	Wanglab	AtlasCalibratransfer	False			Qr8zTTdpkrhtcLpyhpAP
+26_test	187	Eclab	eclab-v20	True			7FknPa2uclGBvyrQLwNf
+26_test	188	FoRJu	hybrid-calib final	False			tqJbOOg3BlpYYTOt858S
+26_test	189	YUNCHEOL SHIN	Trident Final (2.18 setting, a=0.2125)	True	CD4_context		vJ7xBPGQFTMucfynd2Gj
+26_test	190	scTRION	scTRION	False			1vCf1vSRST4znesqigkD
+26_test	191	Metamind_vcc	atlasshift_final_v1_20261105	True	CD4_context		mnUf5ZRp4PfjjpjQ0xVc
+26_test	192	wang mengying	u4_final_def_promoter_v2	False			7zWmkx1vZAl1XfaQQtQM
+26_test	193	obiwan	b994walphacand-ownclamp	True			H0Orzb4CANLpTpneAAID
+26_test	194	Becker Lab	v1_b50m0	True	CD4_context		Nv7rElvcuJE8qxQJtnuU
+26_test	195	GongfuPanda	finalDEF	False			NLtREnN1N3GMdXW30IvQ
+26_test	196	Jake	multi-context z-score aggregate, pc20, scale 0.32	True	CD4_context;H1_context;K562_context		0PAFrCTGfgttZsVjOPH3
+26_test	197	Ruan Jiafa	JKGuard-v1	True	CD4_context		USqALHn5cuVJC30fQoaO
+26_test	198	Amit Shenoy	FINAL B6: AtlasShift atlas transfer (kaipengm2/Virtual-Cell-Challenge-2026 @ d24ce4f, MIT, credited) + noise-gated perturbation-specific decomposition (lambda 1)	False			GgXLiVZ4Jh7BE1kz71cW
+26_test	199	gugugaga	SC-Public-Rebuilt-DEF-E242	True	STRING		RXHbVzyBUeZCOZM2v3r2
+26_test	200	Chunhao Gu	Solu	False			ybTvD90nMVovn3zKyCzP
+26_test	201	Betafold	final-p12-centred-bulk	False			IzuhvtDBfEfry4m1eztk
+26_test	202	Evotec SE	evoloom v3.2	False			yRSKnTXTzbd8jWWCrgqs
+26_test	203	Pradip Palekar	pradip-final	False			W3RRkiYIywaaLidccGXo
+26_test	204	ants cell	p67 zero callhead	True			FSPtZ8Lh1nocdGHB96qb
+26_test	205	qin han	DEF baseline: kd70 + 5-source prior, bit-exact emitter reproduction (md5 d6d2e209); 360k cells, gates passed	False			JJUpnmDYf7GWQo1BsZs7
+26_test	206	Jongwon Im	Learned transfer v7 (seed6) final, two-channel output d3: noise-budgeted pseudobulk + weak-target denoised mix	True			fZkaS2iew5FdFw8QgINN
+26_test	207	ice	v16	False			wcuQlQMBaoAx632XI7vd
+26_test	208	cchen	transfer-gbm-v4l	True			SqcZhaK0F2QldkXTRMAG
+26_test	209	octopaus	v20-final	True			7lerBRmt8JfLFL1fIDNT
+26_test	210	Valerii Kvan	pooled-z-atlas	True	CD4_context;H1_context;K562_context		5wVGrsnP45u0wFCEeQun
+26_test	211	Trabzonspor	Tufan	False			DRSyXXZcfZ2IQp9JIxFT
+26_test	212	me Super	final-v22-ridgecat05-s25	True			kIT0DinAQSWMTF0lcXw4
+26_test	213	Ethan Ding	LowBulk025-v1	True	CD4_context		ngYz0hVrj9vc7Ci0S54c
+26_test	214	SE	uniform75-v23-125k25-DEF-20261105	False			EWOrV6luiLj6aHPBiFxz
+26_test	215	hello-cell	mv4_prf_k6	False			jXGrSrBpoQUdKUx5YmXw
+26_test	216	CloudCrane	atlasshift-final-def-20261101	False			VQLHMpBYbeCq6G217OdN
+26_test	217	VCC-Insperci	ins-rea-agg-set-big-gb-final	False			zlDyrqUYMbUSDbdAIACK
+26_test	218	LJI_SGE	final-4lines-cd4t0.1-gw0.35-jsfloor4-xs3-cisarc-repdraw30-emittg10	True	CD4_context;H1_context;K562_context		314clzk0Fgaw2646OrFW
+26_test	219	AKP	AKP-2a8527977eec	False			R5bUcwXRqKNlD59vmLAb
+26_test	220	Liu Zhiyuan	VIP_SPARSEQ_AllTrain_20261025	True	Orion;VIPerturb;CD4_context;H1_context;K562_context;STRING		EXJaxDQPphdbWfra27tW
+26_test	221	FoldedCaribouHat	quiet-marten-57	True			XYs2t9wrAn8OdyTMSWA4
+26_test	222	Rapunzel	F1	False			QeIOMXDu5RM587wuHxQh
+26_test	223	Fernando Rodrigues	L5dcbax150_final	True	Replogle;Orion;CD4_context		MEqdzammWMQl6DCczm8o
+26_test	224	EFG	m105	False			yj6Q2FIIxMma3ZBnc7TX
+26_test	225	Amgen Virtual Cell Club	DataMix MLP KOLF Blend v1	False			MtIovYfCLI5FQq4undvY
+26_test	226	Wei-Li-Lab-pertTF	final-e10-eb-pb-h0.05-s1.5-resubmit	False			96vm4W0mYP5ipjJcPGMp
+26_test	227	khan-0920	v9_best_s0.4_final	True	CD4_context		BWQgMBnfvd3JkIPjdfUk
+26_test	228	Joey Azofeifa	final_pairnet_k1000_noshared_v1	True			W2ow4Ld0rywELb1sqdO7
+26_test	229	Yiquan Wang	wyqmath	True			cQLMHwkibt1kKx86ssNh
+26_test	230	Yonsei CLARITY Lab	V3dmAMcFG-am0.25-ap4.0-pc50b-pm1-fgb1-dlb-def13	False			oJ1771xWoUKi38cowsbR
+26_test	231	Pascal Iversen	pool7-final-matched	True	Replogle;Orion;HipSci;CD4_context;H1_context;K562_context;KOLF		TrdaBJbGoD2IqKSW8Lp5
+26_test	232	Mariusz Walkiewicz	Rad	True			MJ9h4bcHl7uVUeYyGfwe
+26_test	233	Mengran Zhang	final #20 recipe (PIE tilt + control-axis damping)	True	Orion;H1_context;K562_context		1EHUlv9nkNG6WkXivOFo
+26_test	234	SLee	B1 fold-change transfer x1.75 + control PC removal (k=5), scatter	True	CD4_context;H1_context;K562_context		Yf89oS1zBinXVG95mTZG
+26_test	235	RDS-CSI	final-sub32method	True			Pbrc78ug81Cv8I5uqJJM
+26_test	236	Schrödinger:Los Gatos Hermanos	Onyx-342	True			72zEUt2RyqPfOAMKJZVi
+26_test	237	Equilateral Labs	dec-r5-m1.5-copyblank	False			KjXuevZ95oHzmnpUs6Ap
+26_test	238	Genshin impact	gi-1.2	False			2D8iGtHyhsksyky0gCuv
+26_test	239	ku_cau	z1gs7_final	False			7Cx7du0kpk2cJJ3ZxRJp
+26_test	240	zhuilong2017	AtlasShift-repro	True	Orion;CD4_context;H1_context;K562_context		T3pMJ6d96GfJxF4NT9fS
+26_test	241	Vu Mai	final111_cax	False			9m0LZq7QvtgYhcJCYkBR
+26_test	242	Potentia	PotentiaSense-v10-gnV2	True			n9W2xsEypnJgCgAjtkAt
+26_test	243	gogogo go	Aggressive-v1	True	CD4_context		tHUehWByCulqI6JaTKoc
+26_test	244	bio	vcc26-final-v6-lfc-orion-cd4	False			yxZceIYpALkizTb9gtkd
+26_test	245	Mohammad Usman	usm-v9	False			tjhlNvpKEQliT3A6yspA
+26_test	246	l---y	m1030p18320261030T193048e773f9b8c3	True			tVsPTbpAybfZfMkclhW2
+26_test	247	elbowenable	DEF-stratified-response-20261106-a1	True			2kY5NaT4P8snPclj6z3m
+26_test	248	Project Zero	Zero 3	False			oxn5IYyJw7mzfVhfC6pI
+26_test	249	CellMind	final1105_D11_gapB_v1	False			eWbj9LzRzDd4cJ69vmKs
+26_test	250	KirisameMarisa	full-h1-cd4	False			dvGluawvdWCbsqdcvlC1
+26_test	251	GeneRulor	consensus-effects-v1	True			9wZBbnIjiTwZd8swBTj6
+26_test	252	Linkmed	linkmed	False			7wRrqTwN8Qn2wT1oU0yu
+26_test	253	Life Code	PetaCell-v4.8-final	True			c3f2FT1KnWSKIcex5aDL
+26_test	254	Eidos	MathEidos-v20261030-1	True			yac2a4eysfa8uazpclna
+26_test	255	Forrest Sheldon	Frozen multisource linear DE1.25 final	True			XWf1dZ12mOO6YyiyAznr
+26_test	256	Giovanni Marco Dall'Olio	XFER-049-DF	True			xvK6LLGLK85RiiJiFAfc
+26_test	257	QurieGen AI	METALEARN_LOWX_ALPHA_020	True			ZCMk987yP81qONHCySMv
+26_test	258	Coby and Theo	f11-loop	True			EYHBx2mF1KKluIJHx6QP
+26_test	259	Ricardo Pinho	final billmA v9 layout r2	True			5NeeoWn96lfm23hgExcm
+26_test	260	Annie	AtlasShift EXP157 Final D-F	False			OD729JMTdw23gdUk8pTl
+26_test	261	S.E	run-68	False			TtqyuMFkW720MHr5wbfK
+26_test	262	Hao He	DEF-calibrated-response-20261106-a3	True			R9qo0wHHYgkDe8voN4hn
+26_test	263	Amy Amy	repro-res2-E017-h1train	True	H1_context		TWC48efa1g4e8tFsL7Du
+26_test	264	Mandolino	td53	True			CPe1jmVXTpwxKT91N28P
+26_test	265	Yashnil Mohanty	C1a final	False			sjDMMVsDIBlay9YndZL7
+26_test	266	Zhan Zhang	F2	True			OeDSAVvEzNyxH3XaLZwR
+26_test	267	animesh	V90 source-refit D E F final v91	False			1V2xiL08gPajtpOViyqE
+26_test	268	lvrongcen lv	ctx attn_donor: same protocol, 8 hand-crafted donor stats replaced by donor-evidence attention	True			A0oojEt4ZdVp5GGHPL02
+26_test	269	Md Toki Tahmid	AtlasShift 3-source fusion	False			GSvgonph9xp13MeqcJlk
+26_test	270	Yixuan Hu	ctx baseline: fixed donor prior + STRING GCN readout + single-cell context, prior-residual MLP	True			N62f5b4bMoG7QB82wuxO
+26_test	271	Plan A	TransPerturb	True			0ZUYDngDmCL4Tn2tg7M1
+26_test	272	Hope	v6.0.0-vcc82-c4b15-final	True			u8y4tKORbKnoMOH6HfuN
+26_test	273	Teddy Wasserman	summary-transfer final1 v18	True	Orion;CD4_context;K562_context		i6hHksMWd2VQN4Meni8J
+26_test	274	weiming cheng	ctx attn_both: GATv2 graph readout + donor-evidence attention	True			79cC9JSHXQhR9N5RiWmV
+26_test	275	Cat tower	pp3-e5	False			sgfY5ooo5EpZPjLnVRu6
+26_test	276	TAM	Emmet-blend50	False			ykeok4Jhi6ItJfnl5VrW
+26_test	277	Hari Prakash	f2	False			cn3aW61pYEYRPuqivBLR
+26_test	278	Yunhan Jiang	ErrorContrastivePCA-Asinh-Final300-v51-20261027	True			MsYFDO4bOpriS0QXVlCb
+26_test	279	Cell_Programmer-007	v1-eb0.05-0-x1.5-mm	True			G9uCpVN9ZzU7PFLfP4L0
+26_test	280	TBD-1	Look to more and more Data	False			kKxx6180eD7sOj1tW17F
+26_test	281	xjw	xjw-transfer-v1	False			jhn2h7catljCpiv6YvCx
+26_test	282	Team NoHope	LFC Transfer	True			1YrywP35odPemzFfx9B8
+26_test	283	Shuxuan Fu	FINAL_DEF_OCTOBER_COMBO1_CONTROL_DEPTH_20261025	True	CD4_context;H1_context;K562_context;KOLF		LztJl8ecY4BfkLXWBQni
+26_test	284	Islam Lab	M234+dual: CD4 pool (packs packs_xatlas packs_cd4) + cndM234 (control axes 2,3,4 projected out, masked to base support) + dual sampler, alpha 2.0 b1 k3000 clamp4; gate clean in 5 forms; sha256 05b61a16; replaces wMd2nclIXMN5mKwHh44c	False			N0Urv39s6BqmN9rGxoPi
+26_test	285	K-Team	hail_mary_s04	True			RDBTsfk5vv50DEvdUwZP
+26_test	286	Sam Altman	final-v6	True			8F2nvzn2A1zgkX53EGfv
+26_test	287	Lu Li	Final: 3-source dual-moment pipeline (K562x2+H1x2+CD4, D/E/F contexts)	False			5kbOBwCKUqtxSiQbN92R
+26_test	288	Ko	En Taro Zeratul	False			HJzemxJFVJlXtyJhGkFO
+26_test	289	Mao Tian	dsa-transfer-cd4stim48	True			xoqtOaEciWOdTZqb6WuN
+26_test	290	Umbrella Corporation	final_tc_combined_v1: Karthikeya tuned (mc3000, scale1.5, floor0.15, kd0.7), 7 sources	False			65bJIg6xyueGZasPECAr
+26_test	291	AI uses too much water	c2p_core_ext_final_core_ext_final_v1	False			AlMYY7lQc3fGyG2oeI4f
+26_test	292	Shengmei Zhang	DEF-targeted-KRR-EB-20261106-a2	True			bPlAaYzoDLjFvdJSReNU
+26_test	293	chunhaow	transfer-final_M1	False			udAcUykbgjhyQj3GLHT1
+26_test	294	HighPawive	paw_261026	False			baACWxth8rJZMxt7SY4K
+26_test	295	myz	CCB	True			r9YHDcBxEz2FTBzFOFNG
+26_test	296	Try Everything	V11-B0-alloc035-DEF-20261105	False			KEOxBoLz2tHPHGuzZkMf
+26_test	297	Zhijiang Tang	FINAL_DEF_SIX_TEAM_EQUAL_RAW_COUNTS_ENSEMBLE_20261025	True			rgdhMof2KZE8cajcM6gW
+26_test	298	Toshi	Cell Ninja	False			OrFk0xzx2RpE45QLoLHg
+26_test	299	WitchKraft	WK-v5-cd4-protfn-relshrink	False			qNqiDMLEFzQtY2QCvmTa
+26_test	300	Salvatore Loguercio	final_v1	True			Hufx8qqTS8JjwjzOTLDS
+26_test	301	QIUHAO Zeng	Cell Response Model	True			XKszpGJSiUNNWYkXnf1I
+26_test	302	Nicolas Walker	tv-7g	True	Replogle;Nadig;Orion;CD4_context;H1_context;K562_context		EOERNNpF6TD9afSXgY87
+26_test	303	AI4Rheumatology	AI4Rheumatology (V4)	False			TFHoZ2sfoCWneexNDp7R
+26_test	304	Brotherhood	model1_flowyplus_ridge_L_gen1	True			IG1DTMLMa8P2OfrKziXP
+26_test	305	Mew	Future Sight	True	Orion;H1_context;K562_context		y8XwWhS12gJ6b1NyOXSh
+26_test	306	Axolotl	Axolotl-1026-1	False			Ez6oDCC3yDXA2dHW2Of1
+26_test	307	Janjarla Pranay	v10 context-matched sources (myeloid D leans on K562) + H1	True	Replogle;Nadig;Orion;H1_context;K562_context		GXqAkoCi1wGVJUrEqvTi
+26_test	308	Mariusz Kurman	ccpsm_final_floorfill_pm	False			i3j2U0SKem9KDcwf5oPZ
+26_test	309	Xilin Tao	transfer-gs v3	True	H1_context		6Aw1u82kdyXvzVY3WwCn
+26_test	310	Silicoz	vCells v0.8	True	CD4_context;H1_context;K562_context		zjwiBBnoKWNTzOJcjMEN
+26_test	311	Saber	RAPTOR-R47	False			Q1L5Zrtph0jPE4EBLGZp
+26_test	312	Udi Ngethe	kytos-k043-final-sagr-dm	False			Ov4qNbLHMb1dRRyqxDn8
+26_test	313	Tune	S027	False			X206sU8hxgbSxiskastM
+26_test	314	Matin Gerami	v10 gated transfer, rho 2.5, responders 0.3, deflation k50	False			oO8fH5oVfckQojUnpwcw
+26_test	315	NTC46	v5 K562+HCT116+HEK293T+H1 mean, alpha1.5, generic0.5	False			Mrjw3d2FhzxsDsVrV6dk
+26_test	316	Tak Hogan	t1022a	True			3LLPJvokBpyFXLpCp6nq
+26_test	317	DONG JAE LEE	multisource-agree-z1-DEF	True			CzSx574uO0Nj4E0z00BU
+26_test	318	hansheng Lin	T4 ExactField C003	True	H1_context;K562_context		vbLKZsXd2orLCT5yaCZf
+26_test	319	Lê Nguyễn Phương Thùy	glu	False			JPsLoZ73PeExpwiER7mw
+26_test	320	Yilin Yang	PerturbIt	True			k1CwcbMr8AfX8cpdhLCJ
+26_test	321	Jong Hang Siong	final dp11 recipe vcc2026-test-1	True	Replogle;Orion;K562_context		ivHbH9MkrqhvoFp8vz4t
+26_test	322	kingcrocodil	test_v5	False			MP48Eb2Ihe92IqTVdGCa
+26_test	323	Xiaokai Tang	RestoreNonTrick_DEF_20261025	False			y1VWmfgQZJqZnOuoj6XC
+26_test	324	Jianwen Zheng	v2 K562+HCT116(0.5)+H1, soft-hybrid, matched controls	False			fsOIlJMIc9fpfyo2ppnD
+26_test	325	Michael Tipton	vcm-final-v1	True	Orion;CD4_context;H1_context;K562_context		xnDloikf7siALvuwuEOL
+26_test	326	cellDesigner	cellSI	False			YXllXUNYLK2l4lbn6aen
+26_test	327	AJOU	ST-v11dz-dec	False			YvTbLsTxhsFrpUWSRLqA
+26_test	328	TCSR-PS	v6 lib5 tau5 a0.75 b1 lfcscale1.5 (H1 official-metric checked)	False			x8b0vaBhRI93KwLD1oNb
+26_test	329	InnoB	Bateleur	False			toboMtUQbLI6SgYD5Pk5
+26_test	330	Aryan Agarwal	k562+xaira w0.15 rowclip balanced w0.5	True	Replogle;Orion;K562_context		IrjZpDTbWMjfECFkAzpJ
+26_test	331	vcBuilder	PredictiveGP-HipSciDescriptorCap-Final-B	False			H2AbNZCdzO2UcwIVAeb7
+26_test	332	One Two & No No	MSDEF	False			bA6EjjZbQdK1R4g4UTOY
+26_test	333	skilove13	w8w7-gwknn-centered	True	H1_context;STRING		FtQxVSrnl4HD96xIylsb
+26_test	334	Johnson Lab	jl-final	False			iLfZfdXShzg3R1WXO1f1
+26_test	335	M249	FullQ-H1all-Bulk050-PIE025-Protected-DEF	True	Orion;H1_context		lQTT1l4Rzsei1cqGupaO
+26_test	336	BAAI_Brainμ	AtlasShift_common05_H2_final	True			bRj90zMtAWAZGx3v2k8r
+26_test	337	John Carlson	240-assign-perrow	True	K562_context;STRING		bwozLq0iyDI3IsT06z7v
+26_test	338	1 2	final_advanced_transfer	False			bzKZc4BPlQY9qPAS5bvV
+26_test	339	ks939	e022	False			nI4RPXTPkpdA8OMr80Jv
+26_test	340	yujiang luo	submission_ultimate	False			CGt79i3gMVC8lCnarzOT
+26_test	341	cell_d	f3	False			YEymcPpR6FNtd7B71HcJ
+26_test	342	Pritam Panda	consensus-transfer v1	False			QGH7Y7hO5woWRs0Xp59l
+26_test	343	xinyu zhang	NativeTransfer-EXP082-Final	True	Orion;CD4_context;K562_context;KOLF		oqUnFjym2Qa8YS6YqoHx
+26_test	344	PRIB labs	PRIB WF v5	False			FLVMQFJ5nwAeyniYAYrK
+26_test	345	huyang	replicate_calibrated_transfer_DEF_v1	True	K562_context		Xj2TT6lANV7FM4m5aUof
+26_test	346	Syed Rizvi	evidence lfc_tested + CD4 donors, scale_round emitter, clip 1.5 (local 0.141)	False			hpXDVq6xh3Sodp4qtGAs
+26_test	347	Shuai Chen	VCC2026_corrected_source_weighted_20261106	False			JIAq5waRrpXbnJlAvku5
+26_test	348	Klaus Weigele	KF effect transfer + H1 (orion_qw3kf_bm@1.25+h1)	False			UVeKOdV7OGug3326OLEk
+26_test	349	YaoLi's cell	final run10	False			A7nuyxSwYep9PuBZIf97
+26_test	350	Peihan Li	kpg_vf2	False			oONkM4SUlHFvwK1HX7GR
+26_test	351	Suter Lab	SuterLab_final_pp_k2	False			S9xzA9XTuMTTz16uQ7w5
+26_test	352	Erin Wissink	final_d0.9_l0.25	False			G4jUlVAn4WXqQsd3LrdX
+26_test	353	TEST00	FINAL_DEF_CONTROL_NORM_FOUR_20261023_V2	True	H1_context;KOLF		d0xbyFIOi3ptyIWK9DXc
+26_test	354	Wing Lok	mimiCell	False			fOq1E96DIBerru4hdycL
+26_test	355	Mehmet Akif OLTULU	ortak v2.4 DEF dolgu-kapali norm-kapali	False			Gt6HZdTGMhq8caWR4wx2
+26_test	356	Monil	Model1	False			bAq7ayVu2aZRXHsWgdab
+26_test	357	Logan Smith	v2_hct116: fitted transfer + cell generator	False			TY0clz2e1d6C1xjzBvx8
+26_test	358	random seed	GroupNet-v3 PB7 final DEF	False			rp1foKjGxeXrtd21uP05
+26_test	359	Pregen AI	perturbation_pred	True			hMITI0WRPtZmM5w7hOMT
+26_test	360	Prot4D	A05-FINAL-Prot4D-20261103	True			sSRUMpiJ7hP2JeecTX28
+26_test	361	honglei li	vc-fa304d41c9f2	False			u7o6wxkJmY0uokQQB6Ww
+26_test	362	geekgene	glm	True			fBQnqqqW8ljZqpdu8Aze
+26_test	363	Sultan Alkhazraji	Otis	True	CD4_context		cYcgz6tsNrXpKm1xViVv
+26_test	364	VITAL-DGU	dw_pert_v8	False			PwesIG1Sw5oQwuUVyiUr
+26_test	365	IntegratedAIVC	IAVC-Final-05-Direct10	True			Ll5AJIuA0tpHtCaY2ScL
+26_test	366	Ulugbek Baymuradov	f1	False			zGMDOPQQugchGJXecZeN
+26_test	367	root	virtualcell-final-v1	False			Sk5AB3DwDMv9rpJggfvB
+26_test	368	OrangeBite	vcell26-final-ferry-scaled-20261103	False			eGHJy0rGwQn81ysOFNXE
+26_test	369	Istvan Csabai	K562-OrionRaw-signal-centered-knowledge-final-f2	True	Orion;H1_context;K562_context		9Sq5IUkbTTouvaBBZml6
+26_test	370	Rockhopper	final	False			KXnzqw3G7Q0B8NBFs0JY
+26_test	371	PRIB AI	Dr. Haipei Liu final	False			rZmwze5g64qVpwOORyrE
+26_test	372	Gabriel Grajeda	k562-copy-xatlas-gapfill-centred	True	Orion;K562_context		TVfs6Og2aVDLFPG09WQy
+26_test	373	Donghui Hu	exp50_submit_v1_kolf_h1full	True	H1_context;KOLF		aBJgBLzgeDCeHxvKAexW
+26_test	374	DanielChow	Run-1B0D30A1	False			5khPxU7Z3edILtspStyx
+26_test	375	yuanshen	atlasshift_k5n_f100_final_v1	True	CD4_context;H1_context		r54nkj474aeDKvZuE27I
+26_test	376	Xinda GE	Run-5698448F	False			oOF9xj83ijIhe1pKe1t0
+26_test	377	Dowler Huxley	traindelta-Csup74	True	H1_context		349cjt9J6gqtoMcOWxwc
+26_test	378	XIANGJIE SONG	final: multi-source K562+HCT116+HEK293T, size + spread-up (mock 0.219)	False			iNw6vpHPjeF2PtyAlcWt
+26_test	379	Immortal_Jellyfish	Solo modeling - K562 Cross-line	False			vzdlywz8fZxHhuYzhNpf
+26_test	380	Dev Devnani	devnani_v9	True	K562_context		tVJFOvZewgmLvjylOUP0
+26_test	381	chenlab-aivc	perturbicl_final_ens_v3v2geo_w16_blend050	True			yQ3GE9ZvMewA7k9onTNm
+26_test	382	Yabing Yang	f3	False			LEFuT4LFu155sMbKShf0
+26_test	383	Fiona Chow	v3.2	False			SsDUZ5qad0LJwcXgTGjo
+26_test	384	Prajapati	final_imp50_g1	True			TuErQMxkt00wxAqVT3FU
+26_test	385	Fengge CHANG	fc-final-1	False			7qlgXSi0L8t6aQw3tRvG
+26_test	386	Unbounded Labs	rank8	False			guU5ilPyO4KcC86ZEUju
+26_test	387	Brahma	Atlas5-Final-DEF	True			jJBMt8ELDjBqWOZlNdRq
+26_test	388	Giu	v17	False			awLR9C6Mm1ENinGGnPbt
+26_test	389	思凯 黄	prism-p30-gencut	True			RQL9fNXHsD8ejn8JPW9R
+26_test	390	NSK	PMean_log1p-S	True	Replogle;Nadig;Orion;H1_context		GvJysok7VddWEzyruZkm
+26_test	391	Single Shot	v7_s35fb0125_final	True	Orion;K562_context		ad90WlH4Z8TX2YPMZHgl
+26_test	392	HR	B10-four-source-kb13-DEF	False			ZglkRmNU9xRjiHXH7Ppd
+26_test	393	zhu zheng hao	lfcmap-c10-ovlfinal-pa	True			Z7LscjnKvbuKBh4gLWdI
+26_test	394	望有幸	Final Expanded Feng Frozen202 Nov05	True	H1_context		ZmjyS9bttKkKZUgP0zvD
+26_test	395	hwz	x1_final2026	True	DepMap		70umsccD7hZXGAhTlHs4
+26_test	396	KQV	v1b_fin_s1	True	K562_context		86HzJRjVuBCeAWK9o6R4
+26_test	397	rogi	direct_final	False			VEwt9Y0N5vAgRFapmrUv
+26_test	398	Esplugues Lab	Run 14	False			AwnhywZxPz4dkj9CoOng
+26_test	399	Younger	softattn-multi3-t0.05-b1.0-cal600	False			rpbFvYC6jYfsnI75cIOb
+26_test	400	lllocken	(◍•ᴗ•◍)ﾉ♡= =	False			zaRtXx85Ov0BgCNxeRVu
+26_test	401	whatsoever	linear-v0-extended6-m0-def-20261105	True	H1_context		TIF5PNFTxSJuTE6zSO8p
+26_test	402	HOI YIU LEE	LHY	False			3P7TGy6GVvDqx9slS8GX
+26_test	403	Alexander Jegorov	PubTransfer v4a K562+CD4 amp1.5 prom agree25 pool1	False			6mBuanRGyTkYV2cxDQKZ
+26_test	404	Birol Kuyumcu	v3: K562 transfer + OOE (one-of-each?) module propagation (lambda calibrated 0.07-0.11)	False			pmJAqs1MPUu2T8iPKtk6
+26_test	405	LuckyTeam	FinalDEF_x4p5	False			kvIdyzEZ8xRTdyCsNrE2
+26_test	406	Deng Zhongning	zero-label-transfer-v2	True	Orion;K562_context		S5RJVrehv0GBE25xTb7i
+26_test	407	Massimiliano Pianges	Nexum v7c (re-submit): v6 + pooled-control expression base (guarded, clip 0.10)	True			63GPeVNEpmZ4rjdVDCJo
+26_test	408	BioGeMT	agentomics iter21 cap400	False			1X6jy753GOVZhXch7zjQ
+26_test	409	Studer Lab	studer_final	True	Orion;CD4_context;K562_context		blKl4U33UINBKZHG4tJH
+26_test	410	WJ CHEN	S5_amp125	True			tmrMF0hVZFPZX7LnSXMr
+26_test	411	ydy	S13_AR10_final	True			lslzkDJemtm5l4Dsnhp9
+26_test	412	NiuCome	JR-final	True	Orion		oI7GXfKzSFszryLNYjXJ
+26_test	413	San Mu	Genepre-VCell	False			HRsJ8j1s8SvZldPxNVEp
+26_test	414	xtony_zhang	V4-final	True	K562_context		cCAYnK42n2dnbzOKwe5I
+26_test	415	LISOM@CSU	bizard-v0.23	False			beDqtDiHkdbzT5fCcYBy
+26_test	416	Andy Park	final v9 consensus8 beta2	True	Replogle;Nadig;Orion;H1_context;K562_context		1hXJStwaLMjzDdx8N6oU
+26_test	417	yuze Wang	v6: cross-line LFC transfer (shared part K562GW+H1, thinning emission, x1.75, kNN 0.4, DepMap smoothing 0.3, DepMap fill)	True	DepMap		W0zCdmPugwpyku3bxr4C
+26_test	418	龙 赖	Viaevum CellTwin transfer v1.6	False			QO1Sli2bE3vygwbULenw
+26_test	419	Nikolas Kalavros	AtlasShift agreement head V4 (final D/E/F)	True	CD4_context;H1_context;K562_context		TruXUa0CnNjjxLvztGBe
+26_test	420	t0chka	run-015-final	False			UaDqQ120iN2Qtn576f4e
+26_test	421	okr	Pararam v3	False			Bx4hOCyOml72M3FWAiRw
+26_test	422	V5	thr10ts15-final	True			P5JrnE3XQ0KC5nb9n0vL
+26_test	423	Sam	dall_ap learned delta model	True	STRING		kfCy0f3xcJFZAAN7uqyd
+26_test	424	XNA	route-a-dforce1e6-efgate10-v1	True			TpdvuBIwTuhjzf2psdRO
+26_test	425	DD	final-axis48filled-ramp040-s1152-f0125-seed7-draft	False			20yBnnChaLEUh1F4Fijw
+26_test	426	geneFlow	geneFlow consensus-DE-2	True	CD4_context;H1_context;K562_context		sWxHjUqQpoLO9M6AqzNE
+26_test	427	YEAHSCIENCE	context-similarity-v2	True	Replogle;Orion;K562_context		IWr46mnb4OcGdTDz7f2j
+26_test	428	KJ	transpert-k562-a1.25	True	K562_context		oLk8tAtA0CGSSgSEmzpb
+26_test	429	我一定队	AtlasShift v38 DEF Final baseline	False			lBXzq9XIk5XPQnIWsMeo
+26_test	430	Francisco Angulo de Lafuente	Darwin-Cage gamma1 E015 - validated final D E F	True			kltuxhZjfw37tjScf1WK
+26_test	431	Genshin NB	exp_002-final-frozen	True			RWH8YJR93R6aUUvYZnDJ
+26_test	432	Fauzan Nursyafi	CML v2 final k562-copy	True	K562_context		IuUgx6P6LdRpnXdQ6X3s
+26_test	433	Leo Zsembik	sub_20261102-1532_test_file1_engineered_q_n700_tail1_spec1_sel1.5	False			wQmmMupKxsH1rE9EjJsA
+26_test	434	unoonu	vc-v16-final-DEF-20261022-r1	True	K562_context		88dwiYKxQMO6TXyJvlq6
+26_test	435	Yachen Yao	B2+B3 final	True			agVPfhVSdoYmDnAWoUdu
+26_test	436	NingAn	v3-proxy-tuned-signal-injection	True	K562_context		0IbEsPPeXJSQGRTSjCSU
+26_test	437	YR Liu	final: kmpure (panel-adapted kmean 0.75)	True	K562_context		R0qOsnPCfLdhYZufw9lg
+26_test	438	韬 黄	SourceAtlas-Knockdown-PredDE-DEF	True			zB0FdCFD5P3QAopnqzGW
+26_test	439	Fuh	m4_multisource_dual_v1_final_20261022	True	CD4_context;H1_context;K562_context		IAj0TO1J3dW7EiwZx8wq
+26_test	440	SpaceTrek	Abundant25-final-v1	True			r39NlCSESpiRuwB5ZWRZ
+26_test	441	Wuhan Zhang	F2-ridge-exacttotal	True			5RQL2NXHgRWbjpVyC9yH
+26_test	442	OpenProphetDB OpenProphetDB	res-1/E064	True	H1_context		DGcYv4RVd0hnfuk3lyis
+26_test	443	CCSC	basis-v16	False			qybRIz9Yyrym2WqZ7v8A
+26_test	444	pump-up-the-bench	fadcde3359	False			0XorFNbZZNizlnl9GBYW
+26_test	445	HualiTeam2026116	ECUST cross-context transfer s0.75 v1	True	H1_context		UCtxMcbcHq5UPmdE55TX
+26_test	446	Apex Cytosquad	stattransfer_union_test	False			Az7tYM8CYrNsYxXxbbct
+26_test	447	Max S	sub-20261105-224653	False			88FTLPuRKylg4rn1Av6v
+26_test	448	Yaxiong Wei	VCC26-ZSP-NormRestored-v1	True	K562_context		xlVbODFyj7jnPMTcyIuB
+26_test	449	Ross Katz	bittern-final-1	False			Zt3uqAc1q2CibIh4pSTD
+26_test	450	Dakyung Lee	final-ens-x4-attn-lam0.3-s0	False			u1D8swoCEip7IRIP8hct
+26_test	451	Avlant Nilsson lab	LEMBAS ctxout x4 fp32 lk0.5	True			ZfocH7nKFf8vAmLHlVmW
+26_test	452	PING	CAET a2.5 b2.5 t20	False			bSULu8IY9yT9pTy6UkaG
+26_test	453	Abhishek Sharma	ks29	False			tTBuuDYErMN1zOKx5UNq
+26_test	454	Polychain	Unified-Master-v4.4-DEF-v2-clean	True	Orion		GhiYe7JPe1ATvaYd8sVl
+26_test	455	印福 魏	pca_linear_hybrid_weighted template final	False			8P61xJbnYYuIohu6wkl3
+26_test	456	毅 张	final v7: X-Atlas + GWPS K562 + VCC2025 + NB	False			WaiGRjfGscLKraeD1HfL
+26_test	457	Y150Y133	random test 21	False			n2YTTrdPciYlcYHiuqvT
+26_test	458	RenormAI	RenormAI	True			mNGMADaLILunUORfyRFF
+26_test	459	윤성준	v2-ridge-match-test	False			uaW0gCiREqK1GJImLRyG
+26_test	460	Nwanegbo Ezeugo	Beta3 One Donor D-E-F	True			lk1psjRf25dmVCQA9z5D
+26_test	461	VCC - SVDS	v13	False			rS1PhuQ7iYLV2na7N7Vn
+26_test	462	Devkumar Banerjee	genome-wide signature transfer v5: 299/300 coverage	True	Replogle;Nadig;Orion;CD4_context;H1_context;K562_context		kH6qR8GE8jzdXk7LLAVd
+26_test	463	Target Vector LTD	v37-witness-bridge-anchored-final	True	H1_context		7atkkQ0sD8zCHp8gttNJ
+26_test	464	br_jones	F02 lookup K562 alpha 0.2 scale 2.5	False			gIVWdrfy0ews6kFW8swF
+26_test	465	chongyao liu	A9_Final_DEF	False			nTshbeu3wdD1tNvsUrFA
+26_test	466	EverycellEverywhere	delta_lookup lambda=1 + stochastic rounding (final D/E/F)	False			nPdmgESijOP4lQBzM8XS
+26_test	467	Hyndavi Gundapuneni	k562-transfer raw a1.0	False			6eTAJraoviI4m01uqKMM
+26_test	468	Marcus Edwards	v11bsoft_e065_safe_floor	True			9daKWglHialFB4VcCVxF
+26_test	469	BTAI	mae, mlp, ens model	False			gjgEXAkaVZnCo2U1hOWJ
+26_test	470	Team VCL-318	cons-cgpos-final	False			X523foLScKkuzWZxNge5
+26_test	471	Leo Shen	organ-agents-argon-v4	True	K562_context		54j4PDlS24aQmQd59YKS
+26_test	472	Yao Wu	weighted_T1_a1_full	True			cq04l9ubythjsf94RMNI
+26_test	473	Jun Li	Final Submission v1	False			fSGHGusTvnm9o3BnUJ0a
+26_test	474	Ruowei Hao	v7-coexpr-transfer	True			eZllyEsvF1vyQfWbGW6S
+26_test	475	athenen	isocellv12	False			1FEfi3CfzKbRTQuJishT
+26_test	476	思睿 陈	V3 NN1 six-context frozen 0.0527 DEF baseline	False			9ufo6BJZpnpQiTBbvsHf
+26_test	477	yuzhang sun	k562-ratio-v2	False			6Y3ytdogibJ1UuC57YVk
+26_test	478	Haowei Xu	calibrated-shrunk-multisource-tilted-dispersion-v1	False			foD11ujR747RA5iXHUPI
+26_test	479	penguin	baseline_final_adapter_v1	False			rBKrIuPPgf8Ki4vsEAn9
+26_test	480	XiangChun Wang	VCC2026_final	False			2P2HXjPXLjez5hwJcXNG
+26_test	481	Zemin Li	v4c-rsf-pool-r3	True	Replogle;Orion;HipSci;CD4_context;H1_context;K562_context;KOLF		gqmgjbD6ADfJsxDSDqCI
+26_test	482	oillio	v17: v11 + amplitude calibration s=1.15 (validated on Jurkat+RPE1 local benchmarks)	False			CJDT9WyA2qFyTtvkzfjT
+26_test	483	minli Hu	T2 NativeBridge C004	True	K562_context		yDnE0T9VP5PrzqQUqQAN
+26_test	484	li wang	CountEffect_SoftNull5_step20500	True			WFD7WYrHbv3xirYPzAM6
+26_test	485	Benjamin Yellen	tree of life v9	False			zjLaVDL1WvmPpa4qFBuI
+26_test	486	Melih Agraz	v2 core transfer: K562 RPE1 HepG2 Jurkat H1, calibrated exact emission	False			LXaLpSIUJKd33FXWkc8W
+26_test	487	Anda	Anda-Final-V1-DeconvolvedLineage	False			5PYxjWER7gwDxI4Xj99a
+26_test	488	Meilin Yen	FINAL transfer slim with shrinkage	False			wh1GAyS1g57eJq0YekJ7
+26_test	489	Andrej Bugrim	model_final_x1.9	False			cCAHJUhSZjaH4iHIDr1X
+26_test	490	Labacc	jiamingkong-vcc2026-final6-def-v1	True			SgaUz3vatSWY2wDJCpNc
+26_test	491	细胞解码	final-v9-stable	False			xEKFodLRxsdwzoQ38RUw
+26_test	492	ABCRI	Phase59F	False			fr4f7tlqBraWhAG7t1qm
+26_test	493	phillipnicol	Model 3.7b final	True			FPlEGjvoz9W0LyopBZjo
+26_test	494	Kimprobable	signature transfer K562-GW N1600 s1.5 + X-Atlas/Orion fill for 21 uncovered targets, STRING fill (self-genes zeroed) for ANG (final)	False			ZxHdZsthtUtpuetP5Tn8
+26_test	495	Subhadip Banerjee	lh_v4_vcc2026-test-1_B_magsize	True	K562_context		oBnJi8pKYxcObHznbwFH
+26_test	496	biophysiq	K562-HEK expanded final v1	True	K562_context		cDaHCgs87iNSwbf9OjCp
+26_test	497	Ecooddworld	EcoOddWorld V3 - K562 perturbation transfer	True	Replogle;H1_context;K562_context		NXLTCynIrq4QMl0wokHA
+26_test	498	Haojun Zhang	P1_POOL4_RELATIVE_GENERIC_SHIFT	False			NKusS06LsTrOwxtEPL8q
+26_test	499	DEBRAUWERE ADRIEN	consensus-lineage-alpha2-beta1.5	False			A3cieXkqstJxoap5ueJ9
+26_test	500	YU-JEN CHEN	final-def-gwps-x150-k562-l025-v1	False			ocQRCqV7qMkqy7upUxcy
+26_test	501	DIAG	test	False			qFWvBKAa6xJci7HKrHs0
+26_test	502	Omar	donor-transfer-pie-wdataset-ev-final-v1	False			JEt1hVcJOkeMWoh1zqaU
+26_test	503	Jia	PC75 SQL16 fixed-source DEF adaptation	True	Replogle;Orion;H1_context;K562_context		KFpOAB5S4b3RILbqceHH
+26_test	504	KRIBB-KPEC-CELL	Context-GEARS-OT masked-s43-u8192 2026-11-04	True			MbT2CJiW4yknSaDEkjeu
+26_test	505	Yuhao Wang	final-dm-sn05-20261030-retry1	True			xL36mEjT08GGMBIyfS01
+26_test	506	子杰 易	SER-19 reconstruction D/E/F K562-full v2	True	Replogle;K562_context		803lYAnUSRryJa2fklhu
+26_test	507	Yihang Zhou	cp10k_v25_s1_emb_white_a075_floor040_scprism_v3_ep2ep3	False			ELYJ5vqnlWn8jzo7GKjf
+26_test	508	CJM_Lab	C03 + Gene Imputer Mixed Final Seed8	True			ahL02t4vvWZxx0n7zVd1
+26_test	509	Justin Lennox	quasi-base decoupled encoder v10: fidelity-aware call policy	False			ZdbrGcWvxFB5m54ItK92
+26_test	510	harry	basis+xline: k562 k100 + cd4t_rest k200, beta x48, gamma 2.8, specific-scale 0, cis -2.36 decay band3	False			qUqxaRmICXuGTCnpjnwj
+26_test	511	zlink	candidate 2: K562 copy x0.75, dispersion 2.0	True	Replogle;K562_context		zMlkwZp4WsMgqCBlIb8T
+26_test	512	Jiaxi Song	def-k562-delta-nb2	True	H1_context;K562_context		Bd7RkMrw8NZWrHpOx0I6
+26_test	513	Jae J	demech	True			VrS6h4jj64anlT4uoc3d
+26_test	514	Georges MENYE BIBI	transfer GWPS+K562+RPE1 beta0.3 nn	False			yFloShIcX1SYhBngGjxy
+26_test	515	jianfeng Zhang	ProgramBridge	False			TffT5UNo0mcxHfekNmwH
+26_test	516	AlphaScience-Lab	CD4 source281 STATE-target ridge final	True			Q0iJBMNoKuKrK4j7REQK
+26_test	517	Yuhan Wang	V2B-final-20261102	False			RZmvfh00qaDCBAmCarqI
+26_test	518	bionewbia	a1-k562-v031	True	K562_context		EdQK1E0IYHkbPEja2qTC
+26_test	519	The Cell Rangers	dummy test	True			3SbaMWOT5SBEy3Sp4yLQ
+26_test	520	Yun-Chen Tsai	final knn gen2+spec_nofdr	False			2NNnD1hYpdvIydz8XBfd
+26_test	521	Zeroth Context	final_shrink050_old	False			oEKLYdrEUVJykHzUVJIK
+26_test	522	Chia-Chi Chang	P0 baseline: K562 GWPS LFC transfer (eps0.1 kd0.3 seed0)	False			1V8PIysO2dYKUuwWC4M4
+26_test	523	Latent Compass	final_test_2	False			SMJ7KUuaxf5YlTZVZaXJ
+26_test	524	NEEDJOB	S4-E-S2-DF-final-v1	False			nMfWCxIKxJxQcV2EnRC8
+26_test	525	Seokyoung Hwang	v5.8	True			wJgFACTaTg3pWhV4JEdv
+26_test	526	Kerry Liu	codex-weighted-transfer-final	False			RPjtDBMUY4fZIjSfsiUj
+26_test	527	Lumos	gwps hct hek majority	False			0sNhU5gA8NVjZFqjITi0
+26_test	528	BertualSheet	bounded-effect-calibration-v9-20261105	True			jYrT0L4wUU3KGEy5TeHl
+26_test	529	Chaak Ching Tsoi	M56N_NEAR_R_20261030	True			Gu4J9KFmMd5pPa0s8kkv
+26_test	530	cellcompass	InvariantCell-A2-Empirical-Amplification	True			Yjuo0yBt2p2Vp7QWCYcw
+26_test	531	sky Xu	F_D_amp015_blend1_knn15_disp12	False			3fHV5GozeyS0dZQNMcHa
+26_test	532	AutoBio	FINAL_DEF_V17_rawsupport_renderer	True			XGRLkJCZSeGxvpCG3u9R
+26_test	533	Chuhan Li	PIE-DEF-frozen-baseline	True			Bce9SnsgRFzsAkfK1Jpb
+26_test	534	EZhang	PIE-B3L-DEF-input-activated	True			OHfkXKKOeec9VgdpoKZc
+26_test	535	DIVYA	lane_c_v3_lfc	False			awpKuEFWE66Jyv7ClZ4L
+26_test	536	Jingwen	ControlCDF-Final-Baseline-20261023	True			COTYTfiTijl8i9NS6cyW
+26_test	537	silicell	Gen2 Measured Response Encoder d32 r100 DEF	True			jmXRwXiBoQz1wuLG4FBM
+26_test	538	佳佳 贺	ControlCDF-B1-Final-20261105	True			6jMzWGyYs7zpMlvySFWB
+26_test	539	Charley	c-v63	True			xiv0M8Wcv3cIOaDfBWHq
+26_test	540	Shrikeee	evidence-xgb rank-synth v2	False			LVRGtZ7rdhTj6rSWEI24
+26_test	541	Yu-Chen Liu	cov-a2-logcpm-l0p2	False			MJDUYTNfje1jtbL9496C
+26_test	542	YYDS	PIE-v2-best-final-20261103	False			NPqanRSsQvlfb5xAF8l7
+26_test	543	Woo Young Cho	wycho-ordered-signor-h4s0-final-20261106	True	H1_context;STRING		zhLvvIyLuaTtpCcqgXrB
+26_test	544	Gedeon Tona	Strict Descriptor MLP D-E-F	True	K562_context		aehN7xCTjy3yyt3zfG6b
+26_test	545	Lao Da	FigWeb6-B1-r8-seed42-final	False			WFCJ8sN9FgHLUlNHzRw3
+26_test	546	NENU	h1-signature-transfer-final-v1	True	H1_context		I3tVNbh9Ez8UuOVhUdJy
+26_test	547	Johan	gene-space lineage-pool delta, beta=0.09 (FINAL_lineage_b009)	False			J8Py3MnPReMpyTl7Absa
+26_test	548	Yilei LIU	TFperturb-Hybrid-v1	True			N5RFRj2d0WV4ENIGIpaG
+26_test	549	Rui Zhang	Rhaister_hurdle	False			XzP8CGqjcnbdvl35vb6g
+26_test	550	NKCK	fgp-39	True			xGD67BuqdhC7rcWwPife
+26_test	551	VCC	stat baseline v2	False			zRcD6RPyuUq2JtSYfXCw
+26_test	552	Ramesh Surapuraju	RaMYOS transfer v2	False			DgusKIuKMC5yek7lvq93
+26_test	553	机器比我会学习	Version-20	False			uUVFIcajNkNoM8kf5n2l
+26_test	554	hahhh	G22-KPROD-conditional-kernel-final	True			pwJ22MXKwjcbY7II8LqQ
+26_test	555	shaliu fu	GeneVC-HepG2-v3-mean-response-lambda1-final-20261023	False			F0cLXAHIKM0UiKw3qRj1
+26_test	556	D Yang	pet_transfer_scale0.3_final	True	K562_context		8eAEy7EstUfTx9ZcDxRG
+26_test	557	SIU	SIU-058	False			ftQP7dLmpzVtI0bWBAvw
+26_test	558	tianyu ding	MPPRN-Standalone-FusionGraphTransferV6-s42-Final-20261029	True			Om1g0PHx6MoWZU9CmrSo
+26_test	559	Hesham Sadek	xcellula_v23	False			3a6zxZDtMvtSuhphkdUS
+26_test	560	kairui hu	B fullcache direct-gene frozen final	True			qwyBs9aL0YA1QTnprn1o
+26_test	561	YumiRika	Genome cap RNA residual (final, seed0)	True			qKh3FEQllI6pUcbl1vG6
+26_test	562	ColFeng	PIE_single_exact_pool_final_v1	False			Qp3KAOxW14qaUe1BDLMv
+26_test	563	Sunil Nagpal	cross_context	False			Dip2wKozNMNzm9nDxewu
+26_test	564	long he	HumanCell specialist with matched control copy	True			r4ioOQcx5lLu5Jg28Gos
+26_test	565	BT	LBT	False			kKu7VOkX9pjewnIZMN7k
+26_test	566	Genisight	final DEF: xatlas mean2 tau2-gated, s=8 (guard MOVE: s=6 cov 0.17)	False			FGPI7ZIjsC6WOUNq1aKm
+26_test	567	liu haiyyan	haiyan-nb-ranksum-r3	False			QyOZAKh9wygIwJUeAte2
+26_test	568	Tim Wehnes	FDT context-transfer ensemble (final_candidate_v3)	True			BfIpTVx19D5ibadL4o3T
+26_test	569	Guangxi Medical University and Yuanshi Team	CrossCell Exphormer D-E-F final	False			3Umgh5BXvWeHi9xcKMDO
+26_test	570	Tianyu Zhang	UPM-native256-final	True			FYs5dGanVdfdD4b2zFDg
+26_test	571	yuchen yan	M4_final	False			GkMosdLqloPb3VgbMJhJ
+26_test	572	晋晗	H1-Flow-U-Net-scale1.5-v1	True	H1_context		NGRfyc4Nk3gqLUKIWHfF
+26_test	573	Maotai Cheng	es4_delta_z1.5_final	True			Sn2BhMYGxdlDrUXwcROg
+26_test	574	Pluripotent	Context Transformer calibrated v5	True			3E79QKH09CxdhzsVnuTD
+26_test	575	Anita	PIE v1 zero-shot xdataset; decoder tau0 alpha1 kd0.15; seeds D/E/F 20261014-16; vcc sha256 1b067afb	False			dcuPmofCF8Ey0pXwpYxd
+26_test	576	vccvcc2026	model_G1	False			s3vCR3AK1Q2Gcby60edZ
+26_test	577	zini88	pie-correct-donor-final-panel-v1	False			0wm1Yh6Xcuq6SE1w8DAE
+26_test	578	KAHOU	kahou_v2_tpl	True			kLMCv6qiWeSmySaYQpLg
+26_test	579	Mallikarjun Parayitam	ridger	False			2mEdxpoGK4qcoIYt1Wwz
+26_test	580	Seven Nodes	CausalPerturb Engine final_v11	False			6b2USCk4Vdcg5K5xlWzk
+26_test	581	Laial Saad	v1c: GraphSAGE + K562 gene-specific effects, MSCALE 0.5, LAM 1.0 (official-metric tuned)	False			YoeM26UqC0ikyyRJxXad
+26_test	582	shallow-mind	Sparse Control Editor 4096	True	H1_context;ESM		IMNm0UX8wsN72OUoedBm
+26_test	583	Phuc Quang Vu	transfer-lfc-nb-v1	True			FtCEQdSukabmU8UavIJH
+26_test	584	Ribosome Crusher	VirtualCellFM-unfr-t4-GeneTied-v2loss-MultiTrial-SuperEnsemble-38M	True			ex1X54JrBydwKfVyr3oq
+26_test	585	wei dai	v16-final	True			hAYuaBkOUO1KZtWx9kTk
+26_test	586	Natural Technology	Final hybrid V1	False			9A7uA6CpaCs4nKdBa5Yq
+26_test	587	Datta	scTxNet v3 final	True			hn2J8O0pBp0FANaO63Yk
+26_test	588	Jiayin Jiayin	V6 H1 train250 amplitude best step14500	True			XD9rZ6dvUyHbl26p0pK8
+26_test	589	papercrane	GWPS-rank24-posterior-v3	True			ff5Hrzuahyztyu7LYHsq
+26_test	590	Dogus Dogru	CNSA-B1-generic-baseline	True			QmUF8GUxJ7pSVDQV0EsX
+26_test	591	현태 송	ICL-SB A full v5 sigma003 window256	True			lDRyvcWOBwf3enREUJeR
+26_test	592	Jason404	pie_pure_def_meta007	True			tlY8mEJPqHF7mkVfY54u
+26_test	593	Placeholder	yhe-v7-sc14-zinb-step13000	False			JCdal0mmPdBmLlpilctF
+26_test	594	Ho-min Park	Final: STRING ridge, genome-wide mean + averaged-label deviations	True	Replogle;H1_context;K562_context;STRING		cuVrWRDfOQMhceKZxPyE
+26_test	595	zongfei li	FINAL-champ-v2-het055	False			s9OWT7FgIUoevmO552R5
+26_test	596	Nabang	insurance: M6_s1.0 + R0	False			N44ciyl9E2mkVcERpuNM
+26_test	597	Yanpu Zhang	PIE-all4-M2-seed42-final	True			UzVnVpVVmoFnMvITYM37
+26_test	598	TvT	final	False			v6Kypbu082ZgeFwCRYVO
+26_test	599	prohm	Cloudmer C1 LOMO03A K49 DEF	True			N53L9sw3ujhDhH66Yk0a
+26_test	600	WILD	WILD (Hooke) C3: K562-trained transfer, strength-weighted shared shift	True	Replogle;Nadig;K562_context		tVZkXDrbif0QDuU92SRv
+26_test	601	Virtual RNA	blend+STRING donors, breadth 6000, magnitude-compressed 0.6, pseudocount-compensated expansion	True			6vFY3obpQ2Rvrzhrdqx2
+26_test	602	muzhi xu	PTOKU-wide-bal-alldata-s42	True			aayp1fQXPu18z5O3JPqc
+26_test	603	Yicheng Mao	ensemble-knn-recycling-PIE-LingShu-STATE-20261105	True			3FLzG9fQBwMGVgEQbnHD
+26_test	604	IsoCell	isocellv17	False			62AXoGxgTY2UTkHz6hdj
+26_test	605	K9999	EXP34-FINAL-V2	False			5pVZP8bnVGMAYmzY5jJ5
+26_test	606	Jacob White	ens17_genE3_2026test_v2	True			kICaGJRWwSGhfWd3Q8d1
+26_test	607	SomeBody	kribb-v138-lineK	True			c6LajPf0ZjeHMKg4LaV0
+26_test	608	BAZINGA！	n2v-5lib-fusion-g25-final	True	H1_context		5DIvPJMFdFHTXWfVjA5N
+26_test	609	xiangyan wu	S2-HVG-Full18533-v1	True	K562_context		GEdlbr5ur472VOoqv7CJ
+26_test	610	UQ-Zhongteam	v2: calibrated control resampling + DE shifts	False			gcI92ZuPrL44ca29gAJ5
+26_test	611	deren xu	Round 12: hepg2 single-lineage prior, no lineage mixing (L1 sign-agreement 0.66-0.68 vs 0.49 for R11, on 148 official targets w/ xatlas hct116 truth)	False			MipxC6ctQhrRDC8rYrXR
+26_test	612	Farzan	student	False			j7stBZmYvGnVtYUh7W25
+26_test	613	wuki-creator	MagRSI-v36-recursive-r2-final	False			7IErwoFmXsf7J9G2fsQc
+26_test	614	Tsz Pan Tong	AIVC-zinb-diffusion-cpu-v2	False			UjH9k3efI08eGpXXwB3U
+26_test	615	barthazian	s48-a35r3-s14700-ema	True			8EnJZvNE2zyqkdgRpRf5
+26_test	616	James Park	DryLab ZBook 65W DEF final zero-shot	False			0FXQzFx6mJAX8I5GI64H
+26_test	617	BP	Covariance Drive Transfer v1	True			26ek2ikHpyoomGBDcLc4
+26_test	618	Allein	V9_DEF_frozen_baseline	True			dYXXEWZgAinzGcHe4gxJ
+26_test	619	da af	mag17000 locblend ceil clip	True			t789u2eKizVkCTOY3Fib
+26_test	620	Meruem	Geneformer-V2-104M	True			NRcvjXBel1csLmGpoaUl
+26_test	621	Alen Sony Joseph	FIELD LAW First Stability Transport Competition	True			i0nJWXsYby9S6L3PC31o
+26_test	622	Alexandru Mares	CellShift JEPA epoch 10	False			cQrKOraTT6VT2lrmGnCf
+26_test	623	tiankonglan	A61-Final-PIE19	False			IVX55KSShmWVAoK3erd4
+26_test	624	叶宜绿	VCC2026 final: PIE ens4 resampled controls, top_n 700 shift 0.15 min_z 0.25	False			Xpt8omnVGN3K6uX3BWNO
+26_test	625	Sequanta	kelp-03	False			dHtA3ytzMBJExY536P6j
+26_test	626	Jueju wang	V8 sign fix + kd_eff=0.6 D/E/F	False			8hYbUAxR9coNGFzJMhEA
+26_test	627	You	DataV5 top1000	False			bHyrQk8nxubjBExeHxhM
+26_test	628	iMDLab	iMDLab-ESM2-CRISPRi-K562	False			U2MZ1qA5RxiH73HtoYH5
+26_test	629	Boxiang Wu	cell-line-specific-PIE	False			W374rYH2OuKcEXME14tt
+26_test	630	Xiao Lin	fo_fp_se_dew_coe_nb_pb	False			HoSbgJzTFqweePkfOSiV
+26_test	631	Samar Abedrabbo	CrossCell-011	False			VMDlzr6fHvO3V0h9BxbN
+26_test	632	AI4S	AI4S final V29 19-source gene-evidence	True			LS0ty7orW8BCPiw5RYrw
+26_test	633	Xrq	Replogle signature transfer v1	False			gaPYIsY4x8VS92a9h8Zy
+26_test	634	Yan	DEF-Pseudobulk-Final	False			g2L61E134QjBAqvw0iNT
+26_test	635	shan jiang	mag17000 scale085 clip	True			xU7RJDFvz1bX2SErzoy8
+26_test	636	MA Zonghao	Ridge v2 Final Baseline	False			idbN20IB0TkJO6boBrpu
+26_test	637	Li-Ting Chen	baseline_v1	True			TSRtsH2gGZWh0e9hMC1h
+26_test	638	DISKITS.ai	DISKITS final D-E-F	False			M9xjdUQkiLrZyJugRDAS
+26_test	639	Super Linear	ti superlinear 1105 v2	False			u1QUVK1A29SehDkO1zLl
+26_test	640	Minyeong Lee	final	False			ftwsIF7LLot0oRPiRUyx
+26_test	641	Sweet_Tea	TriBridge-GEARS	False			mhtWnaKlOu9yKX8dUbUa
+26_test	642	vcc.pert	mag_ctr005_step17000_enc400fresh_postclip	True			9Tsqo5tOoaCvvoNS6pue
+26_test	643	Zhijun Zhang	mag_ctr005_step17000_enc400fresh	True			on8lHhkOS7l4UbECSKOL
+26_test	644	Omar Emam	copy from K562 + neighbours with fluctuation-response correction for unmeasured targets	False			tLp7ZMKepDJOlP3hczMe
+26_test	645	runze zhu	PAIR_DT_M4	False			dT6l2jVcZ7RpGWk6JHfs
+26_test	646	Xu Yao	network_propagation_final	False			6ZwAiTPUNs7NWJNH3ayP
+26_test	647	DarkSun	arV1-MeanResponse	True	Replogle;Nadig;K562_context		Hu8TAlvVsGrmdmZt95Mo
+26_test	648	Steven Bergner	Bergner 2026 B	False			mrGQOHMrr31XNSBJc5CG
+26_test	649	Miku Rules the Cell	AIVC v1.3	True			lFr15gpBz8u4DClx2Zig
+26_test	650	yiwen xu	incr18750 BXPC3 DEF per_cell + postclip	True			ZDAkJOQSNNArH0p3LH4g
+26_test	651	hodoc	2026110501	False			XG7WIOnecbPOouPqsqaC
+26_test	652	yuan xu	A050 GO-State-Protein NTC Blend	True	GO_KEGG		wUxWmJqlveBB4NgOz3cY
+26_test	653	Fengxiao Bu	TxPert_official_frozen_final_backup_v1	False			AFPSLDWmhACcCglDZmKb
+26_test	654	Geneplus-CellMap	tfpert-run1-epoch2-final	True	ESM		LS9ykf9p0S5r3lYU9Zco
+26_test	655	Min Li	context-resample + K562 gwps effect transfer (beta=0.75, tau=0.15, dual CPM gate)	False			vxLYPXHqJwtdxqXXXeNR
+26_test	656	KSE-B	de-reach-entry-15-screen	False			gQApnErd4u8BPyJq4Dym
+26_test	657	Radosław Czajkowski	s31_tcellfillff_nsq_mc01_zerofill	True			DgFRY0RbRoUKRA983Gsx
+26_test	658	ChaoticNeutral	final parent mix075 20261025	True			X5UBiwdw5iZz4NU0nHM6
+26_test	659	wei zhao	final_5	False			FKgObMQOIIeWo7lq3rxk
+26_test	660	Avigyan Sinha	transplant-final-v8-twotier-bmm	True	CD4_context;K562_context		QzMPEpOS8bmaF1Dyubyx
+26_test	661	Liyang Wang	weightedit_v2_public_gain11	True			zMD5TvYsgMKlfnmovHOY
+26_test	662	YHH lab	crosscell_first_try_1103	True			mxiq4JMrBGonsfiHtJRf
+26_test	663	Noosha	M-CAPT v10 calibrated frozen	True			cqD9fVHH8RUWRCQ1rpLs
+26_test	664	Mungo Harvey	pie-s1-evoff	True	Replogle;Nadig;H1_context;K562_context;ESM;DepMap;STRING		akCr0D9gKctBN7ZHUaAT
+26_test	665	Zhen Hu	V25.3 continued	False			NwZ13xbjJd4trWEl0gnz
+26_test	666	MATHEUS LIMA	transporte-fechado-v7-kd4-alpha1	True			09TogETFtWD7TTBWGdW4
+26_test	667	Norman Mu	vcc1: PIE + agent pipeline	False			dqGKYZwWlgTw9QiJuhRR
+26_test	668	A S	r-864ec9	False			fnVeY2A64DFeSRBBWO38
+26_test	669	shichen Gao	perturb-AI	False			kDGJaY2u9yhS1zSneXeG
+26_test	670	xl ou	PIE xdataset ARC-only H1	True	H1_context		vvSUDcvqPw3yrt3RSGdA
+26_test	671	Nie ZhiYuan	oneclick-evidence-deep-l4-3x	False			FYYZnqYIRKupzxgs9WQp
+26_test	672	Aristocats	Final_Pipetting	True	DepMap		tM2j15h7klIDPHyGQgO2
+26_test	673	eric ching	Orion-template-a1-soft0.1-v4	True	Orion		gWRU1Z75qqCNAY0IUiIN
+26_test	674	ElNino	Context Transfer Ensemble v1	True			TlE9whZWWgY2poI8IuO8
+26_test	675	KACAU	KACAU	True			sR1ikAiBFfD24SDHvusJ
+26_test	676	Wyatt Reisz	g4-b10	False			ZJGDP0AqzNJ9nESsX4yH
+26_test	677	Taeyoon Kim	PIE-MultiModal-Ensemble-v1	True			cEH8711KQoEgyqyp1PDk
+26_test	678	elixir	M3P2_CRISPRi	False			PAuiuqc6hr7mSm6sOgbe
+26_test	679	Liumu Han	AtlasResponse-LR-v79	True			eeH2qbPk0AFhRCoYAW0r
+26_test	680	Antonio Orvieto	latent ctx_b1: control r1 + 1.0*pooled latent delta (31 stores), per-context ridge, MDLM decode (FINAL_ctx_b1_DEF)	False			BTPhII8i9GxVhWugvj2Z
+26_test	681	LibraryPrep+FACS	VCC-Specialist-DEF-coverage104-knn-r1	False			1TAZrILRaUiUtuIWmiaw
+26_test	682	Xupan Ma	vc-aa7a382c28c0	False			dOUC3b6FZQPXNEJO8XWW
+26_test	683	Vamos	Moonycell v2	True	H1_context;ESM;STRING		luolBzGd95lRSPHBtXXd
+26_test	684	Genomic Test	FinalPreds_DEF_LFC	False			oeJFxmVcYWmi5cj4NnV2
+26_test	685	Matevz Matjasec	latent ctx_lin_b1: control r1 + 1.0*lineage-pool latent delta (16 cell-line screens), per-context ridge, MDLM decode (FINAL_ctxlin_b1_DEF)	False			Bw9AcN4xd6btO4A7nMHZ
+26_test	686	Yueqi Wang	delta-transfer-3ds-v1	True	K562_context		lN8SIdwIOmuGOk5rBOjK
+26_test	687	Jose Martin Velasco Hurtado	k562-transfer-v1	True	Replogle;K562_context		73NY07JvSjXHWOh9YLWn
+26_test	688	Jiaming Kong	L1000 multi-task DEF v1	True	Orion;H1_context;K562_context;ESM		a8a6zUWIeB106N276efG
+26_test	689	yjlee	f0	True			qiWKtje9xp5QQJ6ftWQ3
+26_test	690	----	PerturbBeacon-Final-W075	True			cwVedZhYavB4hqi8HBBE
+26_test	691	Carlino, Max	best-family H1 zero-shot v2	False			hNrv8ySpssxX9QqA5mIl
+26_test	692	MIND LAB IIT ROPAR	geneformer pretrained	False			L6rSJjqPcPjru2dSWZ24
+26_test	693	gobucks	scTabFM	False			ndY9TaLzOXyzUxDVitpH
+26_test	694	Jooo	woho	False			Iq5kAI4FWKmHJqGMBt9H
+26_test	695	Jens Fischer	kop_pilot_all_b256	True	H1_context		XLXnvDEGmrR4ruYaxZNo
+26_test	696	Huai-Yu Liou	model v3	False			YjR4BckJDumjqSHKbBFg
+26_test	697	Xiansu Nie	VCC2026 candidate v3 final	False			Pwc15VHXtjr3qSCPcNOV
+26_test	698	César Payán	Mis_restos	False			By37BHf7W1QDYTFXg1Ez
+26_test	699	Wenran Hu	finetune-base DEF D/E/F step_1000 stack encode400	False			v09zHaYrX6rtH0JeEADj
+26_test	700	Make Cell Great Again	QianLab-Common1Specific15-Final-20261027	True	STRING		FmxN3Id8tY9rFh813BMj
+26_test	701	Saiqi Liu	first_trial	False			kvHR2tIzAh68kAHReCze
+26_test	702	asdfwer	v20-noise-aware-final	True			C3d18h1bhSWloxONGXEZ
+26_test	703	White	White-Mixture-Transfer-20261030	True	CD4_context;K562_context		srLfNeaCTru8sCzR7Cbx
+26_test	704	Chad Stachowicz	PertMLP v1: coexpr+string+encode+depmap+nbrmeasured, graph-emb, ctrlmean target + pearson 0.5 (K562-only)	False			BU8k9JmxrzR4F9x4fytW
+26_test	705	everglow	DEF_control_delta1	False			4OKP4SOqvov4k24lneQi
+26_test	706	88888888	bdeep_pool_render_final_corrected: D/E/F pooled 3-src IVW deltas + multinomial render	False			m6xMAbDcdMEYIEQEdSkj
+26_test	707	prasad	Aligned retrieval additive transport final	True			aJPDIrOzpFfmwLjWBQEX
+26_test	708	yuepeng wang	pie_gwps_cpm_def_v1	True			xTNjXL2qXr1Gzh0S2T8D
+26_test	709	Linh Ho	VirtualCellModel-hybrid-safeguarded-v1	True			kKbKOBUQWU1iUeSHPJ1G
+26_test	710	Nahyeon Park	Control-KD-Baseline	False			OzvHVrISgAJATZjXYq0B
+26_test	711	Wenbo Zhang	LinearTransfer-Similarity-p2-seed42-DEF	True			1hL2H75sN5fCe8Qca5Nh
+26_test	712	CAMCell(Context-Aware Multimodal Cell Model)	AIVC-public-frozen-v1	False			PXEpAY0Z12dSP5r9hQgE
+26_test	713	Yuan Fei	final-def-98800	False			AQWs87A48DY10vyr2d4z
+26_test	714	Lucian Murgu	R4 CD4 Rest frozen D-E-F seed1701 b969fd3	False			wfNYKKJAFP31dYDcN7KH
+26_test	715	Jie Dai	FINAL_R1_Ridge_expanded_gamma0p3_seed2026	True	CD4_context		UdHjE1FYd9PBIJj5cg8l
+26_test	716	Juan Candelero Cervantes	candeleroj	False			wYacP539xmXOUawZ6Piv
+26_test	717	Ada Wong	RNA-Protein baseline step1400 DEF per_cell	True			4Q6x19SySwwM9EUHCr90
+26_test	718	mingyuan wang	TxPert-inspired dual graph zero-shot	False			NKdXbhGSCqAda1TFJ6vD
+26_test	719	Hanwen Liu	Amber_SourceTransfer_v1	True	Replogle;Orion;K562_context		7N78cc3oeibX6pnRaQoP
+26_test	720	Sai Rohit Chakrapani Akula	Jiva-Harness-Final	False			rGPRwgMFiUOMCIG4EgP3
+26_test	721	ARiN	DENG_ARINV02_FULL_JACOBIAN_A0P50_FINAL	False			tVJusuIMAWW1zUH9BOnr
+26_test	722	Lei Hao	HyCell-ShrunkTransfer-Final-20261105	True	Replogle;K562_context		Tp04X6cyzJlCvvW9FpfI
+26_test	723	Yiping Yue	my_model_v2	False			e8lGu9RdiFxEABZ78gq7
+26_test	724	HSIEH CC	ContextWeave	False			P2P7JvYPHuRpRCSzGMCC
+26_test	725	Anand E P	zero-shot shared x gate v1	False			TIQ0HTD54TgBsqxPEyem
+26_test	726	Sisyphree	Simmons_v2	True			iGzTA6BxZRhvFoy2BRb7
+26_test	727	Novellab	Usagi	False			pyTNmXWgAFfx0sBvtDRw
+26_test	728	surajp	v4-multisource	True	Orion;K562_context		7Oz1wwuHIJGx6n8uwudE
+26_test	729	Cytognosis	PIE-Replogle-XDataset-v1	True			0AtCi9uPlU6cxW8kWclq
+26_test	730	QPerturb	anchored-effect-v1	True	K562_context		JxDId1E79bPLgBEfNzar
+26_test	731	Those guys	CIPHER final v1	False			Bia0yQt5yv6Zj10kM8uJ
+26_test	732	oolong bao	VCC-B-FixedRetrieval-Final-20261104	True	ESM;DepMap;STRING		5s1bVKkpVFULuMVSsyo1
+26_test	733	Nirvana42	Nirvana42 DirectPIE + Evo2 — H1-selected submission	False			COUThDDkmUPLciiDXYzF
+26_test	734	teamz	Contrast-S64-KOLF-NBGLM-20261103	True	H1_context		Epz6goDWzJX6dQCN5AAi
+26_test	735	Avi Pilcer	Avi Pilcer - conservative perturbation transfer v1	True	Replogle;K562_context		CXhnfllCVN3p0r3eDvZo
+26_test	736	Xinwei Shi	K562-transfer-beta	True	K562_context		OGbuO0iijMS8h0b2deQJ
+26_test	737	michaelyuan	STATE v3 + K562 transfer ensemble w=0.5	False			1S1L62Zw9J9bT9yoVbyq
+26_test	738	Wenxuan Tong	reg-cell-SAGE-H1-noSharedReadout1000-final-20261022	True	H1_context		I8gahJ3P8MCtP5TZPSeK
+26_test	739	Kuangqin Chen	Ridge-V1	False			dm9TED9IHsGkRQctJ6XP
+26_test	740	GUANBEI CHEN	Pure-SameTargetDelta-Guarded-Final-20261022	True			sbVzcnu3layAJdCxrj2R
+26_test	741	Marta Trales	1st architecture	False			Zmqas5nhSxNONk5vbgZX
+26_test	742	WANG JIZHE	PRiMeFlow e60 V2 H1 CFG3 n8 proxy11 final	False			dPMWbY941jORxsuWStSo
+26_test	743	Kuntal Bhusan	vcc-tcsr-sierra	False			Hzi483A0CH0qXsPGUMdJ
+26_test	744	Krius bee	ESM2 kernel ridge trained on VCC2025 with context-conditioned count sampling	False			0K3EFSh6cqE8LFzsZZE5
+26_test	745	IntrInterestExtrAversion	vcc-V22-P06E18ft-l3	True			jbPegcNKaEOGCCBYcrdW
+26_test	746	Ramadan Gannud	Hybrid-G Prime	False			8UUuGJcx6H6Ezy054UGc
+26_test	747	Aaron Rathore	final-v3	False			m9YRyOteeWG00QaUFlGz
+26_test	748	junyeong Yim	ControlPC_var100_top20_kd90_p3	True			dot7rs5teHx9lo5cORQ1
+26_test	749	Sreepz	final_pred	False			fOPnPPiEFCMlz0dinpUE
+26_test	750	NexCell	Model_testing	False			zOx9uKM56xtfqIKrEIZx
+26_test	751	SDU- ANU- JSC	context-mlp-a-prime-GCGC	False			sLQ0KfOti974ETw7Qe9c
+26_test	752	李笑天 李	H1 transfer alpha 0.75	False			fJW8LDop5jU1ljqA0Eyc
+26_test	753	Sheel Pant	CORAL-Ahab-62660e2a	True			IBkcpOPE1aFcF9ogbWZN
+26_test	754	Yunxiang Wei	B0 Control Baseline	False			IUBNT50y2W0nvKEDsDvz
+26_test	755	Gabriele Cinà	L0 control mean	True			SvW0sfyNgkowXlfq32OA
+26_test	756	Nitiz Khanal	baseline: bootstrap controls + target KO	False			iszXDAEqbilmKNoNlqiE
+26_test	757	Mylari Gireeshwar	vcc_model	False			wah65y88oPHsQL45tMwr
+26_test	758	XU	zero-effect-baseline-20261022	False			7jkh4zvT9DfSSRq09a8q
+26_test	759	Hamid	no-change-control-bootstrap-v1	True			GWEnVEDe7opDd67VzYRZ
+26_test	760	HKU-BIOINFO-UG-TEAM1	HKU-TEAM1-four-context-functional-calibrated-v1	True	Replogle;H1_context		tmxAnrbxQWCWkXUSVVCR
+26_test	761	紫嫣 林	STATE_native_B1_passed_20261030	False			JPb5saBsZbx8ZWcQLdMd
+26_test	762	Eash	Eash-R41	False			vzZP30Vy3lEY68hdB0q6
+26_test	763	Nandini Gantayat	control-sampling-kd20	False			fMLavA9GOIeKa0m1FZdZ
+26_test	764	Pham Ngoc Quan	MoleCell	False			4pxh48MoAF6zyCGg4FC5
+26_test	765	PertTest	baseline	False			yepLiTt1Ngi4EZYPGmBM
+26_test	766	Concept	energy model ncc6u337 400k, scale 1	True			X2bfVIde4wZQZ0DJrKYc
+26_test	767	MuNie	BBaseline_v1	False			EoHn5rHtUCJ7YILdFtW8
+26_test	768	Yuanhang Xu	self-KD-boot-0.52	True	H1_context		OylutNKKbHKZ3A6IVFSp
+26_test	769	Xiaoyan Li	PIE zero-shot top300fd (DEF test run)	False			TPzx6wwu1qBIvd8ZH1uc
+26_test	770	Effect Transfer	v1 control cells + target knockdown	False			nHcciHalq2lJ2BZOlm63
+26_test	771	Bryce Franzen	DEF Control Baseline	True			yFJMEhIH3GA8GnAXwckZ
+26_test	772	Hichem Benali	SYSTASYS-VCC2026-ControlBaseline-v1	True			vONonQoOduwGXeoMrTsO
+26_test	773	kinkoi Lo	Arc PIE zero-shot + calibrated count synthesis v1	False			rrxIMkrEGvDBeFJkP876
+26_test	774	Lc-Bio AILab	LPiror	False			OUWaN0sJRy24O3eV6eM7
+26_test	775	Celebrate	state-st-se-alltarget-protein-20k-ntc-v1	True			FkayuHI6GbTrPno0XfGa
+26_test	776	sheng jiang	scMPT	False			b9sytlNoLX1fEpDCL1oW
+26_test	777	亚文 夏	finetune-last DEF D/E/F postclip encode400	False			mteGB1JZYzrXwd9uMJkr
+26_test	778	Boyang Li2	VCell-PIE-atlas-39600	False			IMMoPXr31WwzoKnzj2kL
+26_test	779	FW_SYSU	STATE-prior-only-LoRA	False			6vHZnK8mRkSqQtLAeUYl
+26_test	780	xie guigang	welcome-to-guilin	False			VUb2b8bAjt5gw6OaWfUv
+26_test	781	Michael Mobaraki	TriAIJavanCell	True			RNP3GQFOFQvvYDHDrdio
+26_test	782	NotToday	HelloVC	True			CgwQ5KWJifRtQ84VyoJJ
+26_test	783	DCILab	DCIWM4CP-8192-SNR-final	False			vumvDzHqyNc4GMTkOVcO
+26_test	784	Lee Jueun	LFC-proxy-v1	False			WLiTO6PugNkb2cGiCMOM
+26_test	785	David	ptmaf0	False			lm4yMCxGmZfWFhlMuiId
+26_test	786	Ktaketo	7ctx Stage3 300step direct_control no_population_calibration	False			kIIdDxoopFI5bDLfJkrn
+26_test	787	Winthrop Gillis	multitarget-vae-135k	True			Y0g0kCHSb96Ex1fJ74xT
+26_test	788	Jiaxu Shen	Backup account - random noise final replacement	True			hoZFHE547GD3R04oIXAm
+26_test	789	Yang Du	k562_gwps_baseline	True	K562_context		AKrN9OEWjQHh5uVWsfim
+26_test	790	Agostinho Soto-Wang	GO Model v1	False			rt1bSc6Xw3qLHtFuXkZz
+26_test	791	Pengyu Li	state lora final	False			53RL653kGxjEUpdGgMPg
+26_test	792	Team TRPerturb	Final_DEF_v1	True			PLd8BuBwXVCkamNzvtHo
+26_test	793	Jun from ROK	vcc26-v7-C42-final-2ef6b4f88737	True	GO_KEGG		cY2LNLqAOxoCIf4hsxJx
+26_test	794	ZZBio	ZZBio multi-source transfer v2 (final, K562+HCT116 重建)	True	Orion;CD4_context;H1_context;K562_context		fDXHb6N2GxxSBqllsZEY
+26_test	795	EL101	PrePR-CT V5 KOLF merged delta	False			CnjnhYOLYfGPSInjKaZo
+26_test	796	chuyun zhou	stable_1000step	False			YmJhnzBSu6hUmfpWpi7t
+26_test	797	Zhu Lab	ECformer-DEF-finetuned-best-20261106-D99-E10-F22	True			3v19DOJLcE7WDff0Ivy2
+26_test	798	Lu Falong's research group，Hongrui Liu	model	False			KDHS0aadcVJmMpd77Nt5
+26_test	799	Dr. Sri Harsha Guthikonda	VCC2026 V2r2 frozen final	False			Aj38cSojhSqHdZ6XTy89
+26_test	800	Tongji ADMIS Lab	AIVC CRISPRi final DEF	False			WtzLwub8zWBHZyck69Qe
+26_test	801	zz big devil	dsrework C2 A2 I-add e3 finaltest DEF 2026-10-22	False			kQZagaoBDiFCWrCzG43q
+26_test	802	HaiLab	STATE_w01_health	False			rHtRqZUT65dFrWTM1cWX
+26_test	803	Gxxx123	v6	False			3cC8kse5kuvZrjr5oTd9
+26_test	804	Team Sri Lanka	my model final	False			Gm5dbyesQ1350MXdEAGK
+26_test	805	JTT	covar	False			tBuWxvIkCGttqSePD1et
+26_test	806	Vaughan Love	perturb-diff/v10 final	False			y7fV2GUTv06ybTqMgH32
+26_test	807	No problem	last	False			fsbha3XJ3xgG1F47MZGP

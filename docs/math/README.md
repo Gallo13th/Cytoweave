@@ -1,5 +1,17 @@
 # 虚拟细胞数学基础
 
+**当前开发依据**　[AIVC 数学规范 v1](aivc-spec.md) · [跨背景、混合群体与联合可达性](aivc-identification.md) · [数学阶段 M 验收](aivc-stage-m.md) · [模型输入输出手册](../aivc-model.md) · [D/F 数据、训练与校准结果](../audit/df/README.md)
+
+**MAE 约束下的 VCC 比较**　[公开模型、等预算复算与失效分层](../audit/frontier/README.md)
+
+**单细胞检测概率**　[计数生成、H1 评分和 WTC 迁移](../audit/detection/README.md)
+
+**从公开图谱到预测细胞**　[参赛模型的数据与 H1 消融](../audit/atlas/README.md) · [响应先验与细胞计数约束](47-perturbation-atlas.md)
+
+**VCC 标准化与参数更新**　[公开成绩审计与新参数](../audit/vcc/README.md) · [可行性判据与推导](../math/46-score-update.md)
+
+**四十五、挑战评分**　[条件最优值与边界](45-challenge-bounds.md) · [数据审计](../audit/challenge-bounds.md)
+
 **P5 独立实验验证**　[转录抑制与证据更新](../audit/p5-validation.md) · [设计信息增益与周转差异](../math/44-p5.md)
 
 **P4 真实 RNA 标记实验**　[跨研究评分与失败记录](../audit/p4-validation.md) · [标记池边界与速率等价](../math/43-p4.md)

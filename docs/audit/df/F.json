@@ -1,0 +1,17 @@
+{
+  "fit_sha256": "8c5d565421d795c331aabe848d1c047cdf3a2b5972bd04fea77a46158b6abd22",
+  "protocol_sha256": "993a0b9a6b58915b4b7c1951697f2b3164642f23a369297bd338cabced3757fd",
+  "admission_sha256": "f4f87fcc00956d8aee5868c1e80065d93465fa22d10276a6a4c217e1ec1f174a",
+  "shape": [
+    143,
+    2,
+    18080
+  ],
+  "cells": 140858,
+  "steps": 1024,
+  "mean_proposals": 11.62181763548951,
+  "max_proposals": 143,
+  "seconds": 174.35363173508085,
+  "solver_sha256": "c75d793748c195e2d8db049a6539b467f0ef56ec292b6103c3dc217e61b5033a",
+  "sampler_sha256": "00dd379181d7a01a5544ed4eb9c3920c63ee1f9bdbad20094b836424c14818bb"
+}

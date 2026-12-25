@@ -1,0 +1,11 @@
+url	bytes	sha256
+https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9721nnn/GSM9721527/suppl/GSM9721527_10x_barcodes.tsv.gz	45799	8a67c18b06e38bb1d3c20cf29d998ab2f06f8fa642bf9c5b46c258008964b930
+https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9721nnn/GSM9721527/suppl/GSM9721527_10x_features.tsv.gz	342103	02067e0581081a4bf9dd14908f555324c986d828956903e137220e3fd3ba6933
+https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9721nnn/GSM9721527/suppl/GSM9721527_10x_guide_assignment.csv.gz	39683	150c15b63a9e73e93ea8c0baefc0b41e0166fd5b538801778d46b5440c99d02e
+https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9721nnn/GSM9721527/suppl/GSM9721527_10x_matrix.mtx.gz	137241228	bf28ff55f9b75642f06f0840f0b2f3ccf1905f19ff5402b2b65b33b96c14b6ef
+https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9721nnn/GSM9721529/suppl/GSM9721529_parse_all_genes.csv.gz	551225	5021430da3e681b4e65f54b8763d85e21ff6bc39cbf8d6ea301137f7cf1b9d49
+https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9721nnn/GSM9721529/suppl/GSM9721529_parse_cell_metadata.csv.gz	27388	9d9835ca76c73cbdae59c568f7b2f65e2531f13af398c9bb526726577eec937b
+https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9721nnn/GSM9721529/suppl/GSM9721529_parse_guide_assignment.csv.gz	7037	1edb15ade2456ffd87979174e0fd4bb785c44f8b6527d99ebd35081ed8c79e56
+https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9721nnn/GSM9721529/suppl/GSM9721529_parse_matrix.mtx.gz	55959091	c6986e744c88e8d2cdb35bb83a6dd8c0e708564fd1184bd922183bf3e9a0771c
+https://ftp.ncbi.nlm.nih.gov/geo/series/GSE330nnn/GSE330222/suppl/GSE330222_10x_guide_RNAs.csv.gz	420	19ebf580da946f70d2248b2dc58a6b1cf7b500175bb6b60336034c2ff5af0824
+https://ftp.ncbi.nlm.nih.gov/geo/series/GSE330nnn/GSE330222/suppl/GSE330222_parse_guide_RNAs.csv.gz	357	0ec9b20a50d1cefa89a908d1d803dc054ee4dac10174a4eafd21c7ea48a27a0d

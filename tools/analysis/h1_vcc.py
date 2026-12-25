@@ -14,7 +14,9 @@ from cell_eval import MetricsEvaluator
 from .h1_ranks import cached_de as pdex
 
 
-def predict():
+def predict(alpha=None):
+    if alpha is not None and not 0 <= alpha <= 1:
+        raise ValueError("invalid mixture")
     tr = ad.read_h5ad(arc.OUT / "Training_sample.h5ad")
     source = sorted(set(tr.obs[KEY]) - {C})
     targets = sorted(pd.read_csv(raw / "pert_counts_Test.csv")[KEY])
@@ -29,7 +31,7 @@ def predict():
     src = np.stack([np.flatnonzero(tr.obs[KEY] == g) for g in source])
     u = rng.random(400)
     j = rng.integers(16, size=400)
-    for name in ["annotation", "mixture", "control"]:
+    for name in (["annotation", "mixture", "control"] if alpha is None else ["updated"]):
         blocks = []
         for g in targets:
             if name == "control":
@@ -37,9 +39,12 @@ def predict():
             else:
                 w = (
                     arc.neighbors(g, source, sets)
-                    if name == "annotation"
+                    if name in ("annotation", "updated")
                     else np.ones(len(source)) / len(source)
                 )
+                if name == "updated":
+                    w = np.maximum(0, 1 / len(source) + 2 * alpha * (w - 1 / len(source)))
+                    w /= w.sum()
                 blocks.append(tr.X[src[np.searchsorted(w.cumsum(), u), j]])
         x = vstack(blocks + [ctrl[400:]], format="csr")
         yield name, ad.AnnData(
@@ -52,7 +57,7 @@ def predict():
         )
 
 
-def score():
+def score(alpha=None):
     assert version("cell-eval") == "0.8.2" and version("pdex") == "0.3.0"
     f = raw / "adata_Test.h5ad"
     crc = google_crc32c.Checksum()
@@ -71,7 +76,7 @@ def score():
     de = pdex(real, groupby=KEY, reference=C, threads=8, is_log1p=True, epsilon=0.0)
     de.write_parquet("test.parquet")
     print("de", de.shape, flush=True)
-    for name, p in predict():
+    for name, p in predict(alpha):
         assert p.var_names.equals(real.var_names)
         dest = Path(name)
         dest.mkdir(exist_ok=True)

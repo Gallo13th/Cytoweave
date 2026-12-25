@@ -1,0 +1,48 @@
+{
+  "schema": "cytoweave-vcc2026-control-sources-1",
+  "retrieved": "2026-12-24",
+  "official": {
+    "page": "https://virtualcellchallenge.org/datasets",
+    "cli": "vcc-cli 0.3.0",
+    "command": "vcc datasets download controls",
+    "status": "challenge closed; the API requires a registered account token and no token or account was available. No official download was performed."
+  },
+  "mirrors": [
+    {
+      "kind": "github-lfs",
+      "repo": "zihanye-med-sys/virtual-cell-challenge-2026",
+      "commit": "061eb1d9c5b76b5b0f4465469801210ca628faca",
+      "url": "https://github.com/zihanye-med-sys/virtual-cell-challenge-2026",
+      "used": "primary download of all six files",
+      "evidence": "for each file, the sha256 of the downloaded bytes equals the Git LFS oid; sizes equal the LFS size field"
+    },
+    {
+      "kind": "huggingface",
+      "dataset": "bendidiihab/vcc-2026-data",
+      "revision": "4602ef24cfae8f16fe76fd274f46879116e6d41e",
+      "path": "sources/context_{A,B,C}.h5ad",
+      "url": "https://hf-mirror.com/datasets/bendidiihab/vcc-2026-data",
+      "used": "independent redownload of the three context matrices",
+      "evidence": "sha256 equals the GitHub LFS oid for all three files (byte-identical)"
+    },
+    {
+      "kind": "kaggle",
+      "dataset": "davideferrante11/vcc-official-controls-r1",
+      "version": 1,
+      "url": "https://www.kaggle.com/datasets/davideferrante11/vcc-official-controls-r1",
+      "used": "size corroboration only; the download endpoint requires credentials",
+      "evidence": "API reports context_A/B/C sizes 224973316, 210966111, 226056691, identical to the pinned files"
+    },
+    {
+      "kind": "github-metadata",
+      "repo": "KunaalAgarwal/virtual_cell_notebooks",
+      "path": "data/validation_2026/{gene_names.csv,pert_counts.csv,manifest.json}",
+      "used": "independent metadata copy; no expression matrices in that directory",
+      "evidence": "the three Git LFS pointer oids equal the pinned sha256 of gene_names.csv, pert_counts.csv and manifest.json"
+    }
+  ],
+  "not_found": {
+    "controls-final": "no public byte-level copy found after searching GitHub repositories, GitHub READMEs, Hugging Face full-text, Kaggle, Zenodo and GEO (2026-12-24)",
+    "ground_truth": "no public release of validation or final perturbed-cell truth found"
+  }
+}

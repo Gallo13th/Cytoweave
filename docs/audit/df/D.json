@@ -1,0 +1,55 @@
+{
+  "protocol_sha256": "993a0b9a6b58915b4b7c1951697f2b3164642f23a369297bd338cabced3757fd",
+  "inputs": {
+    "knowledge/go_terms.tsv": "bad9f3587903f86fd90a7bb3747a0bbe79e165e0e83a5c4ce3b6008129e098f9",
+    "knowledge/go_members.tsv.gz": "f98acf7b1f59808cdd109af3da35e0ed742837e9b237d774e7760df43fc5bf80",
+    "knowledge/path_members.tsv": "7959467cb778e6d87626b96251068ac856036df35ee12bf68d708aa008ceb679",
+    "replicate-study/hgnc.tsv": "806c55f9a3527fe220c9d99846677181534529f1231c76e97c015eaa51b96eed",
+    "phase2/raw/gene_names.csv": "e29ff3512b4c2440759bfb2a34577049b2f49df786b3e19c2a91b565de47b38e",
+    "phase2/raw/pert_counts_Test.csv": "c4f0ba439d7c3121562ca1f79fa3854d8f96fc7c3de24dca23eb9e7c41c8923a",
+    "phase2/raw/pert_counts_Validation.csv": "9da5dec8c25aff1bddc01cf76897cf94ec65f8f877beee29482c543bf1e7e43b",
+    "phase2/raw/pert_counts_Training.csv": "633d202be221418bdbac16efd8cb169666de0ef6469a4e9bfdfb64666ea81a89",
+    "adata_Training.h5ad": [
+      15482497461,
+      "/Z0row=="
+    ],
+    "adata_Validation.h5ad": [
+      6928967541,
+      "EendZg=="
+    ],
+    "wtc-0.8.npz": "38dbb271104e423baec41daabcae5ba181c6863c29beb0be55a7f171540e188f"
+  },
+  "blocks": {
+    "train": {
+      "cells": 142721,
+      "controls": 24749,
+      "batches": 32,
+      "min_cells": 21,
+      "median_depth": 52705.0,
+      "zero_genes": 17
+    },
+    "held": {
+      "cells": 78552,
+      "controls": 13427,
+      "batches": 16,
+      "min_cells": 12,
+      "median_depth": 55961.0,
+      "zero_genes": 80
+    },
+    "validation": {
+      "cells": 35068,
+      "controls": 13427,
+      "batches": 16,
+      "min_cells": 61,
+      "median_depth": 56342.5,
+      "zero_genes": 240
+    }
+  },
+  "outputs": {
+    "train": "c9afb8850571f2be1cea51ee122a90623706c999121cec0dfeb743569f9c67f8",
+    "held": "f2a85265dd15ff2948d7bdc729219ac574336f78b7b05667b3e137ae5a84d710",
+    "validation": "f6c2f155ce2a8488dbc8258d3b855f3b69ed48d8a30d6e3d8549994172cad221",
+    "design": "6fe0f9a74915c9d6e0dd23da7b6b87b9ba375a63903b8769e6564981efe7a3d0"
+  },
+  "shared_control_cells": 38176
+}

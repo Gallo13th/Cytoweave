@@ -1,0 +1,20 @@
+{
+  "schema": "cytoweave-df-1",
+  "scope": "M conditional count kernel, one H1 endpoint state, no additional heads",
+  "training": "Arc 2025 Training, Flex_1 and Flex_2 only, including their own controls; exclude unannotated arms",
+  "calibration": "Training Flex_3 reserved blocks and Validation Flex_3 new arms. Use the same held controls only once. No hyperparameter or parameter change.",
+  "external": "GSE176038 D0 WTC, frozen assignment 0.8, independent study, pooled within-pool detection contrast only",
+  "excluded": "Test expression, leaderboard values, indirect PIE log deltas, normalized GEARS, WTC counts as UMI, hidden 2026 responses",
+  "queries": "2025 official lists. 2026 controls pending; synthetic ABI check only",
+  "annotation": "HGNC unique Approved symbol and Ensembl, GO BP + KEGG human; sorted union binary columns. Structural rank on annotated rows. Center at eligible intervention mean. No external outcome columns.",
+  "action": "minimum Euclidean norm affine extension from observed rows. Missing annotation uses uniform mean of fitted perturbation natural coordinates. Always flag nonidentified extrapolation. No target-specific correction.",
+  "objective": "conditional count negative log likelihood per cell at observed depth. Train support row-space coordinates, minimum norm null representative, zero initial tilt",
+  "optimization": "Monte Carlo score via independent pivot rejection. Adam on arm means with group cell weights and projection. Fixed steps and tail averaging, no validation search.",
+  "steps": 1024,
+  "tail": 256,
+  "rate": 0.04,
+  "seed": 20261225,
+  "max_attempts": 100000,
+  "h1": {"genes":18080,"depth":53912,"cells":400,"control":"non-targeting","validation":50,"test":100},
+  "cross": {"genes":18533,"depth":20000,"cells":400,"arms":300,"max_rows":400000,"max_entries":4750000000,"max_depth":1000000}
+}

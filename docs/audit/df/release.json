@@ -1,0 +1,167 @@
+{
+  "protocol": "cytoweave-df-1",
+  "files": {
+    "F.npz": {
+      "sha256": "8c5d565421d795c331aabe848d1c047cdf3a2b5972bd04fea77a46158b6abd22",
+      "bytes": 43348537
+    },
+    "D.json": {
+      "sha256": "6afc4de6b272c544672c0ac83b8feb36be3dba3aebc128e1ae6148645ad0cf31",
+      "bytes": 2083
+    },
+    "F.json": {
+      "sha256": "4d667983c4c5bd0282d6400d8ece07a280ce6068d075d18c33778796e97e3eac",
+      "bytes": 617
+    },
+    "D-admission.json": {
+      "sha256": "f4f87fcc00956d8aee5868c1e80065d93465fa22d10276a6a4c217e1ec1f174a",
+      "bytes": 502
+    },
+    "support.tsv": {
+      "sha256": "91a989685f5a73d7d3da0319087c6212971ff43beb914d825344e9cc4632ea84",
+      "bytes": 19520
+    },
+    "calibration.tsv": {
+      "sha256": "c4b4c68c53239f49fbd3473b6941e464f9a72ec3e5938ef561f6b57a7023f347",
+      "bytes": 21776
+    },
+    "external.tsv": {
+      "sha256": "69ff77e0065338a4b937e9406be89059b989ecbc6be431415b2a46eef42fc53b",
+      "bytes": 1318
+    },
+    "reliability.tsv": {
+      "sha256": "0ba1ad3230331c38e80f3b9f0544622beb91c6da941c20bec9a76c37f4695c12",
+      "bytes": 1143
+    },
+    "F-scores.tsv": {
+      "sha256": "71efc3588890ba5a356212f2dd33976b9337b8f98433e0e5eb40d380142fd607",
+      "bytes": 2560
+    },
+    "zero-scores.tsv": {
+      "sha256": "636b564bdc5f4b6538dfa96d0ad4e1ef8530b66239a3cbfcef092def0d9c35fc",
+      "bytes": 2060
+    },
+    "pooled-scores.tsv": {
+      "sha256": "2fa098b89119212b0da018c3fb9693e6368ddcea1525b0b329762aecb64da098",
+      "bytes": 2043
+    },
+    "Validation.h5ad": {
+      "sha256": "168838217a6f7a096ec25d0cbaf67edf3f26b87bc01007b071ad66fe21c2a483",
+      "bytes": 286999182
+    },
+    "Test.h5ad": {
+      "sha256": "0e4069fbbf0b79ba85c001d69730d6a705cec88419578f7bcaf0b5f379c2f2cc",
+      "bytes": 566373043
+    },
+    "Validation.vcc": {
+      "sha256": "b0942f7a3046e7f770e0132f4c5dbef9e6de5a866a3c5fb4ce957e22710c265b",
+      "bytes": 262225920
+    },
+    "Test.vcc": {
+      "sha256": "bd5fd936964e2aee260ad7a9cef140ac53226e3f34a110b1ee5a3fb78e367ead",
+      "bytes": 518062080
+    },
+    "abi26/FORMAT_ONLY.vcc": {
+      "sha256": "5ccf675c81d3ce639557c2ae8a7d029b002389d3c90a39c4482015f89da84ef9",
+      "bytes": 1781760
+    }
+  },
+  "panels": {
+    "Validation": {
+      "rows": 20400,
+      "genes": 18080,
+      "nnz": 179764580,
+      "replayed": 51
+    },
+    "Test": {
+      "rows": 40400,
+      "genes": 18080,
+      "nnz": 355699583,
+      "replayed": 101
+    }
+  },
+  "environment": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "numba": "0.68.1",
+    "scipy": "1.18.1",
+    "anndata": "0.13.5",
+    "h5py": "3.16.0",
+    "google-crc32c": "1.9.1",
+    "cell-eval": "0.8.2",
+    "pdex": "0.3.0"
+  },
+  "fit_features": 4446,
+  "fit_cells": 140858,
+  "zero_count_coordinates": 330880,
+  "universal_detection_coordinates": 157371,
+  "shared_controls": 38176,
+  "scores": {
+    "F": {
+      "des": 0.1108131511157706,
+      "mae": 0.050325413619589095,
+      "pds": 0.5824
+    },
+    "zero": {
+      "des": 0.0,
+      "mae": 0.040724377677151355,
+      "pds": 0.5128
+    },
+    "pooled": {
+      "des": 3.616636528028933e-05,
+      "mae": 0.04506924355353635,
+      "pds": 0.5144000000000001
+    }
+  },
+  "comparisons": {
+    "zero": {
+      "advantage": {
+        "des": 0.1108131511157706,
+        "mae": -0.00960103594243774,
+        "pds": 0.0696
+      },
+      "wins": {
+        "des": 36,
+        "mae": 8,
+        "pds": 25
+      },
+      "joint_wins": 4
+    },
+    "pooled": {
+      "advantage": {
+        "des": 0.11077698475049033,
+        "mae": -0.005256170066052736,
+        "pds": 0.06799999999999999
+      },
+      "wins": {
+        "des": 36,
+        "mae": 22,
+        "pds": 26
+      },
+      "joint_wins": 9
+    }
+  },
+  "heldout": {
+    "held": {
+      "cells": 434.1666666666667,
+      "detection_mae": 0.019677473492733064,
+      "composition_tv": 0.02220182251238584,
+      "brier": 0.0824193595891553,
+      "mean_bias": 0.0005329380515314065
+    },
+    "validation": {
+      "cells": 432.82,
+      "detection_mae": 0.025472395746230142,
+      "composition_tv": 0.04520800840430069,
+      "brier": 0.08338485637774648,
+      "mean_bias": 0.0014526503751330117
+    }
+  },
+  "independent": {
+    "arms": 16,
+    "wins": 0,
+    "F": 0.03738535026281671,
+    "zero": 0.017753461449689596
+  },
+  "mae_gate": false
+}

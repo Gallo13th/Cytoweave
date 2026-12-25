@@ -1,0 +1,5 @@
+method	des	pds	mae	des_better	pds_better	mae_better	des_rank	pds_rank	mae_rank	source
+Cytoweave D/F F Test	0.14383856075235238	0.5885999999999998	0.04286912098526954	95	86	6	96	87	7	new: bench/vcc2025-f-test
+Cytoweave H1 default (2025 Test)	0.001498	0.5146	0.031805	100	100	2	101	101	3	docs/audit/vcc/README.md
+Cytoweave H1 updated (2025 Test)	0.004527	0.5258	0.031293	100	98	2	101	99	3	docs/audit/vcc/README.md
+Cytoweave frontier candidate (2025 Test)	0.12327	0.5748	0.02702	95	94	1	96	95	2	docs/audit/frontier/README.md

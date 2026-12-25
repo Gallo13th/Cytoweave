@@ -1,5 +1,21 @@
 # Cytoweave 文档导航
 
+**当前开发依据**　[AIVC 数学规范 v1](math/aivc-spec.md) · [数学阶段 M 验收](math/aivc-stage-m.md) · [模型输入输出手册](aivc-model.md) · [D/F 数据、训练与校准结果](audit/df/README.md)
+
+**MAE 约束下的 VCC 比较**　[公开模型、等预算复算与失效分层](audit/frontier/README.md)
+
+**单细胞检测概率**　[计数生成、H1 评分和 WTC 迁移](audit/detection/README.md)
+
+**从公开图谱到预测细胞**　[参赛模型的数据与 H1 消融](audit/atlas/README.md) · [响应先验与细胞计数约束](math/47-perturbation-atlas.md)
+
+**VCC 标准化与参数更新**　[公开成绩审计与新参数](audit/vcc/README.md) · [可行性判据与推导](math/46-score-update.md)
+
+**VCC 2026 赛后数据接入**　[验证期控制包、来源与核验](audit/vcc26/README.md) · [数据访问与未取得的缺口](vcc-access.md)
+
+**AIVC 评测基准调研**　[公开模型论文的 benchmark、指标与可执行矩阵](audit/aivc-benchmarks.md) · [Cytoweave 横评 v1](audit/benchmarks/README.md) · [性能报表](audit/benchmarks/report.md)
+
+**两届 VCC**　[评分与能力边界](math/45-challenge-bounds.md) · [H1 与跨平台实测](audit/challenge-bounds.md)
+
 **P5 独立实验验证**　[转录抑制与证据更新](audit/p5-validation.md) · [设计信息增益与周转差异](math/44-p5.md)
 
 **挑战更新**　[H1 完整测试与七种外部模型](audit/challenge-refresh.md) · [逐题状态](audit/challenge-matrix.tsv)

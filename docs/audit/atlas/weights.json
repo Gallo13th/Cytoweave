@@ -1,0 +1,26 @@
+{
+  "target_log_weight": -2.6338413504731824,
+  "path": {
+    "weights": {},
+    "fit_mse": 0.015055591735935257
+  },
+  "pie": {
+    "weights": {
+      "replogle_nadig_essential": 0.476579259792121
+    },
+    "fit_mse": 0.014982965577070033
+  },
+  "orion": {
+    "weights": {
+      "x_atlas_orion": 0.2771229755235211
+    },
+    "fit_mse": 0.015030691801704672
+  },
+  "both": {
+    "weights": {
+      "replogle_nadig_essential": 0.4493669880206721,
+      "x_atlas_orion": 0.22305770175169173
+    },
+    "fit_mse": 0.014967070384641793
+  }
+}
