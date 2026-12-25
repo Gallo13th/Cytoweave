@@ -12,6 +12,8 @@
 
 **VCC 2026 赛后数据接入**　[验证期控制包、来源与核验](audit/vcc26/README.md) · [数据访问与未取得的缺口](vcc-access.md)
 
+**AIVC 增补数据第二轮**　[H1 全基因组 Perturb-seq、供体/背景资源与泄漏清单](audit/data-round2.md)
+
 **AIVC 评测基准调研**　[公开模型论文的 benchmark、指标与可执行矩阵](audit/aivc-benchmarks.md) · [Cytoweave 横评 v1](audit/benchmarks/README.md) · [性能报表](audit/benchmarks/report.md)
 
 **两届 VCC**　[评分与能力边界](math/45-challenge-bounds.md) · [H1 与跨平台实测](audit/challenge-bounds.md)

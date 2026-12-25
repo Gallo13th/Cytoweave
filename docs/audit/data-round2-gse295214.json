@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-25",
+  "dataset": "GSE295214",
+  "paper_doi": "10.64898/2026.05.16.725005",
+  "geo_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE295214",
+  "paper_license": "cc_by",
+  "filelist": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE295nnn/GSE295214/suppl/filelist.txt",
+    "bytes": 8469,
+    "sha256": "e95eb3e35e75bee58d16f709a9c7e63b85aff7a73c16ec722beb419e9f33db14",
+    "h5_files": 85,
+    "h5_bytes_total": 8340448451
+  },
+  "archive": {
+    "url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE295nnn/GSE295214/suppl/GSE295214_RAW.tar",
+    "bytes": 8340520960
+  },
+  "sample_checked": {
+    "name": "GSM8943725_jan_12_GEX_F8_sg_C5_filtered_feature_bc_matrix.h5",
+    "bytes": 17971197,
+    "sha256": "0aaec74d75c4f01b05d7597df4ca9034dc917cad02bfd425e4c260591aed63d5",
+    "cells": 1858,
+    "nnz": 13131805,
+    "umi_total": 107485768,
+    "gene_expression_features": 38606,
+    "guide_capture_features": 6638,
+    "target_genes": 2978,
+    "non_targeting_guide_features": 370,
+    "vcc_gene_symbol_overlap": 17701
+  },
+  "vcc_target_overlap": {
+    "vcc2025_training": 62,
+    "vcc2025_validation": 26,
+    "vcc2025_test": 43,
+    "vcc2026": 66,
+    "union_2025_2026": 188,
+    "clean_after_union": 2790
+  },
+  "design_coverage": {
+    "all_targets": 2978,
+    "annotated": 2674,
+    "unannotated": 304,
+    "unique_annotated_patterns": 2226,
+    "patterns_not_in_301_existing_designs": 2093,
+    "clean_targets": 2790,
+    "clean_annotated": 2489,
+    "clean_unannotated": 301,
+    "clean_unique_patterns": 2065,
+    "clean_patterns_not_in_existing_designs": 2047
+  }
+}
