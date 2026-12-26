@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-25; label order corrected 2026-12-26",
   "dataset": "GSE295214",
   "filter": "at least 500 detected gene features; exactly one sgRNA feature with >=20 counts",
   "filtered_cells_total": 928267,
@@ -12,6 +12,8 @@
   "test_target_cells_min": 27,
   "test_target_cells_median": 243,
   "test_target_cells_max": 400,
+  "test_true_de_mean_N_after_label_fix": 56.57854406130268,
+  "test_true_de_median_N_after_label_fix": 14.0,
   "test_genes": 17701,
   "test_median_depth": 8641.5,
   "prediction_depth": 8642,
@@ -34,10 +36,13 @@
   "batch_feature": "__BATCH_SCREEN__",
   "split_seed": 20261226,
   "notes": [
+    "2026-12-26: Astra found the original h1screen_extract_test.py wrote X grouped by file_idx but obs in sampling order; 65163/65488 labels were wrong and 395 of the 400 rows labelled control were not controls. The truth obs and test_truth_meta indices were repaired from (file_idx,col); all scores in this JSON and h1screen-test.md are the corrected rerun. Old scores are retracted.",
     "Test targets are disjoint from VCC 2025 Training/Validation/Test and VCC 2026 targets by target symbol.",
     "Test design patterns are held out; no test target pattern occurs in the new training targets.",
     "The 379 VCC symbols not found in the screen feature names are zero for screen-derived rows during the 18,080-gene-axis D/F fit.",
     "The 2,008 unique design rows have rank 1,756; this is why a ridge-10 extrapolation is used for augmented predictions.",
     "The original frozen baseline is evaluated twice under different extension rules; the augmented comparison uses the same ridge-10 extension as its main control."
-  ]
+  ],
+  "test_true_de_mean_N_nonzero_after_label_fix": 78.13227513227513,
+  "test_true_de_targets_with_positive_N_after_label_fix": 189
 }

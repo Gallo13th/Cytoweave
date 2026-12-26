@@ -21,8 +21,9 @@ def run(d):
   if n==0: continue
   s=truth[a]
   for b in arms:
-   if b==a or not rank.get(b): continue
-   vals.append(len(s.intersection(rank[b][:n]))/n)
+   if b==a: continue
+   rb=rank.get(b, [])
+   vals.append(0.0 if not rb else len(s.intersection(rb[:n]))/n)
  print(d.name,'N median',pd.Series(nN).median(),'mismatch',sum(vals)/len(vals),'n_pairs',len(vals))
  return sum(vals)/len(vals)
 

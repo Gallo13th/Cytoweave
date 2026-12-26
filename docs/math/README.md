@@ -10,6 +10,8 @@
 
 **VCC 标准化与参数更新**　[公开成绩审计与新参数](../audit/vcc/README.md) · [可行性判据与推导](../math/46-score-update.md)
 
+**PDS/DES 主目标**　[有界 GO/KEGG 邻居混合、代理目标与 H1-screen 留出](48-pds-des-objective.md) · [第一次测试](../audit/h1screen-pds-des-test.md)
+
 **四十五、挑战评分**　[条件最优值与边界](45-challenge-bounds.md) · [数据审计](../audit/challenge-bounds.md)
 
 **P5 独立实验验证**　[转录抑制与证据更新](../audit/p5-validation.md) · [设计信息增益与周转差异](../math/44-p5.md)

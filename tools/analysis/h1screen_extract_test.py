@@ -20,6 +20,8 @@ for arm in targets:
 ids=np.flatnonzero(meta['arm']==ami['non-targeting']); ids=RNG.choice(ids,size=min(MAX,len(ids)),replace=False); picks.append(ids); order.extend(['non-targeting']*len(ids))
 sel=np.concatenate(picks); order=np.array(order)
 fidx=meta['file_idx'][sel]; col=meta['col'][sel]
+# Rows below are written grouped by sorted file_idx; reorder labels to match.
+order=order[np.argsort(fidx,kind='stable')]
 print('selected',len(sel),'targets',len(targets),'control',int((order=='non-targeting').sum()),flush=True)
 # build common 17,701-gene axis
 vcc=np.loadtxt(D/'phase2/raw/gene_names.csv',dtype=str)
